@@ -936,6 +936,33 @@ html[data-theme="dark"] .xf-item{box-shadow:none}
 .chips .chip{flex:none}
 
 #amarks #acount{flex:none}
+.img-fail{background:linear-gradient(135deg,#f6efe9,#e9e1d8);}
+/* ===== 评分分布（参考 Bangumi 条目页的 10 档柱状图） ===== */
+.rate-dist{margin-top:12px}
+.rd-cap{font-size:11px;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between}
+.rd-bars{display:flex;align-items:flex-end;gap:4px;height:72px;padding-bottom:2px}
+.rd-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.rd-col i{display:block;width:100%;min-height:2px;flex:none;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#f3c3ce,var(--accent));transition:height .35s ease}
+.rd-col b{font-size:9px;line-height:1;color:var(--muted);margin-top:2px;font-weight:500}
+.rd-col span{font-size:9px;line-height:1;color:var(--muted);opacity:.65;margin-top:2px}
+.rd-col.mine i{background:linear-gradient(180deg,#ffd9a8,#e8a33d)}
+.rd-col.mine b{color:#c07f22;font-weight:700}
+.rd-col.mine span{color:#c07f22;font-weight:700}
+
+/* ===== 继续追（学 Kitsu 的 Continue Watching） ===== */
+.cw-wrap{margin:2px 0 14px}
+.cw-hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.cw-hd b{font-size:13px;color:var(--ink)}
+.cw-hd span{font-size:11px;color:var(--muted)}
+.cw-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cw-row::-webkit-scrollbar{display:none}
+.cw-card{flex:none;width:82px;cursor:pointer}
+.cw-art{width:82px;aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:linear-gradient(135deg,#f3ece5,#e7ded4);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px -8px rgba(0,0,0,.4)}
+.cw-art img{width:100%;height:100%;object-fit:cover;display:block}
+.cw-art span{font-size:22px;color:#c9bbaa}
+.cw-card b{display:block;font-size:11px;font-weight:600;line-height:1.3;margin-top:5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cw-card>span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -1503,7 +1530,7 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1512|小林さんちのメイドラゴン|7.40|TV|14|2017|小林家的龙女仆|513|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e9/15/179949_c2j50.jpg
 1513|ヴァイオレット・エヴァーガーデン|7.60|TV|13|2018|紫罗兰永恒花园|514|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/1e/e2/183878_Fef1o.jpg
 1514|鬼滅の刃|7.30|TV|26|2019|鬼灭之刃|515|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9d/d1/245665_5an54.jpg
-1515|【推しの子】|7.40|TV|11|2023|【我推的孩子】|516|h|
+1515|【推しの子】|7.40|TV|11|2023|【我推的孩子】|516|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx150672-WqmmwZ4nMzAy.png
 1516|サマータイムレンダ|7.50|TV|25|2022|夏日重现|517|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/d9/f5/326895_j1S2n.jpg
 1517|冴えない彼女の育てかた|7.20|TV|13|2015|路人女主的养成方法|518|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/6b/01/100403_R8KN2.jpg
 1518|Fate/stay night [Unlimited Blade Works]|7.50|TV|13|2014||519|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e1/5a/95225_nuqNt.jpg
@@ -1526,7 +1553,7 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1535|その着せ替え人形は恋をする|7.20|TV|12|2022|更衣人偶坠入爱河|536|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9c/4d/333158_PA0F4.jpg
 1536|干物妹! うまるちゃん|6.80|TV|12|2015|干物妹！小埋|537|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/41/2c/120187_nXjYb.jpg
 1537|86―エイティシックス―|7.60|TV|11|2021|86 -不存在的战区-|538|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a4/b3/302189_1034v.jpg
-1538|言の葉の庭|7.40|TV|1|2013|言叶之庭|539|h|
+1538|言の葉の庭|7.40|TV|1|2013|言叶之庭|539|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16782-qpFGk18UqaHn.jpg
 1539|ダンダダン|7.50|TV|12|2024|胆大党|540|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/44/7d/467461_HHw4K.jpg
 1540|中二病でも恋がしたい！戀|7.00|TV|13|2014|中二病也要谈恋爱！恋|541|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c8/e4/72942_VniXv.jpg
 1541|Re:ゼロから始める異世界生活 2nd season|7.40|TV|13|2020|Re：从零开始的异世界生活 第二季|542|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/16/79/278826_w85gd.jpg
@@ -1577,7 +1604,7 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1586|花咲くいろは|7.50|TV|26|2011|花开伊吕波|587|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/56/2d/22759_A5N6H.jpg
 1587|SSSS.DYNAZENON|7.50|TV|12|2021|SSSS.电光机王|588|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a1/11/296367_yPic1.jpg
 1588|ヱヴァンゲリヲン新劇場版:Q|7.40|Movie|1|2012|福音战士新剧场版：Q|589|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a6/bb/22505_O197k.jpg
-1589|鬼滅の刃 遊郭編|7.30|TV|11|2021|鬼灭之刃 游郭篇|590|h|
+1589|鬼滅の刃 遊郭編|7.30|TV|11|2021|鬼灭之刃 游郭篇|590|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142329-kET1PIXJv2eW.jpg
 1590|ガヴリールドロップアウト|7.10|TV|12|2017|珈百璃的堕落|591|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/39/3d/188091_diaJ7.jpg
 1591|やはり俺の青春ラブコメはまちがっている。完|6.70|TV|12|2020|我的青春恋爱物语果然有问题 完|592|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/ba/69/277954_s8qHA.jpg
 1592|ノラガミ|7.10|TV|12|2014|野良神|593|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/ee/de/82572_PNW44.jpg
@@ -1610,7 +1637,7 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1619|呪術廻戦 懐玉・玉折／渋谷事変|7.20|TV|23|2023|咒术回战 怀玉･玉折 / 涩谷事变|620|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/4b/85/369304_gC7HZ.jpg
 1620|君のことが大大大大大好きな100人の彼女|7.30|TV|12|2023|超超超超超喜欢你的100个女朋友|621|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/37/03/424379_UfMuk.jpg
 1621|ワンダーエッグ・プライオリティ|6.70|TV|12|2021|奇蛋物语|622|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/dd/60/316607_2mvjv.jpg
-1622|ヴァイオレット・エヴァーガーデン 外伝 - 永遠と自動手記人形 -|7.50|TV|1|2019|紫罗兰永恒花园 外传 - 永远与自动手记人偶 -|623|h|
+1622|ヴァイオレット・エヴァーガーデン 外伝 - 永遠と自動手記人形 -|7.50|TV|1|2019|紫罗兰永恒花园 外传 - 永远与自动手记人偶 -|623|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx109190-e8mv1qdmpjLW.jpg
 1623|生徒会役員共|7.60|TV|13|2010|妄想学生会|624|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/33/7c/5649_r9s6i.jpg
 1624|タコピーの原罪|6.80|TV|6|2025|章鱼哔的原罪|625|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/57/d4/527620_SBgdi.jpg
 1625|陰の実力者になりたくて！ 2nd season|7.30|TV|12|2023|想要成为影之实力者！ 第二季|626|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/86/5a/419846_UWUv4.jpg
@@ -1632,7 +1659,7 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1641|ぬきたし THE ANIMATION|6.70|TV|11|2025|拔作岛|642|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/ee/a3/477825_5H55M.jpg
 1642|さんかれあ|6.80|TV|13|2012|散华礼弥|643|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b3/f7/28230_hnla8.jpg
 1643|俺だけレベルアップな件 Season 2 -Arise from the Shadow-|7.30|TV|13|2025|我独自升级 第二季 -起于暗影-|644|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/d8/5d/487630_5YZQ6.jpg
-1644|蛍火の杜へ|7.30|TV|1|2011|萤火之森|645|h|
+1644|蛍火の杜へ|7.30|TV|1|2011|萤火之森|645|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10408-PlKJ6DAyvMk2.png
 1645|映画 中二病でも恋がしたい！ -Take On Me-|7.50|TV|1|2018|电影 中二病也要谈恋爱！ -Take On Me-|646|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/d4/3b/215425_i1V31.jpg
 1646|劇場版 空の境界 第四章 伽藍の洞|7.70|Movie|1|2008|剧场版 空之境界 第四章 伽蓝之洞|647|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/95/9a/766_PoB2l.jpg
 1647|血界戦線|7.40|TV|12|2015|血界战线|648|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f9/2c/105075_iNy58.jpg
@@ -1646,7 +1673,7 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1655|君の膵臓をたべたい|6.90|TV|1|2018|我想吃掉你的胰脏|656|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/23/17/221736_hm0HO.jpg
 1656|上伊那ぼたん、酔へる姿は百合の花|7.10|TV|12|2026|上伊那牡丹，酒醉身姿似百合花般|657|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/30/1b/543360_Ru78k.jpg
 1657|Re:ゼロから始める異世界生活 3rd season 襲擊編|7.10|TV|8|2024|Re：从零开始的异世界生活 第三季 袭击篇|658|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/26/d6/425998_dnzr8.jpg
-1658|メガロボクス|7.60|TV|13|2018|MEGALO BOX|659|h|
+1658|メガロボクス|7.60|TV|13|2018|MEGALO BOX|659|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b100298-A5VQUcw7ZC64.jpg
 1659|その着せ替え人形は恋をする Season 2|7.60|TV|12|2025|更衣人偶坠入爱河 第二季|660|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/38/44/398951_M97dM.jpg
 1660|がっこうぐらし！|6.90|TV|12|2015|学园孤岛|661|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e9/a7/106693_68MDM.jpg
 1661|劇場版 ヴァイオレット・エヴァーガーデン|7.50|Movie|1|2020|剧场版 紫罗兰永恒花园|662|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/52/7b/242216_kNqWl.jpg
@@ -1660,7 +1687,7 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1669|ワンパンマン 第2期|6.50|TV|12|2019|一拳超人 第二季|670|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/63/0f/193619_MLNLZ.jpg
 1670|食戟のソーマ|7.20|TV|24|2015|食戟之灵|671|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/96/99/116461_zl6M2.jpg
 1671|となりの怪物くん|7.20|TV|13|2012|邻座的怪同学|672|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a0/ab/40533_SkUil.jpg
-1672|BEASTARS|7.30|TV|12|2019|动物狂想曲|673|h|
+1672|BEASTARS|7.30|TV|12|2019|动物狂想曲|673|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx107660-hgknnyaLchJW.png
 1673|凪のあすから|7.50|TV|26|2013|来自风平浪静的明天|674|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/16/29/47889_gZy58.jpg
 1674|正反対な君と僕|7.70|TV|12|2026|相反的你和我|675|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/71/50/525565_OxOv7.jpg
 1675|ウマ娘 シンデレラグレイ|7.50|TV|13|2025|赛马娘 芦毛灰姑娘|676|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9e/fa/509297_VQ3P9.jpg
@@ -1682,7 +1709,7 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1691|生徒会役員共*|7.60|TV|13|2014|妄想学生会＊|692|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/33/7c/5649_r9s6i.jpg
 1692|カーニバル・ファンタズム|7.60|TV|12|2011|幻想嘉年华|693|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/38/0c/18882_5i2nO.jpg
 1693|ご注文はうさぎですか？？|7.50|TV|12|2015|请问您今天要来点兔子吗？？|694|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9f/2f/88287_h4xKo.jpg
-1694|プロメア|7.30|TV|1|2019|普罗米亚|695|h|
+1694|プロメア|7.30|TV|1|2019|普罗米亚|695|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99425-CQ500X23zp4i.png
 1695|ブレンド・S|6.80|TV|12|2017|调教咖啡厅|696|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f4/fe/204145_mbsLs.jpg
 1696|劇場版 空の境界 第六章 忘却録音|7.30|Movie|1|2008|剧场版 空之境界 第六章 忘却录音|697|h|
 1697|荒川アンダー ザ ブリッジ|7.50|TV|13|2010|荒川爆笑团|698|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/70/c4/2464_ZwB1N.jpg
@@ -1702,7 +1729,7 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1711|鬼滅の刃 柱稽古編|6.70|TV|8|2024|鬼灭之刃 柱训练篇|712|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/0a/ee/441939_LvDdz.jpg
 1712|【推しの子】 第3期|7.20|TV|11|2026|【我推的孩子】 第三季|713|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/92/95/517057_257ad.jpg
 1713|幼女戦記|7.20|TV|12|2017|幼女战记|714|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/dd/e3/167655_O0npY.jpg
-1714|ウマ娘 プリティーダービー ROAD TO THE TOP|7.50|TV|4|2023|赛马娘 Pretty Derby 巅峰之路|715|h|
+1714|ウマ娘 プリティーダービー ROAD TO THE TOP|7.50|TV|4|2023|赛马娘 Pretty Derby 巅峰之路|715|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx148370-db0LjJfaOCg9.jpg
 1715|NEW GAME!!|7.40|TV|12|2017||716|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/0f/79/150775_rRSAT.jpg
 1716|花物語|7.30|TV|5|2014|花物语|717|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/24/f3/82322_pUPLZ.jpg
 1717|ブラック・ブレット|6.50|TV|13|2014|漆黑的子弹|718|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b3/32/84873_8NvN2.jpg
@@ -1742,8 +1769,8 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1751|ログ・ホライズン|7.40|TV|25|2013|记录的地平线|752|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/82/3d/64140_t3Qq3.jpg
 1752|ジョジョの奇妙な冒険 ストーンオーシャン 第2クール|7.00|TV|12|2022|JOJO的奇妙冒险 石之海 第2部分|753|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/84/a6/375913_ApBCz.jpg
 1753|One Room|6.70|TV|13|2017||754|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/40/69/198395_zRIuN.jpg
-1754|刺客伍六七|7.30|TV|14|2018||755|h|
-1755|血界戦線 & BEYOND|7.50|TV|12|2017|血界战线 & BEYOND|756|h|
+1754|刺客伍六七|7.30|TV|14|2018||755|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx107912-pLrOL1AzEIEt.jpg
+1755|血界戦線 & BEYOND|7.50|TV|12|2017|血界战线 & BEYOND|756|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx97886-iArtYIxZzGcR.jpg
 1756|無能なナナ|7.00|TV|13|2020|无能的奈奈|757|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/02/7e/302418_0sZ4N.jpg
 1757|特別編 響け！ユーフォニアム～アンサンブルコンテスト～|7.50|Special|1|2023|特别篇 吹响吧！上低音号～合奏比赛～|758|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/d0/d0/386195_E67b7.jpg
 1758|そらのおとしものf|7.30|TV|12|2010|天降之物f|759|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c2/0b/7150_5EEG1.jpg
@@ -1756,17 +1783,17 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1765|劇場版 空の境界 終章 空の境界|7.40|Movie|1|2010|剧场版 空之境界 终章 空之境界|766|h|
 1766|不徳のギルド|7.10|TV|12|2022|不道德公会|767|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c3/52/373712_WAhb0.jpg
 1767|ウィッチウォッチ|6.90|TV|25|2025|魔女与使魔|768|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/5e/4f/506672_K9EQT.jpg
-1768|亜人|7.30|TV|13|2016|亚人|769|h|
+1768|亜人|7.30|TV|13|2016|亚人|769|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21341-Pyc7SkMEuGsl.jpg
 1769|変人のサラダボウル|7.10|TV|12|2024|怪人的沙拉碗|770|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b8/0b/444403_u441B.jpg
 1770|Fate/Grand Order -絶対魔獣戦線バビロニア-|6.80|TV|21|2019|Fate/Grand Order -绝对魔兽战线巴比伦尼亚-|771|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b3/ad/255526_b1o55.jpg
 1771|薫る花は凛と咲く|6.90|TV|13|2025|薰香花朵凛然绽放|772|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b8/0d/513345_jv4wM.jpg
 1772|ジョジョの奇妙な冒険 ストーンオーシャン 第3クール|7.10|TV|14|2023|JOJO的奇妙冒险 石之海 第3部分|773|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f7/40/395782_2KxQx.jpg
 1773|プリンセスコネクト！Re:Dive|6.50|TV|13|2020|公主连结 Re:Dive|774|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b0/09/274646_yTEYw.jpg
-1774|機動戦士ガンダム00|7.60|TV|25|2007|机动战士高达00|775|h|
+1774|機動戦士ガンダム00|7.60|TV|25|2007|机动战士高达00|775|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2581-MLEf00dNAfqY.jpg
 1775|TARI TARI|7.30|TV|13|2012||776|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/de/a5/37137_2F57F.jpg
 1776|神のみぞ知るセカイII|7.30|TV|12|2011|只有神知道的世界 第二季|777|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/ff/68/10739_Ktz9a.jpg
 1777|あそびあそばせ|7.60|TV|12|2018|来玩游戏吧|778|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/fb/c2/236020_6wt6b.jpg
-1778|やはり俺の青春ラブコメはまちがっている。続 OVA|7.30|OVA|1|2016|我的青春恋爱物语果然有问题 续 OVA|779|h|
+1778|やはり俺の青春ラブコメはまちがっている。続 OVA|7.30|OVA|1|2016|我的青春恋爱物语果然有问题 续 OVA|779|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20698-YZIYor2zW3Ta.png
 1779|スーパーの裏でヤニ吸うふたり|6.80|TV|12|2026|在超市后门吸烟的二人|780|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/6f/42/571784_leRlL.jpg
 1780|劇場版 SPY×FAMILY CODE: White|6.70|Movie|1|2023|剧场版 间谍过家家 代号：白|781|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/ec/82/411428_xwKKP.jpg
 1781|この素晴らしい世界に祝福を！ OAD|7.30|OVA|2|2016|为美好的世界献上祝福！ OAD|782|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/93/62/162771_hND9M.jpg
@@ -1774,7 +1801,7 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1783|劇場版 SHIROBAKO|7.50|Movie|1|2020|剧场版 白箱|784|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/12/f3/244761_tGK1D.jpg
 1784|Fate/kaleid liner プリズマ☆イリヤ|6.90|TV|10|2013|Fate/kaleid liner 魔法少女☆伊莉雅|785|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/1f/c3/43951_TJfCH.jpg
 1785|神様のメモ帳|6.70|TV|12|2011|神的记事本|786|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/60/eb/15237_y1hzw.jpg
-1786|エルフェンリート|7.30|TV|14|2004|妖精的旋律|787|h|
+1786|エルフェンリート|7.30|TV|14|2004|妖精的旋律|787|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx226-MibyRKhIrnTe.png
 1787|斉木楠雄のΨ難 Ψ始動編|7.50|TV|6|2019|齐木楠雄的灾难 再始动篇|788|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c8/e0/278899_zYS01.jpg
 1788|全修。|6.70|TV|12|2025||789|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/40/cc/486039_0S1ar.jpg
 1789|平穏世代の韋駄天達|7.50|TV|11|2021|平稳世代的韦驮天们|790|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/15/af/312723_5SGC6.jpg
@@ -1791,30 +1818,30 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1800|らんま1/2|7.50|TV|12|2024|乱马1/2|801|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/13/a3/489820_Hre3R.jpg
 1801|暦物語|7.20|TV|12|2016|历物语|802|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/23/f8/146104_lFg3g.jpg
 1802|忍者と殺し屋のふたりぐらし|7.20|TV|12|2025|忍者与杀手二人组的日常生活|803|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/15/a3/491569_R42i0.jpg
-1803|ラブライブ！虹ヶ咲学園スクールアイドル同好会|7.50|TV|13|2020|Love Live! 虹咲学园校园偶像同好会|804|h|
+1803|ラブライブ！虹ヶ咲学園スクールアイドル同好会|7.50|TV|13|2020|Love Live! 虹咲学园校园偶像同好会|804|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113970-peyHsjypxse0.jpg
 1804|君に届け|7.60|TV|25|2009|好想告诉你|805|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/ec/0b/2790_gng9Z.jpg
 1805|グノーシア|7.50|TV|21|2025|古诺希亚|806|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/17/82/526448_ssr71.jpg
 1806|ヤマノススメ|7.10|TV|13|2013|向山进发|807|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f3/b2/41658_Gsis2.jpg
 1807|這いよれ! ニャル子さんW|7.00|TV|12|2013|潜行吧！奈亚子W|808|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/5a/69/58015_P8711.jpg
 1808|フルメタル・パニック!|7.60|TV|24|2002|全金属狂潮|809|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/2f/2b/334_MWQMC.jpg
-1809|DARKER THAN BLACK -流星の双子-|7.40|TV|12|2009|DARKER THAN BLACK -流星的双子-|810|h|
+1809|DARKER THAN BLACK -流星の双子-|7.40|TV|12|2009|DARKER THAN BLACK -流星的双子-|810|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6573-8D21dF6qwXQ2.png
 1810|WORKING'!!|7.60|TV|13|2011|迷糊餐厅 第二季|811|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/87/db/4255_jm37v.jpg
 1811|桜蘭高校ホスト部|7.70|TV|26|2006|樱兰高校男公关部|812|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/6d/3a/1487_LWPqQ.jpg
-1812|荒川アンダー ザ ブリッジ×ブリッジ|7.50|TV|13|2010|荒川爆笑团2|813|h|
+1812|荒川アンダー ザ ブリッジ×ブリッジ|7.50|TV|13|2010|荒川爆笑团2|813|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9074-5T2wyJAGyQXw.png
 1813|グリザイアの果実|7.10|TV|13|2014|灰色的果实|814|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/fc/b4/67376_WkW5k.jpg
 1814|ヲタクに恋は難しい|6.60|TV|11|2018|宅男腐女恋爱真难|815|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/65/a5/220312_ErRl1.jpg
-1815|planetarian～ちいさなほしのゆめ～|7.30|TV|5|2016|星之梦|816|h|
+1815|planetarian～ちいさなほしのゆめ～|7.30|TV|5|2016|星之梦|816|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx21732-uOgNB5Y4FH5h.jpg
 1816|異能バトルは日常系のなかで|6.60|TV|12|2014|日常系的异能战斗|817|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e2/1e/99538_khe3t.jpg
-1817|雾山五行|7.60|TV|3|2020||818|h|
+1817|雾山五行|7.60|TV|3|2020||818|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127099-15z6aQLNkzV2.png
 1818|かぐや様は告らせたい？～天才たちの恋愛頭脳戦～ OVA|7.30|OVA|1|2021|辉夜大小姐想让我告白？～天才们的恋爱头脑战～ OVA|819|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/18/a5/317614_eBkp0.jpg
 1819|邪神ちゃんドロップキック’|7.30|TV|12|2020|邪神与厨二病少女’|820|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/49/c0/231722_1DDIx.jpg
 1820|デュラララ!!×2 承|7.40|TV|12|2015|无头骑士异闻录×2 承|821|h|
 1821|罗小黑战记|7.60|TV|1|2019||822|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9d/51/13603_hwDMr.jpg
 1822|ハヤテのごとく!|7.40|TV|52|2007|旋风管家|823|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a8/ec/808_wmqKJ.jpg
-1823|名探偵コナン 天国へのカウントダウン|7.50|TV|1|2001|名侦探柯南 通往天国的倒数计时|824|h|
+1823|名探偵コナン 天国へのカウントダウン|7.50|TV|1|2001|名侦探柯南 通往天国的倒数计时|824|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1364-tlZLDeDo8W0z.jpg
 1824|BLEACH|7.30|TV|366|2004|死神|825|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9e/98/1600_dLcNL.jpg
-1825|機動戦士ガンダム00 セカンドシーズン|7.50|TV|25|2008|机动战士高达00 第二季|826|h|
-1826|プリンセス・プリンシパル|7.40|TV|12|2017|Princess Principal|827|h|
+1825|機動戦士ガンダム00 セカンドシーズン|7.50|TV|25|2008|机动战士高达00 第二季|826|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3927-PtFPKRrcDFeM.png
+1826|プリンセス・プリンシパル|7.40|TV|12|2017|Princess Principal|827|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98505-uxUXC7fQ9lMk.jpg
 1827|ガーリッシュ ナンバー|6.60|TV|12|2016|少女编号|828|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9a/31/167434_B0BSn.jpg
 1828|イエスタデイをうたって|7.20|TV|12|2020|昨日之歌|829|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/13/da/280516_TvEE7.jpg
 1829|kiss×sis|6.70|TV|12|2010|亲吻姐姐|830|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/41/b0/4284_wf3UE.jpg
@@ -1826,26 +1853,26 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1835|マンガ家さんとアシスタントさんと|6.80|TV|12|2014|漫画家和助手|836|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/4b/e0/89751_4IvUa.jpg
 1836|ゆるキャン△ SEASON３|6.90|TV|12|2024|摇曳露营△ 第三季|837|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/19/1a/405785_u9it9.jpg
 1837|だがしかし|6.60|TV|12|2016|粗点心战争|838|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a9/23/146994_7SYIy.jpg
-1838|侵略!イカ娘|7.30|TV|12|2010|侵略!乌贼娘|839|h|
+1838|侵略!イカ娘|7.30|TV|12|2010|侵略!乌贼娘|839|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8557-S9DplekRj7mo.png
 1839|のうりん|6.60|TV|12|2014|农林|840|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/ed/7e/68756_cCQbM.jpg
 1840|ストライク・ザ・ブラッド|6.60|TV|24|2013|噬血狂袭|841|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c0/f7/67826_oa7Xa.jpg
 1841|Occultic;Nine -オカルティック・ナイン-|7.00|TV|12|2016|超自然9人组|842|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/23/21/174544_wMupg.jpg
 1842|瀬戸の花嫁|7.40|TV|26|2007|濑户的花嫁|843|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/84/6c/805_p6Jf6.jpg
 1843|勇者刑に処す 懲罰勇者9004隊刑務記録|6.70|TV|12|2026|判处勇者刑 惩罚勇者9004队刑务纪录|844|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/7f/9b/445905_M0j2M.jpg
-1844|ペンギン・ハイウェイ|7.40|TV|1|2018|企鹅公路|845|h|
+1844|ペンギン・ハイウェイ|7.40|TV|1|2018|企鹅公路|845|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b101249-GN52PNw4RiM6.jpg
 1845|進撃の巨人 悔いなき選択 OAD|7.60|OVA|2|2014|进击的巨人 无悔的选择 OAD|846|h|
 1846|Re:ゼロから始める異世界生活 4th season 奪還編|7.20|TV|8|2026|Re：从零开始的异世界生活 第四季 夺还篇|847|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/43/ca/633836_ql0f3.jpg
 1847|白聖女と黒牧師|6.70|TV|12|2023|白圣女与黑牧师|848|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/0f/0b/387822_nHUhn.jpg
-1848|宇宙パトロールルル子|7.40|TV|13|2016|宇宙巡警露露子|849|h|
+1848|宇宙パトロールルル子|7.40|TV|13|2016|宇宙巡警露露子|849|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21637-6SulVMOqv77m.jpg
 1849|ご注文はうさぎですか？ BLOOM|7.60|TV|12|2020|请问您今天要来点兔子吗？BLOOM|850|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/0a/16/260770_x4N8v.jpg
 1850|結城友奈は勇者である|7.10|TV|12|2014|结城友奈是勇者|851|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/2f/0c/109328_MXDN2.jpg
 1851|犬夜叉|7.70|TV|167|2000||852|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/ae/ef/2784_DiZ0d.jpg
 1852|アマガミSS|7.30|TV|26|2010|圣诞之吻SS|853|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/ae/5e/5656_WUY5N.jpg
-1853|コードギアス 復活のルルーシュ|7.40|TV|1|2019|Code Geass 复活的鲁路修|854|h|
-1854|東のエデン|7.50|TV|11|2009|东之伊甸|855|h|
+1853|コードギアス 復活のルルーシュ|7.40|TV|1|2019|Code Geass 复活的鲁路修|854|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97880-sZWHViJfrvXm.jpg
+1854|東のエデン|7.50|TV|11|2009|东之伊甸|855|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5630-l1YM9YDO8tpt.png
 1855|恋は雨上がりのように|7.50|TV|12|2018|恋如雨止|856|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/15/36/210458_Cn1uz.jpg
-1856|劇場版 空の境界 未来福音 extra chorus|7.60|Movie|1|2013|剧场版 空之境界 未来福音 extra chorus|857|h|
-1857|バック・アロウ|7.60|TV|24|2021|巴克·亚罗|858|h|
+1856|劇場版 空の境界 未来福音 extra chorus|7.60|Movie|1|2013|剧场版 空之境界 未来福音 extra chorus|857|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20697-ALO3Ek7gHvX9.jpg
+1857|バック・アロウ|7.60|TV|24|2021|巴克·亚罗|858|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114307-7ON0DNyETBRk.jpg
 1858|リトルウィッチアカデミア|7.60|TV|1|2013|小魔女学园|859|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c5/09/185792_YmcaM.jpg
 1859|となりの吸血鬼さん|7.00|TV|12|2018|邻家的吸血鬼小妹|860|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b7/12/241158_H3b25.jpg
 1860|かつて魔法少女と悪は敵対していた。|7.10|TV|12|2024|魔法少女与邪恶曾经敌对。|861|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c9/4f/465884_fqZbB.jpg
@@ -1853,8 +1880,8 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1862|見える子ちゃん|6.80|TV|12|2021|看得见的女孩|863|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/bc/6b/330973_HpbMw.jpg
 1863|ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～|7.00|TV|11|2026|恶女不才，请多关照 ～雏宫蝶鼠换身传～|864|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/14/a1/545008_pNnzQ.jpg
 1864|先輩がうざい後輩の話|6.80|TV|12|2021|关于前辈很烦人的事|865|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/68/a5/309670_SCMw3.jpg
-1865|神のみぞ知るセカイ 女神篇|7.30|TV|12|2013|只有神知道的世界 女神篇|866|h|
-1866|風立ちぬ|7.60|TV|1|2013|起风了|867|h|
+1865|神のみぞ知るセカイ 女神篇|7.30|TV|12|2013|只有神知道的世界 女神篇|866|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16706-qMfhkWuHkWhX.jpg
+1866|風立ちぬ|7.60|TV|1|2013|起风了|867|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16662-HUI8irtoTdOJ.jpg
 1867|恋する小惑星|6.90|TV|12|2020|恋爱小行星|868|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/eb/9f/276150_tJJGx.jpg
 1868|悪役令嬢転生おじさん|6.70|TV|12|2025|中年上班族转生恶役|869|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c5/4f/473497_xuDG1.jpg
 1869|ふらいんぐうぃっち|7.50|TV|12|2016|飞翔的魔女|870|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a5/25/141799_81ZfO.jpg
@@ -1867,93 +1894,93 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1876|青春ブタ野郎はランドセルガールの夢を見ない|6.90|TV|1|2023|青春猪头少年不会梦到红书包女孩|877|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/37/af/426239_1D3s9.jpg
 1877|あっちこっち|7.00|TV|13|2012|一起一起这里那里|878|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/29/6d/28431_8a1pw.jpg
 1878|桜Trick|7.10|TV|12|2014|樱Trick|879|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/1c/2f/80838_pAzJ7.jpg
-1879|涼宮ハルヒちゃんの憂鬱|7.40|TV|25|2009|小凉宫春日的忧郁|880|h|
+1879|涼宮ハルヒちゃんの憂鬱|7.40|TV|25|2009|小凉宫春日的忧郁|880|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5118-aYzs5cWmGCVJ.png
 1880|キルミーベイベー|7.10|TV|13|2012|爱杀宝贝|881|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/66/c2/20799_f93pe.jpg
-1881|Frozen|7.30|TV|1|2013|冰雪奇缘|882|h|
-1882|グリザイアの楽園|7.30|TV|10|2015|灰色的乐园|883|h|
+1881|Frozen|7.30|TV|1|2013|冰雪奇缘|882|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx190668-8r3mK40eIm3E.png
+1882|グリザイアの楽園|7.30|TV|10|2015|灰色的乐园|883|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21006-nJI2WD4PoUUL.jpg
 1883|ハッピーシュガーライフ|6.60|TV|12|2018|Happy Sugar Life|884|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e2/68/240828_H4uLo.jpg
-1884|喰霊-零-|7.60|TV|12|2008|食灵-零-|885|h|
+1884|喰霊-零-|7.60|TV|12|2008|食灵-零-|885|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4725-LWoB14AbUyaA.jpg
 1885|荒ぶる季節の乙女どもよ。|7.00|TV|12|2019|骚动时节的少女们啊|886|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/22/ad/268070_UEueQ.jpg
-1886|氷菓 持つべきものは|7.30|TV|1|2013|冰菓 应该持有之物|887|h|
+1886|氷菓 持つべきものは|7.30|TV|1|2013|冰菓 应该持有之物|887|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13469-bbRQoSUgmf4T.png
 1887|リコリス・リコイル Friends are thieves of time.|7.10|TV|6|2025|莉可丽丝：友谊是时间的窃贼|888|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/01/d5/504950_WmdZx.jpg
-1888|UP|7.70|TV|1|2009|飞屋环游记|889|h|
-1889|小市民シリーズ 第2期|7.30|TV|12|2025|小市民系列 第二季|890|h|
-1890|Do It Yourself!! -どぅー・いっと・ゆあせるふ-|7.20|TV|12|2022|少女手工|891|h|
+1888|UP|7.70|TV|1|2009|飞屋环游记|889|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/5160.jpg
+1889|小市民シリーズ 第2期|7.30|TV|12|2025|小市民系列 第二季|890|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181182-lnlfAByYD7X6.png
+1890|Do It Yourself!! -どぅー・いっと・ゆあせるふ-|7.20|TV|12|2022|少女手工|891|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131516-kLB37ISBeOX0.jpg
 1891|GJ部|7.00|TV|12|2013||892|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/8e/a4/48031_31K3k.jpg
 1892|平家物語|7.60|TV|11|2022|平家物语|893|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/3f/f3/348335_OPwHW.jpg
 1893|虚構推理 Season2|6.60|TV|12|2023|虚构推理 第二季|894|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/44/09/320839_3sL1e.jpg
 1894|魔王2099|6.50|TV|12|2024||895|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/31/d7/425991_JFQel.jpg
 1895|女神『異世界転生何になりたいですか』俺「勇者の肋骨で」|7.10|TV|12|2026|女神“异世界转生想成为什么”我“勇者的肋骨”|896|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c4/47/623854_02HSu.jpg
-1896|ローゼンメイデン|7.30|TV|12|2004|蔷薇少女|897|h|
+1896|ローゼンメイデン|7.30|TV|12|2004|蔷薇少女|897|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx64-JsxXAcf3ZKo1.png
 1897|FAIRY TAIL|7.40|TV|175|2009|妖精的尾巴|898|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/33/9a/2609_3ak4F.jpg
 1898|ゆるゆり さん☆ハイ！|7.70|TV|12|2015|摇曳百合 3☆High!|899|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/3e/f2/127573_HfPRJ.jpg
 1899|2.5次元の誘惑|6.70|TV|24|2024|2.5次元的诱惑|900|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/53/13/410346_MmQCm.jpg
 1900|ドロヘドロ|7.60|TV|12|2020|异兽魔都|901|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/8c/2b/266301_1A1qq.jpg
 1901|ホリミヤ -piece-|6.80|TV|13|2023|堀与宫村 -piece-|902|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/75/b2/425992_kV5CF.jpg
-1902|機動戦士ガンダムSEED|7.40|TV|50|2002|机动战士高达SEED|903|h|
+1902|機動戦士ガンダムSEED|7.40|TV|50|2002|机动战士高达SEED|903|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx93-pp8SI0zpA8EJ.jpg
 1903|この素晴らしい世界に祝福を！３ーBONUS STAGEー|7.50|TV|2|2025|为美好的世界献上祝福！第三季 ーBONUS STAGEー|904|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/17/96/513089_EUq63.jpg
 1904|グロウアップショウ ～ひまわりのサーカス団～|7.20|TV|13|2026|Grow Up Show ～向日葵马戏团～|905|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/0c/cf/570583_d3QZD.jpg
-1905|よんでますよ、アザゼルさん。|7.50|TV|13|2011|恶魔阿萨谢尔在召唤你|906|h|
+1905|よんでますよ、アザゼルさん。|7.50|TV|13|2011|恶魔阿萨谢尔在召唤你|906|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7762-1UhSLygPfTdA.jpg
 1906|とらドラ! OVA「弁当の極意」|7.30|OVA|1|2011|龙与虎OVA 便当的精髓|907|h|
 1907|映画 ゆるキャン△|7.20|TV|1|2022|电影 摇曳露营△|908|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/40/19/262898_NSwWq.jpg
 1908|ぐらんぶる Season 3|7.00|TV|12|2026|碧蓝之海 第三季|909|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f1/bf/569116_n6dPq.jpg
-1909|バカとテストと召喚獣 〜祭〜|7.30|TV|2|2011|笨蛋，测验，召唤兽 ～祭～|910|h|
+1909|バカとテストと召喚獣 〜祭〜|7.30|TV|2|2011|笨蛋，测验，召唤兽 ～祭～|910|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b9471-9OD9AGXNbdmq.jpg
 1910|デュラララ!!×2 転|7.20|TV|12|2015|无头骑士异闻录×2 转|911|h|
 1911|劇場版 からかい上手の高木さん|7.70|Movie|1|2022|擅长捉弄的高木同学 剧场版|912|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/fd/00/347888_fBpdB.jpg
 1912|WHITE ALBUM|7.40|TV|13|2009|白色相簿|913|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/7b/13/993_6PQ58.jpg
-1913|DARKER THAN BLACK -黒の契約者- 外伝|7.60|TV|4|2010|DARKER THAN BLACK -黑之契约者- 外传|914|h|
-1914|咲-Saki- 全国編|7.40|TV|13|2014|天才麻将少女 全国篇|915|h|
+1913|DARKER THAN BLACK -黒の契約者- 外伝|7.60|TV|4|2010|DARKER THAN BLACK -黑之契约者- 外传|914|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7338-c6Uq5DmlEPVs.png
+1914|咲-Saki- 全国編|7.40|TV|13|2014|天才麻将少女 全国篇|915|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16123-75d67lQpU80z.png
 1915|ゴールデンカムイ|7.50|TV|12|2018|黄金神威|916|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/0d/59/221127_v6nv6.jpg
 1916|生徒会役員共 OAD|7.60|OVA|5|2011|妄想学生会 OAD|917|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f4/20/17160_o3KW4.jpg
 1917|境界線上のホライゾン|7.20|TV|13|2011|境界线上的地平线|918|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c7/49/12703_aJh82.jpg
 1918|BanG Dream! 2nd Season|7.30|TV|13|2019|BanG Dream! 第二季|919|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/d9/f3/246429_L8TbT.jpg
-1919|君に届け 2ND SEASON|7.60|TV|13|2011|好想告诉你 第二季|920|h|
-1920|劇場版 花咲くいろは HOME SWEET HOME|7.60|Movie|1|2013|剧场版 花开伊吕波 HOME SWEET HOME|921|h|
-1921|銀河特急 ミルキー☆サブウェイ|7.50|TV|12|2025|银河特急 银河☆地铁|922|h|
+1919|君に届け 2ND SEASON|7.60|TV|13|2011|好想告诉你 第二季|920|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9656-vckh2wNj3FwY.jpg
+1920|劇場版 花咲くいろは HOME SWEET HOME|7.60|Movie|1|2013|剧场版 花开伊吕波 HOME SWEET HOME|921|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14175-hgHwxgRcMYij.png
+1921|銀河特急 ミルキー☆サブウェイ|7.50|TV|12|2025|银河特急 银河☆地铁|922|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189069-mDKZPNUNKFOD.jpg
 1922|きんいろモザイク|7.30|TV|12|2013|黄金拼图|923|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9b/42/57978_NK1n4.jpg
 1923|異世界のんびり農家|6.50|TV|12|2023|异世界悠闲农家|924|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/09/1a/376137_OjCOB.jpg
 1924|グリザイアの迷宮|7.20|TV|1|2015|灰色的迷宫|925|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/97/b5/121187_8uDwu.jpg
 1925|生徒会の一存 Lv.2|6.80|TV|10|2013|学生会的一己之见 Lv.2|926|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/0d/81/48289_E717e.jpg
 1926|上野さんは不器用|6.60|TV|12|2019|笨拙之极的上野|927|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/1f/3f/247417_O2YP9.jpg
-1927|ヤマノススメ セカンドシーズン|7.60|TV|24|2014|向山进发 第二季|928|h|
+1927|ヤマノススメ セカンドシーズン|7.60|TV|24|2014|向山进发 第二季|928|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx21003-PzoNo7cztKPJ.jpg
 1928|もっとTo LOVEる -とらぶる-|7.20|TV|12|2010|更多 出包王女|929|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/2f/40/8546_gBpmI.jpg
 1929|対ありでした。 ～お嬢さまは格闘ゲームなんてしない～|7.40|TV|12|2026|感谢对战。 ～大小姐才不玩格斗游戏～|930|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a1/d3/325767_u3pvR.jpg
 1930|炎炎ノ消防隊|6.50|TV|24|2019|炎炎消防队|931|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e5/f5/266372_2E8SA.jpg
-1931|ラブライブ！虹ヶ咲学園スクールアイドル同好会 2期|7.40|TV|13|2022|Love Live! 虹咲学园校园偶像同好会 第二季|932|h|
+1931|ラブライブ！虹ヶ咲学園スクールアイドル同好会 2期|7.40|TV|13|2022|Love Live! 虹咲学园校园偶像同好会 第二季|932|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx133891-VzjX5rquZqd0.png
 1932|みなみけ ただいま|7.60|TV|13|2013|南家三姐妹 我回来了|933|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/6e/1b/47685_QC42y.jpg
-1933|刀語|7.60|TV|12|2010|刀语|934|h|
+1933|刀語|7.60|TV|12|2010|刀语|934|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6594-xrrFyCacxUle.png
 1934|狼と香辛料 MERCHANT MEETS THE WISE WOLF|7.30|TV|25|2024|狼与香辛料 行商邂逅贤狼|935|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/08/df/372010_KBWk9.jpg
 1935|きみが死ぬまで恋をしたい|6.60|TV|13|2026|与你相恋到生命尽头|936|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b3/26/541285_CYBZc.jpg
 1936|フリップフラッパーズ|7.40|TV|13|2016|轻拍翻转小魔女|937|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a4/cb/174584_7tQO4.jpg
 1937|かんなぎ|7.10|TV|14|2008|神薙|938|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b6/a1/902_PAkZx.jpg
-1938|家庭教師ヒットマンREBORN!|7.60|TV|203|2006|家庭教师HITMAN REBORN!|939|h|
-1939|火垂るの墓|7.50|TV|1|1988|萤火虫之墓|940|h|
+1938|家庭教師ヒットマンREBORN!|7.60|TV|203|2006|家庭教师HITMAN REBORN!|939|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1604-W2q38L4OCGLI.png
+1939|火垂るの墓|7.50|TV|1|1988|萤火虫之墓|940|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx578-vU6XcOlb1XFU.jpg
 1940|藤本タツキ17-26|7.30|TV|8|2025|藤本树17-26|941|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/fb/2b/582501_A5ytA.jpg
 1941|古見さんは、コミュ症です。2期|7.30|TV|12|2022|古见同学有交流障碍症 第二季|942|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/bc/0d/363242_0tZ06.jpg
 1942|恋愛ラボ|7.20|TV|13|2013|恋爱研究所|943|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/80/69/58850_eZLEn.jpg
 1943|私を喰べたい、ひとでなし|6.80|TV|13|2025|对我垂涎欲滴的非人少女|944|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/2c/af/520842_J06fL.jpg
 1944|To LOVEる -とらぶる- ダークネス 2nd|7.40|TV|14|2015|出包王女Darkness 第二季|945|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/38/c9/120763_Tz4Xl.jpg
 1945|WORKING!!!|7.50|TV|13|2015|迷糊餐厅 第三季|946|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/87/db/4255_jm37v.jpg
-1946|借りぐらしのアリエッティ|7.50|TV|1|2010|借东西的小人阿丽埃蒂|947|h|
+1946|借りぐらしのアリエッティ|7.50|TV|1|2010|借东西的小人阿丽埃蒂|947|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7711-IDDzqp6d3tQz.jpg
 1947|スティール・ボール・ラン ジョジョの奇妙な冒険 1st STAGE|7.50|TV|1|2026|飙马野郎 JOJO的奇妙冒险 第一赛段|948|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/31/06/551918_k5ppS.jpg
 1948|ウマ娘 シンデレラグレイ 第2クール|6.80|TV|10|2025|赛马娘 芦毛灰姑娘 第2部分|949|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f8/ee/530377_sLCN8.jpg
-1949|Dr.STONE NEW WORLD 第2クール|7.40|TV|11|2023|石纪元 新世界 第2部分|950|h|
-1950|中華一番!|7.50|TV|52|1997|中华小当家|951|h|
+1949|Dr.STONE NEW WORLD 第2クール|7.40|TV|11|2023|石纪元 新世界 第2部分|950|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx162670-07XrFq2hreTx.jpg
+1950|中華一番!|7.50|TV|52|1997|中华小当家|951|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx110-KB2VJ8Qp3WD6.jpg
 1951|sola|7.20|TV|13|2007||952|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9e/3c/798_Tsgqf.jpg
 1952|前橋ウィッチーズ|7.20|TV|12|2025|前桥魔女|953|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a8/e1/511207_gAoK3.jpg
-1953|ウマ娘 プリティーダービー 新時代の扉|7.50|TV|1|2024|赛马娘 Pretty Derby 新时代之门|954|h|
+1953|ウマ娘 プリティーダービー 新時代の扉|7.50|TV|1|2024|赛马娘 Pretty Derby 新时代之门|954|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx172420-4LjhmwpNMHti.jpg
 1954|クレバテス-魔獣の王と赤子と屍の勇者-|6.90|TV|12|2025|Clevatess-魔兽之王与婴儿与尸之勇者-|955|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/5c/49/502142_XG5pA.jpg
 1955|岸辺露伴は動かない OVA|7.30|OVA|2|2020|岸边露伴一动不动 OVA|956|h|
-1956|機動戦士ガンダムUC|7.40|TV|7|2010|机动战士高达UC|957|h|
+1956|機動戦士ガンダムUC|7.40|TV|7|2010|机动战士高达UC|957|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6336-jdAs058XtObM.jpg
 1957|マクロスFrontier|7.40|TV|25|2008|超时空要塞Frontier|958|h|
-1958|リトルウィッチアカデミア 魔法仕掛けのパレード|7.50|TV|1|2015|小魔女学园 魔法游行|959|h|
-1959|CLAYMORE|7.40|TV|26|2007|大剑|960|h|
-1960|ハコヅメ～交番女子の逆襲～|7.30|TV|13|2022|秘密内幕～女子警察的逆袭～|961|h|
+1958|リトルウィッチアカデミア 魔法仕掛けのパレード|7.50|TV|1|2015|小魔女学园 魔法游行|959|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx19489-jOPAElIhmwmB.jpg
+1959|CLAYMORE|7.40|TV|26|2007|大剑|960|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1818-KieLJv0qo3mO.jpg
+1960|ハコヅメ～交番女子の逆襲～|7.30|TV|13|2022|秘密内幕～女子警察的逆袭～|961|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137312-hlWRtCt25oMg.jpg
 1961|エロマンガ先生 OVA|6.80|OVA|2|2019|埃罗芒阿老师 OVA|962|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c2/e5/229795_Ilnu1.jpg
 1962|劇場版 空の境界|7.70|Movie|13|2013|剧场版 空之境界|963|h|
-1963|planetarian～星の人～|7.50|TV|1|2016|星之梦～星之人～|964|h|
+1963|planetarian～星の人～|7.50|TV|1|2016|星之梦～星之人～|964|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21771-z6TmqixjGJrU.png
 1964|鉄鍋のジャン！|7.40|TV|12|2026|炒翻天|965|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/27/b5/615835_kEUex.jpg
-1965|时光代理人|7.30|TV|11|2021||966|h|
+1965|时光代理人|7.30|TV|11|2021||966|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx126403-BfVSRzWUtVFW.png
 1966|ハイスクールD×D NEW|6.90|TV|12|2013|恶魔高校 D×D NEW|967|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/08/a7/48700_zh99x.jpg
 1967|みなみけ おかえり|7.20|TV|13|2009|南家三姐妹 欢迎回来|968|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/07/87/889_qF2Qq.jpg
 1968|生徒会役員共 OVA|7.60|OVA|3|2012|妄想学生会 OVA|969|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/8d/c5/39118_37TMq.jpg
@@ -1962,214 +1989,214 @@ const ANIME_RAW = `1001|CLANNAD 〜AFTER STORY〜|9.20|TV|24|2008||1|r|https://b
 1971|寄宿学校のジュリエット|6.60|TV|12|2018|寄宿学校的朱丽叶|972|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/5a/b7/240346_LDL3v.jpg
 1972|みなみけ おかわり|7.00|TV|13|2008|南家三姐妹 再来一碗|973|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/02/4d/890_dbMzz.jpg
 1973|BanG Dream! 3rd Season|7.40|TV|13|2020|BanG Dream! 第三季|974|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/42/9f/246430_BpvBB.jpg
-1974|SOUL EATER|7.40|TV|51|2008|噬魂师|975|h|
-1975|龍の歯医者|7.30|TV|2|2017|龙的牙医|976|h|
+1974|SOUL EATER|7.40|TV|51|2008|噬魂师|975|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3588-fSMggQoFSbUI.png
+1975|龍の歯医者|7.30|TV|2|2017|龙的牙医|976|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx87539-TF4agdQizKrh.jpg
 1976|ばっどがーる|6.70|TV|12|2025|不良少女|977|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/df/1b/501614_SzXy2.jpg
 1977|僕らはみんな河合荘|7.10|TV|13|2014|我们大家的河合庄|978|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/0b/80/89216_ZQFLX.jpg
-1978|STAND BY ME ドラえもん|7.30|TV|1|2014|哆啦A梦：伴我同行|979|h|
-1979|魔法少女リリカルなのは|7.40|TV|13|2004|魔法少女奈叶|980|h|
-1980|A KITE|7.30|TV|2|1998|风筝|981|h|
+1978|STAND BY ME ドラえもん|7.30|TV|1|2014|哆啦A梦：伴我同行|979|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/20515.jpg
+1979|魔法少女リリカルなのは|7.40|TV|13|2004|魔法少女奈叶|980|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx76-wRwZobrx9MPj.jpg
+1980|A KITE|7.30|TV|2|1998|风筝|981|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx320-uoswyrIq31bG.png
 1981|小林さんちのメイドラゴン さみしがりやの竜|6.60|TV|1|2025|小林家的龙女仆 怕寂寞的龙|982|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f1/22/514353_21EQD.jpg
-1982|ACCA13区監察課|7.30|TV|12|2017|ACCA13区监察课|983|h|
+1982|ACCA13区監察課|7.30|TV|12|2017|ACCA13区监察课|983|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx100979-Dhu0EU3MQmmx.jpg
 1983|STEINS;GATE 聡明叡智のコグニティブ・コンピューティング|7.00|TV|4|2014|命运石之门 聪明睿智的认知计算|984|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/71/98/115660_QBb6z.jpg
-1984|FINAL FANTASY VII ADVENT CHILDREN|7.70|TV|1|2005|最终幻想7：降临之子|985|h|
-1985|アマガミSS+ plus|7.30|TV|13|2012|圣诞之吻SS+ plus|986|h|
-1986|じょしらく|7.40|TV|13|2012|女子落语|987|h|
-1987|犬王|7.60|TV|1|2022||988|h|
-1988|キノの旅 -the Beautiful World- the Animated Series|7.40|TV|12|2017|奇诺之旅|989|h|
+1984|FINAL FANTASY VII ADVENT CHILDREN|7.70|TV|1|2005|最终幻想7：降临之子|985|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b317-ay0Rw7kxgLVD.jpg
+1985|アマガミSS+ plus|7.30|TV|13|2012|圣诞之吻SS+ plus|986|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12669-YhoBBg5SRGzr.jpg
+1986|じょしらく|7.40|TV|13|2012|女子落语|987|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12679-b7caRVFG2qkk.png
+1987|犬王|7.60|TV|1|2022||988|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx109928-DWUN0zrDJfuv.jpg
+1988|キノの旅 -the Beautiful World- the Animated Series|7.40|TV|12|2017|奇诺之旅|989|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx98448-OdfxrjAhkYvp.jpg
 1989|へやキャン△|7.20|TV|12|2020|房间露营△|990|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/17/64/266070_ptQWq.jpg
 1990|ゴールデンタイム|6.50|TV|24|2013|青春纪行|991|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/6a/05/68031_kz04Q.jpg
 1991|光が死んだ夏|6.80|TV|12|2025|光死去的夏天|992|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c6/a6/496086_2tPPi.jpg
 1992|RWBY|7.50|TV|16|2013|红白黑黄|993|h|
-1993|ラブライブ! The School Idol Movie|7.30|TV|1|2015|Love Live! 学园偶像 电影|994|h|
+1993|ラブライブ! The School Idol Movie|7.30|TV|1|2015|Love Live! 学园偶像 电影|994|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20766-9A9Z6hawqdLe.png
 1994|デート・ア・ライブV|6.60|TV|12|2024|约会大作战 第五季|995|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/2f/86/389466_2K1dH.jpg
 1995|ゴールデンカムイ 第2期|7.70|TV|12|2018|黄金神威 第二季|996|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/82/b2/251547_QG80O.jpg
 1996|ニンジャスレイヤー フロムアニメイシヨン|7.50|TV|26|2015|忍者杀手|997|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e0/c6/101437_mb1Qo.jpg
-1997|ハイキュー!! TO THE TOP|7.50|TV|13|2020|排球少年 TO THE TOP|998|h|
+1997|ハイキュー!! TO THE TOP|7.50|TV|13|2020|排球少年 TO THE TOP|998|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx106625-UR22wB2NuNVi.png
 1998|罗小黑战记2|7.70|TV|1|2025||999|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/86/e5/442114_nSSO1.jpg
-1999|サカサマのパテマ|7.30|TV|1|2013|颠倒的帕特玛|1000|h|
+1999|サカサマのパテマ|7.30|TV|1|2013|颠倒的帕特玛|1000|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12477-KtZm8BuvrPYo.jpg
 2000|デッドデッドデーモンズデデデデデストラクション|7.60|TV|18|2024|DDDD 恶魔的破坏|1001|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f5/85/495562_onpMR.jpg
 2001|劇場版 生徒会役員共|7.50|Movie|2|2017|剧场版 妄想学生会|1002|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b2/dc/200887_lRczc.jpg
-2002|波よ聞いてくれ|7.40|TV|12|2020|听着这电波|1003|h|
+2002|波よ聞いてくれ|7.40|TV|12|2020|听着这电波|1003|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112353-hAtUOoapou7V.png
 2003|マナリアフレンズ|7.30|TV|10|2019|玛纳利亚的密友|1004|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b1/66/145354_v6n1Q.jpg
 2004|氷の城壁|7.30|TV|14|2026|冰之城墙|1005|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/93/8f/535669_4zoHG.jpg
-2005|猫の恩返し|7.40|TV|1|2002|猫的报恩|1006|h|
+2005|猫の恩返し|7.40|TV|1|2002|猫的报恩|1006|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx597-Prw5pUyYwcFO.png
 2006|ハヤテのごとく!!|7.30|TV|25|2009|旋风管家 第二季|1007|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a8/ec/808_wmqKJ.jpg
-2007|夏目友人帳 陸|7.70|TV|11|2017|夏目友人帐 陆|1008|h|
+2007|夏目友人帳 陸|7.70|TV|11|2017|夏目友人帐 陆|1008|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97983-Uqn04SR6hVW9.jpg
 2008|君のことが大大大大大好きな100人の彼女 第3期|7.50|TV|12|2026|超超超超超喜欢你的100个女朋友 第三季|1009|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/96/f8/598058_R7dl3.jpg
-2009|ご注文はうさぎですか？？～Dear My Sister～|7.40|TV|1|2017|请问您今天要来点兔子吗？？～Dear My Sister～|1010|h|
-2010|彼方のアストラ|7.40|TV|12|2019|彼方的阿斯特拉|1011|h|
+2009|ご注文はうさぎですか？？～Dear My Sister～|7.40|TV|1|2017|请问您今天要来点兔子吗？？～Dear My Sister～|1010|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21813-hdHHU5PCF2V5.jpg
+2010|彼方のアストラ|7.40|TV|12|2019|彼方的阿斯特拉|1011|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx107663-gfIpy1h36kUL.jpg
 2011|劇場版 幼女戦記|7.10|Movie|1|2019|剧场版 幼女战记|1012|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e4/0d/234771_b2WaR.jpg
 2012|ユリ熊嵐|7.20|TV|12|2015|百合熊风暴|1013|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/71/4a/59825_uK55k.jpg
-2013|ケムリクサ|7.40|TV|12|2019|烟草|1014|h|
+2013|ケムリクサ|7.40|TV|12|2019|烟草|1014|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx101123-3SzWQNaV6PTi.jpg
 2014|BLEACH 千年血戦篇-訣別譚-|7.50|TV|13|2023|死神 千年血战篇-诀别谭-|1015|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/6d/31/412916_20nTM.jpg
 2015|ゆるゆり なちゅやちゅみ!|7.50|TV|1|2014|摇曳百合 夏日时光！|1016|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/cb/c2/99796_NV7tq.jpg
 2016|ジョジョの奇妙な冒険 ファントムブラッド|7.50|TV|1|2007|JOJO的奇妙冒险 幻影血脉|1017|h|
 2017|Dr.STONE SCIENCE FUTURE|7.30|TV|12|2025|石纪元 科学与未来|1018|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9f/d7/471578_wzPi0.jpg
-2018|コンクリート・レボルティオ～超人幻想～|7.40|TV|13|2015|Concrete Revolutio 超人幻想|1019|h|
+2018|コンクリート・レボルティオ～超人幻想～|7.40|TV|13|2015|Concrete Revolutio 超人幻想|1019|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21249-CoKfTRixRUis.jpg
 2019|ダンジョンに出会いを求めるのは間違っているだろうかⅤ 豊穣の女神篇|7.20|TV|15|2024|在地下城寻求邂逅是否搞错了什么 第五季 丰饶的女神篇|1020|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/bc/42/463778_AEsHA.jpg
 2020|一人之下 the outcast|6.70|TV|12|2016|一人之下|1021|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e4/6d/175457_rNBX8.jpg
-2021|ギャグマンガ日和2|7.70|TV|12|2006|搞笑漫画日和2|1022|h|
-2022|境界線上のホライゾンII|7.50|TV|13|2012|境界线上的地平线 第二季|1023|h|
-2023|坂道のアポロン|7.50|TV|12|2012|坂道上的阿波罗|1024|h|
-2024|BanG Dream! ガルパ☆ピコ|7.50|TV|26|2018|BanG Dream! 少女乐团派对！☆PICO|1025|h|
+2021|ギャグマンガ日和2|7.70|TV|12|2006|搞笑漫画日和2|1022|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/2518.jpg
+2022|境界線上のホライゾンII|7.50|TV|13|2012|境界线上的地平线 第二季|1023|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12487-oCAnVYvqngdj.jpg
+2023|坂道のアポロン|7.50|TV|12|2012|坂道上的阿波罗|1024|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12531-m8q2U1lA6V90.jpg
+2024|BanG Dream! ガルパ☆ピコ|7.50|TV|26|2018|BanG Dream! 少女乐团派对！☆PICO|1025|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx101632-5OU4PENKC8CV.jpg
 2025|シャングリラ・フロンティア～クソゲーハンター、神ゲーに挑まんとす～ 2nd Season|6.50|TV|25|2024|香格里拉边境 第二季|1026|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e0/24/487684_nwsBN.jpg
 2026|三ツ星カラーズ|7.40|TV|12|2018|三颗星彩色冒险|1027|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/83/52/211066_6cuj1.jpg
 2027|ディーふらぐ!|6.90|TV|12|2014|属性同好会|1028|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/bd/63/80548_2Hjhy.jpg
 2028|東島丹三郎は仮面ライダーになりたい|6.80|TV|24|2025|东岛丹三郎想成为假面骑士|1029|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/58/51/542203_YYfsF.jpg
 2029|ハイキュー!! TO THE TOP 第2クール|7.70|TV|12|2020|排球少年 TO THE TOP 第二期|1030|h|
 2030|花織さんは転生しても喧嘩がしたい|6.80|TV|12|2026|花织即使是转生也想打架|1031|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/59/84/587109_uryz6.jpg
-2031|Persona4 the ANIMATION|7.30|TV|26|2011|女神异闻录4|1032|h|
+2031|Persona4 the ANIMATION|7.30|TV|26|2011|女神异闻录4|1032|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10588-44oPKE7GRXA2.png
 2032|日本三國|6.70|TV|12|2026|日本三国|1033|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e7/cf/623851_sSVfH.jpg
-2033|舟を編む|7.60|TV|11|2016|编舟记|1034|h|
+2033|舟を編む|7.60|TV|11|2016|编舟记|1034|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21703-rXiXsRgiIO12.jpg
 2034|WHITE ALBUM-後半|7.40|TV|13|2009|白色相簿-后半|1035|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/c5/71/2586_TKsEE.jpg
 2035|魔都精兵のスレイブ2|6.50|TV|12|2026|魔都精兵的奴隶 第二季|1036|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/d9/61/486054_Hl0Cx.jpg
-2036|進撃の巨人 LOST GIRLS|7.30|TV|3|2017|进击的巨人 LOST GIRLS|1037|h|
+2036|進撃の巨人 LOST GIRLS|7.30|TV|3|2017|进击的巨人 LOST GIRLS|1037|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99634-9u4hdvWwmC2s.png
 2037|黄泉のツガイ|6.90|TV|24|2026|黄泉使者|1038|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f4/19/568572_z7obB.jpg
 2038|田中くんはいつもけだるげ|6.90|TV|12|2016|田中君总是如此慵懒|1039|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/cc/1d/155704_uU755.jpg
 2039|みるタイツ|6.50|TV|12|2019|裤袜视界|1040|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f1/7d/270294_YhOH8.jpg
 2040|Jackie Chan Adventures Season 1|7.60|TV|13|2000|成龙历险记 第一季|1041|h|
 2041|ましろ色シンフォニー -The color of lovers-|6.50|TV|12|2011|纯白交响曲|1042|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/00/5f/12557_MLQQE.jpg
-2042|よんでますよ、アザゼルさん。Z|7.50|TV|13|2013|恶魔阿萨谢尔在召唤你Z|1043|h|
+2042|よんでますよ、アザゼルさん。Z|7.50|TV|13|2013|恶魔阿萨谢尔在召唤你Z|1043|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/16241.jpg
 2043|アウトブレイク・カンパニー|6.50|TV|12|2013|萌萌侵略者|1044|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f8/a8/78406_SP9j3.jpg
-2044|その花びらにくちづけを 「あなたと恋人つなぎ」|7.40|TV|1|2010|亲吻那片花瓣 「恋人的羁绊」|1045|h|
+2044|その花びらにくちづけを 「あなたと恋人つなぎ」|7.40|TV|1|2010|亲吻那片花瓣 「恋人的羁绊」|1045|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/7748.jpg
 2045|男子高校生の日常 特典映像|7.50|TV|6|2012|男子高中生的日常 特典|1046|h|
-2046|ハロー!!きんいろモザイク|7.30|TV|12|2015|HELLO!! 黄金拼图|1047|h|
-2047|STAR DRIVER 輝きのタクト|7.50|TV|25|2010|驭星者 闪亮的拓人|1048|h|
+2046|ハロー!!きんいろモザイク|7.30|TV|12|2015|HELLO!! 黄金拼图|1047|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20654-mXuY0nxLV96O.png
+2047|STAR DRIVER 輝きのタクト|7.50|TV|25|2010|驭星者 闪亮的拓人|1048|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8934-mfuWBKMTWeJK.jpg
 2048|攻殻機動隊 THE GHOST IN THE SHELL|7.10|TV|10|2026|攻壳机动队 THE GHOST IN THE SHELL|1049|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/7e/10/496276_Qeu06.jpg
-2049|鋼の錬金術師 シャンバラを征く者|7.30|TV|1|2005|钢之炼金术师 香巴拉的征服者|1050|h|
+2049|鋼の錬金術師 シャンバラを征く者|7.30|TV|1|2005|钢之炼金术师 香巴拉的征服者|1050|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx430-Fx7lVxpcwArH.jpg
 2050|らんま1/2 第2期|7.20|TV|12|2025|乱马1/2 第二季|1051|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/a3/5e/529966_uzkZd.jpg
 2051|アオアシ|7.40|TV|24|2022|青之芦苇|1052|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/66/d2/337459_OPT8c.jpg
-2052|こわれかけのオルゴール|7.20|TV|1|2009|快要坏掉的八音盒|1053|h|
+2052|こわれかけのオルゴール|7.20|TV|1|2009|快要坏掉的八音盒|1053|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/10918.jpg
 2053|How to Train Your Dragon|7.40|TV|1|2010|驯龙高手|1054|h|
 2054|Dr.STONE SCIENCE FUTURE 第2クール|7.60|TV|12|2025|石纪元 科学与未来 第2部分|1055|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/d3/c4/508003_6A6w4.jpg
 2055|野生のラスボスが現れた！|6.50|TV|12|2025|野生的大魔王出现了！|1056|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/7f/7f/509355_pL64P.jpg
-2056|SHELTER|7.50|TV|1|2016|避难所|1057|h|
-2057|地獄少女 二籠|7.40|TV|26|2006|地狱少女 二笼|1058|h|
-2058|ガールズ＆パンツァー これが本当のアンツィオ戦です!|7.40|TV|1|2014|少女与战车 这次是真正的安齐奥战！|1059|h|
+2056|SHELTER|7.50|TV|1|2016|避难所|1057|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx148076-p8JqUNXMOrQt.png
+2057|地獄少女 二籠|7.40|TV|26|2006|地狱少女 二笼|1058|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b1594-bFUqsv7hu3La.png
+2058|ガールズ＆パンツァー これが本当のアンツィオ戦です!|7.40|TV|1|2014|少女与战车 这次是真正的安齐奥战！|1059|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18619-HLJObts9x0rp.jpg
 2059|ローゼンメイデン・トロイメント|7.20|TV|12|2005|蔷薇少女 梦之终结|1060|h|
 2060|えんどろ〜！|7.20|TV|12|2019|Endro~！|1061|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/02/9d/254895_tq0Vx.jpg
-2061|映画大好きポンポさん|7.30|TV|1|2021|酷爱电影的庞波小姐|1062|h|
+2061|映画大好きポンポさん|7.30|TV|1|2021|酷爱电影的庞波小姐|1062|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99900-YpWbTgc4wr7A.jpg
 2062|まったく最近の探偵ときたら|6.60|TV|12|2025|最近的侦探真没用|1063|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/24/61/509216_2s20b.jpg
 2063|透明な夜に駆ける君と、目に見えない恋をした。|7.30|TV|12|2026|与奔驰于透明之夜的你，谈一场看不见的恋爱。|1064|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/71/44/607340_n8Rrl.jpg
 2064|ラグナクリムゾン|6.50|TV|24|2023|狩龙人拉格纳|1065|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/12/9a/374648_GOxE2.jpg
-2065|東京マグニチュード8.0|7.30|TV|11|2009|东京地震8.0|1066|h|
+2065|東京マグニチュード8.0|7.30|TV|11|2009|东京地震8.0|1066|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6211-2MCqBUXvmBdB.png
 2066|幻想万華鏡 春雪異変の章 ～『東方妖々夢』より～|7.50|TV|1|2011|幻想万华镜 春雪异变之章|1067|h|
 2067|機動戦士ガンダムSEED HDリマスター|7.40|TV|48|2012|机动战士高达SEED HD重制版|1068|h|
-2068|うたわれるもの|7.20|TV|26|2006|传颂之物|1069|h|
+2068|うたわれるもの|7.20|TV|26|2006|传颂之物|1069|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx856-lawtNdvqvgwd.png
 2069|生徒会役員共* OAD|7.60|OVA|9|2014|妄想学生会＊ OAD|1070|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f4/20/17160_o3KW4.jpg
-2070|おまえうまそうだな|7.60|TV|1|2010|你看起来很好吃|1071|h|
-2071|リトルバスターズ! EX|7.50|TV|8|2014|Little Busters! EX|1072|h|
+2070|おまえうまそうだな|7.60|TV|1|2010|你看起来很好吃|1071|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9204-3mUQHY46RZp7.jpg
+2071|リトルバスターズ! EX|7.50|TV|8|2014|Little Busters! EX|1072|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/20481.jpg
 2072|ゆるゆり なちゅやちゅみ!+|7.50|TV|2|2015|摇曳百合 夏日时光！+|1073|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/cb/c2/99796_NV7tq.jpg
-2073|かげきしょうじょ!!|7.50|TV|13|2021|歌剧少女!!|1074|h|
-2074|犬夜叉 完結編|7.60|TV|26|2009|犬夜叉 完结篇|1075|h|
-2075|To LOVEる-とらぶる-ダークネス OAD|7.40|OVA|9|2012|出包王女Darkness OAD|1076|h|
-2076|からかい上手の高木さん OVA|7.30|OVA|1|2018|擅长捉弄的高木同学 OVA|1077|h|
+2073|かげきしょうじょ!!|7.50|TV|13|2021|歌剧少女!!|1074|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx125446-EXB91ho7ffCn.jpg
+2074|犬夜叉 完結編|7.60|TV|26|2009|犬夜叉 完结篇|1075|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6811-DUsNLwQAOB7o.png
+2075|To LOVEる-とらぶる-ダークネス OAD|7.40|OVA|9|2012|出包王女Darkness OAD|1076|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13663-kpsCFSRAutWM.jpg
+2076|からかい上手の高木さん OVA|7.30|OVA|1|2018|擅长捉弄的高木同学 OVA|1077|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99468-XayCplkIL3Gf.png
 2077|沖縄で好きになった子が方言すぎてツラすぎる|7.00|TV|12|2025|在冲绳喜欢上的女孩方言讲得太过令人困扰|1078|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/76/82/443930_Jku1A.jpg
-2078|結城友奈は勇者である -鷲尾須美の章-/-勇者の章-|7.30|TV|12|2017|结城友奈是勇者 -鹫尾须美之章-/-勇者之章-|1079|h|
+2078|結城友奈は勇者である -鷲尾須美の章-/-勇者の章-|7.30|TV|12|2017|结城友奈是勇者 -鹫尾须美之章-/-勇者之章-|1079|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100791-FBirQqF1Szo3.png
 2079|FX戦士くるみちゃん|6.70|TV|12|2026|FX战士久留美|1080|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/d3/99/622288_nmbC3.jpg
 2080|あかね噺|7.00|TV|12|2026|落语朱音|1081|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/71/03/576121_sqqIH.jpg
-2081|THE FIRST SLAM DUNK|7.70|TV|1|2022|灌篮高手|1082|h|
-2082|おそ松さん|7.40|TV|25|2015|阿松|1083|h|
-2083|ローリング☆ガールズ|7.30|TV|12|2015|旋转少女|1084|h|
+2081|THE FIRST SLAM DUNK|7.70|TV|1|2022|灌篮高手|1082|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128207-SWpfVJMRfQ9X.jpg
+2082|おそ松さん|7.40|TV|25|2015|阿松|1083|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21261-jLm2IGonsEzU.jpg
+2083|ローリング☆ガールズ|7.30|TV|12|2015|旋转少女|1084|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20815-3WdfuLDYATPg.jpg
 2084|ポンコツ風紀委員とスカート丈が不適切なJKの話|7.10|TV|12|2026|木头风纪委员和迷你裙JK的故事|1085|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/68/ba/551123_IkXfk.jpg
 2085|サーバント×サービス|7.30|TV|13|2013|跟班×服务|1086|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/b0/46/69944_FZmY2.jpg
-2086|るろうに剣心 -明治剣客浪漫譚-|7.60|TV|95|1996|浪客剑心|1087|h|
+2086|るろうに剣心 -明治剣客浪漫譚-|7.60|TV|95|1996|浪客剑心|1087|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx45-DEFgZRCxiGmF.png
 2087|淡島百景|7.70|TV|12|2026|淡岛百景|1088|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/bd/33/493724_V6lXx.jpg
-2088|劇場版ハイキュー!! ゴミ捨て場の決戦|7.50|Movie|1|2024|排球少年！！垃圾场决战|1089|h|
-2089|ギャグマンガ日和＋|7.60|TV|26|2010|搞笑漫画日和＋|1090|h|
-2090|劇場版 カードキャプターさくら|7.50|Movie|1|1999|魔卡少女樱 香港之旅|1091|h|
-2091|世界一初恋|7.40|TV|12|2011|世界第一初恋|1092|h|
+2088|劇場版ハイキュー!! ゴミ捨て場の決戦|7.50|Movie|1|2024|排球少年！！垃圾场决战|1089|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153658-KVnjW77cQw3y.jpg
+2089|ギャグマンガ日和＋|7.60|TV|26|2010|搞笑漫画日和＋|1090|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/7761.jpg
+2090|劇場版 カードキャプターさくら|7.50|Movie|1|1999|魔卡少女樱 香港之旅|1091|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx371-sdrIzrI5qXl3.jpg
+2091|世界一初恋|7.40|TV|12|2011|世界第一初恋|1092|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11123-USoFLDMkQXT2.png
 2092|生徒会役員共* OVA|7.50|OVA|1|2014|妄想学生会＊ OVA|1093|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/8d/c5/39118_37TMq.jpg
 2093|私に天使が舞い降りた！プレシャス・フレンズ|6.90|TV|1|2022|天使降临到了我身边！Precious Friends|1094|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/16/73/320493_mMG4Z.jpg
-2094|しろくまカフェ|7.50|TV|50|2012|白熊咖啡馆|1095|h|
+2094|しろくまカフェ|7.50|TV|50|2012|白熊咖啡馆|1095|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/12815.jpg
 2095|カーニバル・ファンタズム Special Season|7.30|TV|1|2013|幻想嘉年华 Special Season|1096|h|
-2096|ぼくらの|7.40|TV|24|2007|地球防卫少年|1097|h|
-2097|ご注文はうさぎですか？？～Sing For You～|7.30|TV|1|2019|请问您今天要来点兔子吗？？～Sing for You～|1098|h|
+2096|ぼくらの|7.40|TV|24|2007|地球防卫少年|1097|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1690-ubEOKbAzWO9C.jpg
+2097|ご注文はうさぎですか？？～Sing For You～|7.30|TV|1|2019|请问您今天要来点兔子吗？？～Sing for You～|1098|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104199-s5wsdWvBPvBp.jpg
 2098|劇場総集編ぼっち・ざ・ろっく！ Re:|7.40|Special|1|2024|剧场总集篇孤独摇滚！ Re:|1099|h|
 2099|スカイ・クロラ The Sky Crawlers|7.70|TV|1|2008|空中杀手|1100|h|
-2100|モブサイコ100 REIGEN ～知られざる奇跡の霊能力者～|7.30|TV|1|2018|灵能百分百 REIGEN ～不为人知的奇迹的灵能力者～|1101|h|
-2101|みつどもえ|7.40|TV|14|2010|超元气三姐妹|1102|h|
-2102|雾山五行 犀川幻紫林|7.60|TV|4|2023||1103|h|
+2100|モブサイコ100 REIGEN ～知られざる奇跡の霊能力者～|7.30|TV|1|2018|灵能百分百 REIGEN ～不为人知的奇迹的灵能力者～|1101|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100353-6dM62JCho2Yg.png
+2101|みつどもえ|7.40|TV|14|2010|超元气三姐妹|1102|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7627-cSjDaGpufSgP.jpg
+2102|雾山五行 犀川幻紫林|7.60|TV|4|2023||1103|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx122585-y2uQETSGj66X.png
 2103|本好きの下剋上 〜司書になるためには手段を選んでいられません〜|6.80|TV|14|2019|小书痴的下克上 〜为了成为图书管理员而不择手段〜|1104|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/93/3b/276788_YQ9Zv.jpg
-2104|凸变英雄|7.40|TV|12|2016||1105|h|
-2105|Phantom -Requiem for the Phantom-|7.30|TV|26|2009|幻灵镇魂曲|1106|h|
+2104|凸变英雄|7.40|TV|12|2016||1105|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx156092-yHqgQZOF2mbg.jpg
+2105|Phantom -Requiem for the Phantom-|7.30|TV|26|2009|幻灵镇魂曲|1106|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5682-13S0UNmJInAE.png
 2106|Soul|7.60|TV|1|2020|心灵奇旅|1107|h|
-2107|京騒戯画|7.30|TV|13|2013|京骚戏画|1108|h|
+2107|京騒戯画|7.30|TV|13|2013|京骚戏画|1108|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10893-B511LX2N4aYm.jpg
 2108|東方夢想夏郷|7.70|TV|4|2008|东方梦想夏乡|1109|h|
 2109|Inside Out|7.50|TV|1|2015|头脑特工队|1110|h|
 2110|BLEACH 千年血戦篇-相剋譚-|7.30|TV|14|2024|死神 千年血战篇-相克谭-|1111|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/6d/1e/457326_0ElE0.jpg
-2111|ねこぢる草|7.50|TV|1|2001|猫汤|1112|h|
-2112|コンクリート・レボルティオ～超人幻想～THE LAST SONG|7.40|TV|11|2016|Concrete Revolutio 超人幻想 THE LAST SONG|1113|h|
-2113|フルーツバスケット|7.50|TV|26|2001|水果篮子|1114|h|
-2114|黑猫警长|7.40|TV|5|1984||1115|h|
+2111|ねこぢる草|7.50|TV|1|2001|猫汤|1112|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b601-ti6XlGiU2tUA.jpg
+2112|コンクリート・レボルティオ～超人幻想～THE LAST SONG|7.40|TV|11|2016|Concrete Revolutio 超人幻想 THE LAST SONG|1113|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21540-k5bSyi43BJ38.jpg
+2113|フルーツバスケット|7.50|TV|26|2001|水果篮子|1114|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120-Z5i1sw1xboQP.jpg
+2114|黑猫警长|7.40|TV|5|1984||1115|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx121181-BhWGCU9PE1n4.png
 2115|地獄楽 第二期|6.60|TV|12|2026|地狱乐 第二季|1116|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f9/83/443446_S2n61.jpg
 2116|嘆きの亡霊は引退したい 第2クール|6.80|TV|11|2025|叹气的亡灵想隐退 第2部分|1117|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/d1/0f/530290_9B7P5.jpg
-2117|青い文学シリーズ|7.50|TV|12|2009|青之文学|1118|h|
+2117|青い文学シリーズ|7.50|TV|12|2009|青之文学|1118|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7193-gC4ULfgsznxh.png
 2118|虹猫蓝兔七侠传|7.50|TV|108|2006||1119|h|
-2119|ぷにるはかわいいスライム 第2期|7.40|TV|12|2025|噗妮露是可爱史莱姆 第二季|1120|h|
+2119|ぷにるはかわいいスライム 第2期|7.40|TV|12|2025|噗妮露是可爱史莱姆 第二季|1120|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185755-xMle6RCAPwA6.png
 2120|謎の彼女X|7.00|TV|13|2012|谜样女友X|1121|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/4a/48/29323_aBaT9.jpg
 2121|ゆるゆり、|7.50|TV|1|2019|摇曳百合、|1122|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/43/d9/14588_bDB2r.jpg
-2122|宝莲灯|7.30|TV|1|1999||1123|h|
-2123|灰羽連盟|7.60|TV|13|2002|灰羽联盟|1124|h|
+2122|宝莲灯|7.30|TV|1|1999||1123|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/7752.jpg
+2123|灰羽連盟|7.60|TV|13|2002|灰羽联盟|1124|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx387-dS4aJivu0zPB.png
 2124|ベルセルク 黄金時代篇I 覇王の卵|7.60|TV|1|2012|剑风传奇 黄金时代篇I 霸王之卵|1125|h|
-2125|魔法少女リリカルなのはStrikerS|7.30|TV|26|2007|魔法少女奈叶StrikerS|1126|h|
+2125|魔法少女リリカルなのはStrikerS|7.30|TV|26|2007|魔法少女奈叶StrikerS|1126|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1915-IKthftm6s36b.png
 2126|げんしけん 二代目|7.40|TV|13|2013|现视研 二代目|1127|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/de/2a/71802_k0v3u.jpg
 2127|愛してるゲームを終わらせたい|6.50|TV|12|2026|想结束这场“我爱你”的游戏|1128|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/5d/5a/564289_b6sb7.jpg
-2128|バジリスク ～甲賀忍法帖～|7.60|TV|24|2005|甲贺忍法帖|1129|h|
-2129|マルドゥック・スクランブル 圧縮|7.40|TV|1|2010|壳中少女 压缩|1130|h|
+2128|バジリスク ～甲賀忍法帖～|7.60|TV|24|2005|甲贺忍法帖|1129|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx67-aBz3s2hBTtdH.jpg
+2129|マルドゥック・スクランブル 圧縮|7.40|TV|1|2010|壳中少女 压缩|1130|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8100-ta0O3nZxySqe.jpg
 2130|Candy boy|7.50|TV|7|2008|糖果男孩|1131|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/46/b2/2829_m02t0.jpg
 2131|姫様“拷問”の時間です 第2期|7.30|TV|12|2026|公主大人“拷问”的时间到了 第二季|1132|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/13/79/486763_s49V9.jpg
 2132|劇場版 生徒会役員共2|7.50|Movie|1|2021|剧场版 妄想学生会2|1133|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/71/27/295918_x6V11.jpg
 2133|Toy Story|7.30|TV|1|1995|玩具总动员|1134|h|
 2134|RWBY Volume 2|7.60|TV|12|2014|红白黑黄 第二季|1135|h|
-2135|彼女×彼女×彼女～三姉妹とのドキドキ共同生活～|7.30|TV|3|2009|彼女×彼女×彼女～和三姐妹心跳的共同生活～|1136|h|
+2135|彼女×彼女×彼女～三姉妹とのドキドキ共同生活～|7.30|TV|3|2009|彼女×彼女×彼女～和三姐妹心跳的共同生活～|1136|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7411-wnaz1hKfzjYf.png
 2136|劇場総集編ぼっち・ざ・ろっく！ Re:Re:|7.50|Special|1|2024|剧场总集篇孤独摇滚！ Re:Re:|1137|h|
-2137|花とアリス殺人事件|7.30|TV|1|2015|花与爱丽丝杀人事件|1138|h|
+2137|花とアリス殺人事件|7.30|TV|1|2015|花与爱丽丝杀人事件|1138|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b20908-Vnhqcpfg7LES.png
 2138|世話やきキツネの仙狐さん|6.80|TV|12|2019|贤惠幼妻仙狐小姐|1139|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/57/96/268165_qOQsQ.jpg
-2139|Usavich Season 4|7.60|TV|13|2011|监狱兔 第四季|1140|h|
-2140|ガールズ＆パンツァー 最終章 第3話|7.60|TV|1|2021|少女与战车 最终章 第3话|1141|h|
-2141|ガンダムビルドファイターズ|7.50|TV|25|2013|高达创战者|1142|h|
+2139|Usavich Season 4|7.60|TV|13|2011|监狱兔 第四季|1140|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/3737.jpg
+2140|ガールズ＆パンツァー 最終章 第3話|7.60|TV|1|2021|少女与战车 最终章 第3话|1141|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124115-Rob17qmn3tBP.jpg
+2141|ガンダムビルドファイターズ|7.50|TV|25|2013|高达创战者|1142|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx19319-0YuU672PSgix.jpg
 2142|群れなせ！シートン学園|6.80|TV|12|2020|群聚一堂！西顿学园|1143|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/9a/6e/291821_9sG3Z.jpg
-2143|たまゆら～hitotose～|7.40|TV|13|2011|玉响～hitotose～|1144|h|
+2143|たまゆら～hitotose～|7.40|TV|13|2011|玉响～hitotose～|1144|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10232-inIllgXxoMqC.png
 2144|ブラッククローバー|6.70|TV|170|2017|黑色五叶草|1145|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/e5/a5/202880_f45cZ.jpg
-2145|ドラゴンボール超 ブロリー|7.50|TV|1|2018|龙珠超 布罗利|1146|h|
+2145|ドラゴンボール超 ブロリー|7.50|TV|1|2018|龙珠超 布罗利|1146|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101302-7L0lcwYeFQQM.jpg
 2146|ベルセルク 黄金時代篇II ドルドレイ攻略|7.70|TV|1|2012|剑风传奇 黄金时代篇II 多尔多雷攻略|1147|h|
-2147|カーニバル・ファンタズム EX Season|7.30|TV|1|2011|幻想嘉年华 EX Season|1148|h|
+2147|カーニバル・ファンタズム EX Season|7.30|TV|1|2011|幻想嘉年华 EX Season|1148|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12187-OBPQmrTNC6eY.png
 2148|ジョジョの奇妙な冒険|7.40|TV|13|1993|JOJO的奇妙冒险|1149|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/23/5d/43558_ECoSc.jpg
-2149|BanG Dream! ガルパ☆ピコ～大盛り～|7.40|TV|26|2020|BanG Dream! 少女乐团派对！☆PICO～大份～|1150|h|
+2149|BanG Dream! ガルパ☆ピコ～大盛り～|7.40|TV|26|2020|BanG Dream! 少女乐团派对！☆PICO～大份～|1150|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113906-XWfukSUYMS5K.png
 2150|フルメタル・パニック! The Second Raid 特別版OVA「わりとヒマな戦隊長の一日」|7.40|OVA|1|2006|全金属狂潮 The Second Raid OVA 战队长悠闲的一天|1151|h|
-2151|GOLDEN BOY さすらいのお勉強野郎|7.40|TV|6|1995|黄金宝贝|1152|h|
-2152|そらのいろ、みずのいろ|7.30|TV|2|2006|空之色，水之色|1153|h|
+2151|GOLDEN BOY さすらいのお勉強野郎|7.40|TV|6|1995|黄金宝贝|1152|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx268-0T6bdW9CzVvz.png
+2152|そらのいろ、みずのいろ|7.30|TV|2|2006|空之色，水之色|1153|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/2135.jpg
 2153|Dr.STONE SCIENCE FUTURE 第3クール|7.30|TV|13|2026|石纪元 科学与未来 第3部分|1154|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/f3/8d/508004_def4E.jpg
 2154|ひだまりスケッチ|7.60|TV|12|2007|向阳素描|1155|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/06/14/896_sipL4.jpg
 2155|幼女戦記Ⅱ|7.10|TV|12|2026|幼女战记 第二季|1156|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/45/a6/339515_OTG2O.jpg
-2156|ゴールデンカムイ 第4期|7.70|TV|13|2022|黄金神威 第四季|1157|h|
-2157|风灵玉秀|7.30|TV|12|2017||1158|h|
-2158|ガッチャマン クラウズ|7.30|TV|13|2013|科学小飞侠Crowds|1159|h|
-2159|機動戦士ガンダム サンダーボルト|7.50|TV|4|2015|机动战士高达 雷霆宙域|1160|h|
-2160|BANANA FISH|7.30|TV|24|2018|战栗杀机|1161|h|
-2161|夏目友人帳 いつかゆきのひに|7.60|TV|1|2014|夏目友人帐 曾几何时下雪之日|1162|h|
-2162|ヤマノススメ おもいでプレゼント|7.60|TV|2|2017|向山进发 回忆的礼物|1163|h|
+2156|ゴールデンカムイ 第4期|7.70|TV|13|2022|黄金神威 第四季|1157|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142343-o8gkjIF434qZ.jpg
+2157|风灵玉秀|7.30|TV|12|2017||1158|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101843-mh2pT7wP4fw6.jpg
+2158|ガッチャマン クラウズ|7.30|TV|13|2013|科学小飞侠Crowds|1159|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18229-KanFYQps8XGS.jpg
+2159|機動戦士ガンダム サンダーボルト|7.50|TV|4|2015|机动战士高达 雷霆宙域|1160|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx21458-ZsdVYYdDiGAF.jpg
+2160|BANANA FISH|7.30|TV|24|2018|战栗杀机|1161|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100388-hjkg1AnlJR5z.jpg
+2161|夏目友人帳 いつかゆきのひに|7.60|TV|1|2014|夏目友人帐 曾几何时下雪之日|1162|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20478-CLBOf5ao3dWK.jpg
+2162|ヤマノススメ おもいでプレゼント|7.60|TV|2|2017|向山进发 回忆的礼物|1163|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98868-65Vw0ZWuQ3J4.png
 2163|大室家 dear sisters|7.60|TV|1|2024|大室家 亲爱的姐妹们|1164|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/17/1e/448655_YoOso.jpg
-2164|アニ＊クリ15|7.40|TV|15|2007|NHK15个动画短片|1165|h|
-2165|西游记|7.60|TV|52|1999||1166|h|
-2166|ヘタリア Axis Powers 第2期|7.40|TV|26|2009|黑塔利亚 第2期|1167|h|
+2164|アニ＊クリ15|7.40|TV|15|2007|NHK15个动画短片|1165|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/2832-XXrQ4JlYsX0f.png
+2165|西游记|7.60|TV|52|1999||1166|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx168259-ThKs8cKh95Pl.jpg
+2166|ヘタリア Axis Powers 第2期|7.40|TV|26|2009|黑塔利亚 第2期|1167|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b5060-0k5IpCD3zoqs.jpg
 2167|帰宅部活動記録|6.80|TV|12|2013|归宅部活动记录|1168|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/12/e0/75702_1RxLZ.jpg
-2168|魔神英雄伝ワタル|7.50|TV|45|1988|魔神英雄传|1169|h|
-2169|LUPIN the Third -峰不二子という女-|7.60|TV|13|2012|鲁邦三世 -名为峰不二子的女人-|1170|h|
-2170|蒼穹のファフナー|7.50|TV|26|2004|苍穹之法芙娜|1171|h|
+2168|魔神英雄伝ワタル|7.50|TV|45|1988|魔神英雄传|1169|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3837-ndUUnFPysgM3.jpg
+2169|LUPIN the Third -峰不二子という女-|7.60|TV|13|2012|鲁邦三世 -名为峰不二子的女人-|1170|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13203-O4B5Ug60vKG0.png
+2170|蒼穹のファフナー|7.50|TV|26|2004|苍穹之法芙娜|1171|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx75-j5QtzskLdNry.jpg
 2171|Rick and Morty Season 5|7.50|TV|10|2021|瑞克和莫蒂 第五季|1172|h|
 2172|Wreck-It Ralph|7.50|TV|1|2012|无敌破坏王|1173|h|
-2173|ボールルームへようこそ|7.30|TV|24|2017|舞动青春|1174|h|
-2174|マルドゥック・スクランブル 燃焼|7.40|TV|1|2011|壳中少女 燃烧|1175|h|
+2173|ボールルームへようこそ|7.30|TV|24|2017|舞动青春|1174|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98005-kwoBQIEeXa8J.png
+2174|マルドゥック・スクランブル 燃焼|7.40|TV|1|2011|壳中少女 燃烧|1175|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10624-T1BA3M26ZfsE.jpg
 2175|スティール・ボール・ラン ジョジョの奇妙な冒険 2nd & 3rd STAGE|7.20|TV|11|2026|飙马野郎 JOJO的奇妙冒险 第二&第三赛段|1176|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/ab/4f/639938_2JKQ7.jpg
-2176|D.Gray-man|7.30|TV|103|2006|驱魔少年|1177|h|
-2177|イクシオン サーガ DT|7.30|TV|25|2012|伊克西翁传说DT|1178|h|
-2178|たまゆら|7.30|TV|4|2010|玉响|1179|h|
-2179|みつどもえ 増量中!|7.50|TV|8|2011|超元气三姐妹 增量中！|1180|h|
-2180|ポケットモンスターXY|7.40|TV|92|2013|宝可梦XY|1181|h|
-2181|げんしけん OVA|7.50|OVA|3|2006|现视研 OVA|1182|h|
+2176|D.Gray-man|7.30|TV|103|2006|驱魔少年|1177|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1482-6jc8ZVSmHuLo.jpg
+2177|イクシオン サーガ DT|7.30|TV|25|2012|伊克西翁传说DT|1178|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14765-znJDLKWjr0j9.jpg
+2178|たまゆら|7.30|TV|4|2010|玉响|1179|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9055-6pfufpCEvRgs.png
+2179|みつどもえ 増量中!|7.50|TV|8|2011|超元气三姐妹 增量中！|1180|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9510-RRAZDoMjI5wV.jpg
+2180|ポケットモンスターXY|7.40|TV|92|2013|宝可梦XY|1181|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx19291-jwGqfWIXPtGA.png
+2181|げんしけん OVA|7.50|OVA|3|2006|现视研 OVA|1182|h|https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/1813.jpg
 2182|ザ・ファブル|7.00|TV|25|2024|杀手寓言|1183|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/4c/ce/444339_2vcUB.jpg
 2183|クレバテスⅡ-魔獣の王と偽りの勇者伝承-|6.90|TV|13|2026|Clevatess II-魔兽之王与虚假的勇者传承-|1184|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/1a/a0/585820_NpfLN.jpg
 2184|彼氏彼女の事情|7.50|TV|26|1998|他和她的故事|1185|h|https://bgmimg.sakuraspark.fun/r/400/pic/cover/l/06/b1/2049_3tnSs.jpg
@@ -5734,6 +5761,83 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeSearch();
   if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")){ e.preventDefault(); openSearch(); }
 });
+
+/* ===== 详情抽屉：评分分布柱状图（仿 Bangumi 条目页） ===== */
+const _paintRateDist = paintRate;
+paintRate = function(rank){
+  _paintRateDist(rank);
+  try{
+    const btns = document.getElementById("adRateBtns");
+    if (!btns) return;
+    const host = btns.closest(".rate-wrap") || btns.parentNode;
+    if (!host) return;
+    let box = host.querySelector(".rate-dist");
+    if (!box){
+      box = document.createElement("div");
+      box.className = "rate-dist";
+      box.id = "adRateDist";
+      host.appendChild(box);
+    }
+    const g = ratingAgg.get(rank);
+    if (!g || !g.n){ box.innerHTML = ""; return; }
+    const bins = Array(10).fill(0);
+    g.list.forEach(x => { const k = Math.round(+x.score); if (k >= 1 && k <= 10) bins[k-1]++; });
+    const max = Math.max.apply(null, bins.concat([1]));
+    const mine = Math.round(myRatings.get(rank) || 0);
+    const avg = (g.sum / g.n);
+    box.innerHTML = `<div class="rd-cap"><span>评分分布</span><span>均分 ${avg.toFixed(1)} · ${g.n} 人</span></div>
+      <div class="rd-bars">${bins.map((c, i) => {
+        return `<div class="rd-col${mine === i+1 ? " mine" : ""}" title="${i+1} 分 · ${c} 人">
+          <i style="height:${Math.max(2, Math.round(c / max * 46))}px"></i><b>${c || ""}</b><span>${i+1}</span></div>`;
+      }).join("")}</div>`;
+  }catch(e){}
+};
+
+/* ===== 图片兜底：加载失败时隐藏裂图，保留渐变底 ===== */
+addEventListener("error", function(e){
+  const t = e.target;
+  if (!t || t.tagName !== "IMG" || t.dataset.failed) return;
+  t.dataset.failed = "1";
+  t.classList.add("img-fail");
+  t.src = "data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
+}, true);
+
+/* ===== 继续追：我在看的作品（仿 Kitsu / Annict 的 Continue Watching） ===== */
+function paintCW(){
+  try{
+    const list = document.getElementById("alist");
+    if (!list) return;
+    const old = document.getElementById("xwWrap");
+    const watching = [];
+    XT.prog.forEach((st, r) => {
+      if (st !== "watching") return;
+      const a = ANIME.find(x => x.r === r);
+      if (a) watching.push(a);
+    });
+    if (!watching.length){ if (old) old.remove(); return; }
+    watching.sort((x, y) => (y.s || 0) - (x.s || 0));
+    const box = old || document.createElement("div");
+    if (!old){ box.id = "xwWrap"; box.className = "cw-wrap"; list.parentNode.insertBefore(box, list); }
+    box.innerHTML = `<div class="cw-hd"><b>继续追</b><span>${watching.length} 部在看</span></div>
+      <div class="cw-row">${watching.slice(0, 14).map(a => `<div class="cw-card" data-r="${a.r}">
+        <div class="cw-art">${a.cover ? `<img src="${a.cover}" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t).slice(0,1))}</span>`}</div>
+        <b>${esc(a.zh || a.t)}</b><span>${a.e ? "共 " + a.e + " 集" : esc(a.f || "TV")}</span>
+      </div>`).join("")}</div>`;
+    box.querySelectorAll(".cw-card").forEach(c => c.onclick = () => openAnimeSheet(+c.dataset.r));
+  }catch(e){}
+}
+
+const _drawAnimeCW = drawAnime;
+drawAnime = function(){
+  _drawAnimeCW();
+  paintCW();
+};
+
+const _loadXTCW = loadXT;
+loadXT = async function(force){
+  await _loadXTCW(force);
+  if (tab === "anime") paintCW();
+};
 
 boot();
 </script>
