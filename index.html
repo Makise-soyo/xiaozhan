@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>小站 · 相册 · 动漫</title>
+<meta name="theme-color" content="#e2607b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="小站">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="小站 · 动漫资料库">
+<meta property="og:description" content="1218 部动画排行、相册、留言墙、点歌台。">
+<meta property="og:image" content="icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
   :root{
@@ -1014,6 +1026,27 @@ html[data-theme="dark"] .xf-item{box-shadow:none}
 .mu-bili-body{aspect-ratio:16/9;width:100%;background:#000}
 .mu-bili-body iframe{width:100%;height:100%;display:block;border:0}
 
+/* ---- 今日一推 / 本周之星 ---- */
+.dy-wrap{margin:0 0 15px}
+.dy-hd{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 8px}
+.dy-hd b{font-size:13px}
+.dy-hd span{font-size:11px;color:var(--muted)}
+.dy-card{display:flex;align-items:center;gap:11px;padding:11px;border-radius:16px;background:linear-gradient(105deg,#fdeef1,#fff 52%,#fdf6ec);border:1px solid rgba(226,96,123,.18);cursor:pointer;box-shadow:var(--shadow)}
+.dy-art{width:56px;height:76px;border-radius:10px;overflow:hidden;flex:none;background:linear-gradient(150deg,#f3ece5,#e7ded4);display:flex;align-items:center;justify-content:center;font-size:20px;color:#b9a99a}
+.dy-art img{width:100%;height:100%;object-fit:cover;display:block}
+.dy-info{flex:1;min-width:0}
+.dy-info b{display:block;font-size:14px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dy-info span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.dy-info em{display:block;font-size:11px;color:var(--faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal}
+.dy-go{flex:none;border:none;background:var(--accent);color:#fff;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer}
+.wk-list{display:flex;gap:7px;margin-bottom:14px}
+.wk-i{flex:1;min-width:0;display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 9px}
+.wk-rk{font-size:13px;flex:none}
+.wk-i b{flex:1;min-width:0;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-v{font-size:11px;color:var(--accent);font-weight:700;flex:none}
+#pwaTip{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;width:min(100% - 24px,420px);z-index:64;display:flex;align-items:center;gap:9px;padding:10px 12px;background:rgba(25,25,25,.92);color:#fff;border-radius:13px;font-size:12px;line-height:1.5;box-shadow:0 12px 30px -14px rgba(0,0,0,.5)}
+#pwaTip b{color:#ffd9e2}
+#pwaTip button{border:none;background:rgba(255,255,255,.16);color:#fff;border-radius:8px;padding:6px 9px;font-size:11px;cursor:pointer;flex:none}
 /* ---- 音乐 v3 ---- */
 .mu3-chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 11px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .mu3-chips::-webkit-scrollbar{display:none}
@@ -2577,7 +2610,9 @@ async function renderAlbum(){
       <button class="upload-btn" id="upBtn">上传照片</button>
       <input type="file" id="file" accept="image/*" multiple style="display:none">
     </div>
+    <div id="doday"></div>
     <div id="hotSec"></div>
+    <div id="weekSec"></div>
     <div class="album-bar">
       ${[["group","按成员"],["hot","人气"],["mine","我的"]].map(([k,t]) =>
         `<button class="chip ${albumMode===k?"on":""}" data-mode="${k}">${t}</button>`).join("")}
@@ -2596,7 +2631,7 @@ async function renderAlbum(){
   photos = data || [];
   const cntEl = $("#cnt"); if (!cntEl) return;
   cntEl.textContent = photos.length ? `共 ${photos.length} 张 · ${new Set(photos.map(p => p.owner)).size} 位成员` : "";
-  drawRank();
+  drawRank(); drawDoday(); drawWeekly();
   drawAlbum();
   $("#upBtn").onclick = () => $("#file").click();
   $("#file").onchange = handleFiles;
@@ -4357,6 +4392,7 @@ function paintBell(){
   b.classList.toggle("has", n > 0);
   const i = b.querySelector("i");
   if (i) i.textContent = n > 9 ? "9+" : (n ? String(n) : "");
+  try{ document.title = n > 0 ? "(" + n + ") 小站" : "小站 · 相册 · 动漫"; }catch(e){}
 }
 
 function injectBell(){
@@ -5930,6 +5966,84 @@ loadXT = async function(force){
   await _loadXTCW(force);
   if (tab === "anime") paintCW();
 };
+
+/* ===================== 今日一推 / 本周之星 / 桌面图标 ===================== */
+let dayAnime = null;
+
+function drawDoday(){
+  const host = document.getElementById("doday");
+  if (!host || typeof ANIME === "undefined" || !ANIME || !ANIME.length){ if (host) host.innerHTML = ""; return; }
+  const d = new Date();
+  const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  let pool = ANIME.filter(a => a.cover && a.b && a.b <= 700);
+  if (pool.length < 100) pool = ANIME.filter(a => a.b && a.b <= 1200);
+  if (!pool.length) pool = ANIME;
+  const a = pool[seed % pool.length];
+  dayAnime = a;
+  const title = a.zh || a.t || "未命名";
+  host.innerHTML = `<div class="dy-wrap">
+    <div class="dy-hd"><b>今天看这部</b><span>${d.getMonth() + 1} 月 ${d.getDate()} 日</span></div>
+    <div class="dy-card" id="dyCard">
+      <div class="dy-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span>${esc(title.slice(0, 1))}</span>`}</div>
+      <div class="dy-info">
+        <b class="serif">${esc(title)}</b>
+        <span>${a.y ? a.y + " 年" : ""}${a.e ? " · " + a.e + " 集" : ""}${a.b ? " · 榜内 #" + a.b : ""}</span>
+        <em>${a.s ? "Bangumi 评分 " + a.s : esc((a.f || "").slice(0, 42))}</em>
+      </div>
+      <button class="dy-go" id="dyGo">看看</button>
+    </div>
+  </div>`;
+  const go = () => { if (typeof openAnimeSheet === "function") openAnimeSheet(a.r); };
+  document.getElementById("dyGo").onclick = (e) => { e.stopPropagation(); go(); };
+  document.getElementById("dyCard").onclick = go;
+}
+
+function weekStartISO(){
+  const n = new Date();
+  const day = (n.getDay() + 6) % 7;
+  const m = new Date(n.getFullYear(), n.getMonth(), n.getDate() - day);
+  return m.toISOString();
+}
+
+async function drawWeekly(){
+  const host = document.getElementById("weekSec");
+  if (!host) return;
+  const since = weekStartISO();
+  const sc = new Map();
+  const add = (uid, w) => { if (uid) sc.set(uid, (sc.get(uid) || 0) + w); };
+  const grab = async (q) => { try{ const r = await q; return (r && r.data) || []; }catch(e){ return []; } };
+  const [ph, ra, gb] = await Promise.all([
+    grab(sb.from("photos").select("owner").gte("created_at", since)),
+    grab(sb.from("ratings").select("user_id").gte("updated_at", since)),
+    grab(sb.from("guestbook").select("user_id").gte("created_at", since))
+  ]);
+  ph.forEach(x => add(x.owner, 5));
+  ra.forEach(x => add(x.user_id, 2));
+  gb.forEach(x => add(x.user_id, 3));
+  const arr = [...sc.entries()].filter(([uid]) => uid).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  if (!arr.length){ host.innerHTML = ""; return; }
+  if (!document.getElementById("weekSec")) return;
+  host.innerHTML = `<div class="dy-hd" style="margin-bottom:8px"><b>本周之星</b><span>周一到现在 · 发照片+5 留言+3 评分+2</span></div>
+    <div class="wk-list">${arr.map(([uid, v], i) => `<div class="wk-i">
+      <span class="wk-rk">${["🥇", "🥈", "🥉"][i]}</span><b>${esc(userName(uid))}</b><span class="wk-v">${v}</span></div>`).join("")}</div>`;
+}
+
+function pwaTip(){
+  try{
+    if (localStorage.getItem("pwaTip") === "1") return;
+    const ua = navigator.userAgent || "";
+    const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+    if (!mobile || standalone) return;
+    const ios = /iPhone|iPad|iPod/i.test(ua);
+    const el = document.createElement("div");
+    el.id = "pwaTip";
+    el.innerHTML = `<span>把<b>小站</b>加到桌面，点图标直接进 · ${ios ? "Safari 分享 → 添加到主屏幕" : "浏览器菜单 → 添加到主屏幕"}</span><button id="pwaOk">知道了</button>`;
+    document.body.appendChild(el);
+    document.getElementById("pwaOk").onclick = () => { localStorage.setItem("pwaTip", "1"); el.remove(); };
+  }catch(e){}
+}
+setTimeout(pwaTip, 1600);
 
 /* ===================== 动漫音乐 · 点歌台 v4（搜索即整首） ===================== */
 let muAudio = null, muQ = [], muI = -1;
