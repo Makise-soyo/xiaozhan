@@ -1014,6 +1014,36 @@ html[data-theme="dark"] .xf-item{box-shadow:none}
 .mu-bili-body{aspect-ratio:16/9;width:100%;background:#000}
 .mu-bili-body iframe{width:100%;height:100%;display:block;border:0}
 
+/* ---- 音乐 v3 ---- */
+.mu3-chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 11px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mu3-chips::-webkit-scrollbar{display:none}
+.mu3-chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:11.5px;cursor:pointer}
+.mu3-chips button:active{background:var(--accent-soft);border-color:rgba(226,96,123,.35)}
+.mu3-qbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;gap:8px}
+.mu3-qbar button{border:none;background:var(--ink);color:var(--card);border-radius:10px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer}
+.mu3-ck{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)}
+.mu3-ck input{accent-color:var(--accent);width:14px;height:14px}
+.mu-full{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:6px 9px;font-size:11px;cursor:pointer;flex:none}
+.mu3-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(150%);width:min(100% - 20px,720px);z-index:66;background:rgba(26,24,24,.96);backdrop-filter:blur(14px);border-radius:16px;box-shadow:0 20px 46px -20px rgba(0,0,0,.65);padding:10px 12px;transition:transform .34s cubic-bezier(.2,.8,.2,1);color:#fff}
+.mu3-bar.on{transform:translateX(-50%) translateY(0)}
+.mu3-top{display:flex;align-items:center;gap:9px}
+.mu3-top .mu-art{width:40px;height:40px;border-radius:9px;overflow:hidden;flex:none;background:linear-gradient(135deg,#3a3330,#241f1d)}
+.mu3-top .mu-art img{width:100%;height:100%;object-fit:cover;display:block}
+.mu3-top .mu-t b{color:#fff;font-size:12.5px}
+.mu3-top .mu-t span{color:rgba(255,255,255,.6);font-size:10.5px}
+.mu3-top button{border:none;background:rgba(255,255,255,.13);color:#fff;width:31px;height:31px;border-radius:9px;font-size:12.5px;cursor:pointer;flex:none}
+.mu3-bot{display:flex;align-items:center;gap:7px;margin-top:8px}
+.mu3-bot span{font-size:10px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums;flex:none;min-width:28px;text-align:center}
+.mu3-seek{position:relative;flex:1;height:16px;display:flex;align-items:center;cursor:pointer;background:transparent}
+.mu3-seek:before{content:"";position:absolute;left:0;right:0;height:3px;border-radius:99px;background:rgba(255,255,255,.18)}
+.mu3-seek i{position:relative;display:block;height:3px;width:0;border-radius:99px;background:linear-gradient(90deg,#e2607b,#e2a05c)}
+.mu-stage{position:fixed;left:50%;bottom:0;transform:translateX(-50%) translateY(112%);width:min(100%,780px);max-height:90vh;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;box-shadow:0 -18px 50px -22px rgba(0,0,0,.5);z-index:70;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.mu-stage.on{transform:translateX(-50%) translateY(0)}
+.mu-stage-body.v16{aspect-ratio:16/9;background:#000}
+.mu-stage-body.v16 iframe{width:100%;height:100%;display:block;border:0}
+.mu-stage-body.vnc{background:#121212;display:flex;justify-content:center;padding:12px 0 16px}
+.mu-stage-body.vnc iframe{border:0;width:330px;max-width:100%;border-radius:8px}
+
 </style>
 </head>
 <body>
@@ -5891,14 +5921,19 @@ loadXT = async function(force){
   if (tab === "anime") paintCW();
 };
 
-/* ===================== 动漫音乐 · 点歌台（完整版 + 试听） ===================== */
-let muAudio = null;
+/* ===================== 动漫音乐 · 点歌台 v3（完整播放 / 连播） ===================== */
+let muAudio = null, muQ = [], muI = -1;
+let muAuto = localStorage.getItem("muAuto") !== "0";
+let muLoop = localStorage.getItem("muLoop") === "1";
+let muVol  = Math.min(1, Math.max(0, parseFloat(localStorage.getItem("muVol") || "0.9")));
+let muLastVol = muVol > 0 ? muVol : 0.9;
 
 function muBar(){
-  let b = document.getElementById("muBar");
-  if (!b){ b = document.createElement("div"); b.id = "muBar"; b.className = "mu-bar"; document.body.appendChild(b); }
+  let b = document.getElementById("mu3Bar");
+  if (!b){ b = document.createElement("div"); b.id = "mu3Bar"; b.className = "mu3-bar"; document.body.appendChild(b); }
   return b;
 }
+function hideAudioBar(){ const b = document.getElementById("mu3Bar"); if (b){ b.classList.remove("on"); b.innerHTML = ""; } }
 
 function muJsonp(url){
   return new Promise((resolve, reject) => {
@@ -5914,7 +5949,7 @@ function muJsonp(url){
   });
 }
 
-/* --- B 站：解析 BV 号，iframe 完整播放（免费、完整、合法嵌入） --- */
+/* ---------- 链接识别 ---------- */
 function bvOf(str){
   const t = String(str || "").trim();
   const m1 = t.match(/BV[0-9A-Za-z]{10}/);
@@ -5925,160 +5960,260 @@ function bvOf(str){
   if (m3) return "av" + m3[1];
   return null;
 }
+function m163Of(str){
+  const s = String(str || "").trim();
+  if (/music\.163\.com/i.test(s)){
+    const m = s.match(/[?&#]id=(\d{4,})/);
+    if (m) return { id: m[1], type: /playlist|playlist\?/i.test(s) && !/\/song/i.test(s) ? "playlist" : "song" };
+  }
+  if (/^\d{6,}$/.test(s)) return { id: s, type: "song" };
+  return null;
+}
 function biliEmbed(bv){
   if (bv.indexOf("BV") === 0)
-    return "https://player.bilibili.com/player.html?bvid=" + bv + "&autoplay=1&high_quality=1&danmaku=0&muted=0";
-  return "https://player.bilibili.com/player.html?aid=" + bv.replace("av","") + "&autoplay=1&high_quality=1&danmaku=0";
+    return "https://player.bilibili.com/player.html?bvid=" + bv + "&autoplay=1&high_quality=1&danmaku=0";
+  return "https://player.bilibili.com/player.html?aid=" + bv.replace("av", "") + "&autoplay=1&high_quality=1&danmaku=0";
 }
-function muPlayBili(bv, title){
-  try{ if (muAudio) muAudio.pause(); }catch(e){}
-  const bar = muBar(); bar.classList.remove("on"); bar.innerHTML = "";
-  let host = document.getElementById("muBili");
-  if (!host){ host = document.createElement("div"); host.id = "muBili"; host.className = "mu-bili"; document.body.appendChild(host); }
-  host.innerHTML = `<div class="mu-bili-hd"><b>${esc(title || bv)}</b><span>B 站完整播放</span><button id="muBx">✕</button></div>
-    <div class="mu-bili-body"><iframe src="${biliEmbed(bv)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen frameborder="0" scrolling="no"></iframe></div>`;
-  host.classList.add("on");
-  document.getElementById("muBx").onclick = () => { host.classList.remove("on"); host.innerHTML = ""; };
+function ncEmbed(it){
+  const type = it.type === "playlist" ? 0 : 2;
+  const h = type ? 66 : 430;
+  return `<iframe src="https://music.163.com/outchain/player?type=${type}&id=${it.id}&auto=1&height=${h}" width="330" height="${h}" frameborder="0" allow="autoplay; fullscreen"></iframe>`;
 }
 
-/* --- 音频播放（iTunes 试听 / 直链完整） --- */
-function muPlayAudio(a, trial){
+/* ---------- 底部舞台（B 站 / 网易云共用） ---------- */
+function muStage(title, sub, inner, cls){
+  let host = document.getElementById("muStage");
+  if (!host){ host = document.createElement("div"); host.id = "muStage"; host.className = "mu-stage"; document.body.appendChild(host); }
+  host.innerHTML = `<div class="mu-bili-hd"><b>${esc(title)}</b><span>${esc(sub)}</span>
+      <button id="muNextB" title="下一首">⏭</button><button id="muStageX" title="关闭">✕</button></div>
+    <div class="mu-stage-body ${cls || ""}">${inner}</div>`;
+  host.classList.add("on");
+  document.getElementById("muStageX").onclick = muCloseStage;
+  document.getElementById("muNextB").onclick = muNext;
+  muMarkPlaying();
+  return host;
+}
+function muCloseStage(){ const h = document.getElementById("muStage"); if (h){ h.classList.remove("on"); h.innerHTML = ""; } }
+
+/* ---------- 音频播放条 ---------- */
+function fmtT(s){ if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+
+function muAudioPlay(a){
   if (!a || !a.url) return toast("这首没有可播放的地址");
   try{ if (muAudio) muAudio.pause(); }catch(e){}
-  muAudio = new Audio(a.url);
-  muAudio.preload = "auto";
-  const bar = muBar();
-  let host = document.getElementById("muBili");
-  if (host) { host.classList.remove("on"); host.innerHTML = ""; }
-  bar.classList.add("on");
-  bar.innerHTML = `<div class="mu-art">${a.art ? `<img src="${a.art}" alt="">` : ""}</div>
-    <div class="mu-t" style="flex:1;min-width:0"><b>${esc(a.t || "播放中")}</b><span>${esc(a.a || "")}${trial ? " · 30 秒试听" : " · 完整版"}</span></div>
-    <div class="mu-prog"><i id="muProg"></i></div>
-    <button id="muTog">⏸</button><button id="muX">✕</button>`;
-  const prog = document.getElementById("muProg");
-  muAudio.ontimeupdate = () => { if (prog && muAudio.duration && isFinite(muAudio.duration)) prog.style.width = (muAudio.currentTime / muAudio.duration * 100) + "%"; };
-  muAudio.onended = () => { bar.classList.remove("on"); bar.innerHTML = ""; };
-  document.getElementById("muTog").onclick = () => {
-    if (muAudio.paused){ muAudio.play(); document.getElementById("muTog").textContent = "⏸"; }
-    else { muAudio.pause(); document.getElementById("muTog").textContent = "▶"; }
+  muCloseStage();
+  const audio = new Audio(a.url);
+  muAudio = audio; audio.preload = "auto"; audio.volume = muVol;
+  const bar = muBar(); bar.classList.add("on");
+  bar.innerHTML = `<div class="mu3-top">
+      <div class="mu-art">${a.art ? `<img src="${esc(a.art)}" alt="">` : ""}</div>
+      <div class="mu-t"><b>${esc(a.t || "播放中")}</b><span>${esc(a.a || "")}${a.kind === "itunes" ? " · 30 秒试听" : " · 完整版"}</span></div>
+      <button id="muTog">⏸</button><button id="muVol" title="静音">${muVol > 0 ? "🔊" : "🔇"}</button>
+      <button id="muLoopB" title="单曲循环" style="${muLoop ? "background:rgba(226,96,123,.55)" : ""}">🔁</button>
+      <button id="muX">✕</button>
+    </div>
+    <div class="mu3-bot">
+      <span id="muTC">0:00</span>
+      <i class="mu3-seek" id="muSeek"><i id="muProg"></i></i>
+      <span id="muTD">0:00</span>
+      <button id="muNextA" style="border:none;background:rgba(255,255,255,.13);color:#fff;width:30px;height:30px;border-radius:9px;cursor:pointer">⏭</button>
+    </div>`;
+  const prog = document.getElementById("muProg"), tc = document.getElementById("muTC"), td = document.getElementById("muTD");
+  audio.ontimeupdate = () => {
+    const d = audio.duration;
+    if (prog && isFinite(d) && d > 0) prog.style.width = (audio.currentTime / d * 100) + "%";
+    if (tc) tc.textContent = fmtT(audio.currentTime);
+    if (td) td.textContent = isFinite(d) ? fmtT(d) : "--:--";
   };
-  document.getElementById("muX").onclick = () => { try{ muAudio.pause(); }catch(e){}; bar.classList.remove("on"); bar.innerHTML = ""; };
-  muAudio.play().catch(() => toast("浏览器拦了自动播放，点播放键再试"));
+  audio.onloadedmetadata = () => { if (td) td.textContent = fmtT(audio.duration); };
+  audio.onended = () => {
+    if (muLoop){ audio.currentTime = 0; audio.play().catch(() => {}); return; }
+    if (muAuto) muNext(); else hideAudioBar();
+  };
+  document.getElementById("muTog").onclick = () => {
+    if (audio.paused){ audio.play().catch(() => {}); document.getElementById("muTog").textContent = "⏸"; }
+    else { audio.pause(); document.getElementById("muTog").textContent = "▶"; }
+  };
+  document.getElementById("muX").onclick = () => { try{ audio.pause(); }catch(e){}; hideAudioBar(); };
+  document.getElementById("muNextA").onclick = muNext;
+  document.getElementById("muLoopB").onclick = (e) => {
+    muLoop = !muLoop; localStorage.setItem("muLoop", muLoop ? "1" : "0");
+    e.currentTarget.style.background = muLoop ? "rgba(226,96,123,.55)" : "";
+    toast(muLoop ? "单曲循环开" : "单曲循环关");
+  };
+  document.getElementById("muVol").onclick = (e) => {
+    if (audio.volume > 0){ muLastVol = audio.volume; muVol = 0; } else { muVol = muLastVol || 0.9; }
+    audio.volume = muVol; localStorage.setItem("muVol", String(muVol));
+    e.currentTarget.textContent = muVol > 0 ? "🔊" : "🔇";
+  };
+  const seek = document.getElementById("muSeek");
+  if (seek) seek.onclick = (ev) => {
+    ev.stopPropagation();
+    const r = seek.getBoundingClientRect();
+    if (!isFinite(audio.duration) || !audio.duration) return;
+    const k = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+    audio.currentTime = k * audio.duration;
+  };
+  audio.play().then(() => {
+    const t = document.getElementById("muTog"); if (t) t.textContent = "⏸";
+  }).catch(() => toast("浏览器拦了自动播放，点一下播放键"));
+  muMarkPlaying();
 }
 
-/* 统一入口：{kind:"bili", bv, t} / {kind:"url", url, t} / {kind:"itunes", url, t, a, art} */
-function muPlay(it){
+function muPlayItem(it, idx){
   if (!it) return;
-  if (it.kind === "bili") return muPlayBili(it.bv || bvOf(it.t), it.t);
-  if (it.kind === "url") return muPlayAudio({ t:it.t || "直链音频", a:it.a || "直链", url:it.url, art:"" }, false);
-  return muPlayAudio(it, true);
+  muI = (typeof idx === "number" && idx >= 0) ? idx : muI;
+  try{ if (muAudio) muAudio.pause(); }catch(e){}
+  if (it.kind === "bili"){
+    const bv = it.bv || bvOf(it.t);
+    if (!bv) return toast("这条没有 B 站号");
+    hideAudioBar();
+    muStage(it.t || bv, "B 站 · 完整播放", `<iframe src="${biliEmbed(bv)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen frameborder="0" scrolling="no"></iframe>`, "v16");
+  } else if (it.kind === "netease"){
+    hideAudioBar();
+    muStage(it.t || ("网易云 " + it.id), it.type === "playlist" ? "网易云歌单" : "网易云 · 完整播放", ncEmbed(it), "vnc");
+  } else {
+    muAudioPlay(it);
+  }
 }
 
+function muMarkPlaying(){
+  document.querySelectorAll("#muQ2 .mu-q").forEach((el, i) => el.classList.toggle("on", i === muI));
+}
+
+function muNext(){
+  if (!muQ.length) return toast("点歌台还是空的");
+  let n = muI + 1;
+  if (n >= muQ.length){ if (!muLoop){ toast("点歌台放完了"); return; } n = 0; }
+  muPlayItem(muQ[n], n);
+}
+
+/* ---------- 搜索 ---------- */
 async function muSearch(q){
   const box = document.getElementById("muRes");
   if (!box) return;
-  if (!q){ box.innerHTML = `<div class="mu-hint">输入歌名或歌手再搜，比如「紅蓮華」「LiSA」「Kessoku Band」。</div>`; return; }
+  q = String(q || "").trim();
+  if (!q){ box.innerHTML = `<div class="mu-hint">输入歌名/歌手，或用上面的快捷标签。</div>`; return; }
   box.innerHTML = `<div class="mu-hint">搜索中…</div>`;
   try{
     const u = "https://itunes.apple.com/search?term=" + encodeURIComponent(q) + "&country=jp&media=music&limit=12";
     let d = null;
     try{
-      const r = await fetch(u, { cache:"no-store" });
+      const r = await fetch(u, { cache: "no-store" });
       d = await r.json();
     }catch(errFetch){
       d = await muJsonp(u);
     }
     const list = (d.results || []).filter(x => x.previewUrl && x.kind === "song");
     if (!list.length){
-      box.innerHTML = `<div class="mu-hint">没搜到。<b>iTunes 按原名索引，换成日文原名或罗马音再试</b>，例如「紅蓮華 / Gurenge」「残酷な天使のテーゼ」。<br>想要<b>完整版</b>，可以往下用「贴 B 站链接」点歌。</div>`;
+      box.innerHTML = `<div class="mu-hint">没搜到。<b>iTunes 只认日文原名/罗马音</b>，试试「紅蓮華」「Gurenge」「残酷な天使のテーゼ」。<br>要整首就直接贴 B 站或网易云链接。</div>`;
       return;
     }
-    const data = list.map(x => ({ kind:"itunes", t:x.trackName, a:x.artistName, art:(x.artworkUrl100 || "").replace("100x100", "200x200"), url:x.previewUrl }));
+    const data = list.map(x => ({ kind: "itunes", t: x.trackName, a: x.artistName, art: (x.artworkUrl100 || "").replace("100x100", "200x200"), url: x.previewUrl }));
     box.dataset.json = JSON.stringify(data);
     box.innerHTML = data.map((x, i) => `<div class="mu-row">
         <img src="${x.art}" alt="" loading="lazy">
         <div class="mu-t"><b>${esc(x.t)}</b><span>${esc(x.a)}</span></div>
         <button class="mu-play" data-i="${i}">试听</button>
+        <button class="mu-full" data-i="${i}" title="去贴完整版链接">整首</button>
         <button class="mu-add" data-i="${i}">＋点歌</button>
       </div>`).join("");
-    box.querySelectorAll(".mu-play").forEach(b => b.onclick = () => muPlay(data[+b.dataset.i]));
+    box.querySelectorAll(".mu-play").forEach(b => b.onclick = () => muPlayItem(data[+b.dataset.i]));
+    box.querySelectorAll(".mu-full").forEach(b => b.onclick = () => { const d2 = data[+b.dataset.i]; muFillLink(d2.t, d2.a); });
     box.querySelectorAll(".mu-add").forEach(b => b.onclick = () => muAdd(data[+b.dataset.i], b));
   }catch(e){
-    box.innerHTML = `<div class="mu-hint">搜索失败：${esc(e.message || "网络不通")}。<br>iTunes 接口可能被当前网络挡了，<b>换手机流量再试一次</b>；想听完整版可以直接用下面的「贴 B 站链接」。</div>`;
+    box.innerHTML = `<div class="mu-hint">搜索失败：${esc(e.message || "网络不通")}。<br>换个网络再试，或者直接贴 B 站 / 网易云链接。</div>`;
   }
 }
 
+function muFillLink(t, a){
+  const ti = document.getElementById("muTitle"), l = document.getElementById("muLink");
+  if (ti) ti.value = (t || "") + (a ? " - " + a : "");
+  const sec = l && l.closest(".mu-sec");
+  if (sec) sec.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (l) l.focus();
+  toast("把这首歌的 B 站 / 网易云链接贴进来");
+}
+
+/* ---------- 点歌 ---------- */
 async function muAdd(item, btn){
   if (!item) return;
   if (btn){ btn.disabled = true; btn.textContent = "…"; }
   const body = JSON.stringify(Object.assign({}, item, { by: me && me.username }));
-  const { error } = await sb.from("requests").insert({ user_id:me.id, kind:"song", body, status:"open" });
+  const { error } = await sb.from("requests").insert({ user_id: me.id, kind: "song", body, status: "open" });
   if (error){
     toast("点歌失败：" + error.message);
     if (btn){ btn.disabled = false; btn.textContent = "＋点歌"; }
     return;
   }
-  toast("已加入点歌台，直接开始播");
+  toast("已进点歌台，直接开播");
   if (btn) btn.textContent = "✓ 已点";
-  muPlay(item);
+  muPlayItem(item, -1);
   muQueue();
 }
 
-/* 贴链接点歌（B 站 / 音频直链） */
 async function muAddLink(btn){
   const raw = (document.getElementById("muLink") || {}).value || "";
   const title = (document.getElementById("muTitle") || {}).value || "";
   const s = raw.trim();
   if (!s) return toast("先贴个链接或 BV 号");
-  let item;
+  let item = null;
   const bv = bvOf(s);
+  const nc = m163Of(s);
   if (bv){
-    item = { kind:"bili", bv, t: title.trim() || bv };
-  } else if (/^https?:\/\//i.test(s)){
-    item = { kind:"url", url:s, t: title.trim() || "直链音频" };
+    item = { kind: "bili", bv, t: title.trim() || bv };
+  } else if (nc){
+    item = { kind: "netease", id: nc.id, type: nc.type, t: title.trim() || ("网易云 " + nc.id) };
+  } else if (/^https?:\/\/.+\.(mp3|m4a|aac|ogg|wav)(\?.*)?$/i.test(s) || /^https?:\/\//i.test(s)){
+    item = { kind: "url", url: s, t: title.trim() || "直链音频" };
   } else {
-    return toast("认不出这个链接：贴 B 站视频地址 / BV 号，或 mp3 直链");
+    return toast("认不出：贴 B 站 BV 号 / 网易云歌曲链接 / mp3 直链");
   }
   await muAdd(item, btn);
   const l = document.getElementById("muLink"); if (l) l.value = "";
   const t = document.getElementById("muTitle"); if (t) t.value = "";
 }
 
+/* ---------- 点歌台 ---------- */
+function muKindTag(k){
+  if (k === "bili") return `<span class="mu-kind">B站</span>`;
+  if (k === "netease") return `<span class="mu-kind">网易云</span>`;
+  if (k === "url") return `<span class="mu-kind">直链</span>`;
+  return `<span class="mu-kind tr">试听</span>`;
+}
+
 async function muQueue(){
   const host = document.getElementById("muQ2");
   if (!host) return;
   const { data, error } = await sb.from("requests").select("id,user_id,body,status,created_at")
-    .eq("kind","song").order("created_at", { ascending:true }).limit(80);
-  if (error){
-    host.innerHTML = `<div class="mu-hint">读取点歌台失败：${esc(error.message)}</div>`;
-    return;
-  }
+    .eq("kind", "song").order("created_at", { ascending: true }).limit(80);
+  if (error){ host.innerHTML = `<div class="mu-hint">读取点歌台失败：${esc(error.message)}</div>`; return; }
   const rows = (data || []).filter(r => r.status !== "done");
+  const parsed = rows.map(r => { let o = {}; try{ o = JSON.parse(r.body || "{}"); }catch(e){}; return o; });
+  muQ = parsed;
+  if (muI >= muQ.length) muI = -1;
   const cnt = document.getElementById("muCnt");
   if (cnt) cnt.textContent = rows.length ? `${rows.length} 首排队中` : "还没有人点歌";
   if (!rows.length){
-    host.innerHTML = `<div class="empty">还没人点歌。搜一首点歌，或者贴个 B 站链接点完整版。</div>`;
+    host.innerHTML = `<div class="empty">还没人点歌。搜一首，或者贴个 B 站 / 网易云链接。</div>`;
     return;
   }
   host.innerHTML = rows.map((r, i) => {
-    let s2 = {}; try{ s2 = JSON.parse(r.body || "{}"); }catch(e){}
+    const s2 = parsed[i];
     const mine = r.user_id === me.id || (me && me.role === "admin");
-    const tag = s2.kind === "bili" ? `<span class="mu-kind">完整</span>` : s2.kind === "url" ? `<span class="mu-kind">完整</span>` : `<span class="mu-kind tr">试听</span>`;
-    return `<div class="mu-q${r.status === "playing" ? " on" : ""}">
+    return `<div class="mu-q${i === muI ? " on" : ""}">
       <span class="mu-no">${i + 1}</span>
       <div class="mu-art">${s2.art ? `<img src="${esc(s2.art)}" alt="" loading="lazy">` : ""}</div>
-      <div class="mu-t"><b>${esc(s2.t || "未知歌曲")}</b><span>${esc(s2.a || (s2.kind === "bili" ? "B 站" : ""))} · ${esc(s2.by || userName(r.user_id))} 点的</span></div>
-      ${tag}
-      ${r.status === "playing" ? `<span class="mu-tag">播放中</span>` : ""}
+      <div class="mu-t"><b>${esc(s2.t || "未知歌曲")}</b><span>${esc(s2.a || "")}${s2.a ? " · " : ""}${esc(s2.by || userName(r.user_id))} 点的</span></div>
+      ${muKindTag(s2.kind)}
       <button class="mu-qp" data-i="${i}" title="播放">▶</button>
       ${mine ? `<button class="mu-done" data-id="${r.id}" title="标记已播">✓</button>` : ""}
     </div>`;
   }).join("");
-  const parsed = rows.map(r => { try{ return JSON.parse(r.body || "{}"); }catch(e){ return {}; } });
-  host.querySelectorAll(".mu-qp").forEach(b => b.onclick = () => muPlay(parsed[+b.dataset.i]));
+  host.querySelectorAll(".mu-qp").forEach(b => b.onclick = () => muPlayItem(parsed[+b.dataset.i], +b.dataset.i));
   host.querySelectorAll(".mu-done").forEach(b => b.onclick = async () => {
-    const { error } = await sb.from("requests").update({ status:"done" }).eq("id", +b.dataset.id);
-    if (error) return toast("操作失败：" + error.message);
+    const { error: e2 } = await sb.from("requests").update({ status: "done" }).eq("id", +b.dataset.id);
+    if (e2) return toast("操作失败：" + e2.message);
     muQueue();
   });
 }
@@ -6086,28 +6221,38 @@ async function muQueue(){
 function renderMusic(){
   const m = $("#main");
   if (!m) return;
-  m.innerHTML = `<div class="topbar">
-      <div><h2>动漫音乐</h2><p class="cnt" id="muSub">完整版点歌台 · 搜歌试听 30 秒，B 站链接放整首</p></div>
-    </div>
-    <div class="mu-search"><input id="muQ" placeholder="搜动漫歌：紅蓮華 / LiSA / Kessoku Band"><button id="muGo">搜索</button></div>
-    <div id="muRes" class="mu-res"><div class="mu-hint">搜歌名或歌手，点「＋点歌」会<b>直接开始播放</b>（30 秒官方试听）。想听整首就贴 B 站链接。</div></div>
-    <div class="mu-sec"><div class="mu-hd"><b>贴链接点歌 · 完整版</b><span>B 站视频 / mp3 直链</span></div>
+  const chips = ["LiSA", "Aimer", "YOASOBI", "結束バンド", "MyGO!!!!!", "米津玄師", "宇多田ヒカル", "Ado"];
+  m.innerHTML = `<div class="topbar"><div><h2>动漫音乐</h2><p class="cnt" id="muSub">搜歌试听 · 贴链接放整首 · 点歌台连播</p></div></div>
+    <div class="mu-search"><input id="muQ" placeholder="搜歌名或歌手：紅蓮華 / LiSA / YOASOBI"><button id="muGo">搜索</button></div>
+    <div class="mu3-chips" id="muChips">${chips.map(x => `<button data-q="${x}">${x}</button>`).join("")}</div>
+    <div id="muRes" class="mu-res"><div class="mu-hint">点「＋点歌」会<b>直接开播</b>（官方 30 秒试听）。想听整首：点「整首」填好歌名，再贴 B 站或网易云链接。</div></div>
+    <div class="mu-sec"><div class="mu-hd"><b>贴链接 · 放整首</b><span>B 站 / 网易云 / 直链</span></div>
       <div class="mu-link">
-        <input id="muLink" placeholder="贴 B 站视频链接或 BV 号，例如 BV1xx411c7mD">
+        <input id="muLink" placeholder="B 站视频链接或 BV 号 / music.163.com 歌曲链接 / .mp3 直链">
         <div style="display:flex;gap:8px">
           <input id="muTitle" placeholder="歌名（可留空）" style="flex:1;min-width:0">
           <button id="muLinkGo">点歌</button>
         </div>
       </div>
     </div>
-    <div class="mu-sec"><div class="mu-hd"><b>点歌台</b><span id="muCnt">加载中…</span></div><div id="muQ2"></div></div>`;
-  document.getElementById("muGo").onclick = () => muSearch(document.getElementById("muQ").value.trim());
-  document.getElementById("muQ").onkeydown = e => { if (e.key === "Enter") muSearch(e.target.value.trim()); };
+    <div class="mu-sec"><div class="mu-hd"><b>点歌台</b><span id="muCnt">加载中…</span></div>
+      <div class="mu3-qbar">
+        <button id="muPlayAll">▶ 从头连播</button>
+        <label class="mu3-ck"><input type="checkbox" id="muAutoCk" ${muAuto ? "checked" : ""}>自动下一首</label>
+      </div>
+      <div id="muQ2"></div>
+    </div>`;
+  document.getElementById("muGo").onclick = () => muSearch(document.getElementById("muQ").value);
+  document.getElementById("muQ").onkeydown = e => { if (e.key === "Enter") muSearch(e.target.value); };
+  document.getElementById("muChips").querySelectorAll("button").forEach(b => b.onclick = () => {
+    document.getElementById("muQ").value = b.dataset.q; muSearch(b.dataset.q);
+  });
   document.getElementById("muLinkGo").onclick = e => muAddLink(e.target);
   document.getElementById("muLink").onkeydown = e => { if (e.key === "Enter") muAddLink(document.getElementById("muLinkGo")); };
+  document.getElementById("muPlayAll").onclick = () => { if (!muQ.length) return toast("点歌台还是空的"); muI = -1; muNext(); };
+  document.getElementById("muAutoCk").onchange = e => { muAuto = e.target.checked; localStorage.setItem("muAuto", muAuto ? "1" : "0"); };
   muQueue();
 }
-
 boot();
 </script>
 </body>
