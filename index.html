@@ -998,6 +998,22 @@ html[data-theme="dark"] .xf-item{box-shadow:none}
 .mu-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e2607b,#e2a05c);transition:width .2s linear}
 .mu-bar button{border:none;background:rgba(255,255,255,.14);color:#fff;width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:13px;flex:none}
 
+/* ---- 完整版点歌（B 站内嵌 / 直链） ---- */
+.mu-link{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.mu-link input{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:10px 12px;font-size:12.5px;color:var(--ink);outline:none;width:100%}
+.mu-link input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.mu-link button{border:none;background:var(--ink);color:var(--card);border-radius:11px;padding:0 16px;font-size:12.5px;cursor:pointer;font-weight:600;flex:none}
+.mu-kind{font-size:10px;border-radius:6px;padding:2px 6px;flex:none;color:#3f8f6f;border:1px solid rgba(63,143,111,.35);background:rgba(63,143,111,.09)}
+.mu-kind.tr{color:var(--faint);border-color:var(--line);background:transparent}
+.mu-bili{position:fixed;left:50%;bottom:0;transform:translateX(-50%) translateY(110%);width:min(100%,760px);background:var(--card);border-radius:16px 16px 0 0;box-shadow:0 -18px 50px -22px rgba(0,0,0,.5);z-index:70;transition:transform .32s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.mu-bili.on{transform:translateX(-50%) translateY(0)}
+.mu-bili-hd{display:flex;align-items:center;gap:8px;padding:10px 13px}
+.mu-bili-hd b{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-bili-hd span{font-size:10.5px;color:var(--muted)}
+.mu-bili-hd button{border:none;background:var(--line);color:var(--ink);width:28px;height:28px;border-radius:8px;cursor:pointer;flex:none}
+.mu-bili-body{aspect-ratio:16/9;width:100%;background:#000}
+.mu-bili-body iframe{width:100%;height:100%;display:block;border:0}
+
 </style>
 </head>
 <body>
@@ -5875,35 +5891,13 @@ loadXT = async function(force){
   if (tab === "anime") paintCW();
 };
 
-/* ===================== 动漫音乐 · 点歌台 ===================== */
-let muAudio = null, muCur = null;
+/* ===================== 动漫音乐 · 点歌台（完整版 + 试听） ===================== */
+let muAudio = null;
 
 function muBar(){
   let b = document.getElementById("muBar");
   if (!b){ b = document.createElement("div"); b.id = "muBar"; b.className = "mu-bar"; document.body.appendChild(b); }
   return b;
-}
-
-function muPlay(a, trial){
-  if (!a || !a.url) return toast("这首没有试听音频");
-  try{ if (muAudio) muAudio.pause(); }catch(e){}
-  muAudio = new Audio(a.url);
-  muCur = a;
-  const bar = muBar();
-  bar.classList.add("on");
-  bar.innerHTML = `<div class="mu-art">${a.art ? `<img src="${a.art}" alt="">` : ""}</div>
-    <div class="mu-t" style="flex:1;min-width:0"><b>${esc(a.t || "试听")}</b><span>${esc(a.a || "")}${trial ? " · 试听 30 秒" : ""}</span></div>
-    <div class="mu-prog"><i id="muProg"></i></div>
-    <button id="muTog">⏸</button><button id="muX">✕</button>`;
-  const prog = document.getElementById("muProg");
-  muAudio.ontimeupdate = () => { if (prog && muAudio.duration) prog.style.width = (muAudio.currentTime / muAudio.duration * 100) + "%"; };
-  muAudio.onended = () => { bar.classList.remove("on"); bar.innerHTML = ""; };
-  document.getElementById("muTog").onclick = () => {
-    if (muAudio.paused){ muAudio.play(); document.getElementById("muTog").textContent = "⏸"; }
-    else { muAudio.pause(); document.getElementById("muTog").textContent = "▶"; }
-  };
-  document.getElementById("muX").onclick = () => { try{ muAudio.pause(); }catch(e){}; bar.classList.remove("on"); bar.innerHTML = ""; };
-  muAudio.play().catch(() => toast("浏览器挡住了自动播放，再点一次播放键"));
 }
 
 function muJsonp(url){
@@ -5918,6 +5912,66 @@ function muJsonp(url){
     s.onerror = () => { if (done) return; done = true; cleanup(); reject(new Error("jsonp failed")); };
     document.body.appendChild(s);
   });
+}
+
+/* --- B 站：解析 BV 号，iframe 完整播放（免费、完整、合法嵌入） --- */
+function bvOf(str){
+  const t = String(str || "").trim();
+  const m1 = t.match(/BV[0-9A-Za-z]{10}/);
+  if (m1) return m1[0];
+  const m2 = t.match(/av(\d{4,})/i);
+  if (m2) return "av" + m2[1];
+  const m3 = t.match(/[?&]aid=(\d{4,})/);
+  if (m3) return "av" + m3[1];
+  return null;
+}
+function biliEmbed(bv){
+  if (bv.indexOf("BV") === 0)
+    return "https://player.bilibili.com/player.html?bvid=" + bv + "&autoplay=1&high_quality=1&danmaku=0&muted=0";
+  return "https://player.bilibili.com/player.html?aid=" + bv.replace("av","") + "&autoplay=1&high_quality=1&danmaku=0";
+}
+function muPlayBili(bv, title){
+  try{ if (muAudio) muAudio.pause(); }catch(e){}
+  const bar = muBar(); bar.classList.remove("on"); bar.innerHTML = "";
+  let host = document.getElementById("muBili");
+  if (!host){ host = document.createElement("div"); host.id = "muBili"; host.className = "mu-bili"; document.body.appendChild(host); }
+  host.innerHTML = `<div class="mu-bili-hd"><b>${esc(title || bv)}</b><span>B 站完整播放</span><button id="muBx">✕</button></div>
+    <div class="mu-bili-body"><iframe src="${biliEmbed(bv)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen frameborder="0" scrolling="no"></iframe></div>`;
+  host.classList.add("on");
+  document.getElementById("muBx").onclick = () => { host.classList.remove("on"); host.innerHTML = ""; };
+}
+
+/* --- 音频播放（iTunes 试听 / 直链完整） --- */
+function muPlayAudio(a, trial){
+  if (!a || !a.url) return toast("这首没有可播放的地址");
+  try{ if (muAudio) muAudio.pause(); }catch(e){}
+  muAudio = new Audio(a.url);
+  muAudio.preload = "auto";
+  const bar = muBar();
+  let host = document.getElementById("muBili");
+  if (host) { host.classList.remove("on"); host.innerHTML = ""; }
+  bar.classList.add("on");
+  bar.innerHTML = `<div class="mu-art">${a.art ? `<img src="${a.art}" alt="">` : ""}</div>
+    <div class="mu-t" style="flex:1;min-width:0"><b>${esc(a.t || "播放中")}</b><span>${esc(a.a || "")}${trial ? " · 30 秒试听" : " · 完整版"}</span></div>
+    <div class="mu-prog"><i id="muProg"></i></div>
+    <button id="muTog">⏸</button><button id="muX">✕</button>`;
+  const prog = document.getElementById("muProg");
+  muAudio.ontimeupdate = () => { if (prog && muAudio.duration && isFinite(muAudio.duration)) prog.style.width = (muAudio.currentTime / muAudio.duration * 100) + "%"; };
+  muAudio.onended = () => { bar.classList.remove("on"); bar.innerHTML = ""; };
+  document.getElementById("muTog").onclick = () => {
+    if (muAudio.paused){ muAudio.play(); document.getElementById("muTog").textContent = "⏸"; }
+    else { muAudio.pause(); document.getElementById("muTog").textContent = "▶"; }
+  };
+  document.getElementById("muX").onclick = () => { try{ muAudio.pause(); }catch(e){}; bar.classList.remove("on"); bar.innerHTML = ""; };
+  muAudio.play().catch(() => toast("浏览器拦了自动播放，点播放键再试"));
+}
+
+/* 统一入口：{kind:"bili", bv, t} / {kind:"url", url, t} / {kind:"itunes", url, t, a, art} */
+function muPlay(it){
+  if (!it) return;
+  if (it.kind === "bili") return muPlayBili(it.bv || bvOf(it.t), it.t);
+  if (it.kind === "url") return muPlayAudio({ t:it.t || "直链音频", a:it.a || "直链", url:it.url, art:"" }, false);
+  return muPlayAudio(it, true);
 }
 
 async function muSearch(q){
@@ -5936,10 +5990,10 @@ async function muSearch(q){
     }
     const list = (d.results || []).filter(x => x.previewUrl && x.kind === "song");
     if (!list.length){
-      box.innerHTML = `<div class="mu-hint">没搜到。<b>iTunes 按原名索引，换成日文原名或罗马音再试</b>，例如「紅蓮華 / Gurenge」「残酷な天使のテーゼ」。</div>`;
+      box.innerHTML = `<div class="mu-hint">没搜到。<b>iTunes 按原名索引，换成日文原名或罗马音再试</b>，例如「紅蓮華 / Gurenge」「残酷な天使のテーゼ」。<br>想要<b>完整版</b>，可以往下用「贴 B 站链接」点歌。</div>`;
       return;
     }
-    const data = list.map(x => ({ t:x.trackName, a:x.artistName, art:(x.artworkUrl100 || "").replace("100x100", "200x200"), url:x.previewUrl }));
+    const data = list.map(x => ({ kind:"itunes", t:x.trackName, a:x.artistName, art:(x.artworkUrl100 || "").replace("100x100", "200x200"), url:x.previewUrl }));
     box.dataset.json = JSON.stringify(data);
     box.innerHTML = data.map((x, i) => `<div class="mu-row">
         <img src="${x.art}" alt="" loading="lazy">
@@ -5947,26 +6001,47 @@ async function muSearch(q){
         <button class="mu-play" data-i="${i}">试听</button>
         <button class="mu-add" data-i="${i}">＋点歌</button>
       </div>`).join("");
-    box.querySelectorAll(".mu-play").forEach(b => b.onclick = () => muPlay(data[+b.dataset.i], true));
+    box.querySelectorAll(".mu-play").forEach(b => b.onclick = () => muPlay(data[+b.dataset.i]));
     box.querySelectorAll(".mu-add").forEach(b => b.onclick = () => muAdd(data[+b.dataset.i], b));
   }catch(e){
-    box.innerHTML = `<div class="mu-hint">搜索失败：${esc(e.message || "网络不通")}。<br>iTunes 接口可能被当前网络挡了，<b>换手机流量再试一次</b>；如果是浏览器插件拦截，先关掉再搜。</div>`;
+    box.innerHTML = `<div class="mu-hint">搜索失败：${esc(e.message || "网络不通")}。<br>iTunes 接口可能被当前网络挡了，<b>换手机流量再试一次</b>；想听完整版可以直接用下面的「贴 B 站链接」。</div>`;
   }
 }
 
-async function muAdd(a, btn){
-  if (!a || !a.url) return;
+async function muAdd(item, btn){
+  if (!item) return;
   if (btn){ btn.disabled = true; btn.textContent = "…"; }
-  const body = JSON.stringify({ t:a.t, a:a.a, art:a.art, url:a.url, by:me && me.username });
+  const body = JSON.stringify(Object.assign({}, item, { by: me && me.username }));
   const { error } = await sb.from("requests").insert({ user_id:me.id, kind:"song", body, status:"open" });
   if (error){
     toast("点歌失败：" + error.message);
     if (btn){ btn.disabled = false; btn.textContent = "＋点歌"; }
     return;
   }
-  toast("已加入点歌台");
+  toast("已加入点歌台，直接开始播");
   if (btn) btn.textContent = "✓ 已点";
+  muPlay(item);
   muQueue();
+}
+
+/* 贴链接点歌（B 站 / 音频直链） */
+async function muAddLink(btn){
+  const raw = (document.getElementById("muLink") || {}).value || "";
+  const title = (document.getElementById("muTitle") || {}).value || "";
+  const s = raw.trim();
+  if (!s) return toast("先贴个链接或 BV 号");
+  let item;
+  const bv = bvOf(s);
+  if (bv){
+    item = { kind:"bili", bv, t: title.trim() || bv };
+  } else if (/^https?:\/\//i.test(s)){
+    item = { kind:"url", url:s, t: title.trim() || "直链音频" };
+  } else {
+    return toast("认不出这个链接：贴 B 站视频地址 / BV 号，或 mp3 直链");
+  }
+  await muAdd(item, btn);
+  const l = document.getElementById("muLink"); if (l) l.value = "";
+  const t = document.getElementById("muTitle"); if (t) t.value = "";
 }
 
 async function muQueue(){
@@ -5982,23 +6057,25 @@ async function muQueue(){
   const cnt = document.getElementById("muCnt");
   if (cnt) cnt.textContent = rows.length ? `${rows.length} 首排队中` : "还没有人点歌";
   if (!rows.length){
-    host.innerHTML = `<div class="empty">还没人点歌。在上面搜一首，点「＋点歌」就排进来了。</div>`;
+    host.innerHTML = `<div class="empty">还没人点歌。搜一首点歌，或者贴个 B 站链接点完整版。</div>`;
     return;
   }
   host.innerHTML = rows.map((r, i) => {
-    let s = {}; try{ s = JSON.parse(r.body || "{}"); }catch(e){}
+    let s2 = {}; try{ s2 = JSON.parse(r.body || "{}"); }catch(e){}
     const mine = r.user_id === me.id || (me && me.role === "admin");
+    const tag = s2.kind === "bili" ? `<span class="mu-kind">完整</span>` : s2.kind === "url" ? `<span class="mu-kind">完整</span>` : `<span class="mu-kind tr">试听</span>`;
     return `<div class="mu-q${r.status === "playing" ? " on" : ""}">
       <span class="mu-no">${i + 1}</span>
-      <div class="mu-art">${s.art ? `<img src="${esc(s.art)}" alt="" loading="lazy">` : ""}</div>
-      <div class="mu-t"><b>${esc(s.t || "未知歌曲")}</b><span>${esc(s.a || "")} · ${esc(s.by || userName(r.user_id))} 点的</span></div>
+      <div class="mu-art">${s2.art ? `<img src="${esc(s2.art)}" alt="" loading="lazy">` : ""}</div>
+      <div class="mu-t"><b>${esc(s2.t || "未知歌曲")}</b><span>${esc(s2.a || (s2.kind === "bili" ? "B 站" : ""))} · ${esc(s2.by || userName(r.user_id))} 点的</span></div>
+      ${tag}
       ${r.status === "playing" ? `<span class="mu-tag">播放中</span>` : ""}
       <button class="mu-qp" data-i="${i}" title="播放">▶</button>
       ${mine ? `<button class="mu-done" data-id="${r.id}" title="标记已播">✓</button>` : ""}
     </div>`;
   }).join("");
   const parsed = rows.map(r => { try{ return JSON.parse(r.body || "{}"); }catch(e){ return {}; } });
-  host.querySelectorAll(".mu-qp").forEach(b => b.onclick = () => muPlay(parsed[+b.dataset.i], false));
+  host.querySelectorAll(".mu-qp").forEach(b => b.onclick = () => muPlay(parsed[+b.dataset.i]));
   host.querySelectorAll(".mu-done").forEach(b => b.onclick = async () => {
     const { error } = await sb.from("requests").update({ status:"done" }).eq("id", +b.dataset.id);
     if (error) return toast("操作失败：" + error.message);
@@ -6010,13 +6087,24 @@ function renderMusic(){
   const m = $("#main");
   if (!m) return;
   m.innerHTML = `<div class="topbar">
-      <div><h2>动漫音乐</h2><p class="cnt" id="muSub">点歌台 · 官方 30 秒试听 · 谁都能点</p></div>
+      <div><h2>动漫音乐</h2><p class="cnt" id="muSub">完整版点歌台 · 搜歌试听 30 秒，B 站链接放整首</p></div>
     </div>
     <div class="mu-search"><input id="muQ" placeholder="搜动漫歌：紅蓮華 / LiSA / Kessoku Band"><button id="muGo">搜索</button></div>
-    <div id="muRes" class="mu-res"><div class="mu-hint">搜歌名或歌手，点「＋点歌」排进点歌台，所有人都能看到谁点了什么。</div></div>
+    <div id="muRes" class="mu-res"><div class="mu-hint">搜歌名或歌手，点「＋点歌」会<b>直接开始播放</b>（30 秒官方试听）。想听整首就贴 B 站链接。</div></div>
+    <div class="mu-sec"><div class="mu-hd"><b>贴链接点歌 · 完整版</b><span>B 站视频 / mp3 直链</span></div>
+      <div class="mu-link">
+        <input id="muLink" placeholder="贴 B 站视频链接或 BV 号，例如 BV1xx411c7mD">
+        <div style="display:flex;gap:8px">
+          <input id="muTitle" placeholder="歌名（可留空）" style="flex:1;min-width:0">
+          <button id="muLinkGo">点歌</button>
+        </div>
+      </div>
+    </div>
     <div class="mu-sec"><div class="mu-hd"><b>点歌台</b><span id="muCnt">加载中…</span></div><div id="muQ2"></div></div>`;
   document.getElementById("muGo").onclick = () => muSearch(document.getElementById("muQ").value.trim());
   document.getElementById("muQ").onkeydown = e => { if (e.key === "Enter") muSearch(e.target.value.trim()); };
+  document.getElementById("muLinkGo").onclick = e => muAddLink(e.target);
+  document.getElementById("muLink").onkeydown = e => { if (e.key === "Enter") muAddLink(document.getElementById("muLinkGo")); };
   muQueue();
 }
 
