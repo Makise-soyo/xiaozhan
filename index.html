@@ -6092,7 +6092,7 @@ function drawDoday(){
   dayAnime = a;
   const title = a.zh || a.t || "未命名";
   host.innerHTML = `<div class="dy-wrap">
-    <div class="dy-hd"><b>今天看这部</b><span>${d.getMonth() + 1} 月 ${d.getDate()} 日</span></div>
+    <div class="dy-hd"><b>幸运番</b><span>${d.getMonth() + 1} 月 ${d.getDate()} 日</span></div>
     <div class="dy-card" id="dyCard">
       <div class="dy-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span>${esc(title.slice(0, 1))}</span>`}</div>
       <div class="dy-info">
