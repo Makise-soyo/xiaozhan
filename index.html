@@ -1048,6 +1048,8 @@ html[data-theme="dark"] .xf-item{box-shadow:none}
 .dy-info b{display:block;font-size:14px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dy-info span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 .dy-info em{display:block;font-size:11px;color:var(--faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal}
+.dy-acts{display:flex;flex-direction:column;gap:6px;flex:none}
+.dy-sh{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:10px;width:52px;height:28px;font-size:11.5px;cursor:pointer;padding:0}
 .dy-go{flex:none;border:none;background:var(--accent);color:#fff;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer}
 .wk-list{display:flex;gap:7px;margin-bottom:14px}
 .wk-i{flex:1;min-width:0;display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 9px}
@@ -2620,7 +2622,6 @@ async function renderAlbum(){
     <div id="doday"></div>
     <div id="watchSec"></div>
     <div id="hotSec"></div>
-    <div id="weekSec"></div>
     <div class="album-bar">
       ${[["group","按成员"],["hot","人气"],["mine","我的"]].map(([k,t]) =>
         `<button class="chip ${albumMode===k?"on":""}" data-mode="${k}">${t}</button>`).join("")}
@@ -2639,7 +2640,7 @@ async function renderAlbum(){
   photos = data || [];
   const cntEl = $("#cnt"); if (!cntEl) return;
   cntEl.textContent = photos.length ? `共 ${photos.length} 张 · ${new Set(photos.map(p => p.owner)).size} 位成员` : "";
-  drawRank(); drawDoday(); drawWatch(); drawWeekly();
+  drawRank(); drawDoday(); drawWatch();
   drawAlbum();
   $("#upBtn").onclick = () => $("#file").click();
   $("#file").onchange = handleFiles;
@@ -3027,9 +3028,16 @@ function markStatusHint(){
 }
 
 function filteredAnime(){
-  const kw = animeState.q.trim().toLowerCase();
+  const norm = x => String(x || "").toLowerCase().replace(/[\s·・:：!！?？\-—_/、,，.。'"“”()（）]/g, "");
+  const kw = norm(animeState.q);
+  const kwRaw = animeState.q.trim();
+  const parts = kwRaw ? kwRaw.toLowerCase().split(/\s+/).map(norm).filter(Boolean) : [];
   let rows = ANIME.filter(a => {
-    const okQ = !kw || (a.zh && a.zh.toLowerCase().includes(kw)) || a.t.toLowerCase().includes(kw);
+    const hay = norm(a.zh) + norm(a.t);
+    const okText = !kw || parts.every(p => hay.includes(p) || (p.length >= 3 && (function(h, n){ let i = 0; for (const ch of h){ if (ch === n[i]) i++; if (i >= n.length) return true; } return false; })(hay, p)));
+    const okQ = okText
+      || (kwRaw.length >= 4 && String(a.y) === kwRaw)
+      || (kwRaw.length >= 2 && String(a.b) === kwRaw);
     const okT = animeState.type === "all" || a.f === animeState.type;
     let okM = true;
     if (animeState.mark === "seen") okM = marks.get(a.r) === true;
@@ -3887,7 +3895,8 @@ async function openTopic(slug){
    成员
    ========================================================= */
 async function renderMembers(){
-  $("#main").innerHTML = `<div id="mBody">${skRow(6)}</div>`;
+  $("#main").innerHTML = `<div id="weekSec"></div><div id="mBody">${skRow(6)}</div>`;
+  drawWeekly();
   const body = $("#mBody");
   if (!body) return;
 
@@ -5975,6 +5984,27 @@ loadXT = async function(force){
   if (tab === "anime") paintCW();
 };
 
+/* ===================== 分享深链 ===================== */
+function shareLink(r){
+  const u = location.origin + location.pathname + "?a=" + r;
+  const done = () => toast("链接已复制，发给朋友点开就是这部");
+  try{
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(u).then(done).catch(() => prompt("复制这个链接：", u));
+    } else prompt("复制这个链接：", u);
+  }catch(e){ prompt("复制这个链接：", u); }
+}
+function deepLink(){
+  try{
+    const r = +new URLSearchParams(location.search).get("a");
+    if (!r) return;
+    if (!ANIME.some(x => x.r === r)) return;
+    if (typeof openAnimeSheet === "function") openAnimeSheet(r);
+    try{ history.replaceState(null, "", location.pathname); }catch(e){}
+  }catch(e){}
+}
+setTimeout(deepLink, 2000);
+
 /* ===================== 每周一起看（投票） ===================== */
 function weekInfo(d){
   const t = new Date((d || new Date()).getFullYear(), (d || new Date()).getMonth(), (d || new Date()).getDate());
@@ -6042,7 +6072,7 @@ async function drawWatch(){
     : (leadN ? "领先：" + (lead.zh || lead.t) + " · " + cd : cd);
 
   host.innerHTML = `<div class="wy-wrap">
-    <div class="dy-hd"><b>本周一起看</b><span>${esc(head)}</span></div>
+    <div class="dy-hd"><b>本周一起看</b><span id="wyLead" style="cursor:pointer">${esc(head)}</span></div>
     ${broken ? `<div class="mu-hint" style="margin-bottom:9px">投票还没开：在 Supabase 跑一次「每周一起看」的 SQL 就有了。</div>` : ""}
     <div class="wy-list">${sorted.slice(0, wyOpen ? sorted.length : 4).map(a => {
       const n = cnt.get(a.r) || 0, on = myPick === a.r;
@@ -6056,6 +6086,8 @@ async function drawWatch(){
     ${sorted.length > 4 ? `<button class="wy-more" id="wyMore">${wyOpen ? "收起" : "展开全部 " + sorted.length + " 部"}</button>` : ""}
     <div class="wy-tip">${broken ? "" : (myPick ? "点别的可以改票，点自己那部取消" : "每人一票，点一下投票")}</div>
   </div>`;
+  const leadEl = document.getElementById("wyLead");
+  if (leadEl && lead && leadN) leadEl.onclick = () => { if (typeof openAnimeSheet === "function") openAnimeSheet(lead.r); };
   const moreBtn = document.getElementById("wyMore");
   if (moreBtn) moreBtn.onclick = () => { wyOpen = !wyOpen; drawWatch(); };
 
@@ -6100,11 +6132,15 @@ function drawDoday(){
         <span>${a.y ? a.y + " 年" : ""}${a.e ? " · " + a.e + " 集" : ""}${a.b ? " · 榜内 #" + a.b : ""}</span>
         <em>${a.s ? "Bangumi 评分 " + a.s : esc((a.f || "").slice(0, 42))}</em>
       </div>
-      <button class="dy-go" id="dyGo">看看</button>
+      <div class="dy-acts">
+        <button class="dy-sh" id="dySh" title="复制分享链接">分享</button>
+        <button class="dy-go" id="dyGo">看看</button>
+      </div>
     </div>
   </div>`;
   const go = () => { if (typeof openAnimeSheet === "function") openAnimeSheet(a.r); };
   document.getElementById("dyGo").onclick = (e) => { e.stopPropagation(); go(); };
+  document.getElementById("dySh").onclick = (e) => { e.stopPropagation(); shareLink(a.r); };
   document.getElementById("dyCard").onclick = go;
 }
 
