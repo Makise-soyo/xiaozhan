@@ -5,12 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>小站 · 相册 · 动漫</title>
 <meta name="theme-color" content="#e2607b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="小站">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.json">
 <meta property="og:type" content="website">
 <meta property="og:title" content="小站 · 动漫资料库">
 <meta property="og:description" content="1218 部动画排行、相册、留言墙、点歌台。">
@@ -1044,9 +1038,6 @@ html[data-theme="dark"] .xf-item{box-shadow:none}
 .wk-rk{font-size:13px;flex:none}
 .wk-i b{flex:1;min-width:0;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wk-v{font-size:11px;color:var(--accent);font-weight:700;flex:none}
-#pwaTip{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;width:min(100% - 24px,420px);z-index:64;display:flex;align-items:center;gap:9px;padding:10px 12px;background:rgba(25,25,25,.92);color:#fff;border-radius:13px;font-size:12px;line-height:1.5;box-shadow:0 12px 30px -14px rgba(0,0,0,.5)}
-#pwaTip b{color:#ffd9e2}
-#pwaTip button{border:none;background:rgba(255,255,255,.16);color:#fff;border-radius:8px;padding:6px 9px;font-size:11px;cursor:pointer;flex:none}
 /* ---- 音乐 v3 ---- */
 .mu3-chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 11px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .mu3-chips::-webkit-scrollbar{display:none}
@@ -6028,22 +6019,7 @@ async function drawWeekly(){
       <span class="wk-rk">${["🥇", "🥈", "🥉"][i]}</span><b>${esc(userName(uid))}</b><span class="wk-v">${v}</span></div>`).join("")}</div>`;
 }
 
-function pwaTip(){
-  try{
-    if (localStorage.getItem("pwaTip") === "1") return;
-    const ua = navigator.userAgent || "";
-    const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-    const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
-    if (!mobile || standalone) return;
-    const ios = /iPhone|iPad|iPod/i.test(ua);
-    const el = document.createElement("div");
-    el.id = "pwaTip";
-    el.innerHTML = `<span>把<b>小站</b>加到桌面，点图标直接进 · ${ios ? "Safari 分享 → 添加到主屏幕" : "浏览器菜单 → 添加到主屏幕"}</span><button id="pwaOk">知道了</button>`;
-    document.body.appendChild(el);
-    document.getElementById("pwaOk").onclick = () => { localStorage.setItem("pwaTip", "1"); el.remove(); };
-  }catch(e){}
-}
-setTimeout(pwaTip, 1600);
+
 
 /* ===================== 动漫音乐 · 点歌台 v4（搜索即整首） ===================== */
 let muAudio = null, muQ = [], muI = -1;
