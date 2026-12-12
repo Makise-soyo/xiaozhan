@@ -1020,6 +1020,22 @@ html[data-theme="dark"] .xf-item{box-shadow:none}
 .mu-bili-body{aspect-ratio:16/9;width:100%;background:#000}
 .mu-bili-body iframe{width:100%;height:100%;display:block;border:0}
 
+/* ---- 每周一起看 ---- */
+.wy-wrap{margin:0 0 15px}
+.wy-list{display:flex;flex-direction:column;gap:6px}
+.wy-i{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .15s,background .15s}
+.wy-i.on{border-color:rgba(226,96,123,.5);background:linear-gradient(100deg,var(--accent-soft),var(--card) 65%)}
+.wy-art{width:30px;height:42px;border-radius:7px;overflow:hidden;flex:none;background:linear-gradient(150deg,#f3ece5,#e7ded4);display:flex;align-items:center;justify-content:center;font-size:13px;color:#b9a99a}
+.wy-art img{width:100%;height:100%;object-fit:cover;display:block}
+.wy-info{flex:1;min-width:0}
+.wy-info b{display:block;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wy-info span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+.wy-bar{display:block;height:3px;border-radius:99px;background:var(--line);margin-top:5px;overflow:hidden}
+.wy-bar em{display:block;height:100%;background:linear-gradient(90deg,#e2607b,#e2a05c);border-radius:99px;transition:width .3s}
+.wy-n{flex:none;font-size:12px;font-weight:700;color:var(--accent);min-width:16px;text-align:right}
+.wy-tip{font-size:10.5px;color:var(--faint);margin-top:6px}
+.wy-more{width:100%;margin-top:7px;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:6px;font-size:11px;cursor:pointer}
+.wy-more:active{background:var(--accent-soft)}
 /* ---- 今日一推 / 本周之星 ---- */
 .dy-wrap{margin:0 0 15px}
 .dy-hd{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 8px}
@@ -2602,6 +2618,7 @@ async function renderAlbum(){
       <input type="file" id="file" accept="image/*" multiple style="display:none">
     </div>
     <div id="doday"></div>
+    <div id="watchSec"></div>
     <div id="hotSec"></div>
     <div id="weekSec"></div>
     <div class="album-bar">
@@ -2622,7 +2639,7 @@ async function renderAlbum(){
   photos = data || [];
   const cntEl = $("#cnt"); if (!cntEl) return;
   cntEl.textContent = photos.length ? `共 ${photos.length} 张 · ${new Set(photos.map(p => p.owner)).size} 位成员` : "";
-  drawRank(); drawDoday(); drawWeekly();
+  drawRank(); drawDoday(); drawWatch(); drawWeekly();
   drawAlbum();
   $("#upBtn").onclick = () => $("#file").click();
   $("#file").onchange = handleFiles;
@@ -5957,6 +5974,108 @@ loadXT = async function(force){
   await _loadXTCW(force);
   if (tab === "anime") paintCW();
 };
+
+/* ===================== 每周一起看（投票） ===================== */
+function weekInfo(d){
+  const t = new Date((d || new Date()).getFullYear(), (d || new Date()).getMonth(), (d || new Date()).getDate());
+  const shift = (t.getDay() + 6) % 7;
+  const mon = new Date(t); mon.setDate(t.getDate() - shift);
+  const thu = new Date(mon); thu.setDate(mon.getDate() + 3);
+  const y = thu.getFullYear();
+  const wn = Math.floor((thu - new Date(y, 0, 1)) / 86400000 / 7) + 1;
+  const end = new Date(mon); end.setDate(mon.getDate() + 6); end.setHours(23, 59, 59, 999);
+  return { key: y + "-W" + ("0" + wn).slice(-2), mon, end };
+}
+
+function weekCand(){
+  const w = weekInfo();
+  let seed = 7;
+  for (const c of w.key) seed = (seed * 131 + c.charCodeAt(0)) % 2147483647;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  let pool = ANIME.filter(a => a.cover && a.b > 0 && a.b <= 800);
+  if (pool.length < 12) pool = ANIME.filter(a => a.b > 0);
+  const out = [], used = new Set();
+  let guard = 0;
+  while (out.length < 6 && guard++ < 500){
+    const i = Math.floor(rnd() * pool.length);
+    if (used.has(i)) continue;
+    used.add(i); out.push(pool[i]);
+  }
+  return { w, list: out };
+}
+
+let wyOpen = false;
+
+async function drawWatch(){
+  const host = document.getElementById("watchSec");
+  if (!host) return;
+  const { w, list } = weekCand();
+  const left = w.end.getTime() - Date.now();
+  const over = left <= 0;
+  const days = Math.max(0, Math.ceil(left / 86400000));
+  const cd = over ? "本周已截止" : (days <= 1 ? "今天截止" : "还剩 " + days + " 天");
+
+  let rows = [], broken = false;
+  try{
+    const r = await sb.from("weekly_vote").select("anime_rank,user_id").eq("week", w.key);
+    if (r.error){
+      const msg = r.error.message || "";
+      if (/does not exist|42P01|schema cache|Could not find/i.test(msg)) broken = true;
+      else throw r.error;
+    } else rows = r.data || [];
+  }catch(e){ broken = true; }
+  if (!document.getElementById("watchSec")) return;
+
+  const cnt = new Map();
+  let myPick = 0;
+  rows.forEach(x => {
+    const k = +x.anime_rank;
+    cnt.set(k, (cnt.get(k) || 0) + 1);
+    if (me && x.user_id === me.id) myPick = k;
+  });
+  const max = Math.max(1, ...list.map(a => cnt.get(a.r) || 0));
+  const sorted = [...list].sort((a, b) => (cnt.get(b.r) || 0) - (cnt.get(a.r) || 0) || (a.b || 999) - (b.b || 999));
+  const lead = [...list].sort((a, b) => (cnt.get(b.r) || 0) - (cnt.get(a.r) || 0))[0];
+  const leadN = lead ? (cnt.get(lead.r) || 0) : 0;
+  const head = over
+    ? (leadN ? "结果：《" + (lead.zh || lead.t) + "》" : "本周已截止")
+    : (leadN ? "领先：" + (lead.zh || lead.t) + " · " + cd : cd);
+
+  host.innerHTML = `<div class="wy-wrap">
+    <div class="dy-hd"><b>本周一起看</b><span>${esc(head)}</span></div>
+    ${broken ? `<div class="mu-hint" style="margin-bottom:9px">投票还没开：在 Supabase 跑一次「每周一起看」的 SQL 就有了。</div>` : ""}
+    <div class="wy-list">${sorted.slice(0, wyOpen ? sorted.length : 4).map(a => {
+      const n = cnt.get(a.r) || 0, on = myPick === a.r;
+      return `<div class="wy-i${on ? " on" : ""}" data-r="${a.r}">
+        <div class="wy-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t || "?").slice(0, 1))}</span>`}</div>
+        <div class="wy-info"><b>${esc(a.zh || a.t)}</b><span>${a.y ? a.y : ""}${a.b ? " · 榜内 #" + a.b : ""}</span>
+          <i class="wy-bar"><em style="width:${Math.round(n / max * 100)}%"></em></i></div>
+        <div class="wy-n">${n}</div>
+      </div>`;
+    }).join("")}</div>
+    ${sorted.length > 4 ? `<button class="wy-more" id="wyMore">${wyOpen ? "收起" : "展开全部 " + sorted.length + " 部"}</button>` : ""}
+    <div class="wy-tip">${broken ? "" : (myPick ? "点别的可以改票，点自己那部取消" : "每人一票，点一下投票")}</div>
+  </div>`;
+  const moreBtn = document.getElementById("wyMore");
+  if (moreBtn) moreBtn.onclick = () => { wyOpen = !wyOpen; drawWatch(); };
+
+  host.querySelectorAll(".wy-i").forEach(el => el.onclick = async () => {
+    if (broken) return toast("投票表还没建，先跑 SQL");
+    if (!me) return toast("先登录");
+    const r = +el.dataset.r;
+    el.style.opacity = ".55";
+    if (myPick === r){
+      const { error } = await sb.from("weekly_vote").delete().eq("week", w.key).eq("user_id", me.id);
+      if (error){ toast("取消失败：" + error.message); el.style.opacity = "1"; return; }
+      toast("已取消这票");
+    } else {
+      const { error } = await sb.from("weekly_vote").upsert({ week: w.key, anime_rank: r, user_id: me.id }, { onConflict: "week,user_id" });
+      if (error){ toast("投票失败：" + error.message); el.style.opacity = "1"; return; }
+      toast("投票成功");
+    }
+    drawWatch();
+  });
+}
 
 /* ===================== 今日一推 / 本周之星 / 桌面图标 ===================== */
 let dayAnime = null;
