@@ -4118,17 +4118,31 @@ const AWARD_DEF = [
   { k:"gem", ico:"💎", ttl:"年度遗珠", why:"评分高但排名靠后" }
 ];
 
+/* 站长钦定的十部（按 r 内部主键固定，不随评分变动） */
+const TOP10_FIXED = [
+  1012, // 钢之炼金术师 FULLMETAL ALCHEMIST
+  1007, // STEINS;GATE 命运石之门
+  1025, // 新世纪福音战士
+  1001, // CLANNAD 〜AFTER STORY〜
+  1066, // DEATH NOTE 死亡笔记
+  1059, // 化物语
+  1013, // SHIROBAKO 白箱
+  1176, // Fate/Zero
+  1015, // 进击的巨人 第三季 Part.2
+  1051  // 吹响吧！上低音号 第二季
+];
+
 const T10_WHY = [
-  "公认的原点：影像语言与叙事结构都被后来者反复引用。",
-  "把类型片的天花板往上抬了一截，节奏与信息密度都是极限。",
-  "人物写到了骨头里，看完很久还会想起某个镜头。",
-  "世界观完整自洽，细节密度足够支撑无数次重看。",
-  "情绪浓度与结构精巧并存，是那种会改口味的作品。",
-  "作画与演出几乎每集都在发力，视觉记忆点极多。",
-  "把日常与哲思缝在一起，安静但有重量。",
-  "一条主线走到底不塌，结尾也没有泄气。",
-  "配乐与画面互相加成，属于必须戴耳机的作品。",
-  "站在类型顶点，同时又是最好入门的入口。"
+  "六十多集没有一处塌方，结构、作画和情绪全部稳到极限。",
+  "前半埋线、后半引爆，时间循环题材至今没有超过它的。",
+  "把少年心理摊在机战外壳里，之后二十年的动画都在还它的债。",
+  "家庭与告别的长镜头，真正的高潮全堆在后半段。",
+  "双雄对弈的节奏教科书，前半几乎没有一个废镜头。",
+  "对话即战斗，版面和配色是 SHAFT 独一份的手艺。",
+  "把动画制作现场拍成职场剧，看完会重新看一遍片尾名单。",
+  "圣杯战争的群像悲剧，动作够硬，台词也够狠。",
+  "世界观反转在这里落地，兵长和团长的选择都是顶点。",
+  "青春的重量都藏在合奏里，音乐和关系一起往前走。"
 ];
 
 function openTop10Sheet(){
@@ -4147,7 +4161,7 @@ function openTop10Sheet(){
     <div class="t10-hero">
       <span class="t10-crest">殿堂</span>
       <h4 class="serif">最伟大的十部</h4>
-      <p>按 Bangumi 评分排序，同系列只取一部 · 由站长手写入选理由</p>
+      <p>站长钦定十部 · 顺序即排名 · 每部附一句入选理由</p>
     </div>
     <div class="t10-full">${items.map((a, i) => `
       <div class="t10f${i < 3 ? " m" + i : ""}" data-r="${a.r}">
@@ -4160,7 +4174,7 @@ function openTop10Sheet(){
         </div>
         <div class="t10f-sc"><b>${a.s.toFixed(2)}</b><span>${a.b ? "#" + a.b : ""}</span></div>
       </div>`).join("")}</div>
-    <div class="t10-foot">评分来自 Bangumi 公开排行，不是投票结果 · 仅供站内回看</div>`;
+    <div class="t10-foot">顺序由站长排定，与 Bangumi 评分无关 · 评分仅供参考</div>`;
   $("#t10Body").querySelectorAll("[data-r]").forEach(el => el.onclick = () => {
     ov.classList.remove("on");
     setTimeout(() => openAnimeSheet(+el.dataset.r), 120);
@@ -4169,15 +4183,16 @@ function openTop10Sheet(){
 }
 
 function top10Pick(){
-  const seen = [];
-  const pick = [];
-  const BAN = /猫和老鼠|Tom and Jerry|海绵宝宝|SpongeBob|小猪佩奇|米老鼠|Mickey/i;
-  const ranked = ANIME.filter(a => a.s > 0 && !BAN.test((a.zh || "") + " " + (a.t || ""))).slice().sort((a, b) => b.s - a.s || (a.b || 9999) - (b.b || 9999));
+  const byR = new Map(ANIME.map(a => [a.r, a]));
+  const pick = TOP10_FIXED.map(r => byR.get(r)).filter(Boolean);
+  if (pick.length === TOP10_FIXED.length) return pick;
+  // 兜底：缺条目时按评分补齐，保证始终十部
+  const taken = new Set(pick.map(a => a.r));
+  const ranked = ANIME.filter(a => a.s > 0 && !taken.has(a.r)).slice().sort((a, b) => b.s - a.s);
   for (const a of ranked){
-    const key = String(a.zh || a.t).slice(0, 6);
-    if (seen.includes(key)) continue;
-    seen.push(key); pick.push(a);
     if (pick.length >= 10) break;
+    if (String(a.zh || a.t).length < 1) continue;
+    pick.push(a);
   }
   return pick;
 }
@@ -4187,7 +4202,7 @@ function drawTop10(){
   if (!host || !ANIME.length) return;
   const pick = top10Pick();
   const medal = ["金", "银", "铜"];
-  host.innerHTML = `<div class="dy-hd"><b>最伟大的十部</b><span>按 Bangumi 评分，同系列只取一部</span></div>
+  host.innerHTML = `<div class="dy-hd"><b>最伟大的十部</b><span>站长钦定 · 十部不得不看</span></div>
     <div class="t10-list">${pick.map((a, i) => `
       <div class="t10-i${i < 3 ? " m" + i : ""}" data-r="${a.r}">
         <span class="t10-no">${i + 1}</span>
@@ -4434,7 +4449,7 @@ async function renderTopics(){
         <div class="t10c-l">
           <span class="t10c-tag">殿堂 · 专题</span>
           <b class="serif">最伟大的十部</b>
-          <span class="t10c-sub">按 Bangumi 评分排出的十部 · 附入选理由</span>
+          <span class="t10c-sub">站长钦定十部 · 每部一句入选理由</span>
         </div>
         <div class="t10c-stack">${top10Pick().slice(0, 4).map(a => a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span></span>`).join("")}</div>
       </div>
