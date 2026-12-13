@@ -1283,6 +1283,59 @@ html[data-theme="dark"] .t10f-art{background:linear-gradient(150deg,#2c2632,#232
 html[data-theme="dark"] .t10c-stack img,html[data-theme="dark"] .t10c-stack span{background:#2a2630}
 html[data-theme="dark"] .t10f.m0{background:linear-gradient(100deg,rgba(201,162,39,.14),#1c1c21 58%)}
 html[data-theme="dark"] .awv-i.on{background:linear-gradient(100deg,rgba(226,96,123,.16),#1c1c21 70%)}
+/* ---- 进站首页 ---- */
+.home-hero{position:relative;overflow:hidden;border-radius:18px;padding:17px 16px 15px;margin:2px 0 13px;
+  background:linear-gradient(150deg,#2b1a24 0%,#41222f 45%,#231a26 100%);color:#fbf4ee;
+  box-shadow:0 12px 34px -20px rgba(70,26,44,.6)}
+.home-glow{position:absolute;right:-46px;top:-64px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,96,123,.62),transparent 68%);filter:blur(6px)}
+.home-glow:after{content:"";position:absolute;left:-118px;top:120px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,160,92,.35),transparent 70%)}
+.home-hero-top{display:flex;align-items:center;justify-content:space-between;position:relative}
+.home-date{font-size:10px;color:#d7c3c9;font-variant-numeric:tabular-nums}
+.home-hero h2{font-family:"Noto Serif SC",serif;font-size:23px;margin:9px 0 5px;letter-spacing:.5px;position:relative}
+.home-sub{margin:0;font-size:11px;color:#d3c2c8;position:relative}
+.home-stats{display:flex;gap:8px;margin-top:13px;position:relative}
+.home-stats>div{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:11px;padding:8px 9px}
+.home-stats b{display:block;font-size:17px;font-family:"Noto Serif SC",serif;color:#f6d9ac;line-height:1.15;font-variant-numeric:tabular-nums}
+.home-stats span{display:block;font-size:9.5px;color:#c0aeb5;margin-top:2px}
+
+.home-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}
+.ht{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px 12px;cursor:pointer;
+  transition:transform .16s,border-color .16s,box-shadow .16s}
+.ht:hover{border-color:rgba(226,96,123,.4)}
+.ht:active{transform:scale(.985)}
+.ht-ic{position:absolute;right:11px;top:9px;font-size:15px;color:var(--accent);opacity:.55}
+.ht b{display:block;font-size:14.5px;font-family:"Noto Serif SC",serif;letter-spacing:.5px}
+.ht-d{display:block;font-size:10px;color:var(--muted);margin-top:3px;padding-right:16px;line-height:1.4}
+
+.home-sec{margin-bottom:15px}
+.home-sec .dy-hd{margin:0 0 8px}
+.dy-hd .more{color:var(--accent);cursor:pointer;font-size:10px}
+.hp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.hp-i{position:relative;aspect-ratio:1/1;border-radius:11px;overflow:hidden;background:linear-gradient(150deg,#f3ece5,#e7ded4);cursor:pointer}
+.hp-i img{width:100%;height:100%;object-fit:cover;display:block}
+.hp-i:active{transform:scale(.98)}
+.hp-m{position:absolute;left:5px;bottom:5px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:9.5px;color:#fff;background:rgba(30,20,26,.55);backdrop-filter:blur(4px)}
+
+.hm-card{display:flex;align-items:center;gap:11px;border:1px solid rgba(201,162,39,.38);border-radius:14px;padding:10px 12px;
+  background:linear-gradient(120deg,rgba(201,162,39,.14),var(--card) 62%);cursor:pointer}
+.hm-card:active{transform:scale(.995)}
+.hm-covers{display:flex;gap:3px;flex:none}
+.hm-covers img,.hm-covers span{width:24px;height:34px;border-radius:5px;object-fit:cover;display:block;background:#e7ded4}
+.hm-covers img:first-child{width:30px;height:42px}
+.hm-b b{display:block;font-size:14px}
+.hm-b span{display:block;font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-row{display:flex;gap:6px;margin-top:7px}
+.hm-pill{flex:1;text-align:center;border:1px solid var(--line);border-radius:99px;padding:5px 0;font-size:10.5px;color:var(--muted);cursor:pointer;background:var(--card)}
+.hm-pill:active{background:var(--accent-soft);color:var(--ink)}
+.home-foot{text-align:center;font-size:10px;color:var(--faint);padding:6px 0 22px;letter-spacing:1px}
+
+html[data-theme="dark"] .ht,html[data-theme="dark"] .hm-pill{background:#1c1c21}
+html[data-theme="dark"] .hp-i{background:linear-gradient(150deg,#2c2632,#232028)}
+html[data-theme="dark"] .hm-covers img,html[data-theme="dark"] .hm-covers span{background:#2a2630}
+html[data-theme="dark"] .hm-card{background:linear-gradient(120deg,rgba(201,162,39,.16),#1c1c21 62%)}
 </style>
 </head>
 <body>
@@ -2611,7 +2664,7 @@ const CHARS = [
    基础
    ========================================================= */
 const root = document.getElementById("root");
-let sb = null, me = null, photos = [], tab = "album", lbItem = null, sheetResolve = null;
+let sb = null, me = null, photos = [], tab = "home", lbItem = null, sheetResolve = null;
 let animeState = { q:"", type:"all", sort:"rank", shown:60, mark:"all" };
 let quizState = { i:-1, right:0, total:0, answered:false, streak:0, best:0, points:0 };
 let people = [], scores = {}, marks = new Map(), markPeople = {}, cmtCount = {}, myCommentCount = 0;
@@ -2795,6 +2848,98 @@ async function albumPhotos(){
     return albumPhotos();
   }
   return r;
+}
+
+/* ===================== 进站首页 ===================== */
+async function renderHome(){
+  const now = new Date();
+  const wk = "日一二三四五六"[now.getDay()];
+  const hm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const h = now.getHours();
+  const greet = h < 5 ? "还没睡吗" : h < 9 ? "早上好" : h < 12 ? "上午好" : h < 14 ? "午安" : h < 19 ? "下午好" : "晚上好";
+  const tiles = [
+    ["album", "相册", "照片墙 · 一起留的影像", "▦"],
+    ["anime", "动漫库", `${ANIME.length} 部 · 追番与评分`, "▤"],
+    ["topics", "殿堂", "TOP10 · 名人堂 · 年度奖", "✦"],
+    ["music", "音乐", "点歌台 · 一起听", "♪"]
+  ];
+  $("#main").innerHTML = `
+    <div class="home-hero">
+      <div class="home-glow"></div>
+      <div class="home-hero-top"><span class="hh-crest">XIAOZHAN</span><span class="home-date">${now.getMonth() + 1}月${now.getDate()}日 周${wk} · ${hm}</span></div>
+      <h2 class="serif">${greet}，${esc(me.username)}</h2>
+      <p class="home-sub">私人放映室 · 番剧 / 照片 / 留言，都在这里</p>
+      <div class="home-stats">
+        <div><b id="hsPhoto">—</b><span>张照片</span></div>
+        <div><b>${ANIME.length}</b><span>部番剧</span></div>
+        <div><b id="hsDay">—</b><span>人已签</span></div>
+      </div>
+    </div>
+    <div class="home-tiles">${tiles.map(([k, t, d, ic]) => `
+      <div class="ht" data-go="${k}"><span class="ht-ic">${ic}</span><b>${t}</b><span class="ht-d">${d}</span></div>`).join("")}
+    </div>
+    <div id="ckSec"></div>
+    <div id="doday"></div>
+    <div id="photoSec"></div>
+    <div id="watchSec"></div>
+    <div id="hallMini"></div>
+    <div class="home-foot">小站 · 只给这几个人看的地方</div>`;
+
+  $("#main").querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
+    tab = el.dataset.go; renderApp(); window.scrollTo({ top:0, behavior:"instant" });
+  });
+
+  drawCheckin();
+  drawDoday();
+  drawHomeHall();
+  drawWatch();
+
+  const r = await albumPhotos().catch(() => ({ data:null }));
+  if (!document.getElementById("photoSec")) return;
+  photos = (r && r.data) || photos || [];
+  drawHomePhotos();
+  const c = document.getElementById("hsPhoto"); if (c) c.textContent = photos.length;
+}
+
+function drawHomePhotos(){
+  const host = document.getElementById("photoSec");
+  if (!host) return;
+  const list = photos.slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || ""))).slice(0, 6);
+  if (!list.length){
+    host.innerHTML = `<div class="home-sec"><div class="dy-hd"><b>最近照片</b><span>还没有上传</span></div>
+      <div class="hint" style="margin:0">相册还空着，去「相册」传第一张。</div></div>`;
+    return;
+  }
+  host.innerHTML = `<div class="home-sec">
+    <div class="dy-hd"><b>最近照片</b><span class="more" id="goAlbum">全部 ${photos.length} 张 →</span></div>
+    <div class="hp-grid">${list.map(p => `
+      <div class="hp-i" data-pid="${p.id}"><img src="${esc(p.url)}" alt="" loading="lazy">
+        <span class="hp-m">${esc(((p.profiles && p.profiles.username) || "成员").slice(0, 1))}</span></div>`).join("")}
+    </div></div>`;
+  const go = document.getElementById("goAlbum");
+  if (go) go.onclick = () => { tab = "album"; renderApp(); };
+  host.querySelectorAll("[data-pid]").forEach(el => el.onclick = () => openPhoto(el.dataset.pid));
+}
+
+function drawHomeHall(){
+  const host = document.getElementById("hallMini");
+  if (!host || !ANIME.length) return;
+  const pick = top10Pick().slice(0, 3);
+  host.innerHTML = `<div class="home-sec">
+    <div class="dy-hd"><b>殿堂</b><span class="more" id="goHall">TOP10 · 名人堂 →</span></div>
+    <div class="hm-card" id="hallCard">
+      <div class="hm-covers">${pick.map(a => a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span></span>`).join("")}</div>
+      <div class="hm-b"><b class="serif">最伟大的十部</b><span>${esc(pick[0].zh || pick[0].t)} · ${pick[0].s.toFixed(2)} 分领衔</span></div>
+    </div>
+    <div class="hm-row">
+      <div class="hm-pill" data-hall="t10">🏆 十部榜单</div>
+      <div class="hm-pill" data-hall="award">🎬 年度评选</div>
+      <div class="hm-pill" data-hall="hof">✦ 名人堂</div>
+    </div></div>`;
+  const go = () => { tab = "topics"; renderApp(); };
+  const gc = document.getElementById("goHall"); if (gc) gc.onclick = go;
+  const hc = document.getElementById("hallCard"); if (hc) hc.onclick = go;
+  host.querySelectorAll("[data-hall]").forEach(el => el.onclick = go);
 }
 
 let albumMode = "group";   // group 按成员 / hot 人气 / mine 我的
@@ -6389,7 +6534,7 @@ compress = function(file, maxSide = 1600, quality = .85){
 };
 
 /* --- 顶部栏重写：加动态页 / 搜索 / 主题 --- */
-const NAV_LIST = [["album","相册"],["anime","动漫"],["rating","榜单"],["topics","殿堂"],["wall","留言"],["feed","动态"],["members","成员"],["music","音乐"]];
+const NAV_LIST = [["home","首页"],["album","相册"],["anime","动漫"],["rating","榜单"],["topics","殿堂"],["wall","留言"],["feed","动态"],["members","成员"],["music","音乐"]];
 renderApp = function(){
   if (document.getElementById("adSheet")) closeAnimeSheet();
   root.innerHTML = `<header><div class="hd">
@@ -6412,7 +6557,8 @@ renderApp = function(){
   if (thBtn) thBtn.onclick = () => toggleTheme();
   applyTheme(siteTheme);
 
-  if (tab === "album") renderAlbum();
+  if (tab === "home") renderHome();
+  else if (tab === "album") renderAlbum();
   else if (tab === "anime") renderAnime();
   else if (tab === "rating"){
     const go = () => { if (!shortMap.size) loadShort().finally(() => renderRatingPage()); else renderRatingPage(); };
@@ -6571,6 +6717,7 @@ async function drawCheckin(){
     week += `<i class="${on ? "on" : ""}${fu ? " fu" : ""}" title="${ds}"></i>`;
   }
   const allToday = new Set(rows.filter(x => dayOf(x) === todayS).map(x => x.user_id)).size;
+  const hsDay = document.getElementById("hsDay"); if (hsDay) hsDay.textContent = allToday;
   const total = mine.size;
 
   host.innerHTML = `<div class="ck-wrap">
