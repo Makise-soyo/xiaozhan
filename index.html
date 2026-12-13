@@ -866,6 +866,43 @@ html[data-theme="dark"] .skeleton{background:linear-gradient(90deg,#1f1f25,#2828
 html[data-theme="dark"] .ph{background:#22222a}
 html[data-theme="dark"] img{filter:brightness(.94)}
 html[data-theme="dark"] .lb-like,html[data-theme="dark"] .lb-nav{color:#fff}
+html[data-theme="dark"] .dy-card{background:linear-gradient(105deg,rgba(242,130,154,.16),var(--card) 52%,rgba(224,187,74,.07));border-color:rgba(242,130,154,.26)}
+html[data-theme="dark"] .dy-art,html[data-theme="dark"] .wy-art{background:linear-gradient(150deg,#2c2632,#232028);color:#8e867a}
+html[data-theme="dark"] .wy-i.on{background:linear-gradient(100deg,rgba(242,130,154,.18),var(--card) 65%)}
+html[data-theme="dark"] .mu-art{background:linear-gradient(135deg,#332c33,#241f1d);color:#9a9086}
+html[data-theme="dark"] .mu3-bar{background:rgba(24,22,26,.97)}
+html[data-theme="dark"] .mu3-seek:before{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .dy-go{color:#2a2024}
+html[data-theme="dark"] .mu3-tip{color:var(--muted)}
+html[data-theme="dark"] .wy-more{border-color:var(--line)}
+/* 外观设置 */
+/* 签到 */
+.ck-wrap{padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:12px;box-shadow:var(--shadow)}
+.ck-top{display:flex;align-items:center;gap:10px}
+.ck-l{flex:1;min-width:0}
+.ck-l b{display:block;font-size:12.5px}
+.ck-l span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-l em{font-style:normal;color:var(--accent);font-weight:700}
+.ck-w{display:flex;gap:4px;margin-top:9px}
+.ck-w i{flex:1;height:5px;border-radius:99px;background:var(--line);display:block}
+.ck-w i.on{background:linear-gradient(90deg,#e2607b,#e2a05c)}
+.ck-w i.fu{opacity:.35}
+.ck-b{flex:none;border:none;background:var(--accent);color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.ck-b:disabled{background:var(--line);color:var(--faint)}
+html[data-theme="dark"] .ck-b{color:#2a2024}
+/* 收藏 */
+.fav-b{border:none;background:transparent;color:var(--faint);font-size:14px;line-height:1;cursor:pointer;padding:0 2px;flex:none;transition:transform .12s}
+.fav-b.on{color:#e2607b}
+.fav-b:active{transform:scale(1.25)}
+/* 音乐续听 */
+.mu-chip{display:flex;align-items:center;gap:7px;padding:8px 11px;margin-bottom:10px;border:1px dashed rgba(226,96,123,.35);border-radius:11px;background:var(--accent-soft);font-size:11.5px;cursor:pointer;color:var(--ink)}
+.mu-chip span{color:var(--muted);flex:none}
+.mu-chip b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.mu-chip i{flex:none;font-style:normal;color:var(--accent);font-size:11px}
+.look-wrap{margin:0 0 14px}
+.look-row{display:flex;gap:7px}
+.look-row button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:11px;padding:9px 6px;font-size:12px;cursor:pointer}
+.look-row button.on{border-color:rgba(226,96,123,.45);background:var(--accent-soft);color:var(--ink);font-weight:600}
 
 /* 搜索面板 */
 .xs-mask{
@@ -2619,6 +2656,7 @@ async function renderAlbum(){
       <button class="upload-btn" id="upBtn">上传照片</button>
       <input type="file" id="file" accept="image/*" multiple style="display:none">
     </div>
+    <div id="ckSec"></div>
     <div id="doday"></div>
     <div id="watchSec"></div>
     <div id="hotSec"></div>
@@ -2640,7 +2678,7 @@ async function renderAlbum(){
   photos = data || [];
   const cntEl = $("#cnt"); if (!cntEl) return;
   cntEl.textContent = photos.length ? `共 ${photos.length} 张 · ${new Set(photos.map(p => p.owner)).size} 位成员` : "";
-  drawRank(); drawDoday(); drawWatch();
+  drawRank(); drawCheckin(); drawDoday(); drawWatch();
   drawAlbum();
   $("#upBtn").onclick = () => $("#file").click();
   $("#file").onchange = handleFiles;
@@ -2936,7 +2974,7 @@ function renderAnime(){
           </select>
         </div>
         <div class="chips" id="amarks">
-          ${[["all","全部"],["seen","我看过"],["unseen","还没看"],["mine","我留言过"],["rated","我评过"]].map(([k,t]) =>
+          ${[["all","全部"],["seen","我看过"],["unseen","还没看"],["mine","我留言过"],["rated","我评过"],["fav","我收藏"]].map(([k,t]) =>
             `<button class="chip ${animeState.mark===k?"on":""}" data-mark="${k}">${t}</button>`).join("")}
           <span class="pill" id="acount" style="margin-left:auto"></span>
         </div>
@@ -3044,6 +3082,7 @@ function filteredAnime(){
     if (animeState.mark === "unseen") okM = marks.get(a.r) !== true;
     if (animeState.mark === "mine") okM = (cmtCount[a.r] || 0) > 0;
     if (animeState.mark === "rated") okM = myRatings.has(a.r);
+    if (animeState.mark === "fav") okM = myLikes.has("anime:" + a.r);
     return okQ && okT && okM;
   });
   if (animeState.sort === "rank") rows = rows.slice().sort((a,b) => (a.b||99999) - (b.b||99999) || a.r - b.r);
@@ -3080,6 +3119,7 @@ function drawAnime(){
         <div class="rank-en">${esc(sub)}</div>
       </div>
       <div class="rank-right">
+        <button class="fav-b${myLikes.has("anime:" + a.r) ? " on" : ""}" data-fav="${a.r}" title="收藏">♥</button>
         ${mine ? `<span class="r-mine" title="我的评分">${mine}</span>` : ""}
         ${g ? `<span class="r-avg" title="${g.n} 人评分">${avg.toFixed(1)}<i>/${g.n}</i></span>` : ""}
         ${cc ? `<span class="cmt">💬${cc}</span>` : ""}
@@ -3099,6 +3139,16 @@ function drawAnime(){
   });
   list.querySelectorAll("[data-eye]").forEach(btn => {
     btn.onclick = e => { e.stopPropagation(); toggleMark(+btn.dataset.eye); };
+  });
+  list.querySelectorAll("[data-fav]").forEach(btn => {
+    btn.onclick = async e => {
+      e.stopPropagation();
+      const key = "anime:" + btn.dataset.fav;
+      await toggleLike(key);
+      const on = myLikes.has(key);
+      btn.classList.toggle("on", on);
+      toast(on ? "已收藏，可在「我收藏」里找" : "已取消收藏");
+    };
   });
 }
 
@@ -3895,8 +3945,9 @@ async function openTopic(slug){
    成员
    ========================================================= */
 async function renderMembers(){
-  $("#main").innerHTML = `<div id="weekSec"></div><div id="mBody">${skRow(6)}</div>`;
+  $("#main").innerHTML = `<div id="weekSec"></div><div id="lookSec"></div><div id="mBody">${skRow(6)}</div>`;
   drawWeekly();
+  drawLook();
   const body = $("#mBody");
   if (!body) return;
 
@@ -5181,7 +5232,17 @@ openAnimeSheet = function(rank){
 /* --- 深色模式 --- */
 const THEME_KEY = "xz-theme";
 let siteTheme = "light";
-try{ siteTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; }catch(e){}
+function themePref(){ try{ const v = localStorage.getItem(THEME_KEY); return v === "dark" || v === "light" ? v : ""; }catch(e){ return ""; } }
+function sysDark(){ try{ return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }catch(e){ return false; } }
+siteTheme = themePref() || (sysDark() ? "dark" : "light");
+try{
+  if (window.matchMedia){
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const onSys = e => { if (!themePref()){ siteTheme = e.matches ? "dark" : "light"; applyTheme(siteTheme); } };
+    if (mq.addEventListener) mq.addEventListener("change", onSys);
+    else if (mq.addListener) mq.addListener(onSys);
+  }
+}catch(e){}
 function applyTheme(t){
   document.documentElement.setAttribute("data-theme", t);
   const b = document.getElementById("themeBtn");
@@ -5984,6 +6045,94 @@ loadXT = async function(force){
   if (tab === "anime") paintCW();
 };
 
+/* ===================== 每日签到 ===================== */
+function dstr(d){ const p = n => ("0" + n).slice(-2); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+
+async function drawCheckin(){
+  const host = document.getElementById("ckSec");
+  if (!host) return;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const since = new Date(today); since.setDate(since.getDate() - 60);
+  let rows = [], broken = false;
+  try{
+    const r = await sb.from("checkin").select("day,user_id").gte("day", dstr(since));
+    if (r.error){
+      const msg = r.error.message || "";
+      if (/does not exist|42P01|schema cache|Could not find/i.test(msg)) broken = true;
+      else throw r.error;
+    } else rows = r.data || [];
+  }catch(e){ broken = true; }
+  if (!document.getElementById("ckSec")) return;
+
+  const dayOf = x => String(x.day || "").slice(0, 10);
+  const mine = new Set(rows.filter(x => me && x.user_id === me.id).map(dayOf));
+  const todayS = dstr(today);
+  const signed = mine.has(todayS);
+
+  let streak = 0;
+  const cur = new Date(today);
+  if (!signed) cur.setDate(cur.getDate() - 1);
+  let guard = 0;
+  while (mine.has(dstr(cur)) && guard++ < 400){ streak++; cur.setDate(cur.getDate() - 1); }
+  const todayNum = new Date(todayS + "T00:00:00").getTime();
+
+  const mon = new Date(today);
+  mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+  let week = "";
+  for (let i = 0; i < 7; i++){
+    const d = new Date(mon); d.setDate(mon.getDate() + i);
+    const ds = dstr(d), on = mine.has(ds), fu = d.getTime() > todayNum;
+    week += `<i class="${on ? "on" : ""}${fu ? " fu" : ""}" title="${ds}"></i>`;
+  }
+  const allToday = new Set(rows.filter(x => dayOf(x) === todayS).map(x => x.user_id)).size;
+  const total = mine.size;
+
+  host.innerHTML = `<div class="ck-wrap">
+    <div class="ck-top">
+      <div class="ck-l">
+        <b>${signed ? "今天已签" : "今天还没签到"}</b>
+        <span>连续 <em>${streak}</em> 天 · 累计 ${total} 天 · 今天全站 ${allToday} 人</span>
+      </div>
+      <button class="ck-b" id="ckBtn"${signed ? " disabled" : ""}>${signed ? "已签 ✓" : "签到"}</button>
+    </div>
+    <div class="ck-w">${week}</div>
+  </div>${broken ? `<div class="wy-tip" style="margin:-8px 0 12px">签到表还没建：跑一次「每日签到」的 SQL 就能签了。</div>` : ""}`;
+
+  const btn = document.getElementById("ckBtn");
+  if (btn && !signed && !broken) btn.onclick = async () => {
+    btn.disabled = true; btn.textContent = "…";
+    const { error } = await sb.from("checkin").insert({ user_id: me.id, day: todayS });
+    if (error){
+      if (/duplicate|23505/i.test(error.message || "")){ toast("今天已经签过了"); drawCheckin(); return; }
+      toast("签到失败：" + error.message);
+      btn.disabled = false; btn.textContent = "签到";
+      return;
+    }
+    toast("签到成功 · 连续 " + (streak + 1) + " 天");
+    drawCheckin();
+  };
+}
+
+/* ===================== 外观（浅色 / 深色 / 跟随系统） ===================== */
+function drawLook(){
+  const host = document.getElementById("lookSec");
+  if (!host) return;
+  const pref = themePref();
+  const cur = pref || "auto";
+  const opts = [["auto", "跟随系统"], ["light", "浅色"], ["dark", "深色"]];
+  host.innerHTML = `<div class="look-wrap">
+    <div class="dy-hd"><b>外观</b><span>${siteTheme === "dark" ? "现在是夜晚模式" : "现在是白天模式"}</span></div>
+    <div class="look-row">${opts.map(([k, t]) => `<button data-p="${k}" class="${cur === k ? "on" : ""}">${t}</button>`).join("")}</div>
+  </div>`;
+  host.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+    const k = b.dataset.p;
+    try{ if (k === "auto") localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, k); }catch(e){}
+    siteTheme = k === "auto" ? (sysDark() ? "dark" : "light") : k;
+    applyTheme(siteTheme);
+    drawLook();
+  });
+}
+
 /* ===================== 分享深链 ===================== */
 function shareLink(r){
   const u = location.origin + location.pathname + "?a=" + r;
@@ -6315,6 +6464,7 @@ function muAudioPlay(a){
 
 function muPlayItem(it, idx){
   if (!it) return;
+  try{ localStorage.setItem("muLast", JSON.stringify({ kind: it.kind, id: it.id, bv: it.bv, t: it.t, a: it.a, art: it.art, url: it.url })); }catch(e){}
   muI = (typeof idx === "number" && idx >= 0) ? idx : muI;
   try{ if (muAudio) muAudio.pause(); }catch(e){}
   if (it.kind === "bili"){
@@ -6472,11 +6622,22 @@ async function muQueue(){
   });
 }
 
+function muLastChip(){
+  const host = document.getElementById("muLastBox");
+  if (!host) return;
+  let L = null;
+  try{ L = JSON.parse(localStorage.getItem("muLast") || "null"); }catch(e){}
+  if (!L || !L.t){ host.innerHTML = ""; return; }
+  host.innerHTML = `<div class="mu-chip" id="muChip"><span>上次听到</span><b>${esc(L.t)}</b><i>▶ 继续</i></div>`;
+  document.getElementById("muChip").onclick = () => muPlayItem(L, -1);
+}
+
 function renderMusic(){
   const m = $("#main");
   if (!m) return;
   const chips = ["LiSA", "Aimer", "YOASOBI", "結束バンド", "MYGO", "米津玄師", "宇多田ヒカル", "Ado"];
   m.innerHTML = `<div class="topbar"><div><h2>动漫音乐</h2><p class="cnt">搜到就点歌，直接放整首</p></div></div>
+    <div id="muLastBox"></div>
     <div class="mu-search"><input id="muQ" placeholder="搜歌名或歌手：紅蓮華 / LiSA / YOASOBI"><button id="muGo">搜索</button></div>
     <div class="mu3-chips" id="muChips">${chips.map(x => `<button data-q="${x}">${x}</button>`).join("")}</div>
     <div id="muRes" class="mu-res"><div class="mu-hint">不用贴链接了：搜到歌名点「点歌」，<b>直接整首播放</b>，同时进点歌台。</div></div>
@@ -6496,6 +6657,7 @@ function renderMusic(){
         </div>
       </div>
     </details>`;
+  muLastChip();
   document.getElementById("muGo").onclick = () => muSearch(document.getElementById("muQ").value);
   document.getElementById("muQ").onkeydown = e => { if (e.key === "Enter") muSearch(e.target.value); };
   document.getElementById("muChips").querySelectorAll("button").forEach(b => b.onclick = () => {
