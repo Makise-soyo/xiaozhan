@@ -1085,7 +1085,9 @@ html[data-theme="dark"] .xf-item{box-shadow:none}
 .aw-tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:5px 11px;font-size:11.5px;cursor:pointer;font-variant-numeric:tabular-nums}
 .aw-tabs button.on{background:var(--ink);color:var(--card);border-color:transparent;font-weight:600}
 .aw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.aw-card{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:9px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:5px;min-height:212px}
+.aw-card{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:9px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:5px;min-height:224px;transition:transform .18s,border-color .18s}
+.aw-card:hover{border-color:rgba(201,162,39,.4)}
+.aw-card:active{transform:scale(.985)}
 .aw-card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px}
 .aw-card.best{background:linear-gradient(160deg,rgba(201,162,39,.14),var(--card) 62%)}
 .aw-card.best:before{background:linear-gradient(90deg,#e8c766,#c9a227)}
@@ -1094,7 +1096,7 @@ html[data-theme="dark"] .xf-item{box-shadow:none}
 .aw-top{display:flex;align-items:center;gap:4px}
 .aw-ico{font-size:13px;line-height:1}
 .aw-ttl{font-size:11px;font-weight:700;letter-spacing:.2px}
-.aw-art{width:100%;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:linear-gradient(150deg,#f3ece5,#e7ded4);display:flex;align-items:center;justify-content:center;color:#bba99a;font-size:16px}
+.aw-art{width:100%;aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:linear-gradient(150deg,#f3ece5,#e7ded4);display:flex;align-items:center;justify-content:center;color:#bba99a;font-size:16px}
 .aw-art img{width:100%;height:100%;object-fit:cover;display:block}
 .aw-name{font-size:12px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32px}
 .aw-meta{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -1198,6 +1200,89 @@ html[data-theme="dark"] .aw-card.best{background:linear-gradient(160deg,rgba(201
 .mu3-adv summary:before{content:"▸ ";color:var(--faint)}
 .mu3-adv[open] summary:before{content:"▾ "}
 
+/* ---- 殿堂视觉升级 ---- */
+.hall-hero{position:relative;overflow:hidden;border-radius:18px;padding:16px 15px 14px;margin:2px 0 16px;
+  background:linear-gradient(155deg,#221d26 0%,#33202c 42%,#1a1720 100%);color:#f6eee6;
+  box-shadow:0 10px 30px -18px rgba(40,22,32,.55)}
+.hh-glow{position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,96,123,.55),transparent 68%);filter:blur(6px)}
+.hh-top{display:flex;align-items:center;justify-content:space-between;position:relative}
+.hh-crest{font-family:"Noto Serif SC",serif;font-size:10px;letter-spacing:4px;color:#e8c766;opacity:.9}
+.hh-year{font-size:10px;color:#c8b9c0;font-variant-numeric:tabular-nums}
+.hall-hero h2{font-family:"Noto Serif SC",serif;font-size:24px;margin:8px 0 4px;letter-spacing:1px;position:relative}
+.hall-hero p{margin:0;font-size:11px;color:#c9bcc4;position:relative}
+.hh-stats{display:flex;gap:8px;margin-top:13px;position:relative}
+.hh-stats>div{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:7px 9px}
+.hh-stats b{display:block;font-size:16px;font-family:"Noto Serif SC",serif;color:#f3dc9f;line-height:1.2}
+.hh-stats span{display:block;font-size:9.5px;color:#b9abb3;margin-top:1px}
+
+.t10-card{display:flex;align-items:center;gap:12px;border:1px solid rgba(201,162,39,.42);border-radius:16px;
+  padding:13px 13px;background:linear-gradient(120deg,rgba(201,162,39,.16),var(--card) 62%);cursor:pointer;position:relative;overflow:hidden}
+.t10-card:active{transform:scale(.995)}
+.t10-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#e8c766,#c9a227)}
+.t10c-l{flex:1;min-width:0}
+.t10c-tag{display:inline-block;font-size:9px;letter-spacing:1px;color:#a8852c;border:1px solid rgba(201,162,39,.5);border-radius:99px;padding:1px 6px}
+.t10c-l b{display:block;font-size:15.5px;margin:6px 0 2px}
+.t10c-sub{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t10c-stack{flex:none;display:flex;gap:3px}
+.t10c-stack img,.t10c-stack span{width:26px;height:36px;border-radius:6px;object-fit:cover;display:block;background:#e7ded4;box-shadow:0 3px 8px -4px rgba(0,0,0,.4)}
+.t10c-stack img:first-child{width:32px;height:44px}
+
+.t10-ov .sheet-box{max-height:88vh}
+.t10-box{padding-top:14px}
+.t10-hero{text-align:center;padding:4px 0 14px;border-bottom:1px dashed var(--line);margin-bottom:12px}
+.t10-crest{font-size:9px;letter-spacing:4px;color:var(--gold)}
+.t10-hero h4{font-size:20px;margin:6px 0 5px;font-family:"Noto Serif SC",serif;letter-spacing:1px}
+.t10-hero p{font-size:10.5px;color:var(--muted);margin:0}
+.t10-full{display:flex;flex-direction:column;gap:8px}
+.t10f{display:flex;gap:9px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:13px;background:var(--card);cursor:pointer}
+.t10f.m0{border-color:rgba(201,162,39,.45);background:linear-gradient(100deg,rgba(201,162,39,.1),var(--card) 58%)}
+.t10f-l{flex:none;width:26px;text-align:center;padding-top:2px}
+.t10f-no{display:block;font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;color:var(--muted);line-height:1.1}
+.t10f.m0 .t10f-no{color:#c9a227}.t10f.m1 .t10f-no{color:#9aa0aa}.t10f.m2 .t10f-no{color:#b07a4c}
+.t10f-med{display:block;font-size:8px;color:var(--faint);margin-top:1px}
+.t10f-art{flex:none;width:42px;height:58px;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#f3ece5,#e7ded4);display:flex;align-items:center;justify-content:center;color:#bba99a;font-size:15px}
+.t10f-art img{width:100%;height:100%;object-fit:cover;display:block}
+.t10f-b{flex:1;min-width:0}
+.t10f-b b{display:block;font-size:13px;line-height:1.3}
+.t10f-sub{display:block;font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t10f-b em{display:block;font-style:normal;font-size:10px;color:var(--faint);line-height:1.5;margin-top:5px}
+.t10f-sc{flex:none;text-align:right}
+.t10f-sc b{display:block;font-size:13.5px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.t10f-sc span{display:block;font-size:9px;color:var(--faint)}
+.t10-foot{font-size:10px;color:var(--faint);text-align:center;margin-top:14px;line-height:1.6}
+
+/* 名人堂致敬 */
+.hof-like{position:absolute;right:9px;bottom:15px;z-index:2;display:flex;align-items:center;gap:2px;font-size:9.5px;color:var(--faint)}
+.hof-like i{font-style:normal;font-size:11px;color:#d784a0}
+.hof-card.liked .hof-like i{color:var(--accent);text-shadow:0 0 8px rgba(226,96,123,.5)}
+.hof-card.liked:after{content:"";position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at 85% 92%,rgba(226,96,123,.16),transparent 60%);pointer-events:none}
+.hof-card{cursor:pointer}
+
+/* 年度评选投票 */
+.awv-cat{margin-top:14px}
+.awv-hd{display:flex;align-items:baseline;gap:7px;margin-bottom:7px}
+.awv-hd b{font-size:12.5px;font-weight:700}
+.awv-hd span{font-size:10px;color:var(--faint);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.awv-list{display:flex;flex-direction:column;gap:5px}
+.awv-i{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:11px;background:var(--card);cursor:pointer;transition:border-color .15s}
+.awv-i.on{border-color:rgba(226,96,123,.55);background:linear-gradient(100deg,var(--accent-soft),var(--card) 70%)}
+.awv-art{width:26px;height:36px;border-radius:6px;overflow:hidden;flex:none;background:linear-gradient(150deg,#f3ece5,#e7ded4)}
+.awv-art img{width:100%;height:100%;object-fit:cover;display:block}
+.awv-info{flex:1;min-width:0}
+.awv-info b{display:block;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.awv-info span{display:block;font-size:9.5px;color:var(--faint);margin-top:1px}
+.awv-info em{display:block;height:3px;border-radius:99px;background:var(--line);margin-top:4px;overflow:hidden;position:relative}
+.awv-info em i{position:absolute;inset:0;background:transparent}
+.awv-info em s{display:block;height:100%;background:linear-gradient(90deg,#e2607b,#e2a05c);text-decoration:none;transition:width .25s}
+.awv-n{flex:none;text-align:right;min-width:34px}
+.awv-n b{display:block;font-size:11.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+.awv-n span{display:block;font-size:9px;color:var(--faint)}
+
+html[data-theme="dark"] .t10f-art{background:linear-gradient(150deg,#2c2632,#232028);color:#8e867a}
+html[data-theme="dark"] .t10c-stack img,html[data-theme="dark"] .t10c-stack span{background:#2a2630}
+html[data-theme="dark"] .t10f.m0{background:linear-gradient(100deg,rgba(201,162,39,.14),#1c1c21 58%)}
+html[data-theme="dark"] .awv-i.on{background:linear-gradient(100deg,rgba(226,96,123,.16),#1c1c21 70%)}
 </style>
 </head>
 <body>
@@ -3869,15 +3954,76 @@ const HOF = [
   { n:"阿良良木历", w:"物语系列", t:"吸血鬼眷属 · 什么都想帮", c:"#b0714f", note:"" }
 ];
 
+const HOF_CREATORS = [
+  { n:"手塚治虫", w:"漫画之神 · 动画工业起点", t:"《铁臂阿童木》《火之鸟》", c:"#8a6f5a", works:["铁臂阿童木","火之鸟"], star:true, note:"一切的起点" },
+  { n:"宫崎骏", w:"吉卜力工作室", t:"《千与千寻》《风之谷》", c:"#5f9e6e", works:["千与千寻","风之谷","龙猫"] },
+  { n:"富野由悠季", w:"高达之父", t:"《机动战士高达》系列", c:"#5f7fb4", works:["机动战士高达"] },
+  { n:"庵野秀明", w:"EVA / 特摄复兴者", t:"《新世纪福音战士》", c:"#7b6ad0", works:["新世纪福音战士"] },
+  { n:"今敏", w:"现实与梦的剪辑师", t:"《千年女优》《红辣椒》", c:"#c26a6a", works:["红辣椒","千年女优"] },
+  { n:"新海诚", w:"光影与距离", t:"《你的名字。》《天气之子》", c:"#5fa0c4", works:["你的名字","天气之子"] },
+  { n:"新房昭之", w:"SHAFT · 空间构成", t:"《物语》系列《魔法少女小圆》", c:"#a06fb8", works:["物语","魔法少女小圆"] },
+  { n:"山田尚子", w:"京都动画 · 身体与目光", t:"《声之形》《利兹与青鸟》", c:"#d98fa8", works:["声之形","利兹与青鸟"] },
+  { n:"岡田麿里", w:"脚本 · 情绪的地形图", t:"《未闻花名》《朝花夕誓》", c:"#8fa06f", works:["未闻花名","朝花夕誓"] },
+  { n:"ufotable", w:"制作公司 · 作画天花板", t:"《Fate》系列《鬼灭之刃》", c:"#d4913f", works:["鬼灭之刃","Fate"] }
+];
+
 const AWARD_DEF = [
   { k:"best", ico:"🏆", ttl:"年度最佳", why:"Bangumi 评分最高" },
   { k:"impact", ico:"🎬", ttl:"年度影响力", why:"榜内名次最好" },
   { k:"gem", ico:"💎", ttl:"年度遗珠", why:"评分高但排名靠后" }
 ];
 
-function drawTop10(){
-  const host = document.getElementById("t10Sec");
-  if (!host || !ANIME.length) return;
+const T10_WHY = [
+  "公认的原点：影像语言与叙事结构都被后来者反复引用。",
+  "把类型片的天花板往上抬了一截，节奏与信息密度都是极限。",
+  "人物写到了骨头里，看完很久还会想起某个镜头。",
+  "世界观完整自洽，细节密度足够支撑无数次重看。",
+  "情绪浓度与结构精巧并存，是那种会改口味的作品。",
+  "作画与演出几乎每集都在发力，视觉记忆点极多。",
+  "把日常与哲思缝在一起，安静但有重量。",
+  "一条主线走到底不塌，结尾也没有泄气。",
+  "配乐与画面互相加成，属于必须戴耳机的作品。",
+  "站在类型顶点，同时又是最好入门的入口。"
+];
+
+function openTop10Sheet(){
+  let ov = document.getElementById("t10Sheet");
+  const items = top10Pick();
+  if (!ov){
+    ov = document.createElement("div");
+    ov.id = "t10Sheet";
+    ov.className = "sheet t10-ov";
+    ov.innerHTML = `<div class="sheet-box t10-box"><div class="grab"></div><div id="t10Body"></div></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("on"); });
+  }
+  const medal = ["金", "银", "铜"];
+  $("#t10Body").innerHTML = `
+    <div class="t10-hero">
+      <span class="t10-crest">殿堂</span>
+      <h4 class="serif">最伟大的十部</h4>
+      <p>按 Bangumi 评分排序，同系列只取一部 · 由站长手写入选理由</p>
+    </div>
+    <div class="t10-full">${items.map((a, i) => `
+      <div class="t10f${i < 3 ? " m" + i : ""}" data-r="${a.r}">
+        <div class="t10f-l"><span class="t10f-no">${i + 1}</span>${i < 3 ? `<span class="t10f-med">${medal[i]}</span>` : ""}</div>
+        <div class="t10f-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t).slice(0, 1))}</span>`}</div>
+        <div class="t10f-b">
+          <b class="serif">${esc(a.zh || a.t)}</b>
+          <span class="t10f-sub">${esc(a.t)} · ${a.y}${a.e ? " · " + a.e + " 集" : ""}</span>
+          <em>${esc(T10_WHY[i] || "")}</em>
+        </div>
+        <div class="t10f-sc"><b>${a.s.toFixed(2)}</b><span>${a.b ? "#" + a.b : ""}</span></div>
+      </div>`).join("")}</div>
+    <div class="t10-foot">评分来自 Bangumi 公开排行，不是投票结果 · 仅供站内回看</div>`;
+  $("#t10Body").querySelectorAll("[data-r]").forEach(el => el.onclick = () => {
+    ov.classList.remove("on");
+    setTimeout(() => openAnimeSheet(+el.dataset.r), 120);
+  });
+  requestAnimationFrame(() => ov.classList.add("on"));
+}
+
+function top10Pick(){
   const seen = [];
   const pick = [];
   const BAN = /猫和老鼠|Tom and Jerry|海绵宝宝|SpongeBob|小猪佩奇|米老鼠|Mickey/i;
@@ -3888,6 +4034,13 @@ function drawTop10(){
     seen.push(key); pick.push(a);
     if (pick.length >= 10) break;
   }
+  return pick;
+}
+
+function drawTop10(){
+  const host = document.getElementById("t10Sec");
+  if (!host || !ANIME.length) return;
+  const pick = top10Pick();
   const medal = ["金", "银", "铜"];
   host.innerHTML = `<div class="dy-hd"><b>最伟大的十部</b><span>按 Bangumi 评分，同系列只取一部</span></div>
     <div class="t10-list">${pick.map((a, i) => `
@@ -3905,7 +4058,9 @@ let awardYear = null;
 function drawAward(){
   const host = document.getElementById("awardSec");
   if (!host || !ANIME.length) return;
-  const yrs = [...new Set(ANIME.map(a => a.y).filter(y => y >= 1990))].sort((a, b) => b - a);
+  const cntBy = {};
+  ANIME.forEach(a => { if (a.s > 0 && a.y >= 1990) cntBy[a.y] = (cntBy[a.y] || 0) + 1; });
+  const yrs = Object.keys(cntBy).map(Number).filter(y => cntBy[y] >= 8).sort((a, b) => b - a);
   if (!awardYear || !yrs.includes(awardYear)) awardYear = yrs[0];
   const pool = ANIME.filter(a => a.y === awardYear && a.s > 0);
   const best = pool.slice().sort((a, b) => b.s - a.s)[0] || null;
@@ -3926,23 +4081,117 @@ function drawAward(){
         <div class="aw-meta">Bangumi ${a.s.toFixed(2)}${a.b ? " · 榜内 #" + a.b : ""}</div>
         <div class="aw-why">${d.why}</div>
       </div>`;
-    }).join("")}</div>`;
+    }).join("")}</div>
+    <div id="awVote"></div>`;
   host.querySelectorAll(".aw-tabs [data-y]").forEach(b => b.onclick = () => { awardYear = +b.dataset.y; drawAward(); });
   host.querySelectorAll(".aw-card[data-r]").forEach(el => el.onclick = () => openAnimeSheet(+el.dataset.r));
+  drawAwardVote();
 }
+
+/* ---- 年度大奖 · 成员评选（awards 表） ---- */
+const AW_CATS = [
+  { k:"best",  ttl:"年度最佳动画", ico:"🏆", why:"这一年的电视动画，你只投一部" },
+  { k:"movie", ttl:"年度最佳剧场版", ico:"🎞️", why:"一年一部的电影级体验" },
+  { k:"dark",  ttl:"年度最佳黑马", ico:"🌱", why:"榜内 300 名之外、被低估的那部" }
+];
+let awardVote = {}, awardVoteReady = {}, awardBroken = false, awardLoading = false;
+
+function awardCands(cat, year){
+  if (cat === "movie"){
+    return ANIME.filter(a => a.y === year && a.s > 0 && /剧场版|劇場版|Movie|电影|劇場/i.test((a.zh || "") + " " + (a.t || ""))).sort((a, b) => b.s - a.s).slice(0, 5);
+  }
+  if (cat === "dark"){
+    return ANIME.filter(a => a.y === year && a.s > 0 && a.b > 300).sort((a, b) => b.s - a.s).slice(0, 5);
+  }
+  return ANIME.filter(a => a.y === year && a.s > 0 && !(a.e === 1)).sort((a, b) => b.s - a.s).slice(0, 5);
+}
+
+async function loadAwardVote(year){
+  if (awardBroken || awardVoteReady[year] || awardLoading) return;
+  awardLoading = true;
+  const { data, error } = await sb.from("awards").select("year,cat,anime_rank,user_id").eq("year", year).limit(4000);
+  if (error){
+    if (missingTable(error)) awardBroken = true;
+  } else {
+    awardVote[year] = data || [];
+    awardVoteReady[year] = true;
+  }
+  awardLoading = false;
+  if (!awardBroken && document.getElementById("awardSec")) drawAwardVote();
+}
+
+function myVote(year, cat){
+  return (awardVote[year] || []).find(r => r.cat === cat && r.user_id === me.id);
+}
+
+function voteCnt(year, cat, r){
+  return (awardVote[year] || []).filter(x => x.cat === cat && x.anime_rank === r).length;
+}
+
+function drawAwardVote(){
+  const host = document.getElementById("awVote");
+  if (!host) return;
+  if (awardBroken){
+    host.innerHTML = `<div class="dy-hd"><b>大家评的奖</b><span>Supabase</span></div>
+      <div class="hint">投票表还没建：把 <b>小站-年度评选.sql</b> 粘到 Supabase SQL Editor 跑一次，刷新即可投票。</div>`;
+    return;
+  }
+  if (!awardVoteReady[awardYear]){ loadAwardVote(awardYear); return; }
+  const rows = [];
+  AW_CATS.forEach(c => {
+    const cands = awardCands(c.k, awardYear);
+    const mine = myVote(awardYear, c.k);
+    const total = (awardVote[awardYear] || []).filter(x => x.cat === c.k).length;
+    rows.push(`<div class="awv-cat">
+      <div class="awv-hd"><b>${c.ico} ${c.ttl}</b><span>${total} 人已投 · ${c.why}</span></div>
+      <div class="awv-list">${cands.map(a => {
+        const n = voteCnt(awardYear, c.k, a.r);
+        const on = mine && mine.anime_rank === a.r;
+        return `<div class="awv-i${on ? " on" : ""}" data-cat="${c.k}" data-r="${a.r}">
+          <div class="awv-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : ""}</div>
+          <div class="awv-info"><b>${esc(a.zh || a.t)}</b><span>Bangumi ${a.s.toFixed(2)}${a.b ? " · #" + a.b : ""}</span><em><i></i><s style="width:${total ? Math.round(n / total * 100) : 0}%"></s></em></div>
+          <div class="awv-n"><b>${n}</b><span>${on ? "已投" : "投票"}</span></div>
+        </div>`;
+      }).join("")}</div>
+    </div>`);
+  });
+  host.innerHTML = `<div class="dy-hd"><b>大家评的奖</b><span>${awardYear} · 一人一票，可改可撤</span></div>${rows.join("")}`;
+  host.querySelectorAll(".awv-i").forEach(el => el.onclick = async () => {
+    const cat = el.dataset.cat, r = +el.dataset.r;
+    const mine = myVote(awardYear, cat);
+    if (mine && mine.anime_rank === r){
+      awardVote[awardYear] = awardVote[awardYear].filter(x => !(x.user_id === me.id && x.cat === cat));
+      const d = await sb.from("awards").delete().eq("year", awardYear).eq("cat", cat).eq("user_id", me.id);
+      if (d.error) toast("撤回失败");
+    } else {
+      awardVote[awardYear] = awardVote[awardYear].filter(x => !(x.user_id === me.id && x.cat === cat));
+      awardVote[awardYear].push({ year: awardYear, cat, anime_rank: r, user_id: me.id });
+      const up = await sb.from("awards").upsert({ year: awardYear, cat, anime_rank: r, user_id: me.id }, { onConflict: "year,cat,user_id" });
+      if (up.error) toast("投票失败：" + up.error.message);
+    }
+    drawAwardVote();
+  });
+}
+
+let hofKind = "char";
 
 function drawHall(){
   const host = document.getElementById("hallSec");
   if (!host) return;
-  host.innerHTML = `<div class="dy-hd"><b>二次元名人堂</b><span>${HOF.length} 位 · 常驻席位</span></div>
-    <div class="hof-rail">${HOF.map((h, i) => `
-      <div class="hof-card${h.star ? " star" : ""}" style="--hc:${h.c}">
+  if (!likesReady && typeof ensureLikes === "function") ensureLikes().then(() => { if (document.getElementById("hallSec")) drawHall(); });
+  const list = hofKind === "char" ? HOF : HOF_CREATORS;
+  const tabs = [["char", "角色殿堂"], ["maker", "创作者殿堂"]];
+  host.innerHTML = `<div class="dy-hd"><b>二次元名人堂</b><span>${list.length} 位 · ${hofKind === "char" ? "常驻席位" : "幕后之手"}</span></div>
+    <div class="aw-tabs" id="hofTabs">${tabs.map(([k, t]) => `<button data-hk="${k}" class="${hofKind === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="hof-rail">${list.map((h, i) => `
+      <div class="hof-card${h.star ? " star" : ""}" style="--hc:${h.c}" data-hk="${i}">
         <div class="hof-no">No.${String(i + 1).padStart(2, "0")}</div>
         <div class="hof-face">${esc(h.n.slice(0, 1))}</div>
         <div class="hof-n">${esc(h.n)}</div>
         <div class="hof-w">${esc(h.w)}</div>
         <div class="hof-t">${esc(h.t)}</div>
         ${h.note ? `<div class="hof-note">${esc(h.note)}</div>` : ""}
+        <div class="hof-like" title="致敬"><i>♥</i><b></b></div>
         <div class="hof-line"></div>
       </div>`).join("")}</div>`;
   const rail = host.querySelector(".hof-rail");
@@ -3953,6 +4202,44 @@ function drawHall(){
     rail.addEventListener("pointerup", () => drag.on = false);
     rail.addEventListener("pointerleave", () => drag.on = false);
   }
+  host.querySelectorAll("#hofTabs [data-hk]").forEach(b => b.onclick = () => {
+    hofKind = b.dataset.hk; hofKindAt = Date.now(); drawHall();
+  });
+  host.querySelectorAll(".hof-card").forEach(card => {
+    const i = +card.dataset.hk;
+    const h = list[i];
+    const key = "hof:" + h.n;
+    const likeEl = card.querySelector(".hof-like b");
+    if (likeEl) likeEl.textContent = likeCnt.get(key) || 0;
+    if (myLikes.has(key)) card.classList.add("liked");
+    card.onclick = async (e) => {
+      if (e.target.closest(".hof-like")){
+        e.stopPropagation();
+        await toggleLike(key);
+        if (likeEl) likeEl.textContent = likeCnt.get(key) || 0;
+        card.classList.toggle("liked", myLikes.has(key));
+        return;
+      }
+      hofOpen(h);
+    };
+  });
+}
+
+let hofKindAt = 0;
+
+function hofOpen(h){
+  if (hofKind === "char"){
+    const a = ANIME.find(x => (x.zh && x.zh.includes(h.w.slice(0, 4))) || x.t === h.w)
+      || ANIME.find(x => h.w && (String(x.zh || "").includes(String(h.w).slice(0, 3))));
+    if (a && typeof openAnimeSheet === "function") return openAnimeSheet(a.r);
+    return toast(h.n + " · " + h.w + "（资料库里没有对应条目）");
+  }
+  const works = h.works || [];
+  for (const w of works){
+    const a = ANIME.find(x => String(x.zh || "").includes(w) || String(x.t || "").includes(w));
+    if (a && typeof openAnimeSheet === "function") return openAnimeSheet(a.r);
+  }
+  toast(h.n + " · " + works.join(" / ") + "（资料库里暂时没有）");
 }
 
 async function renderTopics(){
@@ -3980,13 +4267,34 @@ async function renderTopics(){
     </div>`;
   }).join("");
 
+  const hofCnt = HOF.length + HOF_CREATORS.length;
   $("#main").innerHTML = `
-    <div class="topbar"><div><h2>殿堂</h2><p class="cnt">名人堂 · 年度大奖 · 最伟大的十部</p></div></div>
+    <div class="hall-hero">
+      <div class="hh-glow"></div>
+      <div class="hh-top"><span class="hh-crest">HALL</span><span class="hh-year">${new Date().getFullYear()}</span></div>
+      <h2 class="serif">二次元殿堂</h2>
+      <p>四部专题 · 名人堂 · 年度评选 · 最伟大的十部</p>
+      <div class="hh-stats">
+        <div><b>${TOPICS.length}</b><span>专题</span></div>
+        <div><b>${hofCnt}</b><span>席名人堂</span></div>
+        <div><b>10</b><span>最伟大</span></div>
+      </div>
+    </div>
     <div id="t10Sec"></div>
     <div id="awardSec"></div>
     <div id="hallSec"></div>
     <div class="dy-hd" style="margin:18px 0 9px"><b>四部专题</b><span>资料、照片与讨论</span></div>
-    <div class="tp-list">${cards}</div>
+    <div class="tp-list">
+      <div class="t10-card" id="t10Card">
+        <div class="t10c-l">
+          <span class="t10c-tag">殿堂 · 专题</span>
+          <b class="serif">最伟大的十部</b>
+          <span class="t10c-sub">按 Bangumi 评分排出的十部 · 附入选理由</span>
+        </div>
+        <div class="t10c-stack">${top10Pick().slice(0, 4).map(a => a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span></span>`).join("")}</div>
+      </div>
+      ${cards}
+    </div>
     <div class="hint" style="margin-top:14px">点开任意一部，可以看到简介、看点、角色、相关网站，并且能往里传照片、留感想。这里是给以后回看用的地方。</div>
     ${topicFeed.length ? `<div class="sec" style="margin-top:18px">
       <div class="sec-hd"><h3>最新纪念</h3><p>大家最近写下的</p></div>
@@ -3999,6 +4307,8 @@ async function renderTopics(){
       }).join("")}
     </div>` : ""}`;
   drawTop10(); drawAward(); drawHall();
+  const tc = document.getElementById("t10Card");
+  if (tc) tc.onclick = openTop10Sheet;
   document.querySelectorAll(".tp-card").forEach(c => c.onclick = () => openTopic(c.dataset.slug));
   document.querySelectorAll("[data-go]").forEach(n => n.onclick = () => openTopic(n.dataset.go));
 }
