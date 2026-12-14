@@ -2639,10 +2639,12 @@ const ANIME = ANIME_RAW.trim().split("\n").map(l => {
 /* 资源站 */
 const SITES = [
   /* 观看 · 国内网络实测可直连（2026-12 用联通/移动线路逐站打开过） */
+  {n:"D站 · 五弹幕", u:"https://www.5dm.link/", t:"观看", tag:"第三方", ok:true, d:"D站（5dm），弹幕干净、番剧全，老入口换域名了。"},
+  {n:"樱之空动漫", u:"https://skr.skrcc.cc:666/", t:"观看", tag:"第三方", ok:true, d:"原迷子樱舞，日漫日剧都放，无广告、多线路。"},
+  {n:"橘子动漫", u:"https://www.mgnacg.com/", t:"观看", tag:"第三方", ok:true, d:"橘子动漫，新番更新快，支持弹幕与倍速。"},
   {n:"bilibili 番剧", u:"https://www.bilibili.com/anime/", t:"观看", tag:"国内", ok:true, d:"国内正版主入口：新番最多、弹幕氛围最好。"},
   {n:"AcFun 番剧", u:"https://www.acfun.cn", t:"观看", tag:"国内", ok:true, d:"A 站，正版老番与独家番不少，页面轻。"},
   {n:"风车动漫", u:"https://www.dm530.com", t:"观看", tag:"第三方", ok:true, d:"第三方资源站，新番更新快，片源多线路。"},
-  {n:"嘀哩嘀哩", u:"https://www.dilidili.name", t:"观看", tag:"第三方", ok:true, d:"第三方资源站，备用域名多，老番补得齐。"},
   {n:"AGE 动漫", u:"https://www.agedm.io", t:"观看", tag:"第三方", ok:true, d:"第三方资源站，界面干净、番剧索引全。"},
   {n:"HIDIVE", u:"https://www.hidive.com", t:"观看", tag:"海外", ok:true, d:"欧美正版，国内可直连，需订阅。"},
   /* 观看 · 国内打不开，要代理 */
@@ -2665,7 +2667,6 @@ const SITES = [
   {n:"Trace.moe", u:"https://trace.moe", t:"工具", tag:"可直连", ok:true, d:"上传截图找番，认不出的画面用它。"},
   {n:"Anime News Network", u:"https://www.animenewsnetwork.com", t:"资讯", tag:"需代理", ok:false, d:"英文业界新闻、销量与评分。"}
 ];
-SITES[14].u = "https://www.sakugabooru.com";
 
 /* 猜角色题库 */
 const CHARS = [
