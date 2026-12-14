@@ -1351,6 +1351,10 @@ html[data-theme="dark"] .hm-card{background:linear-gradient(120deg,rgba(201,162,
 .st-pill{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 9px;text-decoration:none;background:var(--card)}
 .st-pill:active{background:var(--accent-soft);color:var(--ink)}
 html[data-theme="dark"] .st,html[data-theme="dark"] .st-pill{background:#1c1c21}
+.st-legend{font-size:9.5px;color:var(--faint);margin:-2px 0 7px}
+.st-tag.ok{border-color:rgba(94,160,120,.5);color:#4f9f6a}
+html[data-theme="dark"] .st-tag.ok{color:#7dc79a;border-color:rgba(125,199,154,.4)}
+.st.off{opacity:.82}
 </style>
 </head>
 <body>
@@ -2634,24 +2638,32 @@ const ANIME = ANIME_RAW.trim().split("\n").map(l => {
 
 /* 资源站 */
 const SITES = [
-  {n:"bilibili 番剧", u:"https://www.bilibili.com/anime/", t:"观看", d:"国内唯一入口：正版番剧最多，弹幕氛围最好。", tag:"国内"},
-  {n:"巴哈姆特动画疯", u:"https://ani.gamer.com.tw", t:"观看", d:"台湾地区正版同步新番，免费+广告，需当地网络。", tag:"第三方"},
-  {n:"Muse木棉花", u:"https://www.youtube.com/@MuseTW", t:"观看", d:"代理商官方频道，新番整季免费放，中文字幕。", tag:"第三方"},
-  {n:"ANi-One Asia", u:"https://www.youtube.com/@AniOneAsia", t:"观看", d:"东南亚/南亚正版频道，多语字幕，部分新番同步。", tag:"第三方"},
-  {n:"Crunchyroll", u:"https://www.crunchyroll.com", t:"观看", d:"海外最大正版库，英文字幕，能顺便练听力。", tag:"海外"},
-  {n:"Netflix 动画", u:"https://www.netflix.com/browse/genre/7424", t:"观看", d:"独占剧场版与原创番，画质与配音最全。", tag:"海外"},
-  {n:"Prime Video", u:"https://www.amazon.com/gp/video/storefront", t:"观看", d:"部分旧番与独占作品，配合订阅看。", tag:"海外"},
-  {n:"HIDIVE", u:"https://www.hidive.com", t:"观看", d:"欧美向正版，冷门与老番补得比较齐。", tag:"海外"},
-  {n:"Abema 动画", u:"https://abema.tv/anime", t:"观看", d:"日本国内免费直播与回看，时效最快。", tag:"海外"},
-  {n:"MyAnimeList", u:"https://myanimelist.net/topanime.php", t:"评分", d:"全球最大动漫数据库，本站榜单来源。"},
-  {n:"Bangumi 番组计划", u:"https://bgm.tv", t:"评分", d:"中文圈最公认的资料库，评分参考价值高。"},
-  {n:"AniList", u:"https://anilist.co", t:"评分", d:"界面现代的追番记录与统计站。"},
-  {n:"豆瓣 · 动画", u:"https://movie.douban.com/tag/动画", t:"评分", d:"中文短评集中地，先看口碑再追。"},
-  {n:"萌娘百科", u:"https://zh.moegirl.org.cn", t:"资料", d:"角色、设定、梗与作品年表。"},
-  {n:"Anime News Network", u:"https://www.animenewsnetwork.com", t:"资讯", d:"英文业界新闻、销量与评分。"},
-  {n:"新番时间表", u:"https://yuc.wiki", t:"工具", d:"每季新番播出时间与平台一览。"},
-  {n:"Trace.moe", u:"https://trace.moe", t:"工具", d:"上传截图找番，认不出的画面用它。"},
-  {n:"Sakugabooru", u:"https://www.sakugabooro.com", t:"资料", d:"作画片段库，看原画师怎么画。"}
+  /* 观看 · 国内网络实测可直连（2026-12 用联通/移动线路逐站打开过） */
+  {n:"bilibili 番剧", u:"https://www.bilibili.com/anime/", t:"观看", tag:"国内", ok:true, d:"国内正版主入口：新番最多、弹幕氛围最好。"},
+  {n:"AcFun 番剧", u:"https://www.acfun.cn", t:"观看", tag:"国内", ok:true, d:"A 站，正版老番与独家番不少，页面轻。"},
+  {n:"风车动漫", u:"https://www.dm530.com", t:"观看", tag:"第三方", ok:true, d:"第三方资源站，新番更新快，片源多线路。"},
+  {n:"嘀哩嘀哩", u:"https://www.dilidili.name", t:"观看", tag:"第三方", ok:true, d:"第三方资源站，备用域名多，老番补得齐。"},
+  {n:"AGE 动漫", u:"https://www.agedm.io", t:"观看", tag:"第三方", ok:true, d:"第三方资源站，界面干净、番剧索引全。"},
+  {n:"HIDIVE", u:"https://www.hidive.com", t:"观看", tag:"海外", ok:true, d:"欧美正版，国内可直连，需订阅。"},
+  /* 观看 · 国内打不开，要代理 */
+  {n:"巴哈姆特动画疯", u:"https://ani.gamer.com.tw", t:"观看", tag:"第三方", ok:false, d:"台湾正版同步新番，免费+广告，需台湾网络。"},
+  {n:"Muse木棉花", u:"https://www.youtube.com/@MuseTW", t:"观看", tag:"第三方", ok:false, d:"代理商官方频道，整季免费、中文字幕，YouTube。"},
+  {n:"ANi-One Asia", u:"https://www.youtube.com/@AniOneAsia", t:"观看", tag:"第三方", ok:false, d:"东南亚正版频道，多语字幕，部分新番同步。"},
+  {n:"Crunchyroll", u:"https://www.crunchyroll.com", t:"观看", tag:"海外", ok:false, d:"海外最大正版库，英文字幕。"},
+  {n:"Netflix 动画", u:"https://www.netflix.com/browse/genre/7424", t:"观看", tag:"海外", ok:false, d:"独占剧场版与原创番。"},
+  {n:"Prime Video", u:"https://www.amazon.com/gp/video/storefront", t:"观看", tag:"海外", ok:false, d:"部分旧番与独占作品。"},
+  {n:"Abema 动画", u:"https://abema.tv/anime", t:"观看", tag:"海外", ok:false, d:"日本国内免费直播与回看。"},
+  /* 评分 / 资料 / 工具 */
+  {n:"Bangumi 番组计划", u:"https://bgm.tv", t:"评分", tag:"需代理", ok:false, d:"中文圈最公认的资料库，本站评分来源。"},
+  {n:"AniList", u:"https://anilist.co", t:"评分", tag:"可直连", ok:true, d:"界面现代的追番记录与统计站。"},
+  {n:"MyAnimeList", u:"https://myanimelist.net/topanime.php", t:"评分", tag:"可直连", ok:true, d:"全球最大动漫数据库。"},
+  {n:"豆瓣 · 动画", u:"https://movie.douban.com/tag/动画", t:"评分", tag:"可直连", ok:true, d:"中文短评集中地，先看口碑再追。"},
+  {n:"萌娘百科", u:"https://zh.moegirl.org.cn", t:"资料", tag:"可直连", ok:true, d:"角色、设定、梗与作品年表。"},
+  {n:"Sakugabooru", u:"https://www.sakugabooru.com", t:"资料", tag:"可直连", ok:true, d:"作画片段库，看原画师怎么画。"},
+  {n:"弹弹play", u:"https://www.dandanplay.com", t:"工具", tag:"国内", ok:true, d:"给本地视频挂弹幕的全能播放器。"},
+  {n:"新番时间表", u:"https://yuc.wiki", t:"工具", tag:"国内", ok:true, d:"每季新番播出时间与平台一览。"},
+  {n:"Trace.moe", u:"https://trace.moe", t:"工具", tag:"可直连", ok:true, d:"上传截图找番，认不出的画面用它。"},
+  {n:"Anime News Network", u:"https://www.animenewsnetwork.com", t:"资讯", tag:"需代理", ok:false, d:"英文业界新闻、销量与评分。"}
 ];
 SITES[14].u = "https://www.sakugabooru.com";
 
@@ -2926,17 +2938,20 @@ let homeSiteAll = false;
 function drawHomeSites(){
   const host = document.getElementById("siteSec");
   if (!host) return;
-  const watch = SITES.filter(s => s.t === "观看");
+  const watchOk = SITES.filter(s => s.t === "观看" && s.ok);
+  const watchNo = SITES.filter(s => s.t === "观看" && !s.ok);
   const info = SITES.filter(s => s.t !== "观看");
-  const shown = homeSiteAll ? watch : watch.slice(0, 6);
+  const shown = homeSiteAll ? watchOk.concat(watchNo) : watchOk;
+  const shownInfo = homeSiteAll ? info : info.filter(s => s.ok);
   host.innerHTML = `<div class="home-sec">
     <div class="dy-hd"><b>资源导航</b><span class="more" id="siteToggle">${homeSiteAll ? "收起" : "展开全部"}</span></div>
+    <div class="st-legend">✓ 国内网络实测可直连 · 其余需代理 · 第三方站仅作索引，版权归原方</div>
     <div class="st-grid">${shown.map(s => `
-      <a class="st" href="${esc(s.u)}" target="_blank" rel="noopener">
-        <div class="st-top"><b>${esc(s.n)}</b><span class="st-tag">${esc(s.tag || "")}</span></div>
+      <a class="st${s.ok ? "" : " off"}" href="${esc(s.u)}" target="_blank" rel="noopener">
+        <div class="st-top"><b>${esc(s.n)}</b><span class="st-tag${s.ok ? " ok" : ""}">${esc(s.tag || "")}</span></div>
         <p>${esc(s.d)}</p>
       </a>`).join("")}</div>
-    ${homeSiteAll ? `<div class="st-row">${info.map(s => `<a class="st-pill" href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>`).join("")}</div>` : ""}
+    <div class="st-row">${shownInfo.map(s => `<a class="st-pill" href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>`).join("")}</div>
   </div>`;
   const tg = document.getElementById("siteToggle");
   if (tg) tg.onclick = () => { homeSiteAll = !homeSiteAll; drawHomeSites(); };
