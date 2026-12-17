@@ -8157,8 +8157,139 @@ const EN_CET6_READ = [
   { src:"Apple TV 官方分集介绍 · EP3", txt:"Tomori is awkward, unable to fit in with those around her; in her third year of middle school, a blossom from a fragrant snowbell tree leads her to a chance encounter that changes everything." },
   { src:"Apple TV 官方分集介绍 · EP6", txt:"Band rehearsals aren't going well, making Taki more and more annoyed; RiNG's stray cat, Rāna, appears to say she'll do the band, but she leaves as unexpectedly as she arrived, increasing Taki's frustration." },
   { src:"Crunchyroll 官方分集介绍 · EP13", txt:"After successfully concluding their live performance, the members of MyGO!!!!! gather at RiNG for an after party. But not everyone is happy for them." },
-  { src:"官方英文分集标题 · EP2 / EP7 / EP9 / EP13", txt:"I Won't Invite You Anymore · Even after Today's Concert Ends · Disbanding · The Only One I Can Trust Is Myself" }
+  { src:"官方英文分集标题 · EP2 / EP7 / EP9 / EP13", txt:"I Won't Invite You Anymore · Even after Today's Concert Ends · Disbanding · The Only One I Can Trust Is Myself" },
+  { src:"Ave Mujica 官方英文剧情简介（续作 · 同一世界观）", txt:"After losing everything in a single night, Sakiko Togawa reaches out toward an even deeper abyss, one that will drag everyone around her down as well. Gathering the lives of girls burdened with their own troubles and desires, Sakiko raises the curtain on a perfect masquerade. 「Welcome to the world of Ave Mujica.」 On a stage where sorrow, death, fear, love—even the solace of forgetting—are stripped away, will their masks be torn off and shatter into oblivion, or will they..." }
 ];
+
+/* ---- 六级词扩展包（122 词） ---- */
+function enC6Pack(rows){
+  return rows.map(r => ({ w:r[0], ipa:r[1], pos:r[2], cn:r[3], freq:r[4], en:r[5], zh:r[6], frm:r[7], src:r[7], alt:r[8] ? r[8].split("|") : [], note:r[9] }));
+}
+const EN_CET6_EXTRA = enC6Pack([
+["abandon","/əˈbændən/","v.","放弃；抛弃；遗弃","高频","I will never abandon my friends, no matter what happens.","无论发生什么，我都不会抛弃朋友。","二次元语境 · 例句","","搭配：abandon oneself to 沉溺于；abandon doing sth. 放弃做某事。派生：abandonment n. 放弃；遗弃。"],
+["grief","/ɡriːf/","n.","悲伤；悲痛","核心","She could not hide her grief at the loss of her friend.","朋友的离开让她无法掩饰悲痛。","二次元语境 · 例句","","搭配：in grief 悲痛地；grieve v. 悲伤；grief-stricken adj. 极度悲痛的。"],
+["sorrow","/ˈsɒrəʊ/","n.","悲伤；悲痛","高频","On a stage where sorrow, death, fear, love—even the solace of forgetting—are stripped away...","在那将悲伤、死亡、恐惧、爱——甚至遗忘的慰藉——都剥离的舞台上……","Ave Mujica 官方英文剧情简介","","搭配：to one's sorrow 令某人悲伤的是；sorrowful adj. 悲伤的。近义：grief、sadness。"],
+["miserable","/ˈmɪzrəbl/","adj.","痛苦的；悲惨的；令人难受的","核心","Even on the most miserable days, her songs gave me strength.","哪怕在最难受的日子里，她的歌也能给我力量。","二次元语境 · 例句","","派生：misery n. 痛苦；misery loves company 同病相怜。"],
+["reluctant","/rɪˈlʌktənt/","adj.","不情愿的；勉强的","高频","She was reluctant to talk about her old band.","她不太愿意提起以前的乐队。","二次元语境 · 例句","","搭配：be reluctant to do sth. 不情愿做；派生：reluctance n. 勉强；reluctantly adv. 勉强地。"],
+["insecure","/ˌɪnsɪˈkjʊə(r)/","adj.","缺乏安全感的；不牢靠的","核心","She looked confident on stage, but inside she felt insecure.","她在台上看起来很自信，内心却缺乏安全感。","二次元语境 · 例句","","派生：security n. 安全；insecurity n. 不安全感。反义：confident、secure。"],
+["overwhelm","/ˌəʊvəˈwelm/","v.","压倒；使受不了；淹没","高频","She was overwhelmed by her own emotions and could not find the words.","她被自己的情绪淹没，一句话也说不出来。","二次元语境 · 例句","overwhelmed|overwhelming|overwhelms","搭配：be overwhelmed by / with 被…压倒；派生：overwhelming adj. 压倒性的；overwhelmingly adv. 压倒性地。"],
+["vulnerable","/ˈvʌlnərəbl/","adj.","脆弱的；易受伤害的","高频","The song makes her sound vulnerable, but also honest.","这首歌让她听起来很脆弱，却也很真诚。","二次元语境 · 例句","","搭配：be vulnerable to 易受…伤害；同义 fragile；派生：vulnerability n. 脆弱性。"],
+["sensitive","/ˈsensətɪv/","adj.","敏感的；体贴的；灵敏的","高频","She is very sensitive to other people's feelings.","她对别人的情绪很敏感。","二次元语境 · 例句","","搭配：be sensitive to 对…敏感；反义 insensitive。易混：sensible adj. 明智的。"],
+["indifferent","/ɪnˈdɪfrənt/","adj.","冷漠的；漠不关心的","高频","He pretended to be indifferent, but he cared more than anyone.","他装作毫不在意，其实比谁都在乎。","二次元语境 · 例句","","搭配：be indifferent to 对…冷漠；构词：in-（不）+ different（有差别的）→ 无差别的 → 冷漠的。"],
+["stubborn","/ˈstʌbən/","adj.","固执的；顽固的","核心","She is too stubborn to say sorry first.","她太犟了，不肯先道歉。","二次元语境 · 例句","","派生：stubbornness n. 固执；同义 obstinate；反义 flexible。"],
+["ambitious","/æmˈbɪʃəs/","adj.","有雄心的；野心勃勃的","高频","She is an ambitious girl who dreams of standing on the biggest stage.","她是个有雄心的女孩，梦想站上最大的舞台。","二次元语境 · 例句","","派生：ambition n. 雄心；ambitiously adv. 易混：ambiguous adj. 模棱两可的。"],
+["cynical","/ˈsɪnɪkl/","adj.","愤世嫉俗的；怀疑的","核心","Behind her cute smile, she is rather cynical about people's kindness.","在可爱的笑容背后，她对别人的善意相当怀疑。","二次元语境 · 例句","","派生：cynic n. 愤世嫉俗者；cynicism n. 玩世不恭；搭配：be cynical about 对…持怀疑态度。"],
+["confident","/ˈkɒnfɪdənt/","adj.","自信的；确信的","高频","Take a deep breath and be confident on stage.","深呼吸，在台上要自信。","二次元语境 · 例句","","搭配：be confident of / about 对…有信心；派生：confidence n. 信心。易混：confidential adj. 机密的。"],
+["embarrass","/ɪmˈbærəs/","v.","使尴尬；使难堪","高频","Tomori, embarrassed, runs away.","灯难为情地跑开了。","Wikipedia 剧情梗概","embarrassed|embarrassing|embarrasses","辨析：embarrassed adj.（人）感到尴尬的；embarrassing adj.（事）令人尴尬的；embarrassment n. 尴尬。"],
+["relief","/rɪˈliːf/","n.","宽慰；减轻；救济","高频","She breathed a sigh of relief when the performance finally ended.","演出终于结束时，她松了一口气。","二次元语境 · 例句","","搭配：to one's relief 令某人欣慰的是；a sigh of relief 松了一口气；relieve v. 减轻；relieved adj. 感到宽慰的。"],
+["enthusiasm","/ɪnˈθjuːziæzəm/","n.","热情；热忱","高频","The audience cheered with enthusiasm.","观众热情地欢呼。","二次元语境 · 例句","","搭配：enthusiasm for 对…的热情；派生：enthusiastic adj. 热情的；enthusiastically adv. 热情地。"],
+["passion","/ˈpæʃn/","n.","激情；热爱；酷爱","高频","She plays the guitar with passion.","她满怀激情地弹着吉他。","二次元语境 · 例句","","搭配：have a passion for 热爱；派生：passionate adj. 充满激情的；passionately adv. 热情地。"],
+["panic","/ˈpænɪk/","n. / v.","惊慌；恐慌","核心","Anon at first panics, but Tomori catches up to her.","爱音一开始慌了神，但灯追上了她。","Wikipedia 剧情梗概","panics|panicked","搭配：in a panic 惊慌地；panic sb. into doing 使某人仓促行事；过去式、过去分词 panicked（双写 k）。"],
+["ashamed","/əˈʃeɪmd/","adj.","感到羞耻的；惭愧的","核心","She feels ashamed of having run away.","她为自己逃跑而感到羞愧。","Wikipedia 剧情梗概","","搭配：be ashamed of / to do 为…感到羞愧；shame n. 羞愧；shameful adj. 可耻的。"],
+["betray","/bɪˈtreɪ/","v.","背叛；出卖；泄露","高频","I trusted you, and you betrayed me.","我相信你，你却背叛了我。","二次元语境 · 例句","betrayed|betrays","派生：betrayal n. 背叛；betrayer n. 叛徒；搭配：betray one's trust 辜负某人的信任。"],
+["reconcile","/ˈrekənsaɪl/","v.","使和解；使一致；使顺从","高频","Soyo goes to Haneoka in an attempt to reconcile with Sakiko.","素世去羽丘，想和祥子和好。","Wikipedia 剧情梗概","","搭配：reconcile with sb. 与某人和解；be reconciled to 甘心接受；派生：reconciliation n. 和解。"],
+["conflict","/ˈkɒnflɪkt/","n. / v.","冲突；矛盾；抵触","高频","She hates conflict and negativity.","她讨厌冲突和消极情绪。","粉丝整理 · 角色介绍","","搭配：in conflict with 与…冲突；conflict with 与…相抵触；作名词重音在前，作动词重音在后。"],
+["misunderstanding","/ˌmɪsʌndəˈstændɪŋ/","n.","误会；误解","核心","A small misunderstanding almost broke up the whole band.","一个小小的误会差点拆散了整支乐队。","二次元语境 · 例句","","词族：understand → misunderstand → misunderstanding；搭配：clear up a misunderstanding 消除误会。"],
+["apology","/əˈpɒlədʒi/","n.","道歉；歉意","核心","He owes her an apology.","他该向她道个歉。","二次元语境 · 例句","","搭配：make / offer an apology 道歉；apologize v. apologize to sb. for sth. 为某事向某人道歉。"],
+["compromise","/ˈkɒmprəmaɪz/","n. / v.","妥协；折中；危及","高频","Sometimes friendship needs compromise from both sides.","有时候友情需要双方各退一步。","二次元语境 · 例句","","搭配：reach a compromise 达成妥协；compromise on 在…上让步；compromise one's safety 危及安全。"],
+["cooperate","/kəʊˈɒpəreɪt/","v.","合作；配合","高频","If we do not cooperate, the band will fall apart.","要是我们不配合，乐队就会散掉。","二次元语境 · 例句","","搭配：cooperate with sb. in doing sth. 与某人合作做某事；派生：cooperation n. 合作；cooperative adj. 合作的。"],
+["companion","/kəmˈpænjən/","n.","同伴；伴侣","核心","A good companion makes a long road shorter.","好同伴让长路变短。","二次元语境 · 例句","","派生：companionship n. 陪伴；company n. 陪伴、公司（易混）；搭配：a close companion 亲密伙伴。"],
+["sympathy","/ˈsɪmpəθi/","n.","同情；赞同","高频","I do not want your sympathy; I just want you to listen.","我不需要同情，我只想让你听我说。","二次元语境 · 例句","","搭配：have sympathy for 同情；派生：sympathetic adj. 同情的；sympathize v. 同情。"],
+["envy","/ˈenvi/","v. / n.","羡慕；嫉妒","高频","I envy people who can say what they really think.","我羡慕那些能说出自己真实想法的人。","二次元语境 · 例句","","搭配：be the envy of 是…羡慕的对象；派生：envious adj. 羡慕的（be envious of）。"],
+["mock","/mɒk/","v. / adj.","嘲笑；模仿；模拟的","核心","Do not mock her dream, even if it sounds silly.","别嘲笑她的梦想，即使听起来很傻。","二次元语境 · 例句","mocked|mocks","派生：mockery n. 嘲笑；mock exam 模拟考试；mock at 嘲弄。"],
+["tease","/tiːz/","v.","取笑；逗弄","核心","Her friends like to tease her about her accent.","朋友们喜欢拿她的口音打趣她。","二次元语境 · 例句","","搭配：tease sb. about sth. 拿某事打趣某人；tease out 梳理出（线索）。"],
+["sincere","/sɪnˈsɪə(r)/","adj.","真诚的；诚挚的","高频","Her sincere words moved everyone in the room.","她真诚的话语打动了在场的每个人。","二次元语境 · 例句","","派生：sincerely adv. 真诚地（Yours sincerely）；反义 insincere；同义 genuine。"],
+["fragile","/ˈfrædʒaɪl/","adj.","易碎的；脆弱的；虚弱的","高频","Their new band was still fragile and needed care.","她们的新乐队还很脆弱，需要小心呵护。","二次元语境 · 例句","","同义 delicate、vulnerable；派生：fragility n. 脆弱性；fragile peace 脆弱的和平。"],
+["curriculum","/kəˈrɪkjələm/","n.","课程；课程体系","高频","Our school offers more than twenty courses in its curriculum.","我们学校的课程体系里有二十多门课。","二次元语境 · 例句","","复数：curriculums 或 curricula；搭配：curriculum design 课程设计；extracurricular adj. 课外的。"],
+["semester","/sɪˈmestə(r)/","n.","学期","核心","We will hold a live show at the end of this semester.","这学期末我们会办一场演出。","二次元语境 · 例句","","搭配：this / next semester 本 / 下学期；美式常用 semester，英式常用 term。"],
+["assignment","/əˈsaɪnmənt/","n.","作业；任务；分配","高频","I stayed up late to finish my English assignment.","我熬夜赶完了英语作业。","二次元语境 · 例句","","assign v. 分配、布置；assign sb. to do sth. 指派某人做；on assignment 在执行任务。"],
+["deadline","/ˈdedlaɪn/","n.","截止日期；最后期限","高频","The deadline for the application is next Friday.","申请的截止日期是下周五。","二次元语境 · 例句","","搭配：meet a deadline 赶上截止日期；miss a deadline 错过截止日期；set a deadline 设定截止日期。"],
+["graduate","/ˈɡrædʒuət/","n. / v.","毕业生；毕业","高频","She wants to write a song when she graduates.","她想毕业时写一首歌。","二次元语境 · 例句","graduates|graduated","搭配：graduate from 毕业于；graduate in 专业为；名词读 /ˈɡrædʒuət/，动词读 /ˈɡrædʒueɪt/。"],
+["scholarship","/ˈskɒləʃɪp/","n.","奖学金；学问","核心","She won a scholarship to study music abroad.","她拿到了奖学金出国学音乐。","二次元语境 · 例句","","scholar n. 学者；scholarly adj. 学术的；win a scholarship 获得奖学金。"],
+["diligent","/ˈdɪlɪdʒənt/","adj.","勤奋的；用功的","核心","Taki is the most diligent member of the band.","立希是乐队里最勤奋的成员。","二次元语境 · 例句","","派生：diligence n. 勤奋；diligently adv. 勤勉地；近义 hardworking；反义 lazy。"],
+["discipline","/ˈdɪsəplɪn/","n. / v.","纪律；自律；学科；管教","高频","Music gave her the discipline she needed.","音乐给了她需要的自律。","二次元语境 · 例句","","派生：disciplined adj. 有纪律的；interdisciplinary adj. 跨学科的；搭配：self-discipline 自律。"],
+["concentrate","/ˈkɒnsntreɪt/","v.","集中（注意力）；浓缩","高频","I cannot concentrate on my homework with the music on.","开着音乐我没法专心写作业。","二次元语境 · 例句","","搭配：concentrate on 专注于；同义 focus on；派生：concentration n. 专注；concentrated adj. 浓缩的。"],
+["overcome","/ˌəʊvəˈkʌm/","v.","克服；战胜；解决","高频","She is trying to overcome her fear of the stage.","她正在努力克服对舞台的恐惧。","二次元语境 · 例句","overcame|overcomes","过去式 overcame，过去分词 overcome；搭配：overcome difficulties 克服困难；overcome one's fear 战胜恐惧。"],
+["trauma","/ˈtrɔːmə/","n.","创伤；心理创伤","核心","It took her years to heal the trauma from her old band.","她花了好几年才治愈旧乐队留下的创伤。","二次元语境 · 例句","","派生：traumatic adj. 造成创伤的；搭配：childhood trauma 童年创伤；heal the trauma 治愈创伤。"],
+["achieve","/əˈtʃiːv/","v.","实现；达到；取得","高频","They achieved their dream of performing on stage.","她们实现了登台演出的梦想。","二次元语境 · 例句","achieved|achieves","搭配：achieve one's goal 实现目标；派生：achievement n. 成就；achievable adj. 可实现的。"],
+["progress","/ˈprəʊɡres/","n. / v.","进步；进展；前进","高频","Taki is unhappy with the lack of progress.","立希对毫无进展很不满意。","Wikipedia 剧情梗概","","搭配：make progress 取得进步（progress 不可数）；in progress 进行中；lack of progress 缺乏进展。"],
+["satisfy","/ˈsætɪsfaɪ/","v.","使满意；满足；符合","高频","Nothing seemed to satisfy her teacher.","好像没什么能让她的老师满意。","二次元语境 · 例句","satisfies|satisfied","搭配：be satisfied with 对…满意；派生：satisfaction n. 满意；satisfactory adj. 令人满意的。"],
+["frustrate","/frʌˈstreɪt/","v.","使沮丧；挫败；阻挠","核心","Do not let one failure frustrate you.","别让一次失败把你打垮。","二次元语境 · 例句","frustrated|frustrating","辨析：frustrated adj. 感到挫败的；frustrating adj. 令人挫败的；frustration n. 挫败感（高频）。"],
+["perform","/pəˈfɔːm/","v.","表演；表现；履行","高频","The band will perform at RiNG tonight.","乐队今晚要在 RiNG 演出。","二次元语境 · 例句","performed|performs","搭配：perform on stage 登台演出；派生：performance n. 表演；performer n. 表演者。"],
+["applause","/əˈplɔːz/","n.","掌声；喝彩","核心","The hall burst into applause when the song ended.","歌声落下，大厅里爆发出掌声。","二次元语境 · 例句","","applaud v. 鼓掌；搭配：a round of applause 一阵掌声；burst into applause 爆发出掌声。"],
+["rhythm","/ˈrɪðəm/","n.","节奏；韵律","核心","The drummer keeps a steady rhythm for the band.","鼓手为乐队保持着稳定的节奏。","二次元语境 · 例句","","搭配：sense of rhythm 节奏感；派生：rhythmic adj. 有节奏的；rhythm 里的 h 不发音。"],
+["harmony","/ˈhɑːməni/","n.","和声；和谐；融洽","高频","Their voices blend into a beautiful harmony.","她们的嗓音交织成美妙的和声。","二次元语境 · 例句","","搭配：in harmony 和谐地；live in harmony with 与…和睦相处；派生：harmonic adj.；反义 disharmony。"],
+["chorus","/ˈkɔːrəs/","n.","副歌；合唱；齐声","核心","Everyone sang along when the chorus came.","副歌响起时，全场都跟着唱。","二次元语境 · 例句","","搭配：in chorus 齐声地；chorus 指副歌，主歌是 verse；chorus 也指合唱团。"],
+["tune","/tjuːn/","n. / v.","曲调；调音；调整","核心","That tune is so catchy that I cannot stop humming it.","那段曲子太上头了，我忍不住一直哼。","二次元语境 · 例句","","搭配：in tune 合调、和谐；out of tune 走调；tune in 收听；tune up 调音。"],
+["instrument","/ˈɪnstrəmənt/","n.","乐器；仪器；手段","高频","Which instrument do you play in the band?","你在乐队里演奏什么乐器？","二次元语境 · 例句","","派生：instrumental adj. 乐器的、起作用的；instrumentalist n. 器乐演奏者。"],
+["composer","/kəmˈpəʊzə(r)/","n.","作曲家；创作者","高频","Taki is not only the drummer but also the composer of MyGO!!!!!.","立希不仅是鼓手，也是 MyGO!!!!! 的作曲。","粉丝整理 · 角色介绍","","词族：compose v. 作曲、组成 → composer 作曲家 → composition n. 作品、作曲、作文。"],
+["composition","/ˌkɒmpəˈzɪʃn/","n.","作曲；作品；作文；构成","高频","Sakiko turned Tomori's writing into a composition.","祥子把灯写下的文字谱成了曲子。","Wikipedia 剧情梗概","","搭配：write a composition 写作文；the composition of …的构成；派生：compose v."],
+["talent","/ˈtælənt/","n.","天赋；才能；人才","高频","She has a real talent for writing lyrics.","她真的很有写歌词的天赋。","二次元语境 · 例句","","搭配：have a talent for 有…的天赋；派生：talented adj. 有才能的；talent show 才艺秀。"],
+["genius","/ˈdʒiːniəs/","n.","天才；天赋","核心","Rāna is a guitar genius.","乐奈是个吉他天才。","二次元语境 · 例句","","复数 geniuses；搭配：a genius for (doing) sth. 有做…的天赋；have a genius for 擅长。"],
+["amateur","/ˈæmətə(r)/","n. / adj.","业余爱好者；业余的","高频","At first they were just amateurs playing for fun.","一开始她们只是图开心玩玩的业余爱好者。","二次元语境 · 例句","amateurs","反义 professional；派生：amateurish adj. 业余的、不熟练的；amateur hour 外行表现。"],
+["audition","/ɔːˈdɪʃn/","n. / v.","试演；试镜；试音","核心","She was too nervous to sing at the audition.","她紧张得在试音时唱不出来。","二次元语境 · 例句","","搭配：go to an audition 参加试音；audition for 为…试演。"],
+["audience","/ˈɔːdiəns/","n.","观众；听众","高频","The audience held their breath during the last song.","唱最后一首歌时，观众屏住了呼吸。","二次元语境 · 例句","","集合名词：a large audience；多个观众用 audience members；搭配：hold one's breath 屏住呼吸。"],
+["vocal","/ˈvəʊkl/","adj. / n.","声乐的；嗓音的；直言不讳的；人声","核心","Her vocal range surprised everyone.","她的音域让所有人吃惊。","二次元语境 · 例句","","派生：vocalist n. 主唱；vocal cords 声带；vocal range 音域；be vocal about 对…直言不讳。"],
+["abrupt","/əˈbrʌpt/","adj.","突然的；唐突的","高频","Sakiko abruptly quit the band days later without explanation.","几天后，祥子毫无解释地突然退出了乐队。","Wikipedia 剧情梗概","abruptly|abrupt","搭配：come to an abrupt end 戛然而止；派生：abruptly adv. 突然地；abruptness n. 唐突。"],
+["explanation","/ˌekspləˈneɪʃn/","n.","解释；说明","核心","She left without any explanation.","她没留下任何解释就走了。","二次元语境 · 例句","","explain v. 解释；explain sth. to sb. 向某人解释；派生：explanatory adj. 解释性的。"],
+["desperate","/ˈdespərət/","adj.","绝望的；不顾一切的；极度渴望的","高频","She was desperate to keep the band together.","她拼命想保住这支乐队。","二次元语境 · 例句","","搭配：be desperate for / to do 极度渴望；派生：desperately adv. 拼命地；与 despair 同源。"],
+["despair","/dɪˈspeə(r)/","n. / v.","绝望；失去信心","高频","In her despair, she still picked up her pen and wrote.","就算在绝望中，她还是拿起笔继续写。","二次元语境 · 例句","","搭配：in despair 绝望地；drive sb. to despair 使某人陷入绝望；反义：in hope。"],
+["revenge","/rɪˈvendʒ/","n.","报复；复仇","核心","Taking revenge will not make you feel better.","报复并不会让你好受。","二次元语境 · 例句","","搭配：take revenge on sb. 向某人报复；in revenge for 作为对…的报复；revengeful adj. 报复心强的。"],
+["deceive","/dɪˈsiːv/","v.","欺骗；蒙骗","高频","Do not let appearances deceive you.","别被外表骗了。","二次元语境 · 例句","deceived|deceives","搭配：deceive sb. into doing 骗某人做；派生：deception n. 欺骗；deceptive adj. 欺骗性的；近义 cheat。"],
+["conceal","/kənˈsiːl/","v.","隐瞒；隐藏","高频","Sakiko asks Mutsumi to conceal her whereabouts from Soyo.","祥子请睦向素世隐瞒自己的行踪。","Wikipedia 剧情梗概","","搭配：conceal sth. from sb. 向某人隐瞒某事；conceal one's feelings 隐藏感情；近义 hide；反义 reveal。"],
+["whereabouts","/ˈweərəbaʊts/","n.","下落；行踪","核心","Soyo is looking for Sakiko's whereabouts.","素世在打听祥子的下落。","二次元语境 · 例句","","用法：单复数同形，常作复数看待（His whereabouts are unknown. 他的下落不明）。"],
+["evasive","/ɪˈveɪsɪv/","adj.","回避的；推诿的；含糊其辞的","核心","Mutsumi is evasive when Soyo asks about Sakiko.","素世问起祥子时，睦总是闪烁其词。","Wikipedia 剧情梗概","","搭配：an evasive answer 含糊其辞的回答；evade v. 逃避；evasion n. 逃避；反义 frank。"],
+["reveal","/rɪˈviːl/","v.","揭示；透露；展现","高频","Anon reveals that Sakiko has transferred to Haneoka.","爱音透露祥子已经转学到羽丘。","Wikipedia 剧情梗概","revealed|reveals","搭配：reveal a secret 泄露秘密；reveal that… 透露出…；派生：revelation n. 揭示；反义 conceal。"],
+["confront","/kənˈfrʌnt/","v.","面对；对抗；使面临","高频","Anon and Tomori confront Taki about her absence.","爱音和灯当面质问立希为什么不来。","Wikipedia 剧情梗概","confronts|confronted","搭配：be confronted with 面临；confront sb. about sth. 就某事质问某人；派生：confrontation n. 对峙。"],
+["tension","/ˈtenʃn/","n.","紧张（局势）；张力；拉力","高频","You could feel the tension in the rehearsal room.","排练室里能感觉到紧绷的气氛。","二次元语境 · 例句","","搭配：ease / relieve tension 缓解紧张；tense adj. 紧张的；in tension with 与…关系紧张。"],
+["resolve","/rɪˈzɒlv/","v. / n.","解决；决心；决意","高频","They declared their resolve to perform in the show.","她们下定决心要在演出中全力以赴。","Wikipedia 剧情梗概","","搭配：resolve a problem 解决问题；resolve to do 决心做；派生：resolution n. 决心、解决；resolute adj. 坚决的。"],
+["chaos","/ˈkeɪɒs/","n.","混乱；杂乱","高频","The breakup of Crychic threw her life into chaos.","CRYCHIC 的解散让她的生活陷入混乱。","二次元语境 · 例句","","搭配：in chaos 一片混乱；派生：chaotic adj. 混乱的（拼写注意 ch）。"],
+["crisis","/ˈkraɪsɪs/","n.","危机；危急关头","高频","The band survived its biggest crisis.","乐队挺过了最大的危机。","二次元语境 · 例句","crises","复数 crises /ˈkraɪsiːz/；搭配：financial crisis 金融危机；in crisis 处于危机中。"],
+["dilemma","/dɪˈlemə/","n.","两难；进退两难","高频","She faced a dilemma between her dream and her friends.","她在梦想和朋友之间左右为难。","二次元语境 · 例句","","搭配：be in a dilemma 进退两难；a moral dilemma 道德困境；常与 between A and B 连用。"],
+["obstacle","/ˈɒbstəkl/","n.","障碍；阻碍","高频","Fear was the biggest obstacle in front of her.","恐惧是她面前最大的障碍。","二次元语境 · 例句","","搭配：an obstacle to sth. …的障碍（to 是介词）；overcome an obstacle 克服障碍。"],
+["glimpse","/ɡlɪmps/","n. / v.","一瞥；瞥见","高频","She caught a glimpse of Sakiko in the crowd.","她在人群中瞥见了祥子。","二次元语境 · 例句","","搭配：catch / get a glimpse of 瞥见；glimpse at 看…一眼；辨析：glimpse 是短暂看到，glance 是主动看一眼。"],
+["gaze","/ɡeɪz/","v. / n.","凝视；注视","高频","Uika gazes at Sakiko's messages longingly.","初华恋恋不舍地凝视着祥子的消息。","Wikipedia 剧情梗概","gazes|gazed","搭配：gaze at 凝视；gaze into 望进；辨析：gaze 长时间凝视，glance 快速一瞥，glimpse 瞥见。"],
+["whisper","/ˈwɪspə(r)/","v. / n.","低语；耳语；悄声说","核心","She leaned over and whispered something to the singer.","她凑过去对主唱低声说了些什么。","二次元语境 · 例句","whispered|whispers","搭配：in a whisper 低声地；whisper to sb. 对某人耳语；whisper in one's ear 在耳边低语。"],
+["mutter","/ˈmʌtə(r)/","v. / n.","喃喃自语；小声抱怨","核心","He muttered a few words and walked away.","他嘟囔了几句就走开了。","二次元语境 · 例句","muttered|mutters","辨析：mutter 多指小声嘀咕（常带不满）；murmur 柔和低语；whisper 说悄悄话。"],
+["tremble","/ˈtrembl/","v. / n.","颤抖；发抖","核心","Her hands were trembling before the first song.","唱第一首歌前，她的手一直在抖。","二次元语境 · 例句","trembling|trembled","搭配：tremble with fear / cold 因恐惧 / 寒冷而发抖；trembling adj. 颤抖的。"],
+["flee","/fliː/","v.","逃离；逃走","核心","Sakiko tearfully flees RiNG.","祥子含泪逃出了 RiNG。","Wikipedia 剧情梗概","flees|fled","过去式、过去分词 fled；搭配：flee from sth. 从…逃走；flee to 逃往；近义 run away。"],
+["pursue","/pəˈsjuː/","v.","追求；追赶；从事","高频","She decided to pursue her dream instead of following others' advice.","她决定追随自己的梦想，而不是听别人的劝。","二次元语境 · 例句","pursued|pursues","派生：pursuit n. 追求（in pursuit of 追求）；pursue sb. 追某人；同义 chase（追梦）。"],
+["chase","/tʃeɪs/","v. / n.","追赶；追逐","高频","Anon chases her to a live house.","爱音追着她来到 live house。","Wikipedia 剧情梗概","chases|chased","搭配：chase after 追赶；chase away 赶走；chase one's dream 追梦；辨析：chase 强调追赶，pursue 强调追求。"],
+["glance","/ɡlɑːns/","v. / n.","瞥一眼；扫视","高频","She glanced at the clock and hurried onto the stage.","她瞥了眼表，匆匆上了台。","二次元语境 · 例句","glanced|glances","搭配：glance at 瞥一眼；at a glance 一眼、立刻；glance through 浏览；辨析见 glimpse。"],
+["collapse","/kəˈlæps/","v. / n.","倒塌；崩溃；昏倒","高频","After the live, she collapsed on the sofa with relief.","演出结束后，她松了一口气，瘫倒在沙发上。","二次元语境 · 例句","collapsed|collapses","搭配：collapse from exhaustion 累倒；the collapse of the plan 计划的失败。"],
+["weep","/wiːp/","v.","哭泣；流泪","核心","She quietly wept when the old song started.","老歌响起时，她默默地哭了。","二次元语境 · 例句","wept|weeps","过去式、过去分词 wept；搭配：weep over 为…哭泣；weep for joy 喜极而泣。"],
+["sigh","/saɪ/","v. / n.","叹气；叹息","核心","Taki let out a sigh and picked up the drumsticks again.","立希叹了口气，又拿起了鼓槌。","二次元语境 · 例句","sighed|sighs","搭配：breathe a sigh of relief 松了一口气；let out a sigh 叹口气。"],
+["inevitable","/ɪnˈevɪtəbl/","adj.","不可避免的；必然的","高频","Growing apart is sometimes inevitable, but not always.","渐行渐远有时候不可避免，但也并非总是如此。","二次元语境 · 例句","","派生：inevitably adv. 必然地；反义 avoidable；It is inevitable that… 不可避免的是…。"],
+["essential","/ɪˈsenʃl/","adj. / n.","必不可少的；本质的；要素","高频","Trust is essential to a band.","信任对乐队来说必不可少。","二次元语境 · 例句","","搭配：be essential to / for 对…必不可少；It is essential that… (should) do；派生：essence n. 本质。"],
+["significant","/sɪɡˈnɪfɪkənt/","adj.","重要的；显著的；有意义的","高频","This song is significant to everyone in the band.","这首歌对乐队的每个人都很重要。","二次元语境 · 例句","","派生：significance n. 意义；significantly adv. 显著地；搭配：a significant difference 显著差异。"],
+["genuine","/ˈdʒenjuɪn/","adj.","真正的；真诚的；真品的","高频","Her smile is genuine, not polite.","她的笑是真诚的，不是客套。","二次元语境 · 例句","","同义 sincere、authentic；反义 fake；派生：genuinely adv. 真诚地。"],
+["mutual","/ˈmjuːtʃuəl/","adj.","相互的；共同的","高频","The two bands have a mutual respect for each other.","两支乐队互相尊重。","二次元语境 · 例句","","搭配：mutual respect 相互尊重；mutual benefit 互利；派生：mutually adv. 相互地。"],
+["profound","/prəˈfaʊnd/","adj.","深刻的；深远的；渊博的","高频","Her lyrics tend to have profound effects on people.","她的歌词往往能对人们产生深刻的影响。","粉丝整理 · 角色介绍","","搭配：a profound influence on 对…的深远影响；派生：profoundly adv.；反义 superficial。"],
+["cherish","/ˈtʃerɪʃ/","v.","珍惜；珍爱；怀有（想法）","高频","I cherish every moment we stood on the same stage.","我珍惜我们同台的每一刻。","二次元语境 · 例句","","搭配：cherish the memory 珍惜回忆；cherish a hope 怀有希望；同义 treasure、value。"],
+["embrace","/ɪmˈbreɪs/","v. / n.","拥抱；欣然接受；包含","高频","She learned to embrace her own differences.","她学会了接纳自己的与众不同。","二次元语境 · 例句","embraced|embraces","搭配：embrace the change 拥抱变化；embrace an opportunity 欣然接受机会；构词：em-（使）+ brace（手臂）。"],
+["endure","/ɪnˈdjʊə(r)/","v.","忍耐；忍受；持续","高频","She endured the loneliness by writing.","她靠写东西忍过了孤独。","二次元语境 · 例句","endured|endures","派生：endurance n. 忍耐力；endurable adj. 可忍受的；近义 tolerate、bear。"],
+["acknowledge","/əkˈnɒlɪdʒ/","v.","承认；致谢；确认收到","高频","He finally acknowledged that he had been wrong.","他终于承认自己错了。","二次元语境 · 例句","acknowledged|acknowledges","搭配：acknowledge doing / that… 承认…；acknowledge sb. as 承认某人为；派生：acknowledgement n. 承认、致谢。"],
+["admit","/ədˈmɪt/","v.","承认；准许进入；录取","高频","Anon admits that she had studied in England.","爱音承认自己曾去英国留学。","Wikipedia 剧情梗概","admits|admitted","搭配：admit doing sth. 承认做过；be admitted to 被…录取；注意 admit 双写 t（admitted）。"],
+["deny","/dɪˈnaɪ/","v.","否认；拒绝给予","高频","He denied that he was afraid.","他否认自己害怕。","二次元语境 · 例句","denies|denied","搭配：deny doing sth. 否认做过；There is no denying that… 不可否认…；派生：denial n. 否认。"],
+["convince","/kənˈvɪns/","v.","说服；使确信","高频","She convinced the others to give it one more try.","她说服了其他人再试一次。","二次元语境 · 例句","convinced|convinces","搭配：convince sb. of sth. 使某人相信；convince sb. to do 说服某人做；派生：convincing adj. 有说服力的。"],
+["transform","/trænsˈfɔːm/","v.","使改变；使变形；转化","高频","Music transformed the quiet girl into a confident singer.","音乐让这个安静的姑娘变成了自信的歌手。","二次元语境 · 例句","transformed|transforms","搭配：transform A into B 把 A 变成 B；派生：transformation n. 转变；transformative adj. 有变革意义的。"],
+["convey","/kənˈveɪ/","v.","传达；表达；运送","高频","Words cannot convey how I felt on that stage.","言语传达不出我站在那个舞台上的感受。","二次元语境 · 例句","conveyed|conveys","搭配：convey a message 传递信息；convey one's feelings 表达感受；同义 express、communicate。"],
+["interpret","/ɪnˈtɜːprɪt/","v.","解释；理解；口译","高频","Everyone interprets the ending of the song differently.","每个人对这首歌结尾的理解都不一样。","二次元语境 · 例句","interprets|interpreted","派生：interpretation n. 解释；interpreter n. 口译员；易混：interrupt v. 打断。"],
+["perceive","/pəˈsiːv/","v.","察觉；看待；认为","高频","She is perceived as cold, but she is just shy.","她被看成冷漠，其实只是害羞。","二次元语境 · 例句","perceived|perceives","搭配：perceive A as B 把 A 看作 B；be perceived as 被看作；派生：perception n. 认知；perceptive adj. 敏锐的。"],
+["illusion","/ɪˈluːʒn/","n.","错觉；幻想；假象","高频","The stage lights created the illusion of a starry sky.","舞台灯光营造出了星空的错觉。","二次元语境 · 例句","","搭配：optical illusion 视错觉；be under the illusion that… 误以为…；派生：illusory adj. 虚幻的。"],
+["fate","/feɪt/","n.","命运；天命","核心","She refused to let fate decide her band.","她不肯让命运决定自己的乐队。","二次元语境 · 例句","","搭配：by fate 命中注定地；fateful adj. 决定性的；近义 destiny；派生：fated adj. 注定的。"],
+["desire","/dɪˈzaɪə(r)/","n. / v.","渴望；愿望；欲望","高频","Gathering the lives of girls burdened with their own troubles and desires","聚集起被各自的烦恼与渴望所累的女孩们的人生","Ave Mujica 官方英文剧情简介","desires","搭配：desire for sth. 对…的渴望；desire to do 渴望做；派生：desirable adj. 令人向往的；反义：disgust。"],
+["burden","/ˈbɜːdn/","n. / v.","负担；重担；使负重","高频","Gathering the lives of girls burdened with their own troubles and desires","聚集起被各自的烦恼与渴望所累的女孩们的人生","Ave Mujica 官方英文剧情简介","burdened|burdens","搭配：be burdened with 背负着；a heavy burden 沉重的负担；bear the burden 承担重担。"],
+["abyss","/əˈbɪs/","n.","深渊；无底洞","拓展","Sakiko Togawa reaches out toward an even deeper abyss, one that will drag everyone around her down as well.","丰川祥子向着更深的深渊伸出了手，那深渊会把她身边的所有人一起拖下去。","Ave Mujica 官方英文剧情简介","","搭配：stare into the abyss 凝视深渊；abyssal adj. 深渊的；abyss 里的 b 不发音。"],
+["curtain","/ˈkɜːtn/","n.","幕布；窗帘；帷幕","核心","Gathering the lives of girls burdened with their own troubles and desires, Sakiko raises the curtain on a perfect masquerade.","聚集起被各自烦恼与欲望所累的女孩们的人生，祥子为一场完美的假面舞会拉开了帷幕。","Ave Mujica 官方英文剧情简介","","搭配：raise the curtain 拉开帷幕；curtain call 谢幕；draw the curtain 拉窗帘。"],
+["masquerade","/ˌmæskəˈreɪd/","n. / v.","假面舞会；伪装；冒充","拓展","Gathering the lives of girls burdened with their own troubles and desires, Sakiko raises the curtain on a perfect masquerade.","聚集起被各自烦恼与欲望所累的女孩们的人生，祥子为一场完美的假面舞会拉开了帷幕。","Ave Mujica 官方英文剧情简介","","来自 mask（面具）；搭配：masquerade as 伪装成；a masquerade ball 假面舞会。"],
+["solace","/ˈsɒləs/","n. / v.","慰藉；安慰；使宽慰","拓展","On a stage where sorrow, death, fear, love—even the solace of forgetting—are stripped away...","在那将悲伤、死亡、恐惧、爱——甚至遗忘的慰藉——都剥离的舞台上……","Ave Mujica 官方英文剧情简介","","同义 comfort；搭配：find solace in 在…中寻求慰藉；solace oneself with 用…安慰自己。"],
+["strip","/strɪp/","v. / n.","剥夺；脱去；剥去；条；带","高频","On a stage where sorrow, death, fear, love—even the solace of forgetting—are stripped away...","在那将悲伤、死亡、恐惧、爱——甚至遗忘的慰藉——都剥离的舞台上……","Ave Mujica 官方英文剧情简介","stripped|strips","搭配：strip sb. of sth. 剥夺某人某物；strip away 剥去；a strip of paper 一条纸。"],
+["shatter","/ˈʃætə(r)/","v.","粉碎；破碎；使破灭","高频","will their masks be torn off and shatter into oblivion, or will they...","她们的面具会被撕下、碎裂成虚无，还是……","Ave Mujica 官方英文剧情简介","shattered|shatters","搭配：shatter one's dream 击碎梦想；shattered adj. 破碎的、筋疲力尽的；shatter into pieces 碎成几片。"],
+["oblivion","/əˈblɪviən/","n.","遗忘；湮没；无意识","拓展","will their masks be torn off and shatter into oblivion, or will they...","她们的面具会被撕下、碎裂成虚无，还是……","Ave Mujica 官方英文剧情简介","","搭配：fall into oblivion 被世人遗忘；易混：oblivious adj. 浑然不觉的（be oblivious to）。"],
+["drag","/dræɡ/","v. / n.","拖；拽；把…拖下水；拖累","核心","one that will drag everyone around her down as well.","一个会把周围所有人都一起拖下去的深渊。","Ave Mujica 官方英文剧情简介","dragged|drags","搭配：drag sb. down 把某人拖下水、使消沉；drag oneself 挣扎着移动；过去式 dragged（双写 g）。"]
+]);
+EN_CET6.push.apply(EN_CET6, EN_CET6_EXTRA);
 
 const EN_CET6_MAP = (function(){
   const m = {};
@@ -8171,26 +8302,36 @@ function enC6Mark(text){
   return esc(text).replace(EN_CET6_RE, m => `<b class="en-hl" data-hw="${EN_CET6_MAP[m.toLowerCase()]}">${m}</b>`);
 }
 
-let enQ6 = "";
+let enQ6 = "", enF6 = "all";
+const EN_C6_FILTERS = [["all","全部"],["official","官方原文"],["high","六级高频"],["core","六级核心"],["ext","拓展词"],["eg","例句补充"]];
+function enC6Official(it){ return !it.frm || it.frm.indexOf("官方") >= 0; }
 
 function drawEnCet6(host){
   host.innerHTML = `
     <div class="en-c6-banner">
       <b>MyGO 官方英文 × 六级词汇</b>
-      <p>素材来自 Crunchyroll 官方英文简介、MyGO 官方英文剧情简介、Apple TV 官方分集介绍和 13 集官方英文标题。先读原文，点高亮词跳到词卡；${EN_CET6.length} 个词全部出自这些官方英文。</p>
+      <p>素材来自 Crunchyroll 官方英文简介、MyGO 官方英文剧情简介、Apple TV 官方分集介绍、13 集官方英文标题和 Ave Mujica 官方英文简介。先读原文，点高亮词跳到词卡。共 <b style="display:inline;font-size:11.5px">${EN_CET6.length}</b> 词：${EN_CET6.filter(enC6Official).length} 个直接出自官方英文，其余配二次元语境例句，全都带音标和六级考点。</p>
     </div>
     <div class="en-m-hd"><b>① 官方原文精读</b><span>点高亮的词 → 跳到词卡</span></div>
     <div class="en-c6-reads">${EN_CET6_READ.map(r => `<div class="en-c6-read"><div class="en-c6-src">${esc(r.src)}</div><div class="en-c6-txt">${enC6Mark(r.txt)}</div></div>`).join("")}</div>
     <div class="en-m-hd"><b>② 六级词卡</b><span>${EN_CET6.length} 词 · 含考点</span></div>
     <div class="en-bar"><input class="en-search" id="enQ6" placeholder="搜单词 / 中文 / 考点" value="${esc(enQ6)}"></div>
+    <div class="en-cats" id="enC6Cats">${EN_C6_FILTERS.map(([k, t]) => `<button class="chip ${enF6 === k ? "on" : ""}" data-f6="${k}">${t}</button>`).join("")}</div>
     <div id="enC6List"></div>`;
   const qi = host.querySelector("#enQ6");
   if (qi) qi.oninput = e => { enQ6 = e.target.value; drawEnC6List(); };
+  host.querySelectorAll("[data-f6]").forEach(b => b.onclick = () => {
+    enF6 = b.dataset.f6;
+    host.querySelectorAll("[data-f6]").forEach(x => x.classList.toggle("on", x === b));
+    drawEnC6List();
+  });
   host.querySelectorAll(".en-hl").forEach(b => b.onclick = () => {
     const w = b.dataset.hw;
     let card = host.querySelector('.en-card[data-cw="' + w + '"]');
     if (!card){
-      enQ6 = ""; if (qi) qi.value = "";
+      enQ6 = ""; enF6 = "all";
+      if (qi) qi.value = "";
+      host.querySelectorAll("[data-f6]").forEach(x => x.classList.toggle("on", x.dataset.f6 === "all"));
       drawEnC6List();
       card = host.querySelector('.en-card[data-cw="' + w + '"]');
     }
@@ -8215,7 +8356,7 @@ function enC6Card(it){
     <div class="en-c-cn"><i>${esc(it.pos)}</i>${esc(it.cn)}<span class="en-c6-freq${it.freq === "高频" ? "" : " mid"}">${fLabel}</span></div>
     <div class="en-c-en"><span class="en-quote">“</span>${esc(it.en)}</div>
     <div class="en-c-zh">${esc(it.zh)}</div>
-    <div class="en-c-src">—— BanG Dream! It's MyGO!!!!! · ${esc(it.src)}</div>
+    <div class="en-c-src">—— ${esc(it.frm || ("BanG Dream! It's MyGO!!!!! · " + it.src))}</div>
     <div class="en-c6-note"><b>六级考点</b>${esc(it.note)}</div>
   </div>`;
 }
@@ -8224,7 +8365,8 @@ function drawEnC6List(){
   const wrap = document.getElementById("enC6List");
   if (!wrap) return;
   const q = enQ6.trim().toLowerCase();
-  let items = q ? EN_CET6.filter(it => (it.w + " " + it.cn + " " + it.en + " " + it.zh + " " + it.note).toLowerCase().includes(q)) : EN_CET6;
+  let items = EN_CET6.filter(it => enF6 === "all" || (enF6 === "official" ? enC6Official(it) : enF6 === "high" ? it.freq === "高频" : enF6 === "core" ? it.freq === "核心" : enF6 === "ext" ? it.freq === "拓展" : !enC6Official(it)));
+  if (q) items = items.filter(it => (it.w + " " + it.cn + " " + it.en + " " + it.zh + " " + it.note).toLowerCase().includes(q));
   wrap.innerHTML = `<div class="en-count">共 ${items.length} 词${q ? " · 搜索「" + esc(enQ6) + "」" : ""}</div>` +
     (items.length ? items.map(enC6Card).join("") : `<div class="hint">没有找到匹配的词，换个关键词试试</div>`);
   wrap.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); enSpeak(b.dataset.say); });
