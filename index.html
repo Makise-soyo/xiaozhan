@@ -1492,6 +1492,19 @@ html[data-theme="dark"] .en-role-av{background:rgba(242,130,154,.16)}
 .en-q-tip{font-size:10px!important;color:var(--faint)!important;margin:9px 0 0!important}
 html[data-theme="dark"] .en-hl{color:#f293a8;border-bottom-color:rgba(242,147,168,.55)}
 html[data-theme="dark"] .en-c6-freq{color:#1f1f1f}
+/* ---- 四大板块导航 ---- */
+button.logo{border:none;background:transparent;padding:0;color:inherit;cursor:pointer}
+.nav-btn .nb-ic{font-style:normal;margin-right:3px;font-size:11px;opacity:.85}
+.subnav{background:transparent;box-shadow:inset 0 1px 0 rgba(25,25,25,.05)}
+.subnav-in{max-width:1020px;margin:0 auto;padding:7px 12px 8px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.subnav-in::-webkit-scrollbar{display:none}
+.sub-btn{border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12px;padding:5px 13px;border-radius:99px;cursor:pointer;white-space:nowrap;font-family:inherit;transition:.16s}
+.sub-btn:hover{color:var(--ink)}
+.sub-btn.on{background:var(--accent-soft);color:var(--accent);border-color:rgba(226,96,123,.4);font-weight:600}
+html[data-theme="dark"] .subnav{box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+html[data-theme="dark"] .sub-btn.on{background:rgba(242,130,154,.16);color:#f293a8;border-color:rgba(242,130,154,.4)}
+.ht-wide{grid-column:1/-1}
+
 </style>
 </head>
 <body>
@@ -3026,25 +3039,26 @@ async function renderHome(){
   const h = now.getHours();
   const greet = h < 5 ? "还没睡吗" : h < 9 ? "早上好" : h < 12 ? "上午好" : h < 14 ? "午安" : h < 19 ? "下午好" : "晚上好";
   const tiles = [
-    ["album", "相册", "照片墙 · 一起留的影像", "▦"],
+    ["album", "相册", "社交 · 照片墙", "▦"],
     ["anime", "动漫库", `${ANIME.length} 部 · 追番与评分`, "▤"],
-    ["topics", "殿堂", "TOP10 · 名人堂 · 年度奖", "✦"],
-    ["music", "音乐", "点歌台 · 一起听", "♪"]
+    ["topics", "殿堂", "动漫 · TOP10 名人堂年度奖", "✦"],
+    ["music", "音乐", "点歌台 · 一起听", "♪"],
+    ["english", "英语", "单词本 · 六级词 · MyGO 专区", "✎", 1]
   ];
   $("#main").innerHTML = `
     <div class="home-hero">
       <div class="home-glow"></div>
       <div class="home-hero-top"><span class="hh-crest">XIAOZHAN</span><span class="home-date">${now.getMonth() + 1}月${now.getDate()}日 周${wk} · ${hm}</span></div>
       <h2 class="serif">${greet}，${esc(me.username)}</h2>
-      <p class="home-sub">私人放映室 · 番剧 / 照片 / 留言，都在这里</p>
+      <p class="home-sub">社交 · 动漫 · 音乐 · 英语，四个板块都在这里</p>
       <div class="home-stats">
         <div><b id="hsPhoto">—</b><span>张照片</span></div>
         <div><b>${ANIME.length}</b><span>部番剧</span></div>
         <div><b id="hsDay">—</b><span>人已签</span></div>
       </div>
     </div>
-    <div class="home-tiles">${tiles.map(([k, t, d, ic]) => `
-      <div class="ht" data-go="${k}"><span class="ht-ic">${ic}</span><b>${t}</b><span class="ht-d">${d}</span></div>`).join("")}
+    <div class="home-tiles">${tiles.map(([k, t, d, ic, wide]) => `
+      <div class="ht${wide ? " ht-wide" : ""}" data-go="${k}"><span class="ht-ic">${ic}</span><b>${t}</b><span class="ht-d">${d}</span></div>`).join("")}
     </div>
     <div id="siteSec"></div>
     <div id="ckSec"></div>
@@ -6728,22 +6742,47 @@ compress = function(file, maxSide = 1600, quality = .85){
   return _compressV3(file, big ? 1360 : maxSide, big ? .78 : quality);
 };
 
-/* --- 顶部栏重写：加动态页 / 搜索 / 主题 --- */
-const NAV_LIST = [["home","首页"],["album","相册"],["anime","动漫"],["rating","榜单"],["topics","殿堂"],["wall","留言"],["feed","动态"],["members","成员"],["music","音乐"],["english","英语"]];
+/* --- 顶部栏：社交 / 动漫 / 音乐 / 英语 四大板块 --- */
+const BOARDS = [
+  { id:"social", name:"社交", icon:"✿", tabs:[["album","相册"],["wall","留言"],["feed","动态"],["members","成员"]] },
+  { id:"anime", name:"动漫", icon:"✦", tabs:[["anime","动漫"],["rating","榜单"],["topics","殿堂"]] },
+  { id:"music", name:"音乐", icon:"♪", tabs:[["music","点歌台"]] },
+  { id:"english", name:"英语", icon:"✎", tabs:[["english","英语角"]] }
+];
+const NAV_LIST = [["home","首页"]].concat.apply([], BOARDS.map(b => b.tabs));
+const BOARD_LAST = {};
+function boardOf(tab){
+  for (let i = 0; i < BOARDS.length; i++){
+    const t = BOARDS[i].tabs;
+    for (let j = 0; j < t.length; j++) if (t[j][0] === tab) return BOARDS[i];
+  }
+  return null;
+}
+function goTab(k){ tab = k; renderApp(); window.scrollTo({ top:0, behavior:"instant" }); }
 renderApp = function(){
   if (document.getElementById("adSheet")) closeAnimeSheet();
+  const curBoard = boardOf(tab);
+  if (curBoard) BOARD_LAST[curBoard.id] = tab;
   root.innerHTML = `<header><div class="hd">
-      <div class="logo"><i></i>小站</div>
-      <nav>${NAV_LIST.map(([k, t]) => `<button class="nav-btn ${tab === k ? "on" : ""}" data-tab="${k}">${t}</button>`).join("")}</nav>
+      <button class="logo" id="logoHome" title="回到首页"><i></i>小站</button>
+      <nav>${BOARDS.map(b => `<button class="nav-btn ${curBoard && curBoard.id === b.id ? "on" : ""}" data-board="${b.id}"><em class="nb-ic">${b.icon}</em>${b.name}</button>`).join("")}</nav>
       <button class="ico-btn" id="searchBtn" title="全站搜索">⌕</button>
       <button class="ico-btn" id="themeBtn" title="白天 / 夜晚">${siteTheme === "dark" ? "☀" : "☾"}</button>
       <button class="me-chip" data-tab="members"><span class="dot" style="background:${colorOf(me.username)}">${esc(me.username.slice(0, 1))}</span><b>${esc(me.username)}</b></button>
       <button class="quit" onclick="signOut()">退出</button>
-    </div></header>
+    </div>${curBoard && curBoard.tabs.length > 1 ? `<div class="subnav"><div class="subnav-in">${curBoard.tabs.map(([k, t]) => `<button class="sub-btn ${tab === k ? "on" : ""}" data-tab="${k}">${t}</button>`).join("")}</div></div>` : ""}</header>
     <main id="main"></main>`;
-  document.querySelectorAll(".nav-btn").forEach(b => {
-    b.onclick = () => { tab = b.dataset.tab; renderApp(); window.scrollTo({ top:0, behavior:"instant" }); };
+  document.querySelectorAll(".nav-btn[data-board]").forEach(b => {
+    b.onclick = () => {
+      const bd = BOARDS.filter(x => x.id === b.dataset.board)[0];
+      if (!bd) return;
+      if (curBoard && curBoard.id === bd.id) goTab(bd.tabs[0][0]);
+      else goTab(BOARD_LAST[bd.id] || bd.tabs[0][0]);
+    };
   });
+  document.querySelectorAll(".sub-btn[data-tab]").forEach(b => { b.onclick = () => goTab(b.dataset.tab); });
+  const lh = document.getElementById("logoHome");
+  if (lh) lh.onclick = () => goTab("home");
   const chip = document.querySelector(".me-chip");
   if (chip) chip.onclick = () => { tab = "members"; renderApp(); };
   const sbBtn = document.getElementById("searchBtn");
