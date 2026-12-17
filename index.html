@@ -1579,6 +1579,24 @@ html[data-theme="dark"] .en-pw-btn.on[data-st="fog"]{color:#f0c069}
 .en-rd-done{display:block;width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);padding:10px;font-size:12.5px;font-family:inherit;cursor:pointer}
 .en-rd-done.on{background:rgba(47,158,111,.13);border-color:rgba(47,158,111,.45);color:var(--ok);font-weight:700}
 
+
+/* ---- 英语角 · 词书选择 ---- */
+.en-bk-hd{margin:2px 0 10px}
+.en-bk-tt{display:flex;align-items:baseline;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+.en-bk-tt b{font-size:12.5px}
+.en-bk-tt span{font-size:10px;color:var(--faint)}
+.en-bks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.en-bk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--card);padding:10px 11px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:var(--shadow);position:relative;min-height:74px}
+.en-bk.on{border-color:rgba(226,96,123,.6);background:var(--accent-soft);box-shadow:0 0 0 1px rgba(226,96,123,.35)}
+.en-bk.on:after{content:"✓";position:absolute;right:9px;top:7px;font-size:11px;color:var(--accent);font-weight:700}
+.en-bk-n{font-family:"Noto Serif SC",serif;font-size:14.5px;font-weight:700;letter-spacing:.3px}
+.en-bk-s{font-size:9.5px;color:var(--muted);line-height:1.4}
+.en-bk-bar{display:block;width:100%;height:3px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.en-bk-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e2607b,#e2a05c)}
+.en-bk-p{font-size:9px;color:var(--faint);font-variant-numeric:tabular-nums}
+.en-bk-info{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;border-left:3px solid var(--accent);padding:2px 0 2px 9px;margin:0 0 10px}
+.en-bk-info b{font-size:12.5px}
+.en-bk-info span{font-size:10px;color:var(--muted);line-height:1.5}
 </style>
 </head>
 <body>
@@ -7913,16 +7931,17 @@ function renderEnglish(){
       <div class="en-glow"></div>
       <div class="en-hero-top"><span class="hh-crest">ANIME ENGLISH</span><span class="en-date">${now.getMonth() + 1}月${now.getDate()}日 · 追番学英语</span></div>
       <h2 class="serif">二次元英语角</h2>
-      <p>《物语系列》×《MyGO!!!!!》×《超时空辉夜姬》 · 每天 12 词，读完就能打卡</p>
+      <p>《物语系列》×《MyGO!!!!!》×《超时空辉夜姬》 · 四级 / 六级 / 考研 词书任选，每天 12 词</p>
       <div class="en-stats">
-        <div><b>${EN_CET6.length}</b><span>作品词库</span></div>
+        <div><b>${enTotalWords()}</b><span>词库总量</span></div>
+        <div><b>${EN_BOOK_KEYS.length}</b><span>可选词书</span></div>
         <div><b>${EN_READING.length}</b><span>精读文章</span></div>
         <div><b id="enStreakN">${enStreak()}</b><span>连续打卡</span></div>
         <div><b id="enLearnedN">${enLearned.size}</b><span>已学会</span></div>
       </div>
     </div>
     <div id="enDaily"></div>
-    <div class="en-tabs">${[["checkin", "打卡"], ["words", "单词本"], ["phrases", "短语"], ["cet6", "作品词库"], ["reading", "阅读"], ["mygo", "MyGO 专区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-esub="${k}" class="${enSub === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="en-tabs">${[["checkin", "打卡"], ["cet6", "词书"], ["reading", "阅读"], ["phrases", "短语"], ["mygo", "MyGO 专区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-esub="${k}" class="${enSub === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <div id="enBody"></div>`;
   main.querySelectorAll("[data-esub]").forEach(b => b.onclick = () => {
     enSub = b.dataset.esub; enQuiz = null; enQ = ""; enRdId = null;
@@ -7955,7 +7974,7 @@ function drawEnBody(){
   if (dcard) dcard.style.display = (enSub === "checkin" || enSub === "reading") ? "none" : "";
   if (enSub === "checkin"){ drawEnCheckin(host); return; }
   if (enSub === "reading"){ drawEnReading(host); return; }
-  if (enSub === "cet6"){ drawEnCet6(host); return; }
+  if (enSub === "cet6"){ drawEnBook(host); return; }
   if (enSub === "mygo"){ drawEnMygo(host); return; }
   if (enSub === "quiz"){ drawEnQuiz(host); return; }
   const isW = enSub === "words";
@@ -8012,6 +8031,7 @@ function drawEnList(){
     b.textContent = on ? "已学会 ✓" : "学会了";
     const n = document.getElementById("enLearnedN");
     if (n) n.textContent = enLearned.size;
+    if (typeof enRefreshBookProgress === "function") enRefreshBookProgress();
   });
 }
 
@@ -8028,7 +8048,7 @@ function enCk(){
   return enCheck[ds];
 }
 function enHash(s){ let h = 0; for (let i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) | 0; } return Math.abs(h); }
-function enPlanPool(){ const p = EN_CET6.filter(it => it.work && it.work !== "other"); return p.length >= 12 ? p : EN_CET6; }
+function enPlanPool(){ const p = enBookList(enGetBook()); return p.length >= 12 ? p : EN_CET6; }
 function enTodayPlan(){
   const base = enDateStr();
   return enPlanPool().map(w => ({ w: w, k: enHash(base + "|" + w.w) })).sort((x, y) => x.k - y.k).slice(0, 12).map(o => o.w);
@@ -8065,7 +8085,7 @@ function drawEnCheckin(host){
       <div class="en-ck-top">
         <div><span class="en-ck-tt">DAILY CHECK-IN · ${now.getMonth() + 1}月${now.getDate()}日</span>
           <div class="en-ck-h">今日单词打卡</div>
-          <p class="en-ck-sub">每日 12 词，全部出自物语系列 / MyGO / 超时空辉夜姬词库；记住 ${EN_CK_GOAL} 个即可打卡。</p></div>
+          <p class="en-ck-sub">当前词书《${esc(EN_BOOKS[enGetBook()].name)}》 · 每日 12 词，记住 ${EN_CK_GOAL} 个即可打卡；在「词书」可换四级 / 六级 / 考研。</p></div>
         <div class="en-ck-streak"><b>${streak}</b><span>连续打卡（天）</span></div>
       </div>
       <div class="en-ck-prog">
@@ -8133,6 +8153,7 @@ function enBindSayLearn(wrap){
     b.textContent = on ? "已学会 ✓" : "学会了";
     const n = document.getElementById("enLearnedN");
     if (n) n.textContent = enLearned.size;
+    if (typeof enRefreshBookProgress === "function") enRefreshBookProgress();
   });
 }
 
@@ -8265,8 +8286,8 @@ function enQuizOptions(cur, src){
 }
 
 function enQuizStart(mode){
-  mode = mode === "cet6" ? "cet6" : "basic";
-  const bank = mode === "cet6" ? EN_CET6 : EN_WORDS;
+  mode = mode === "basic" ? "basic" : "book";
+  const bank = mode === "basic" ? EN_WORDS : enBookList(enGetBook());
   const pool = bank.slice().sort(() => Math.random() - 0.5).slice(0, 8)
     .map(w => ({ ans: w.w, q: w.cn, en: w.en, zh: w.zh }));
   enQuiz = { mode: mode, i: 0, score: 0, list: pool, opts: null, picked: null, done: false };
@@ -8281,11 +8302,11 @@ function drawEnQuiz(host){
         <div class="en-q-ico">✎</div>
         <b>单词小测验</b>
         <p>共 8 题 · 看中文释义，选出对应的英文单词</p>
-        <div class="en-q-btns"><button class="en-btn primary" id="enQuizGo">入门词 37</button><button class="en-btn" id="enQuizGo6">作品词库</button></div>
-        <p class="en-q-tip">作品词库：物语系列 · MyGO!!!!! · 超时空辉夜姬 里的考纲词</p>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizGo">当前词书 · ${esc(EN_BOOKS[enGetBook()].name)}</button><button class="en-btn" id="enQuizGo6">入门词 ${EN_WORDS.length}</button></div>
+        <p class="en-q-tip">题目都从所选词书里随机抽；先去「词书」挑一本，再来测更配套</p>
       </div>`;
-    host.querySelector("#enQuizGo").onclick = () => enQuizStart("basic");
-    host.querySelector("#enQuizGo6").onclick = () => enQuizStart("cet6");
+    host.querySelector("#enQuizGo").onclick = () => enQuizStart("book");
+    host.querySelector("#enQuizGo6").onclick = () => enQuizStart("basic");
     return;
   }
   if (enQuiz.done){
@@ -8294,14 +8315,14 @@ function drawEnQuiz(host){
         <div class="en-q-ico">${sc === n ? "🏆" : sc >= n * 0.6 ? "🎉" : "💪"}</div>
         <b>答对 ${sc} / ${n} 题</b>
         <p>${sc === n ? "全对！小站英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
-        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button><button class="en-btn" id="enQuizBack">${enQuiz.mode === "cet6" ? "回作品词库" : "回单词本"}</button></div>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button><button class="en-btn" id="enQuizBack">回词书</button></div>
       </div>`;
     host.querySelector("#enQuizAgain").onclick = () => enQuizStart(enQuiz.mode);
-    host.querySelector("#enQuizBack").onclick = () => { const m = enQuiz.mode; enQuiz = null; enSub = m === "cet6" ? "cet6" : "words"; enQ = ""; renderEnglish(); };
+    host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enSub = "cet6"; enQ = ""; renderEnglish(); };
     return;
   }
   const cur = enQuiz.list[enQuiz.i];
-  if (!enQuiz.opts) enQuiz.opts = enQuizOptions(cur, enQuiz.mode === "cet6" ? EN_CET6 : EN_WORDS);
+  if (!enQuiz.opts) enQuiz.opts = enQuizOptions(cur, enQuiz.mode === "basic" ? EN_WORDS : enQuizPool());
   const picked = enQuiz.picked;
   host.innerHTML = `<div class="en-quiz">
     <div class="en-q-top"><span>第 ${enQuiz.i + 1} / ${enQuiz.list.length} 题</span><span>得分 <b>${enQuiz.score}</b></span></div>
@@ -8610,7 +8631,7 @@ EN_CET6.push.apply(EN_CET6, EN_CET6_EXTRA);
 EN_CET6.forEach((it, i) => { if (!it.work) it.work = (i < 32 || i >= 144) ? "mygo" : "other"; });
 const EN_WORK_META = { monogatari:["物语系列","w-mono"], mygo:["MyGO!!!!!","w-mygo"], kaguya:["超时空辉夜姬","w-kaguya"], other:["综合词汇","w-other"] };
 const EN_WORK_FILTERS = [["all","全部作品"],["monogatari","物语系列"],["mygo","MyGO!!!!!"],["kaguya","超时空辉夜姬"],["other","综合词汇"]];
-function enWorkBadge(it){ const m = EN_WORK_META[it.work] || EN_WORK_META.other; return `<span class="en-wb ${m[1]}">${m[0]}</span>`; }
+function enWorkBadge(it){ if (!it || !it.work) return ""; const m = EN_WORK_META[it.work] || EN_WORK_META.other; return `<span class="en-wb ${m[1]}">${m[0]}</span>`; }
 
 /* ---- 物语系列词条（Wikipedia 剧情梗概 / Vertical 官方英文书名） ---- */
 const EN_MONO_WORDS = enC6Pack([
@@ -8783,6 +8804,464 @@ const EN_READING = [
 },
 ];
 
+
+/* ===== 四六级 · 考研 词书（动漫语境例句） ===== */
+const EN_CET4_NEW = enC6Pack([
+["adjust", "/əˈdʒʌst/", "v.", "调整；适应", "四级核心", "Bocchi slowly adjusts to playing in front of a real audience.", "波奇慢慢适应了在真正的观众面前演奏。", "二次元语境 · 孤独摇滚！", "", ""],
+["admire", "/ədˈmaɪə/", "v.", "钦佩；欣赏", "四级核心", "Iroha admires Yachiyo so much that she watches her stream every night.", "彩叶太崇拜八千代了，每晚都还在看她的直播。", "二次元语境 · 超时空辉夜姬", "", ""],
+["adopt", "/əˈdɒpt/", "v.", "采用；收养", "四级核心", "Unable to leave the baby alone, Iroha decides to adopt her.", "狠不下心丢下婴儿，彩叶决定收养她。", "二次元语境 · 超时空辉夜姬", "", ""],
+["advance", "/ədˈvaːns/", "v. / n.", "前进；提前", "四级核心", "The Survey Corps advances beyond the Wall to face the Titans.", "调查兵团越过城墙向前推进，直面巨人。", "二次元语境 · 进击的巨人", "", ""],
+["advantage", "/ədˈvɑːn.tɪdʒ/", "n.", "优势；有利条件", "四级核心", "Okabe uses every advantage he has to change the past.", "冈部利用手中一切优势去改变过去。", "二次元语境 · 命运石之门", "", ""],
+["affect", "/əˈfɛkt/", "v.", "影响", "四级核心", "The crab apparition affects Hitagi's weight.", "蟹的怪异影响了战场原的体重。", "二次元语境 · 物语系列", "", ""],
+["afford", "/əˈfɔːd/", "v.", "负担得起；承担得起", "四级核心", "Tomoya can hardly afford to eat out, yet he still treats Nagisa.", "朋也几乎请不起馆子，却还是请了渚。", "二次元语境 · CLANNAD", "", ""],
+["alarm", "/əˈlɑːm/", "n. / v.", "警报；使惊恐", "四级核心", "The alarm bell rang across the whole district.", "警报声响彻了整个街区。", "二次元语境 · 进击的巨人", "", ""],
+["alter", "/ˈɑl.tər/", "v.", "改变；修改", "四级核心", "Sending one text message can alter the entire world line.", "发出一条短信，就可能改变整个世界线。", "二次元语境 · 命运石之门", "", ""],
+["alternative", "/ɒl.ˈtɜː(r).nə.tɪv/", "n. / adj.", "可选的事物；可替代的", "四级核心", "With no alternative left, Anon decides to start a band by herself.", "别无可选，爱音决定自己组一支乐队。", "二次元语境 · MyGO!!!!!", "", ""],
+["amount", "/əˈmaʊnt/", "n.", "数量；总额", "四级核心", "The band earns a small amount of money from its first live.", "乐队靠第一次演出赚了一小笔钱。", "二次元语境 · 孤独摇滚！", "", ""],
+["analyze", "/ˈæn.ə.laɪz/", "v.", "分析", "四级核心", "L carefully analyzes every clue he has gathered.", "L 仔细分析着自己收集到的每一条线索。", "二次元语境 · 死亡笔记", "", ""],
+["ancient", "/ˈeɪn.ʃənt/", "adj.", "古老的；古代的", "四级核心", "Shinobu is an ancient vampire who has lived for centuries.", "忍是一位活了数百年的古老吸血鬼。", "二次元语境 · 物语系列", "", ""],
+["announce", "/əˈnaʊns/", "v.", "宣布", "四级核心", "Yachiyo announces a streaming contest on stage.", "八千代在舞台上宣布了一场主播大赛。", "二次元语境 · 超时空辉夜姬", "", ""],
+["annual", "/ˈæn.ju.əl/", "adj.", "每年的；年度的", "四级核心", "The annual concert is the school's biggest event.", "一年一度的音乐会是学校最大的活动。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["anxious", "/ˈaŋ(k)ʃəs/", "adj.", "焦虑的；渴望的", "四级核心", "Bocchi feels anxious whenever someone looks at her.", "只要有人看她，波奇就会焦虑不安。", "二次元语境 · 孤独摇滚！", "", ""],
+["apologize", "/əˈpɒləd͡ʒaɪz/", "v.", "道歉", "四级核心", "Anon refuses to apologize first, and the fight grows worse.", "爱音不肯先道歉，两人的争吵越来越凶。", "二次元语境 · MyGO!!!!!", "", ""],
+["apparent", "/əˈpæ.rənt/", "adj.", "明显的；表面上的", "四级核心", "It soon became apparent that there was a second Kira.", "很快就能看出，世上还有第二个基拉。", "二次元语境 · 死亡笔记", "", ""],
+["appeal", "/əˈpiːl/", "n. / v.", "吸引力；呼吁；吸引", "四级核心", "Kaguya's songs appeal to thousands of viewers in Tsukuyomi.", "辉夜的歌吸引了月读里成千上万的观众。", "二次元语境 · 超时空辉夜姬", "", ""],
+["appreciate", "/əˈpriː.si.eɪt/", "v.", "感激；欣赏；理解", "四级核心", "Aoi appreciates the passion behind every animated frame.", "葵懂得欣赏每一帧画面背后的热情。", "二次元语境 · 白箱", "", ""],
+["approach", "/əˈprəʊt͡ʃ/", "v. / n.", "接近；方法", "四级核心", "Anya hides behind her mother the moment a stranger approaches.", "陌生人一走近，阿尼亚就躲到了妈妈身后。", "二次元语境 · 间谍过家家", "", ""],
+["appropriate", "/əˈprəʊpriət/", "adj.", "恰当的；合适的", "四级核心", "Hanekawa always says the appropriate thing at the right time.", "羽川总能在恰当的时机说出恰当的话。", "二次元语境 · 物语系列", "", ""],
+["approve", "/əˈpruːv/", "v.", "批准；赞成", "四级核心", "The producer did not approve the change to the storyboard.", "制作人没有批准对分镜的改动。", "二次元语境 · 白箱", "", ""],
+["argue", "/ˈɑː.ɡjuː/", "v.", "争论；主张", "四级核心", "Soyo and Taki often argue about how the band should be run.", "素世和立希常常争论乐队该怎么运营。", "二次元语境 · MyGO!!!!!", "", ""],
+["arise", "/əˈraɪz/", "v.", "出现；产生", "四级核心", "A serious problem arises when the gas runs out.", "气体用完时，严重的问题就出现了。", "二次元语境 · 进击的巨人", "", ""],
+["arrange", "/əˈreɪndʒ/", "v.", "安排；整理", "四级核心", "No one arranged the first rehearsal, so they just sat around.", "没人安排第一次排练，大家就干坐着。", "二次元语境 · MyGO!!!!!", "", ""],
+["arrest", "/əˈrɛst/", "v. / n.", "逮捕", "四级核心", "Several suspects are arrested, yet L never stops doubting.", "嫌疑犯一批批被抓，可 L 从未停止怀疑。", "二次元语境 · 死亡笔记", "", ""],
+["artificial", "/ɑː(r)təˈfɪʃəl/", "adj.", "人工的；人造的", "四级核心", "The artificial intelligence seems uneasy before the enemy.", "面对敌人，人工知能似乎仍有些不安。", "二次元语境 · EVA", "", ""],
+["aspect", "/ˈæspɛkt/", "n.", "方面", "四级核心", "Every aspect of school life changed after he met Nagisa.", "认识渚之后，学校生活的每个方面都变了。", "二次元语境 · CLANNAD", "", ""],
+["assess", "/əˈsɛs/", "v.", "评估", "四级核心", "Levi quickly assesses the situation before giving orders.", "利威尔迅速评估完局势，然后才下令。", "二次元语境 · 进击的巨人", "", ""],
+["assist", "/əˈsɪst/", "v.", "协助；帮助", "四级核心", "Fushi assists Yachiyo during her live streams.", "Fushi 在直播时协助八千代。", "二次元语境 · 超时空辉夜姬", "", ""],
+["associate", "/əˈsəʊsi.ət/", "v. / n.", "联想；伙伴", "四级核心", "People associate that name with monsters and lightning.", "人们一听到那个名字，就会联想到怪物和闪电。", "二次元语境 · 命运石之门", "", ""],
+["assume", "/əˈsuːm/", "v.", "假定；以为；承担", "四级核心", "Eren assumes that freedom must lie outside the walls.", "艾伦以为自由一定在墙的外面。", "二次元语境 · 进击的巨人", "", ""],
+["attach", "/əˈtætʃ/", "v.", "附上；系上；重视", "四级核心", "Violet attaches great importance to every letter she writes.", "薇尔莉特非常看重自己写的每一封信。", "二次元语境 · 紫罗兰永恒花园", "", ""],
+["attempt", "/əˈtɛmpt/", "n. / v.", "尝试；企图", "四级核心", "Light makes another attempt to trick L.", "月又一次试图欺骗 L。", "二次元语境 · 死亡笔记", "", ""],
+["attitude", "/ˈætɪˌtjuːd/", "n.", "态度", "四级核心", "Reina's serious attitude toward music moves Kumiko.", "丽奈对音乐的认真态度打动了久美子。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["attract", "/əˈtrækt/", "v.", "吸引", "四级核心", "Kaguya's first stream attracts hundreds of viewers.", "辉夜的第一次直播就吸引了几百名观众。", "二次元语境 · 超时空辉夜姬", "", ""],
+["available", "/əˈveɪləb(ə)l/", "adj.", "可获得的；有空的", "四级核心", "There aren't many girls available to join the new band.", "能加入新乐队的女生已经不多了。", "二次元语境 · MyGO!!!!!", "", ""],
+["average", "/ˈævərɪd͡ʒ/", "adj. / n.", "平均的；平均数", "四级核心", "An average day ends with Okabe drinking Dr Pepper in the lab.", "平常的一天，总是在冈部喝 Dr Pepper 中结束。", "二次元语境 · 命运石之门", "", ""],
+["avoid", "/əˈvɔɪd/", "v.", "避免", "四级核心", "Bocchi tries to avoid eye contact with strangers.", "波奇尽量避开与陌生人的眼神接触。", "二次元语境 · 孤独摇滚！", "", ""],
+["aware", "/əˈweːr/", "adj.", "意识到的", "四级核心", "Araragi is aware that Hitagi is hiding something.", "历意识到战场原在隐瞒什么。", "二次元语境 · 物语系列", "", ""],
+["balance", "/ˈbæləns/", "n. / v.", "平衡", "四级核心", "Iroha struggles to balance part-time work and her studies.", "彩叶努力在打工和学业之间保持平衡。", "二次元语境 · 超时空辉夜姬", "", ""],
+["ban", "/bæn/", "v. / n.", "禁止", "四级核心", "The lab bans visitors from touching the time machine.", "实验室禁止访客碰那台时间机器。", "二次元语境 · 命运石之门", "", ""],
+["bargain", "/-ɡɪn/", "n. / v.", "便宜货；讨价还价", "四级核心", "That second-hand guitar was a real bargain.", "那把二手吉他真是捡了个大便宜。", "二次元语境 · MyGO!!!!!", "", ""],
+["barrier", "/ˈbæri.ə(r)/", "n.", "障碍；屏障", "四级核心", "The Wall is a physical barrier, yet the fear inside never fades.", "城墙是看得见的屏障，可心里的恐惧从未消失。", "二次元语境 · 进击的巨人", "", ""],
+["behave", "/bəˈheɪv/", "v.", "表现；举止", "四级核心", "Anya promises to behave at the interview.", "阿尼亚保证在面试时乖乖表现。", "二次元语境 · 间谍过家家", "", ""],
+["benefit", "/ˈbɛn.ɪ.fɪt/", "n. / v.", "好处；使受益", "四级核心", "The whole team benefits from her careful notes.", "整个团队都从她细致的笔记里受益。", "二次元语境 · 白箱", "", ""],
+["blame", "/bleɪm/", "v. / n.", "责备；归咎", "四级核心", "Tomori blames herself for the breakup of CRYCHIC.", "灯把 CRYCHIC 的解散怪在了自己身上。", "二次元语境 · MyGO!!!!!", "", ""],
+["boom", "/buːm/", "n. / v.", "繁荣；迅速发展", "四级核心", "A boom in live streaming changes the city at night.", "直播的繁荣改变了夜晚的城市。", "二次元语境 · 超时空辉夜姬", "", ""],
+["border", "/ˈbɔədə/", "n.", "边界；国界", "四级核心", "Many soldiers were born on the wrong side of the border.", "许多士兵就出生在边界的那一侧。", "二次元语境 · 进击的巨人", "", ""],
+["broadcast", "/ˈbrɑdkæst/", "v. / n.", "广播；播出", "四级核心", "Her live broadcast reaches viewers all over the world.", "她的直播出现在全世界观众的屏幕上。", "二次元语境 · 超时空辉夜姬", "", ""],
+["budget", "/ˈbʌdʒ.ɪt/", "n.", "预算", "四级核心", "The studio must finish the episode within a tight budget.", "工作室必须在紧张的预算内完成这一集。", "二次元语境 · 白箱", "", ""],
+["burst", "/bɜːst/", "v. / n.", "爆发；突然闯入", "四级核心", "Tanjiro bursts into the room just in time.", "炭治郎刚好在那一刻冲进房间。", "二次元语境 · 鬼灭之刃", "", ""],
+["calculate", "/ˈkælkjəleɪt/", "v.", "计算", "四级核心", "Kurisu calculates the time difference in a few seconds.", "红莉栖几秒钟就算出了时间差。", "二次元语境 · 命运石之门", "", ""],
+["campaign", "/kæmˈpeɪn/", "n.", "运动；战役", "四级核心", "The Survey Corps begins its most dangerous campaign.", "调查兵团开始了最危险的一场战役。", "二次元语境 · 进击的巨人", "", ""],
+["campus", "/ˈkæmpəs/", "n.", "校园", "四级核心", "The campus is quiet during the Golden Week holiday.", "黄金周假期里，校园一片安静。", "二次元语境 · MyGO!!!!!", "", ""],
+["cancel", "/ˈkænsl̩/", "v.", "取消", "四级核心", "Their live show was almost canceled because nobody bought tickets.", "因为没人买票，她们的演出差点被取消。", "二次元语境 · 孤独摇滚！", "", ""],
+["candidate", "/ˈkæn.dɪdət/", "n.", "候选人；考生", "四级核心", "Every streamer is a candidate for the chance to sing with Yachiyo.", "每个主播都是候选者，都想和八千代同台唱歌。", "二次元语境 · 超时空辉夜姬", "", ""],
+["capable", "/ˈkeɪpəbl̩/", "adj.", "有能力的", "四级核心", "Aoi is capable of handling far more than others expect.", "葵的能力远超别人的想象。", "二次元语境 · 白箱", "", ""],
+["capacity", "/kəˈpæsɪti/", "n.", "容量；能力", "四级核心", "The Survey Corps has the capacity to fight, but not to win.", "调查兵团有战斗的能力，却还没有赢的把握。", "二次元语境 · 进击的巨人", "", ""],
+["career", "/kəˈrɪə/", "n.", "职业；生涯", "四级核心", "Kaguya's streaming career begins with a single song.", "辉夜的直播生涯从一首歌开始。", "二次元语境 · 超时空辉夜姬", "", ""],
+["casual", "/ˈkɛʒɘl/", "adj.", "随意的；偶然的", "四级核心", "Her casual comment hurt Bocchi more than she realized.", "她随口的一句话，比想象中更伤到了波奇。", "二次元语境 · 孤独摇滚！", "", ""],
+["category", "/ˈkætəˌɡɔri/", "n.", "类别", "四级核心", "Each monster falls into a different category of apparition.", "每种怪异都归入不同类别的怪异。", "二次元语境 · 物语系列", "", ""],
+["celebrate", "/ˈsɛl.ə.breɪt/", "v.", "庆祝", "四级核心", "The drama club celebrates after the school festival.", "学园祭结束后，话剧部一起庆祝。", "二次元语境 · CLANNAD", "", ""],
+["ceremony", "/ˈsɛrɪməni/", "n.", "典礼；仪式", "四级核心", "The opening ceremony of the music festival begins at nine.", "音乐节的开幕式九点开始。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["challenge", "/ˈtʃæl.əndʒ/", "n. / v.", "挑战；向…挑战", "四级核心", "Black onyX challenges Kaguya's team to a game called KASSEN.", "Black onyX 向辉夜的队伍发起了名为 KASSEN 的对战。", "二次元语境 · 超时空辉夜姬", "", ""],
+["character", "/ˈkærəktə/", "n.", "角色；性格", "四级核心", "The characters in her story feel more alive than real people.", "她笔下的角色比真人还要鲜活。", "二次元语境 · 白箱", "", ""],
+["charge", "/t͡ʃɑːd͡ʒ/", "v. / n.", "指控；收费；负责", "四级核心", "Light is charged with the murders in the Kira case.", "基拉杀人案里，月被控有罪。", "二次元语境 · 死亡笔记", "", ""],
+["charity", "/ˈtʃærɪti/", "n.", "慈善；慈善机构", "四级核心", "The school holds a small charity concert for the town.", "学校为小镇办了一场小小的慈善音乐会。", "二次元语境 · CLANNAD", "", ""],
+["circumstance", "/-æns/", "n.", "情况；环境", "四级核心", "Under no circumstance should Mayuri be allowed to die.", "无论发生什么情况，都不能让真由理死去。", "二次元语境 · 命运石之门", "", ""],
+["civil", "/ˈsɪv.əl/", "adj.", "公民的；文明的；民事的", "四级核心", "A civil war would destroy what is left of humanity.", "内战只会毁掉人类仅剩的一切。", "二次元语境 · 进击的巨人", "", ""],
+["claim", "/kleɪm/", "v. / n.", "声称；索赔", "四级核心", "L claims that Kira is a student with too much free time.", "L 声称基拉是一个闲得发慌的学生。", "二次元语境 · 死亡笔记", "", ""],
+["classify", "/ˈklæsɪfaɪ/", "v.", "分类", "四级核心", "Oshino classifies oddities by the problems they reveal.", "忍野按怪异所揭示的烦恼来给它们分类。", "二次元语境 · 物语系列", "", ""],
+["client", "/ˈklʌɪənt/", "n.", "客户；委托人", "四级核心", "Each new client brings Oshino a new oddity to study.", "每个新委托人都会给忍野带来新的怪异研究。", "二次元语境 · 物语系列", "", ""],
+["climate", "/ˈklaɪmɪt/", "n.", "气候；风气", "四级核心", "The climate inside the walls is mild, yet the mood is tense.", "墙内的气候温和，气氛却十分紧张。", "二次元语境 · 进击的巨人", "", ""],
+["clue", "/kluː/", "n.", "线索", "四级核心", "Every word L says contains a clue.", "L 说的每句话都藏着一条线索。", "二次元语境 · 死亡笔记", "", ""],
+["combine", "/kəmˈbaɪn/", "v.", "结合", "四级核心", "They combine Tomori's lyrics with a song from Sakiko.", "她们把灯的词和祥子的曲子结合在了一起。", "二次元语境 · MyGO!!!!!", "", ""],
+["comment", "/ˈkɒmɛnt/", "n. / v.", "评论", "四级核心", "Kaguya reads every comment under her stream.", "辉夜会看自己直播下的每一条评论。", "二次元语境 · 超时空辉夜姬", "", ""],
+["commercial", "/kəˈmɜːʃəl/", "adj. / n.", "商业的；广告", "四级核心", "Their first commercial airs right after the news.", "她们的第一支广告在新闻之后播出。", "二次元语境 · 白箱", "", ""],
+["commit", "/kəˈmɪt/", "v.", "犯（罪）；投入；承诺", "四级核心", "Kira commits crime after crime, and the world cheers.", "基拉犯下一桩又一桩罪行，世界却在欢呼。", "二次元语境 · 死亡笔记", "", ""],
+["community", "/k(ə)ˈmjunəti/", "n.", "社区；群体", "四级核心", "The Tsukuyomi community welcomes every new streamer.", "月读的社区欢迎每一位新主播。", "二次元语境 · 超时空辉夜姬", "", ""],
+["compare", "/kəmˈpɛə/", "v.", "比较；比作", "四级核心", "Araragi compares Hitagi to a crab, and she is not amused.", "历把战场原比作螃蟹，她可一点都不觉得好笑。", "二次元语境 · 物语系列", "", ""],
+["complain", "/kəmˈpleɪn/", "v.", "抱怨", "四级核心", "Taki complains that nobody takes rehearsal seriously.", "立希抱怨没人认真对待排练。", "二次元语境 · MyGO!!!!!", "", ""],
+["complex", "/ˈkɒmpleks/", "adj. / n.", "复杂的；综合体", "四级核心", "Okabe's plan is too complex to explain in one minute.", "冈部的计划太复杂，一分钟根本讲不清。", "二次元语境 · 命运石之门", "", ""],
+["concept", "/ˈkɒn.sɛpt/", "n.", "概念；观念", "四级核心", "The concept of time travel fascinates Okabe.", "时间旅行的概念让冈部着迷。", "二次元语境 · 命运石之门", "", ""],
+["concern", "/kənˈsɜːn/", "n. / v.", "关心；担忧", "四级核心", "Nagisa's weak body is a constant concern for Tomoya.", "渚虚弱的身体一直让朋也揪心。", "二次元语境 · CLANNAD", "", ""],
+["conduct", "/ˈkɒndʌkt/", "v. / n.", "进行；实施；举止", "四级核心", "L conducts his investigation in secret.", "L 秘密进行着他的调查。", "二次元语境 · 死亡笔记", "", ""],
+["confirm", "/kənˈfɜːm/", "v.", "确认", "四级核心", "He calls L to confirm his suspicion.", "他打电话给 L，确认自己的猜想。", "二次元语境 · 死亡笔记", "", ""],
+["confuse", "/kənˈfjuːz/", "v.", "使困惑", "四级核心", "Hitagi's sharp words confuse Araragi every time.", "战场原犀利的话每次都把历说懵。", "二次元语境 · 物语系列", "", ""],
+["connect", "/kəˈnɛkt/", "v.", "连接；联系", "四级核心", "A glowing telephone pole connects Iroha's world with the Moon.", "一根发光的电线杆，把彩叶的世界和月球连在了一起。", "二次元语境 · 超时空辉夜姬", "", ""],
+["conscious", "/ˈkɒn.ʃəs/", "adj.", "有意识的；察觉到的", "四级核心", "Araragi is conscious of every step he takes toward her.", "历意识到自己朝她迈出的每一步。", "二次元语境 · 物语系列", "", ""],
+["consequence", "/ˈkɒnsɪkwɛns/", "n.", "结果；后果", "四级核心", "Every time leap has a consequence he cannot undo.", "每一次时间跳跃，都有他无法挽回的后果。", "二次元语境 · 命运石之门", "", ""],
+["consider", "/kənˈsɪdə/", "v.", "考虑；认为", "四级核心", "Kumiko considers quitting the band for a moment.", "久美子有一瞬间动了退出乐队的念头。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["consist", "/kənˈsɪst/", "v.", "由…组成", "四级核心", "MyGO!!!!! consists of five girls who are all a little lost.", "MyGO!!!!! 由五个都有些迷茫的女孩组成。", "二次元语境 · MyGO!!!!!", "", ""],
+["constant", "/ˈkɒnstənt/", "adj.", "持续的；不变的", "四级核心", "Mayuri's smile is the one constant in Okabe's life.", "真由理的笑容是冈部生活里唯一不变的东西。", "二次元语境 · 命运石之门", "", ""],
+["construct", "/ˈkɒn.strʌkt/", "v.", "建造；构建", "四级核心", "Humanity constructed three walls to keep the Titans out.", "人类筑起三道城墙，把巨人挡在外面。", "二次元语境 · 进击的巨人", "", ""],
+["consult", "/kənˈsʌlt/", "v.", "咨询；查阅", "四级核心", "Araragi always consults Oshino when oddities appear.", "怪异一出现，历总会去请教忍野。", "二次元语境 · 物语系列", "", ""],
+["consume", "/kənˈsjuːm/", "v.", "消耗；消费；使着迷", "四级核心", "Running a stream consumes nearly all of Iroha's free time.", "运营直播几乎消耗了彩叶所有的空闲时间。", "二次元语境 · 超时空辉夜姬", "", ""],
+["contemporary", "/kənˈtɛm.p(ə).ri/", "adj.", "当代的；同时代的", "四级核心", "The show captures the life of contemporary animators.", "这部作品描绘了当代动画人的生活。", "二次元语境 · 白箱", "", ""],
+["content", "/kənˈtɛnt/", "n. / adj.", "内容；满足的", "四级核心", "Her stream content is simple: songs, games and everyday life.", "她的直播内容很简单：唱歌、游戏和日常。", "二次元语境 · 超时空辉夜姬", "", ""],
+["context", "/ˈkɒntɛkst/", "n.", "语境；背景", "四级核心", "You can guess the meaning of a word from its context.", "你可以从上下文猜出单词的意思。", "二次元语境 · 物语系列", "", ""],
+["contrast", "/ˈkɒntrɑːst/", "n. / v.", "对比；对照", "四级核心", "In contrast to her loud guitar, Bocchi is painfully shy.", "和她震耳的吉他形成对比的是，波奇害羞得要命。", "二次元语境 · 孤独摇滚！", "", ""],
+["contribute", "/kənˈt(ʃ)rɪb.juːt/", "v.", "贡献；促成；投稿", "四级核心", "Everyone contributes a little to the final episode.", "每个人都为最终话贡献了一点力量。", "二次元语境 · 白箱", "", ""],
+["convenient", "/kənˈviːniənt/", "adj.", "方便的", "四级核心", "Living near the station is convenient for her part-time job.", "住得离车站近，她打工很方便。", "二次元语境 · 超时空辉夜姬", "", ""],
+["cope", "/kəʊp/", "v.", "应对；处理", "四级核心", "Tomoya does not know how to cope with his father.", "朋也不知道该怎样面对自己的父亲。", "二次元语境 · CLANNAD", "", ""],
+["core", "/kɔː/", "n. / adj.", "核心；核心的", "四级核心", "Trust is the core of the lab's friendship.", "信任是实验室友情的核心。", "二次元语境 · 命运石之门", "", ""],
+["critical", "/ˈkrɪtɪkəl/", "adj.", "批判的；关键的；危急的", "四级核心", "The next ten seconds are critical for both L and Kira.", "接下来的十秒，对 L 和基拉都至关重要。", "二次元语境 · 死亡笔记", "", ""],
+["criticize", "/ˈkrɪtɪsaɪz/", "v.", "批评；批判", "四级核心", "The director criticizes the cut, but the animators defend it.", "导演批评这个剪辑，作画们却为它辩护。", "二次元语境 · 白箱", "", ""],
+["culture", "/ˈkʌlt͡ʃə/", "n.", "文化", "四级核心", "Tsukuyomi mixes internet culture with the old moon legend.", "月读把互联网文化和古老的月亮传说混在了一起。", "二次元语境 · 超时空辉夜姬", "", ""],
+["curious", "/ˈkjɔː-/", "adj.", "好奇的", "四级核心", "Kaguya is curious about everything on Earth.", "辉夜对地球上的一切都充满好奇。", "二次元语境 · 超时空辉夜姬", "", ""],
+["current", "/ˈkʌrənt/", "adj. / n.", "当前的；水流；电流", "四级核心", "The current trend in Tsukuyomi is singing at midnight.", "月读眼下最流行的，是半夜开唱。", "二次元语境 · 超时空辉夜姬", "", ""],
+["damage", "/ˈdæmɪdʒ/", "n. / v.", "损害；破坏", "四级核心", "The attack causes terrible damage to the outer gate.", "那次袭击给外门造成了惨重的破坏。", "二次元语境 · 进击的巨人", "", ""],
+["debate", "/dɪˈbeɪt/", "n. / v.", "辩论；争论", "四级核心", "The students debate whether to play a march or a ballad.", "学生们争论该演奏进行曲还是抒情曲。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["decade", "/dəˈkeɪd/", "n.", "十年", "四级核心", "Kaguya will wait for Iroha for nearly a decade.", "辉夜会等彩叶将近十年。", "二次元语境 · 超时空辉夜姬", "", ""],
+["declare", "/dɪˈkleə/", "v.", "宣布；声明", "四级核心", "Light declares that he will create a new world.", "月宣称自己要创造一个全新的世界。", "二次元语境 · 死亡笔记", "", ""],
+["decline", "/dɪˈklaɪn/", "v. / n.", "下降；拒绝", "四级核心", "Sales declined, so the sponsor cut the budget.", "销量下滑，赞助方因此削减了预算。", "二次元语境 · 白箱", "", ""],
+["decorate", "/ˈdɛkəreɪt/", "v.", "装饰", "四级核心", "They decorate the classroom for the school festival.", "她们装饰教室，迎接学园祭。", "二次元语境 · CLANNAD", "", ""],
+["decrease", "/dɪˈkriːs/", "v. / n.", "减少", "四级核心", "Food supplies decrease a little more each month.", "粮食补给每个月都在减少一点。", "二次元语境 · 进击的巨人", "", ""],
+["define", "/dɪˈfaɪn/", "v.", "定义；界定", "四级核心", "Hitagi defines herself by what she chooses to carry.", "战场原用自己选择背负的东西来定义自己。", "二次元语境 · 物语系列", "", ""],
+["delay", "/dɪˈleɪ/", "v. / n.", "延迟；耽搁", "四级核心", "The episode was delayed by one week.", "这一集推迟了一周播出。", "二次元语境 · 白箱", "", ""],
+["deliver", "/dɪˈlɪvə(r)/", "v.", "递送；发表；兑现", "四级核心", "Violet delivers letters that carry people's true feelings.", "薇尔莉特递送承载着人们真心的信件。", "二次元语境 · 紫罗兰永恒花园", "", ""],
+["demand", "/dɪˈmɑːnd/", "n. / v.", "要求；需求", "四级核心", "The advisor demands a better sound before the contest.", "顾问要求在大赛前拿出更好的音色。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["demonstrate", "/ˈdɛmənstreɪt/", "v.", "证明；演示；示威", "四级核心", "The storyboard demonstrates how the scene should move.", "分镜演示了这一幕该怎么动起来。", "二次元语境 · 白箱", "", ""],
+["deserve", "/dɪˈzɜːv/", "v.", "值得；应得", "四级核心", "After all that practice, they deserve a real stage.", "练了这么久，她们值得一个真正的舞台。", "二次元语境 · 孤独摇滚！", "", ""],
+["despite", "/dɪˈspaɪt/", "prep.", "尽管", "四级核心", "Despite her fear, Tomori steps up to the microphone.", "尽管害怕，灯还是走到了麦克风前。", "二次元语境 · MyGO!!!!!", "", ""],
+["destroy", "/dɪˈstrɔɪ/", "v.", "摧毁；破坏", "四级核心", "The Colossal Titan destroys the gate in seconds.", "超大型巨人几秒钟就摧毁了城门。", "二次元语境 · 进击的巨人", "", ""],
+["detect", "/dɪˈtɛkt/", "v.", "察觉；探测", "四级核心", "L can detect a lie hidden in a single pause.", "L 能察觉藏在一次停顿里的谎言。", "二次元语境 · 死亡笔记", "", ""],
+["determine", "/dɪˈtɜːmɪn/", "v.", "决定；确定；下决心", "四级核心", "Eren is determined to see the sea.", "艾伦下定决心要去看海。", "二次元语境 · 进击的巨人", "", ""],
+["device", "/dəˈvaɪs/", "n.", "装置；设备", "四级核心", "This device is not a phone; it is a time machine.", "这台设备不是电话，而是时间机器。", "二次元语境 · 命运石之门", "", ""],
+["devote", "/dɪˈvəʊt/", "v.", "奉献；致力于", "四级核心", "She devotes her whole life to making animation.", "她把一生都献给了动画制作。", "二次元语境 · 白箱", "", ""],
+["digital", "/ˈdɪd͡ʒɪtəl/", "adj.", "数字的；数码的", "四级核心", "Their stage exists only in the digital world.", "她们的舞台只存在于数字世界里。", "二次元语境 · 超时空辉夜姬", "", ""],
+["disaster", "/dɪˈzæs.tə/", "n.", "灾难", "四级核心", "The fall of Wall Maria was a disaster for mankind.", "玛利亚之墙的陷落是人类的灾难。", "二次元语境 · 进击的巨人", "", ""],
+["discount", "/dɪsˈkaʊnt/", "n. / v.", "折扣", "四级核心", "The music shop offers a student discount on guitar strings.", "琴行给学生买吉他弦打折。", "二次元语境 · 孤独摇滚！", "", ""],
+["discuss", "/dɪsˈkʊs/", "v.", "讨论", "四级核心", "The five girls sit down to discuss the future of the band.", "五个女孩坐下来，讨论乐队的未来。", "二次元语境 · MyGO!!!!!", "", ""],
+["disease", "/dɪˈziːz/", "n.", "疾病", "四级核心", "Her disease kept her at home for a long time.", "她的病让她在家躺了很久。", "二次元语境 · CLANNAD", "", ""],
+["dismiss", "/dɪsˈmɪs/", "v.", "解雇；驳回；不予考虑", "四级核心", "L dismisses the theory as too simple.", "L 认为这个推论太简单，不予采纳。", "二次元语境 · 死亡笔记", "", ""],
+["display", "/dɪsˈpleɪ/", "v. / n.", "展示；显示", "四级核心", "The stage displays a huge moon behind the singer.", "舞台在歌手身后显示出一轮巨大的月亮。", "二次元语境 · 超时空辉夜姬", "", ""],
+["distance", "/ˈdɪs.təns/", "n.", "距离；远方", "四级核心", "Even at a distance of 8,000 years, her song still reaches him.", "哪怕隔着八千年的距离，她的歌依然抵达了他。", "二次元语境 · 超时空辉夜姬", "", ""],
+["distinguish", "/dɪsˈtɪŋɡwɪʃ/", "v.", "区分；辨别", "四级核心", "It is hard to distinguish Kira from a normal student.", "很难把基拉和一个普通学生区分开。", "二次元语境 · 死亡笔记", "", ""],
+["distribute", "/dɪˈstrɪbjuːt/", "v.", "分发；分布", "四级核心", "The army distributes bread to the refugees.", "军队把面包分发给难民。", "二次元语境 · 进击的巨人", "", ""],
+["disturb", "/dɪsˈtɜːb/", "v.", "打扰；使不安", "四级核心", "Something disturbs the quiet of the abandoned school.", "有什么东西打破了废弃校舍的安静。", "二次元语境 · 物语系列", "", ""],
+["domestic", "/dəˈmɛstɪk/", "adj.", "国内的；家庭的", "四级核心", "The film became a domestic hit within a month.", "这部片子一个月内就成了国内的爆款。", "二次元语境 · 白箱", "", ""],
+["doubt", "/dʌʊt/", "n. / v.", "怀疑", "四级核心", "Okabe never doubts that Kurisu will believe him.", "冈部从不怀疑红莉栖会相信他。", "二次元语境 · 命运石之门", "", ""],
+["dynamic", "/daɪˈnæ.mɪk/", "adj. / n.", "动态的；有活力的", "四级核心", "The concert scene is bright and dynamic.", "演唱会那场戏明亮又充满动感。", "二次元语境 · 超时空辉夜姬", "", ""],
+["economy", "/iːˈkɒn.ə.mi/", "n.", "经济；节约", "四级核心", "The anime industry's economy depends on young creators.", "动画行业的经济依靠年轻的创作者。", "二次元语境 · 白箱", "", ""],
+["efficient", "/əˈfɪʃənt/", "adj.", "高效的", "四级核心", "She is the most efficient member of the team.", "她是团队里效率最高的人。", "二次元语境 · 白箱", "", ""],
+["effort", "/ˈɛfət/", "n.", "努力", "四级核心", "Every effort she makes on stage is painfully visible.", "她在台上付出的每一点努力都肉眼可见。", "二次元语境 · 孤独摇滚！", "", ""],
+["elect", "/iːˈlɛkt/", "v.", "选举；选择", "四级核心", "The team elects her as the new director.", "团队选她当了新导演。", "二次元语境 · 白箱", "", ""],
+["element", "/ˈɛlɪmənt/", "n.", "元素；要素", "四级核心", "Music is the element that ties the whole film together.", "音乐是把整部电影串起来的要素。", "二次元语境 · 超时空辉夜姬", "", ""],
+["emergency", "/ɪˈmɜːr.dʒən.si/", "n.", "紧急情况", "四级核心", "The base goes on emergency alert at once.", "基地立刻进入紧急状态。", "二次元语境 · EVA", "", ""],
+["emotion", "/iˈmoʊʃən/", "n.", "情感；情绪", "四级核心", "Hitagi hides her emotions behind a sharp tongue.", "战场原用毒舌把情感藏了起来。", "二次元语境 · 物语系列", "", ""],
+["employ", "/ɛmˈplɔɪ/", "v.", "雇用；使用", "四级核心", "The studio employs dozens of young animators.", "工作室雇了几十位年轻的原画师。", "二次元语境 · 白箱", "", ""],
+["enable", "/ɪˈneɪbəl/", "v.", "使能够", "四级核心", "Tsukuyomi enables everyone to live a second life.", "月读让每个人都能体验第二种人生。", "二次元语境 · 超时空辉夜姬", "", ""],
+["encourage", "/ɪnˈkʌrɪdʒ/", "v.", "鼓励", "四级核心", "Tomori's words encourage Anon to try again.", "灯的话鼓励爱音再试一次。", "二次元语境 · MyGO!!!!!", "", ""],
+["engage", "/ɛnˈɡeɪdʒ/", "v.", "参与；吸引；使订婚", "四级核心", "The audience is engaged from the very first note.", "从第一个音符起，观众就被深深吸引。", "二次元语境 · 超时空辉夜姬", "", ""],
+["enormous", "/ɪˈnɔː(r)məs/", "adj.", "巨大的", "四级核心", "An enormous shadow fell over the town.", "一个巨大的影子笼罩了小镇。", "二次元语境 · 进击的巨人", "", ""],
+["ensure", "/ɪnˈʃɔː/", "v.", "确保", "四级核心", "Iroha checks the mic twice to ensure the stream goes well.", "彩叶检查了两遍麦克风，确保直播顺利。", "二次元语境 · 超时空辉夜姬", "", ""],
+["entertain", "/ˌɛntəˈteɪn/", "v.", "娱乐；招待", "四级核心", "Kaguya's goal is simple: entertain people.", "辉夜的目标很简单：让大家开心。", "二次元语境 · 超时空辉夜姬", "", ""],
+["entire", "/ənˈtaɪə/", "adj.", "整个的；全部的", "四级核心", "The entire band stood still when the song ended.", "歌曲结束时，整支乐队都愣在了原地。", "二次元语境 · MyGO!!!!!", "", ""],
+["environment", "/-mɪnt/", "n.", "环境", "四级核心", "The environment inside the walls is a fragile peace.", "墙内的环境是一种脆弱的和平。", "二次元语境 · 进击的巨人", "", ""],
+["equipment", "/ɪˈkwɪpmənt/", "n.", "设备；装备", "四级核心", "The brass band checks its equipment before the march.", "管乐团在游行前检查装备。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["escape", "/əˈskeɪp/", "v. / n.", "逃跑；逃离", "四级核心", "Eren swears to escape from the cage of the walls.", "艾伦发誓要逃出城墙这座牢笼。", "二次元语境 · 进击的巨人", "", ""],
+["establish", "/ɪˈstæb.lɪʃ/", "v.", "建立；确立", "四级核心", "The company was established by five young creators.", "这家公司由五位年轻人创立。", "二次元语境 · 白箱", "", ""],
+["estimate", "/ˈɛstɪmɪt/", "v. / n.", "估计", "四级核心", "The team estimates the episode will take three months.", "团队估计这一集要花三个月。", "二次元语境 · 白箱", "", ""],
+["evaluate", "/ɪˈvaljʊeɪt/", "v.", "评估；评价", "四级核心", "The judges evaluate both the sound and the spirit.", "评委既要评音色，也要评精神。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["evidence", "/[ˈɛvətəns]/", "n.", "证据", "四级核心", "There is no evidence that can point directly to Kira.", "没有任何证据能直接指认基拉。", "二次元语境 · 死亡笔记", "", ""],
+["exchange", "/ɛksˈtʃeɪndʒ/", "v. / n.", "交换；交流", "四级核心", "The two exchange a look before the curtain rises.", "幕布升起前，两人交换了一个眼神。", "二次元语境 · 超时空辉夜姬", "", ""],
+["exist", "/ɪɡˈzɪst/", "v.", "存在", "四级核心", "Do humans really exist in every world line?", "人类真的存在于每一条世界线上吗？", "二次元语境 · 命运石之门", "", ""],
+["expand", "/ɛkˈspænd/", "v.", "扩大；扩展", "四级核心", "Kaguya's fan base expands faster than anyone expected.", "辉夜的粉丝群体扩张得比谁预想的都快。", "二次元语境 · 超时空辉夜姬", "", ""],
+["expect", "/ɛkˈspɛkt/", "v.", "期待；预料", "四级核心", "Nobody expected the band to stay together this long.", "没人料到这支乐队能撑这么久。", "二次元语境 · MyGO!!!!!", "", ""],
+["expert", "/ˈɛkspəːt/", "n. / adj.", "专家；熟练的", "四级核心", "She is an expert at drawing moving water.", "她是画流水的行家。", "二次元语境 · 白箱", "", ""],
+["explain", "/ɛkˈspleɪn/", "v.", "解释", "四级核心", "Oshino explains the oddity before he leaves.", "忍野在离开前解释了怪异的缘由。", "二次元语境 · 物语系列", "", ""],
+["explore", "/ɪkˈsplɔː/", "v.", "探索；考察", "四级核心", "The Survey Corps explores the world beyond the walls.", "调查兵团探索墙外的世界。", "二次元语境 · 进击的巨人", "", ""],
+["expose", "/ɪkˈspəʊz/", "v.", "暴露；揭露", "四级核心", "Light almost exposes himself on live television.", "月差点在电视直播里暴露了自己。", "二次元语境 · 死亡笔记", "", ""],
+["extend", "/ɛkˈstɛnd/", "v.", "延长；延伸", "四级核心", "The film's popularity extended its cinema run.", "影片的人气让院线放映一延再延。", "二次元语境 · 超时空辉夜姬", "", ""],
+["external", "/əksˈtɜːnəl/", "adj.", "外部的", "四级核心", "External pressure forced the studio to change the ending.", "外部压力逼着工作室改了结局。", "二次元语境 · 白箱", "", ""],
+["extreme", "/ɛkˈstriːm/", "adj. / n.", "极端的；极端", "四级核心", "Her extreme devotion to music worries her friends.", "她对音乐近乎极端的执着让朋友担心。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["facility", "/fəˈsɪlɪti/", "n.", "设施；场所", "四级核心", "The Tsukuyomi facility holds concerts for millions.", "月读的场馆能容纳上百万人的演唱会。", "二次元语境 · 超时空辉夜姬", "", ""],
+["factor", "/ˈfæktə/", "n.", "因素", "四级核心", "Luck is a factor, but hard work matters more.", "运气是因素之一，但努力更重要。", "二次元语境 · 白箱", "", ""],
+["familiar", "/fəˈmɪl.i.ə/", "adj.", "熟悉的", "四级核心", "That voice sounds familiar to Araragi.", "那个声音让历觉得很耳熟。", "二次元语境 · 物语系列", "", ""],
+["fashion", "/ˈfæʃən/", "n.", "时尚；方式", "四级核心", "In this fashion, the story reaches its final scene.", "就这样，故事走到了最后一幕。", "二次元语境 · 白箱", "", ""],
+["feature", "/ˈfiːtʃə/", "n. / v.", "特征；以…为特色", "四级核心", "The film features songs by six famous Vocaloid producers.", "这部电影以六位知名 Vocaloid 制作人的歌曲为特色。", "二次元语境 · 超时空辉夜姬", "", ""],
+["figure", "/ˈfɪɡjər/", "n. / v.", "数字；人物；认为", "四级核心", "Light is a brilliant figure at school, yet nobody suspects him.", "月在学校是个风云人物，却没人怀疑他。", "二次元语境 · 死亡笔记", "", ""],
+["finance", "/faɪˈnæns/", "n. / v.", "财政；资助", "四级核心", "The studio's finances are always tight before payday.", "发工资前，工作室的财务总是很紧。", "二次元语境 · 白箱", "", ""],
+["flexible", "/ˈflɛk.sə.bəl/", "adj.", "灵活的", "四级核心", "Iroha's schedule is never flexible; every minute is planned.", "彩叶的日程从不灵活，每一分钟都排满了。", "二次元语境 · 超时空辉夜姬", "", ""],
+["focus", "/ˈfəʊ.kəs/", "v. / n.", "聚焦；集中；焦点", "四级核心", "All eyes focus on the screen when the second Kira speaks.", "第二个基拉开口时，所有目光都聚焦在屏幕上。", "二次元语境 · 死亡笔记", "", ""],
+["forbid", "/fəˈbɪd/", "v.", "禁止", "四级核心", "Oshino forbids Araragi from going near the shrine at night.", "忍野不许历晚上靠近神社。", "二次元语境 · 物语系列", "", ""],
+["forecast", "/ˈfɔːkɑːst/", "n. / v.", "预报；预测", "四级核心", "The weather forecast says the rain will stop by dawn.", "天气预报说雨会在天亮前停。", "二次元语境 · 进击的巨人", "", ""],
+["formal", "/ˈfɔːməl/", "adj.", "正式的", "四级核心", "The band wears formal uniforms for the national contest.", "管乐团穿着正式制服去参加全国大赛。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["former", "/ˈfɔːmə/", "adj. / n.", "以前的；前者", "四级核心", "Soyo keeps a photo of her former bandmates.", "素世留着前队友们的合照。", "二次元语境 · MyGO!!!!!", "", ""],
+["fortune", "/ˈfɔːtʃuːn/", "n.", "财富；运气", "四级核心", "Good fortune comes to Kaguya in the form of a new friend.", "好运以一个新朋友的形式来到辉夜身边。", "二次元语境 · 超时空辉夜姬", "", ""],
+["function", "/ˈfʌŋ(k)ʃən/", "n. / v.", "功能；运转", "四级核心", "Every tool has a function, even the smallest pencil.", "每件工具都有它的用处，哪怕是最小的铅笔。", "二次元语境 · 白箱", "", ""],
+["gain", "/ɡeɪn/", "v. / n.", "获得；增加", "四级核心", "Kaguya gains a thousand followers on her very first night.", "辉夜第一晚就涨了一千粉。", "二次元语境 · 超时空辉夜姬", "", ""],
+["generate", "/ˈdʒɛn.ər.eɪt/", "v.", "产生；生成", "四级核心", "One drawing can generate thousands of emotions.", "一幅画就能激起千般情绪。", "二次元语境 · 白箱", "", ""],
+["generous", "/ˈdʒɛn(ə)rəs/", "adj.", "慷慨的；宽厚的", "四级核心", "Tomoya is generous with his time, if not with his money.", "朋也没钱，却从不吝惜时间。", "二次元语境 · CLANNAD", "", ""],
+["global", "/ˈɡləʊbəl/", "adj.", "全球的", "四级核心", "The film became a global hit on Netflix.", "电影在 Netflix 上线后成了全球热门。", "二次元语境 · 超时空辉夜姬", "", ""],
+["goal", "/ɡɒʊl/", "n.", "目标；进球", "四级核心", "Kaguya's goal is to win the chance to sing with Yachiyo.", "辉夜的目标是赢得和八千代同台的机会。", "二次元语境 · 超时空辉夜姬", "", ""],
+["govern", "/ˈɡʌvən/", "v.", "统治；管理；支配", "四级核心", "The king governs the people behind the walls.", "国王统治着墙内的人民。", "二次元语境 · 进击的巨人", "", ""]
+]).map(it => (it.book = "cet4", it));
+
+const EN_KAOYAN_NEW = enC6Pack([
+["abolish", "/əˈbɒlɪʃ/", "v.", "废除；取消", "考研高频", "The students ask the school to abolish the rule against after-school practice.", "学生们请求学校废除禁止课后练习的规定。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["absorb", "/əbˈsɔːb/", "v.", "吸收；使全神贯注", "考研高频", "Bocchi is so absorbed in her guitar that she forgets the world.", "波奇弹得太投入，把整个世界都忘了。", "二次元语境 · 孤独摇滚！", "", ""],
+["abstract", "/ˈæbˌstrækt/", "adj. / n.", "抽象的；摘要", "考研高频", "Hitagi's abstract way of speaking often confuses those around her.", "战场原抽象的说法常让周围人摸不着头脑。", "二次元语境 · 物语系列", "", ""],
+["accelerate", "/æk.ˈsɛl.ə.ˌreɪt/", "v.", "加速；促进", "考研高频", "Her growing fame accelerates the pace of their daily lives.", "名气渐长，她们的日常也跟着加速。", "二次元语境 · 超时空辉夜姬", "", ""],
+["accessible", "/əkˈsɛs.ə.bəl/", "adj.", "可接近的；易懂的", "考研高频", "Tsukuyomi is accessible to anyone with a pair of contact lenses.", "只要有一副隐形眼镜，任何人都能进入月读。", "二次元语境 · 超时空辉夜姬", "", ""],
+["accommodate", "/əˈkɒməˌdeɪt/", "v.", "容纳；适应；迁就", "考研高频", "The new apartment can accommodate both Kaguya and Iroha.", "新公寓能同时容纳辉夜和彩叶。", "二次元语境 · 超时空辉夜姬", "", ""],
+["accompany", "/ə.ˈkʌm.pə.ni/", "v.", "陪伴；伴随；为…伴奏", "考研高频", "Quiet piano notes accompany the final scene.", "安静的钢琴声伴随着最后一幕。", "二次元语境 · 白箱", "", ""],
+["accumulate", "/əˈkjuːmjʊˌleɪt/", "v.", "积累；积聚", "考研高频", "The lab keeps accumulating strange memories across world lines.", "实验室在不同世界线间不断积累着奇怪的记忆。", "二次元语境 · 命运石之门", "", ""],
+["accurate", "/ˈæk.jə.rɪt/", "adj.", "准确的", "考研高频", "L's judgment is almost always accurate.", "L 的判断几乎总是准确的。", "二次元语境 · 死亡笔记", "", ""],
+["accuse", "/əˈkjuːz/", "v.", "指控；指责", "考研高频", "Light accuses L of playing games with people's lives.", "月指责 L 拿别人的性命当游戏。", "二次元语境 · 死亡笔记", "", ""],
+["acquire", "/əˈkwaɪə/", "v.", "获得；习得", "考研高频", "Koyomi gradually acquires the strange knowledge of oddities.", "历渐渐获得了关于怪异的各种奇怪知识。", "二次元语境 · 物语系列", "", ""],
+["adapt", "/əˈdæpt/", "v.", "适应；改编", "考研高频", "Kumiko adapts to the band faster than she expected.", "久美子比自己预想的更快适应了乐团。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["adequate", "/ˈædɪkwət/", "adj.", "足够的；适当的", "考研高频", "The animators do not have adequate time before the deadline.", "截止日期前，原画们没有足够的时间。", "二次元语境 · 白箱", "", ""],
+["adhere", "/ædˈhir/", "v.", "坚持；遵守", "考研高频", "The team adheres to its schedule even when exhausted.", "哪怕筋疲力尽，团队也严格遵守日程。", "二次元语境 · 白箱", "", ""],
+["adjacent", "/əˈdʒeɪ.sənt/", "adj.", "邻近的；毗连的", "考研高频", "The survey team inspects the forest adjacent to the wall.", "调查队查看了紧邻城墙的森林。", "二次元语境 · 进击的巨人", "", ""],
+["administer", "/ədˈmɪnɪstər/", "v.", "管理；实施", "考研高频", "Yachiyo administers every corner of Tsukuyomi.", "八千代管理着月读的每一个角落。", "二次元语境 · 超时空辉夜姬", "", ""],
+["advocate", "/ˈæd.və.keɪt/", "v. / n.", "提倡；拥护者", "考研高频", "Aoi advocates making the story easier for children to understand.", "葵主张把故事改得更让孩子看得懂。", "二次元语境 · 白箱", "", ""],
+["aesthetic", "/iːs.ˈθe.tɪk/", "adj. / n.", "美学的；审美", "考研高频", "The aesthetic of Tsukuyomi blends neon lights with Japanese tradition.", "月读的审美把霓虹灯和日本传统结合在了一起。", "二次元语境 · 超时空辉夜姬", "", ""],
+["affiliate", "/əˈfɪl.i.et/", "v. / n.", "使隶属于；分支机构", "考研高频", "Black onyX is affiliated with the biggest agency in Tsukuyomi.", "Black onyX 隶属于月读最大的经纪公司。", "二次元语境 · 超时空辉夜姬", "", ""],
+["affirm", "/əˈfɜːm/", "v.", "断言；肯定", "考研高频", "Reina affirms that she plays for no one but herself.", "丽奈肯定地说，她只为她自己而演奏。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["aggregate", "/ˈæɡrɪɡət/", "n. / adj.", "总计；合计的", "考研高频", "The aggregate number of viewers breaks a world record.", "观众总人数打破了世界纪录。", "二次元语境 · 超时空辉夜姬", "", ""],
+["aggressive", "/əˈɡrɛs.ɪv/", "adj.", "侵略性的；积极进取的", "考研高频", "The Titans become more aggressive as night approaches.", "越接近夜晚，巨人们就越具攻击性。", "二次元语境 · 进击的巨人", "", ""],
+["alleviate", "/əˈli.vi.eɪt/", "v.", "减轻；缓解", "考研高频", "Nagisa's smile does much to alleviate Tomoya's tiredness.", "渚的笑容在很大程度上减轻了朋也的疲惫。", "二次元语境 · CLANNAD", "", ""],
+["allocate", "/ˈæl.ə.keɪt/", "v.", "分配；拨出", "考研高频", "The producer allocates more budget to the final episode.", "制片人把更多预算拨给了最终话。", "二次元语境 · 白箱", "", ""],
+["ambiguous", "/æmˈbɪɡjuəs/", "adj.", "模棱两可的；含糊的", "考研高频", "The ending of the story is deliberately ambiguous.", "这个故事的结局故意留得模棱两可。", "二次元语境 · 物语系列", "", ""],
+["ample", "/ˈæm.pəl/", "adj.", "充足的；宽裕的", "考研高频", "There is ample evidence for the time machine, yet nobody believes him.", "时间机器的证据足够充分，却没人相信他。", "二次元语境 · 命运石之门", "", ""],
+["analogy", "/əˈnæləd͡ʒi/", "n.", "类比；相似", "考研高频", "Oshino explains oddities by analogy with ordinary human problems.", "忍野用普通人的烦恼作类比来解释怪异。", "二次元语境 · 物语系列", "", ""],
+["anonymous", "/əˈnɒnəməs/", "adj.", "匿名的", "考研高频", "An anonymous tip leads the police to Kira's first victims.", "一封匿名举报让警方找到了基拉最初的受害者。", "二次元语境 · 死亡笔记", "", ""],
+["anticipate", "/ænˈtɪs.ɪ.peɪt/", "v.", "预期；预料", "考研高频", "Nobody anticipated that Kaguya would win the contest.", "没人料到辉夜会赢下比赛。", "二次元语境 · 超时空辉夜姬", "", ""],
+["apparatus", "/æpəˈrɑːtəs/", "n.", "器械；机构", "考研高频", "The laboratory apparatus hums softly in the dark.", "实验室的装置在黑暗中低声嗡鸣。", "二次元语境 · 命运石之门", "", ""],
+["appraise", "/əˈpreɪz/", "v.", "评估；评价", "考研高频", "The director appraises each cut with a sharp eye.", "导演用敏锐的眼光评估每一个镜头。", "二次元语境 · 白箱", "", ""],
+["arbitrary", "/ˈɑr.bɪ.trɛ(ə).ri/", "adj.", "任意的；专断的", "考研高频", "Kira's sense of justice is arbitrary, yet the public supports him.", "基拉的正义观是武断的，公众却支持他。", "二次元语境 · 死亡笔记", "", ""],
+["articulate", "/ɑː(r)ˈtɪk.jʊ.lət/", "v. / adj.", "清晰表达；口齿伶俐的", "考研高频", "Kumiko struggles to articulate why she still loves music.", "久美子很难说清自己为什么依然热爱音乐。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["ascend", "/əˈsɛnd/", "v.", "上升；登高", "考研高频", "The soldiers ascend the wall to watch the horizon.", "士兵们登上城墙，眺望地平线。", "二次元语境 · 进击的巨人", "", ""],
+["assert", "/əˈsɜːt/", "v.", "断言；主张", "考研高频", "Iroha asserts that Kaguya is more than just a streamer.", "彩叶断言，辉夜绝不仅仅是个主播。", "二次元语境 · 超时空辉夜姬", "", ""],
+["attain", "/əˈteɪn/", "v.", "达到；获得", "考研高频", "Kaguya attains a level of fame no one imagined.", "辉夜达到了谁都没有想到的人气高度。", "二次元语境 · 超时空辉夜姬", "", ""],
+["authentic", "/ɒ.ˈθɛn.tɪk/", "adj.", "真正的；可信的", "考研高频", "Her tears on stage were completely authentic.", "她在舞台上的眼泪完全是真的。", "二次元语境 · MyGO!!!!!", "", ""],
+["autonomy", "/ɑˈtɑnəmi/", "n.", "自治；自主权", "考研高频", "The young director wants more autonomy over her own work.", "这位年轻导演希望对自己的作品有更大的自主权。", "二次元语境 · 白箱", "", ""],
+["avert", "/əˈvɜːt/", "v.", "避免；转移", "考研高频", "Okabe tries to avert the tragedy he has already seen.", "冈部拼命想避免那场已经见过的不幸。", "二次元语境 · 命运石之门", "", ""],
+["bias", "/ˈbaɪəs/", "n. / v.", "偏见；使有偏见", "考研高频", "The police have a bias against trusting L's strange methods.", "警方对 L 的古怪手段一直存有偏见。", "二次元语境 · 死亡笔记", "", ""],
+["bolster", "/ˈbəʊlstə/", "v.", "支持；增强", "考研高频", "Eren's speech bolsters the courage of the trainees.", "艾伦的演说增强了新兵们的勇气。", "二次元语境 · 进击的巨人", "", ""],
+["brisk", "/brɪsk/", "adj.", "轻快的；兴旺的", "考研高频", "The morning air in the studio is brisk and lively.", "早晨工作室里的空气清新又轻快。", "二次元语境 · 白箱", "", ""],
+["bureaucracy", "/bjʊəˈrɒkrəsi/", "n.", "官僚机构；繁文缛节", "考研高频", "Bureaucracy slows the project down at every step.", "官僚程序让项目每一步都慢了下来。", "二次元语境 · 白箱", "", ""],
+["cater", "/ˈkeɪtə/", "v.", "迎合；提供饮食", "考研高频", "Kaguya's streams cater to viewers who love music.", "辉夜的直播迎合了喜爱音乐的观众。", "二次元语境 · 超时空辉夜姬", "", ""],
+["cease", "/siːs/", "v.", "停止", "考研高频", "The world will never cease to surprise Okabe.", "这个世界永远不会停止给冈部惊喜。", "二次元语境 · 命运石之门", "", ""],
+["coherent", "/koːˈhirənt/", "adj.", "连贯的；条理清楚的", "考研高频", "The final cut is a coherent and moving story.", "最终版成了一个连贯又动人的故事。", "二次元语境 · 白箱", "", ""],
+["coincide", "/ˌkoʊɪnˈsaɪd/", "v.", "同时发生；一致", "考研高频", "Her arrival coincides with the change in the world line.", "她的到来正好和世界线的变动同时发生。", "二次元语境 · 命运石之门", "", ""],
+["collaborate", "/kəˈlabəreɪt/", "v.", "合作；协作", "考研高频", "Iroha collaborates with Kaguya on every new song.", "每一首新歌都出自彩叶和辉夜的协作。", "二次元语境 · 超时空辉夜姬", "", ""],
+["commence", "/kəˈmɛns/", "v.", "开始", "考研高频", "The Tsukuyomi festival commences at midnight.", "月读的庆典在午夜开始。", "二次元语境 · 超时空辉夜姬", "", ""],
+["commodity", "/kəˈmɒdəti/", "n.", "商品；有价值的事物", "考研高频", "Memory is the most precious commodity in this world.", "在这个世界里，记忆是最珍贵的商品。", "二次元语境 · 命运石之门", "", ""],
+["compel", "/kəmˈpɛl/", "v.", "强迫；迫使", "考研高频", "The evidence compels L to admit that his theory was wrong.", "证据迫使 L 承认自己的推论错了。", "二次元语境 · 死亡笔记", "", ""],
+["compensate", "/ˈkɒm.pən.seɪt/", "v.", "补偿；弥补", "考研高频", "Nothing can compensate for the years she lost.", "没有什么能弥补她失去的那些年。", "二次元语境 · 白箱", "", ""],
+["compile", "/kəmpʌɪl/", "v.", "编纂；汇编", "考研高频", "L compiles every file about Kira into one thick folder.", "L 把所有关于基拉的资料汇编成一本厚厚的文件夹。", "二次元语境 · 死亡笔记", "", ""],
+["complement", "/ˈkɒmpləmənt/", "v. / n.", "补充；补足", "考研高频", "Tomori's lyrics complement Sakiko's melody perfectly.", "灯的词完美地补足了祥子的旋律。", "二次元语境 · MyGO!!!!!", "", ""],
+["comply", "/kəmˈplaɪ/", "v.", "遵守；顺从", "考研高频", "Eren is the last person to comply with the commander's orders.", "艾伦是最后一个会乖乖听从指令的人。", "二次元语境 · 进击的巨人", "", ""],
+["comprehensive", "/ˌkɒm.prɪˈhɛn.sɪv/", "adj.", "全面的；综合的", "考研高频", "L has a comprehensive picture of Kira's schedule.", "L 对基拉的行动作息有一张全面的图。", "二次元语境 · 死亡笔记", "", ""],
+["comprise", "/kəmˈpraɪz/", "v.", "包含；由…构成", "考研高频", "The cast comprises twelve main characters.", "全体演员由十二位主要角色构成。", "二次元语境 · 超时空辉夜姬", "", ""],
+["conceive", "/kənˈsiːv/", "v.", "构想；设想；怀孕", "考研高频", "The director conceived the whole story during a train ride.", "监督是在火车上构思出整个故事的。", "二次元语境 · 白箱", "", ""],
+["condemn", "/kənˈdɛm/", "v.", "谴责；判刑", "考研高频", "The world praises Kira, yet the law condemns him.", "世界赞美基拉，法律却在谴责他。", "二次元语境 · 死亡笔记", "", ""],
+["condense", "/kənˈdɛns/", "v.", "压缩；浓缩", "考研高频", "She condenses a thousand pages of notes into ten lines.", "她把一千页笔记浓缩成了十行。", "二次元语境 · 白箱", "", ""],
+["confer", "/kənˈfɜː/", "v.", "授予；协商", "考研高频", "The jury confers the gold prize on the marching band.", "评委团把金奖授予了这支行进乐团。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["confine", "/ˈkɒnfaɪn/", "v.", "限制；禁闭", "考研高频", "The king confines humanity inside the walls.", "国王把人类限制在城墙之内。", "二次元语境 · 进击的巨人", "", ""],
+["conform", "/kənˈfɔːm/", "v.", "遵从；符合", "考研高频", "In school, children are taught to conform to the customs of the wall.", "在学校里，孩子们被教导要遵从墙内的规矩。", "二次元语境 · 进击的巨人", "", ""],
+["consensus", "/kənˈsensəs/", "n.", "共识；一致意见", "考研高频", "After hours of arguing, the band reaches a consensus.", "争论了几个小时后，乐队达成了共识。", "二次元语境 · MyGO!!!!!", "", ""],
+["consecutive", "/kɒnsɛkjʊtɪv/", "adj.", "连续的", "考研高频", "The movie stayed in the top ten for eleven consecutive weeks.", "电影连续十一周稳居票房前十。", "二次元语境 · 超时空辉夜姬", "", ""],
+["consolidate", "/kənˈsɒlɪdeɪt/", "v.", "巩固；合并", "考研高频", "Her first win consolidates her place as a top streamer.", "第一次胜利巩固了她顶级主播的地位。", "二次元语境 · 超时空辉夜姬", "", ""],
+["conspicuous", "/kənˈspɪk.ju.əs/", "adj.", "显眼的；引人注目的", "考研高频", "His conspicuous behavior on the train makes the police suspicious.", "他在电车上显眼的举动引起了警方的怀疑。", "二次元语境 · 死亡笔记", "", ""],
+["constitute", "/ˈkɒnstɪtjuːt/", "v.", "构成；组成", "考研高频", "These few clues constitute the basis of L's theory.", "这几条线索构成了 L 推论的根据。", "二次元语境 · 死亡笔记", "", ""],
+["constrain", "/kənˈstreɪn/", "v.", "限制；约束", "考研高频", "The walls constrain the freedom of everyone inside them.", "城墙约束着墙内每个人的自由。", "二次元语境 · 进击的巨人", "", ""],
+["contemplate", "/ˈkɒn.təmˌpleɪt/", "v.", "沉思；考虑", "考研高频", "Araragi often contemplates his own weakness late at night.", "历常在深夜沉思自己的软弱。", "二次元语境 · 物语系列", "", ""],
+["contradict", "/kɒntrəˈdɪkt/", "v.", "反驳；与…矛盾", "考研高频", "The new facts contradict Light's perfect alibi.", "新的事实与月完美的不在场证明相矛盾。", "二次元语境 · 死亡笔记", "", ""],
+["controversial", "/kɒn.trə.ˈvɜː.sjəl/", "adj.", "有争议的", "考研高频", "Kira's actions are deeply controversial around the world.", "基拉的所作所为在全世界都极具争议。", "二次元语境 · 死亡笔记", "", ""],
+["converge", "/kən.ˈvɜːdʒ/", "v.", "汇聚；趋于一致", "考研高频", "In Tsukuyomi, hopes and dreams converge in one place.", "在月读，希望与梦想汇聚于一处。", "二次元语境 · 超时空辉夜姬", "", ""],
+["correlate", "/ˈkɒrələt/", "v.", "相互关联", "考研高频", "The victims' times of death correlate with school hours.", "受害者的死亡时间与上学时间高度相关。", "二次元语境 · 死亡笔记", "", ""],
+["corruption", "/kəˈrʌpʃən/", "n.", "腐败；堕落", "考研高频", "Kira claims to fight against the corruption of society.", "基拉宣称要与社会的腐败作斗争。", "二次元语境 · 死亡笔记", "", ""],
+["counterpart", "/ˈkaʊntəˌpɑːt/", "n.", "对应的人或物", "考研高频", "Yachiyo is, in a way, Kaguya's digital counterpart.", "某种意义上，八千代是辉夜在数字世界的对应者。", "二次元语境 · 超时空辉夜姬", "", ""],
+["credible", "/ˈkrɛdəbl̩/", "adj.", "可信的；可靠的", "考研高频", "The police finally found a credible witness.", "警方终于找到了一名可信的证人。", "二次元语境 · 死亡笔记", "", ""],
+["crucial", "/ˈkruː.ʃəl/", "adj.", "至关重要的", "考研高频", "The next three minutes are crucial for the mission.", "接下来三分钟对这次行动至关重要。", "二次元语境 · 命运石之门", "", ""],
+["cultivate", "/ˈkʌltɪveɪt/", "v.", "培养；培育；耕种", "考研高频", "Oshino cultivates a taste for donuts in the abandoned school.", "忍野在废弃校舍里培养出了对甜甜圈的爱好。", "二次元语境 · 物语系列", "", ""],
+["cumulative", "/ˈkjuːmjʊlətɪv/", "adj.", "累积的", "考研高频", "The cumulative effect of small choices changes their fate.", "一个个小选择累积起来，改变了她们的命运。", "二次元语境 · 超时空辉夜姬", "", ""],
+["curb", "/kɜːb/", "v. / n.", "控制；抑制", "考研高频", "Even Kira cannot curb the world's growing fear.", "就连基拉也无法遏制世界日益增长的恐惧。", "二次元语境 · 死亡笔记", "", ""],
+["dedicate", "/ˈdɛdɪkeɪt/", "v.", "献身；致力于；题献", "考研高频", "Kumiko dedicates her summer to the national contest.", "久美子把整个夏天都献给了全国大赛。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["deem", "/diːm/", "v.", "认为；视为", "考研高频", "The court deems Kira's crimes unforgivable.", "法庭认定基拉的罪行不可饶恕。", "二次元语境 · 死亡笔记", "", ""],
+["deficit", "/ˈdɛfɪsɪt/", "n.", "赤字；不足；缺陷", "考研高频", "The studio faces a serious deficit in its budget.", "工作室面临严重的预算赤字。", "二次元语境 · 白箱", "", ""],
+["deliberate", "/dɪˈlɪbərət/", "adj. / v.", "故意的；深思熟虑的；考虑", "考研高频", "The mistake was deliberate, a trap set by L.", "这个错误是故意的，是 L 设下的圈套。", "二次元语境 · 死亡笔记", "", ""],
+["denote", "/dɪˈnəʊt/", "v.", "表示；意味着", "考研高频", "The letter K denotes a student named Light Yagami.", "字母 K 指向的是一个叫夜神月的学生。", "二次元语境 · 死亡笔记", "", ""],
+["deprive", "/dɪˈpraɪv/", "v.", "剥夺；使丧失", "考研高频", "The walls deprive humanity of the right to know the truth.", "城墙剥夺了人类了解真相的权利。", "二次元语境 · 进击的巨人", "", ""],
+["derive", "/dəˈraɪv/", "v.", "源自；获得；推导", "考研高频", "The name Tsukuyomi derives from an ancient moon god.", "“月读”这个名字源自一位古老的月神。", "二次元语境 · 超时空辉夜姬", "", ""],
+["deteriorate", "/dɪˈtɪərɪəreɪt/", "v.", "恶化；变坏", "考研高频", "His relationship with his father continues to deteriorate.", "他和父亲的关系持续恶化。", "二次元语境 · CLANNAD", "", ""],
+["deviate", "/ˈdiːvi.ət/", "v.", "偏离；背离", "考研高频", "The story deviates from the old tale in the second half.", "故事的后半段偏离了原来的传说。", "二次元语境 · 超时空辉夜姬", "", ""],
+["diminish", "/dɪˈmɪnɪʃ/", "v.", "减少；削弱", "考研高频", "Her enthusiasm never diminishes, no matter how tired she is.", "无论多累，她的热情都不曾消减。", "二次元语境 · 白箱", "", ""],
+["discard", "/ˈdɪskɑːd/", "v.", "丢弃；抛弃", "考研高频", "Araragi could never discard the memory of that day.", "历怎么也丢不掉那一天的记忆。", "二次元语境 · 物语系列", "", ""],
+["disclose", "/dɪsˈkləʊz/", "v.", "披露；透露", "考研高频", "L refuses to disclose his real name to anyone.", "L 拒绝向任何人透露自己的真名。", "二次元语境 · 死亡笔记", "", ""],
+["discrepancy", "/dɪsˈkrɛpənsi/", "n.", "不一致；差异", "考研高频", "A small discrepancy in the timetable exposes the fake.", "时间表里的一处小出入揭穿了伪造。", "二次元语境 · 死亡笔记", "", ""],
+["discriminate", "/dɪsˈkrɪmɪneɪt/", "v.", "歧视；辨别；区分", "考研高频", "Titans discriminate between humans and buildings by movement.", "巨人靠移动来区分人类和建筑。", "二次元语境 · 进击的巨人", "", ""],
+["dispose", "/dɪˈspəʊz/", "v.", "处理；处置；使倾向于", "考研高频", "The studio must dispose of thousands of old drawings each year.", "工作室每年都得处理掉上千张旧画稿。", "二次元语境 · 白箱", "", ""],
+["disrupt", "/dɪsˈrʌpt/", "v.", "扰乱；打断", "考研高频", "A sudden attack disrupts the live concert.", "突如其来的袭击打断了现场的演唱会。", "二次元语境 · 超时空辉夜姬", "", ""],
+["dissolve", "/dɪˈzɒlv/", "v.", "溶解；解散；消散", "考研高频", "The band seemed to dissolve overnight after that concert.", "那场演唱会后，乐队仿佛一夜之间就散了。", "二次元语境 · MyGO!!!!!", "", ""],
+["distort", "/dɪsˈtɔːt/", "v.", "扭曲；歪曲", "考研高频", "Kira distorts the meaning of justice for his own pride.", "基拉为了自己的自尊歪曲了正义的含义。", "二次元语境 · 死亡笔记", "", ""],
+["divert", "/daɪˈvɜːt/", "v.", "转移；使分心；改道", "考研高频", "Light diverts suspicion onto an innocent suspect.", "月把嫌疑转移到了一个无辜的人身上。", "二次元语境 · 死亡笔记", "", ""],
+["dominate", "/ˈdɒməˌneɪt/", "v.", "支配；主导；俯视", "考研高频", "Yachiyo dominates the stage with a single song.", "八千代只凭一首歌就点燃了整个舞台。", "二次元语境 · 超时空辉夜姬", "", ""],
+["drastic", "/ˈdrɑːs.tɪk/", "adj.", "剧烈的；极端的", "考研高频", "The fall of the wall brought a drastic change to their lives.", "城墙陷落给他们的生活带来了剧变。", "二次元语境 · 进击的巨人", "", ""],
+["dub", "/dʌb/", "v.", "称为；配音", "考研高频", "Fans dub the two stars of the virtual world “the moon twins”.", "粉丝们把虚拟世界里的两位明星称作“月亮双子”。", "二次元语境 · 超时空辉夜姬", "", ""],
+["elevate", "/ˈɛləveɪt/", "v.", "提升；举起", "考研高频", "Good sound design elevates an ordinary scene.", "出色的音效设计能让普通的场景变得出彩。", "二次元语境 · 白箱", "", ""],
+["elicit", "/ɪˈlɪsɪt/", "v.", "引出；引起", "考研高频", "One question from L elicits a strange smile from Kira.", "L 的一个问题引得基拉露出奇怪的笑容。", "二次元语境 · 死亡笔记", "", ""],
+["eliminate", "/ɪˈlɪməneɪt/", "v.", "消除；淘汰", "考研高频", "Kira eliminates criminals one by one.", "基拉一个接一个地“清除”罪犯。", "二次元语境 · 死亡笔记", "", ""],
+["eloquent", "/ˈɛl.əˌkwənt/", "adj.", "雄辩的；有说服力的", "考研高频", "Her eloquent speech convinces the whole band.", "她能言善辩的演讲说服了整个乐团。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["embark", "/ɛmˈbɑːk/", "v.", "开始；着手；上船", "考研高频", "Kaguya and Iroha embark on a new life together.", "辉夜和彩叶一起踏上了新的生活。", "二次元语境 · 超时空辉夜姬", "", ""],
+["embody", "/ɪmˈbɒdi/", "v.", "体现；包含", "考研高频", "Hitagi embodies both sharpness and deep gentleness.", "战场原身上既有锋利，也有深藏的温柔。", "二次元语境 · 物语系列", "", ""],
+["empirical", "/ɪmˈpɪrɪkəl/", "adj.", "实证的；经验的", "考研高频", "Okabe needs empirical evidence, not just a theory.", "冈部需要的是实证，而不只是理论。", "二次元语境 · 命运石之门", "", ""],
+["encompass", "/ɛnˈkʌm.pəs/", "v.", "包含；涵盖", "考研高频", "The film encompasses comedy, action, music and science fiction.", "这部电影涵盖了喜剧、动作、音乐和科幻。", "二次元语境 · 超时空辉夜姬", "", ""],
+["endeavor", "/ɪnˈdɛv.ə/", "n. / v.", "努力；尽力", "考研高频", "Making an anime is a collective endeavor.", "做动画是一项集体的努力。", "二次元语境 · 白箱", "", ""],
+["endorse", "/ɪnˈdɔːs/", "v.", "支持；赞同；背书", "考研高频", "Many professional players endorse Kaguya's channel.", "许多职业选手公开为辉夜的频道点赞支持。", "二次元语境 · 超时空辉夜姬", "", ""],
+["enhance", "/ɪnˈhɑːns/", "v.", "增强；提高", "考研高频", "The live audience's cheers enhance the power of her song.", "现场观众的欢呼让她的歌更有力量。", "二次元语境 · 超时空辉夜姬", "", ""],
+["entail", "/ənˈteɪl/", "v.", "牵涉；需要；使必要", "考研高频", "Finishing the episode in time entails working all night.", "按时完成这一集意味着要通宵干活。", "二次元语境 · 白箱", "", ""],
+["entity", "/ˈen.tɪ.ti/", "n.", "实体；独立存在的事物", "考研高频", "In Tsukuyomi, even a voice can become a living entity.", "在月读，连声音都能成为鲜活的实体。", "二次元语境 · 超时空辉夜姬", "", ""],
+["epidemic", "/ˌɛpɪˈdɛmɪk/", "n. / adj.", "流行病；流行的", "考研高频", "Kira's justice spreads like an epidemic across the world.", "基拉的“正义”像流行病一样在全世界蔓延。", "二次元语境 · 死亡笔记", "", ""],
+["equivalent", "/ɪˈkwɪvələnt/", "adj. / n.", "等价的；等价物", "考研高频", "One day in the lab is equivalent to a year of normal life.", "在实验室过一天，相当于过了正常的一年。", "二次元语境 · 命运石之门", "", ""],
+["erode", "/ɪˈroʊd/", "v.", "侵蚀；削弱", "考研高频", "Fear slowly erodes the people's faith in the government.", "恐惧慢慢侵蚀着民众对政府的信任。", "二次元语境 · 进击的巨人", "", ""],
+["escalate", "/ˈɛs.kə.leɪt/", "v.", "升级；加剧", "考研高频", "The conflict between Kira and L escalates every day.", "基拉与 L 之间的较量每天都在升级。", "二次元语境 · 死亡笔记", "", ""],
+["evade", "/ɪˈveɪd/", "v.", "逃避；躲避", "考研高频", "Light manages to evade L's surveillance for months.", "月成功躲开了 L 的监视好几个月。", "二次元语境 · 死亡笔记", "", ""],
+["evoke", "/ɪˈvəʊk/", "v.", "唤起；引起", "考研高频", "The old song evokes memories of a time Iroha has forgotten.", "那首老歌唤起了彩叶早已遗忘的日子的回忆。", "二次元语境 · 超时空辉夜姬", "", ""],
+["exaggerate", "/ɛɡˈzæ.dʒə.reɪt/", "v.", "夸大；夸张", "考研高频", "Bocchi exaggerates her own failures inside her head.", "波奇在脑子里把自己的失败无限放大。", "二次元语境 · 孤独摇滚！", "", ""],
+["excel", "/ɪkˈsɛl/", "v.", "擅长；胜过", "考研高频", "She excels at drawing characters' small gestures.", "她特别擅长画角色那些细微的动作。", "二次元语境 · 白箱", "", ""],
+["exclude", "/ɪksˈkluːd/", "v.", "排除；不包括", "考研高频", "Nobody should be excluded from music just because of skill.", "谁都不该因为水平就被挡在音乐门外。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["exploit", "/ɪkˈsplɔɪt/", "v. / n.", "利用；开发；功绩", "考研高频", "Light exploits every weakness in L's plan.", "月利用着 L 计划里的每一个弱点。", "二次元语境 · 死亡笔记", "", ""],
+["extract", "/ɪkˈstrækt/", "v. / n.", "提取；拔出；摘录", "考研高频", "Kurisu extracts the memory data from the old computer.", "红莉栖从旧电脑里提取出了记忆数据。", "二次元语境 · 命运石之门", "", ""],
+["fabricate", "/ˈfæb.rɪ.keɪt/", "v.", "捏造；制造", "考研高频", "Light fabricates a perfect alibi for the night of the crime.", "月为案发当晚捏造了完美的不在场证明。", "二次元语境 · 死亡笔记", "", ""],
+["facilitate", "/fəˈsɪləteɪt/", "v.", "促进；使便利", "考研高频", "Virtual contact lenses facilitate the creation of avatars.", "虚拟隐形眼镜让生成分身变得方便。", "二次元语境 · 超时空辉夜姬", "", ""],
+["feasible", "/ˈfiːzəbəl/", "adj.", "可行的", "考研高频", "Changing the past is not a feasible plan.", "改变过去并不是一个可行的计划。", "二次元语境 · 命运石之门", "", ""],
+["fluctuate", "/ˈflʌktʃueɪt/", "v.", "波动；起伏", "考研高频", "The number of viewers fluctuates from week to week.", "观众人数一周一周地上下波动。", "二次元语境 · 白箱", "", ""],
+["formulate", "/ˈfɔːmjuleɪt/", "v.", "制定；阐述", "考研高频", "L formulates a plan to trap Kira in one day.", "L 制定了一个一天之内钓出基拉的计划。", "二次元语境 · 死亡笔记", "", ""],
+["foster", "/ˈfɒstə/", "v.", "培养；促进；收养", "考研高频", "The band fosters a strange but warm friendship.", "这支乐队培养出了一种奇怪却温暖的友情。", "二次元语境 · MyGO!!!!!", "", ""],
+["fragment", "/ˈfræɡmənt/", "n. / v.", "碎片；片段；破碎", "考研高频", "Only fragments of her memory remain.", "她的记忆只剩下一些碎片。", "二次元语境 · 命运石之门", "", ""],
+["forthcoming", "/fɔːθˈkʌmɪŋ/", "adj.", "即将到来的；乐于助人的", "考研高频", "The staff prepare day and night for the forthcoming premiere.", "工作人员日夜为即将到来的首映做准备。", "二次元语境 · 白箱", "", ""],
+["hierarchy", "/ˈhaɪ.ə.rɑː(r).ki/", "n.", "等级制度；层级", "考研高频", "The military hierarchy keeps every soldier in his place.", "军队的等级制度把每个士兵都钉在自己的位置上。", "二次元语境 · 进击的巨人", "", ""],
+["hinder", "/ˈhɪndə/", "v.", "阻碍；妨碍", "考研高频", "Nothing could hinder Okabe from saving Mayuri.", "没有什么能妨碍冈部去救真由理。", "二次元语境 · 命运石之门", "", ""],
+["hypothesis", "/-əsəs/", "n.", "假设；假说", "考研高频", "L's hypothesis is that Kira is a student.", "L 的假设是：基拉是一名学生。", "二次元语境 · 死亡笔记", "", ""],
+["identical", "/aɪˈdɛntɪkl̩/", "adj.", "完全相同的", "考研高频", "The two avatars are identical except for their voices.", "两个分身除了声音之外完全一样。", "二次元语境 · 超时空辉夜姬", "", ""],
+["ideology", "/ˌaɪ.diːˈɒl.ə.d͡ʒiː/", "n.", "意识形态；思想体系", "考研高频", "Kira's ideology wins him millions of supporters.", "基拉的意识形态为他赢得了数百万支持者。", "二次元语境 · 死亡笔记", "", ""],
+["illuminate", "/ɪlˈl(j)uməneɪt/", "v.", "照亮；阐明", "考研高频", "The stage lights illuminate the giant moon behind her.", "舞台灯光照亮了她身后的巨大月亮。", "二次元语境 · 超时空辉夜姬", "", ""],
+["immense", "/ɪˈmɛns/", "adj.", "巨大的；极大的", "考研高频", "The walls stand under immense pressure from the Titans.", "城墙承受着来自巨人的巨大压力。", "二次元语境 · 进击的巨人", "", ""],
+["imperative", "/ɪmˈpɛr.ə.tɪv/", "adj. / n.", "迫切的；必要的；命令", "考研高频", "It is imperative that L hide his true identity.", "L 隐藏真实身份这件事至关重要。", "二次元语境 · 死亡笔记", "", ""],
+["implement", "/ˈɪmpləmənt/", "v. / n.", "实施；执行；工具", "考研高频", "The team implements the new schedule the very next day.", "团队第二天就执行了新的日程。", "二次元语境 · 白箱", "", ""],
+["implicit", "/ɪmˈplɪsɪt/", "adj.", "含蓄的；暗示的；不言明而有的", "考研高频", "There is an implicit promise behind Hitagi's sharp words.", "战场原尖锐的话语背后藏着一个不问自明的约定。", "二次元语境 · 物语系列", "", ""],
+["impose", "/ɪmˈpəʊz/", "v.", "强加；征收", "考研高频", "Kira imposes his own judgment on the entire world.", "基拉把自己的判断强加给整个世界。", "二次元语境 · 死亡笔记", "", ""],
+["incentive", "/ɪnˈsɛntɪv/", "n.", "激励；动机", "考研高频", "The chance to sing with Yachiyo is a strong incentive.", "能和八千代同台唱歌，是极大的动力。", "二次元语境 · 超时空辉夜姬", "", ""],
+["incorporate", "/ɪŋˈkɔrpəre(ɪ)t/", "v.", "纳入；包含；合并", "考研高频", "The film incorporates the classic tale into a futuristic world.", "电影把古典传说融进了一个未来世界。", "二次元语境 · 超时空辉夜姬", "", ""],
+["indispensable", "/ɪndɪˈspɛnsəbəl/", "adj.", "不可或缺的", "考研高频", "Kurisu is indispensable to the lab.", "红莉栖对实验室来说不可或缺。", "二次元语境 · 命运石之门", "", ""],
+["induce", "/ɪnˈdjuːs/", "v.", "引起；诱使；导致", "考研高频", "The strange rumors induce fear among the students.", "古怪的传闻在学生们中间引发了恐慌。", "二次元语境 · 物语系列", "", ""],
+["infer", "/ɪnˈfɜː/", "v.", "推断；推论", "考研高频", "From one small clue, L infers where Kira lives.", "凭一条小线索，L 推断出基拉住在哪里。", "二次元语境 · 死亡笔记", "", ""],
+["inherent", "/ɪnˈhɛrənt/", "adj.", "内在的；固有的", "考研高频", "There is an inherent sadness in every oddity.", "每个怪异背后都有一种与生俱来的悲伤。", "二次元语境 · 物语系列", "", ""],
+["inhibit", "/ɪnˈhɪbɪt/", "v.", "抑制；阻止", "考研高频", "Her fear of people inhibits her from playing live.", "对人的恐惧抑制着她上台现场演奏。", "二次元语境 · 孤独摇滚！", "", ""],
+["initiate", "/ɪˈnɪʃieɪt/", "v.", "发起；开始", "考研高频", "Tomori initiates the conversation with one simple word.", "灯用一个简单的词开始了这场对话。", "二次元语境 · MyGO!!!!!", "", ""],
+["innovative", "/ɪnˈnɒ.və.tɪv/", "adj.", "创新的", "考研高频", "The film's innovative stage design surprises the audience.", "影片创新的舞台设计让观众惊叹。", "二次元语境 · 超时空辉夜姬", "", ""],
+["inquire", "/ɪnˈkwaɪə/", "v.", "询问；打听", "考研高频", "Araragi inquires about the rumors at the abandoned school.", "历在废弃校舍打听那些传闻。", "二次元语境 · 物语系列", "", ""],
+["insight", "/ˈɪnsaɪt/", "n.", "洞察力；深刻见解", "考研高频", "L's insight into human nature is almost frightening.", "L 对人性的洞察力几乎令人害怕。", "二次元语境 · 死亡笔记", "", ""],
+["intact", "/ɪnˈtækt/", "adj.", "完好无损的；完整无缺的", "考研高频", "Her memory of that summer remains intact through the years.", "经过那么多年，她对那个夏天的记忆依然完整。", "二次元语境 · 超时空辉夜姬", "", ""],
+["integrate", "/ˈɪntəɡreɪt/", "v.", "整合；融入", "考研高频", "The two worlds integrate through Tsukuyomi.", "两个世界通过月读融合在一起。", "二次元语境 · 超时空辉夜姬", "", ""],
+["intensity", "/ɪnˈtɛnsɪti/", "n.", "强度；强烈", "考研高频", "The intensity of the final movement gives everyone chills.", "终章的强烈情绪让所有人都起鸡皮疙瘩。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["intervene", "/ˌɪntəˈviːn/", "v.", "干预；介入", "考研高频", "The police hesitate to intervene in the Kira case.", "警方在对基拉案是否介入的问题上犹豫不决。", "二次元语境 · 死亡笔记", "", ""],
+["intrinsic", "/ɪn.ˈtrɪn.zɪk/", "adj.", "内在的；固有的", "考研高频", "The intrinsic value of art cannot be measured by sales.", "艺术的内在价值不能用销量来衡量。", "二次元语境 · 白箱", "", ""],
+["justify", "/ˈdʒʌstɪfaɪ/", "v.", "证明…正当；为…辩护", "考研高频", "Light tries to justify his actions as necessary evil.", "月试图用“必要的恶”为自己辩护。", "二次元语境 · 死亡笔记", "", ""],
+["legitimate", "/lɪˈdʒɪtɪmət/", "adj.", "合法的；合理的", "考研高频", "Kira's fans believe his killings are legitimate.", "基拉的粉丝相信他的杀戮是正当的。", "二次元语境 · 死亡笔记", "", ""],
+["leverage", "/ˈliːv(ə)rɪdʒ/", "n. / v.", "杠杆；优势；利用", "考研高频", "L uses the media as leverage against Kira.", "L 把媒体当作对付基拉的筹码。", "二次元语境 · 死亡笔记", "", ""],
+["linger", "/ˈlɪŋɡə/", "v.", "逗留；徘徊； lingering 久久不散", "考研高频", "The melody lingers in Iroha's ears long after the concert.", "演唱会结束很久，旋律还在彩叶耳边回荡。", "二次元语境 · 超时空辉夜姬", "", ""],
+["magnitude", "/ˈmæɡnɪtjuːd/", "n.", "大小；数量；重要性", "考研高频", "No one understood the magnitude of the threat outside the walls.", "没人意识到墙外威胁的严重程度。", "二次元语境 · 进击的巨人", "", ""],
+["manipulate", "/məˈnɪpjʊleɪt/", "v.", "操纵；操作", "考研高频", "Light manipulates everyone around him like pieces on a chess board.", "月把身边所有人当棋子一样操纵。", "二次元语境 · 死亡笔记", "", ""],
+["mediate", "/ˈmidi.ət/", "v.", "调解；斡旋", "考研高频", "Pixis tries to mediate between the angry soldiers and the government.", "皮克西斯试图在愤怒的士兵和政府之间调停。", "二次元语境 · 进击的巨人", "", ""],
+["meticulous", "/mɪˈtɪkjuləs/", "adj.", "一丝不苟的；细致的", "考研高频", "She keeps meticulous notes on every cut of the film.", "她对影片的每个镜头都做了细致入微的笔记。", "二次元语境 · 白箱", "", ""],
+["mingle", "/ˈmɪŋ.ɡəl/", "v.", "混合；交往", "考研高频", "Joy and sorrow mingle at the end of the concert.", "演唱会结束时，喜悦与悲伤交织在一起。", "二次元语境 · 超时空辉夜姬", "", ""],
+["mobilize", "/ˈməʊbəlaɪz/", "v.", "动员；调动", "考研高频", "The commander mobilizes all soldiers for the final battle.", "指挥官动员全体士兵投入最后一战。", "二次元语境 · 进击的巨人", "", ""],
+["monopoly", "/məˈnɒpəˌli/", "n.", "垄断；专营", "考研高频", "Yachiyo once held a monopoly on the night stage.", "八千代曾独自统治着夜晚的舞台。", "二次元语境 · 超时空辉夜姬", "", ""],
+["morale", "/məˈræl/", "n.", "士气；斗志", "考研高频", "Kaguya's song lifts everyone's morale.", "辉夜的歌声鼓舞着所有人的士气。", "二次元语境 · 进击的巨人", "", ""],
+["notorious", "/nəʊˈtɔːrɪəs/", "adj.", "臭名昭著的；声名狼藉的", "考研高频", "Kira becomes the most notorious killer in the world.", "基拉成了全世界最声名狼藉的杀手。", "二次元语境 · 死亡笔记", "", ""],
+["nourish", "/ˈnʌr.ɪʃ/", "v.", "滋养；养育", "考研高频", "The oddity nourishes itself on her hidden anger.", "怪异以她藏起来的怒气为养分。", "二次元语境 · 物语系列", "", ""],
+["obscure", "/əbˈskjɔː(r)/", "adj. / v.", "晦涩的；不著名的；使模糊", "考研高频", "His explanation was too obscure for anyone to follow.", "他的解释太晦涩，谁也没听懂。", "二次元语境 · 物语系列", "", ""],
+["obsolete", "/ˈɒbsəliːt/", "adj.", "过时的；废弃的", "考研高频", "The old phone becomes obsolete, but it still holds a secret.", "老式手机已经过时，却仍藏着一个秘密。", "二次元语境 · 命运石之门", "", ""],
+["offset", "/ɒfˈsɛt/", "v. / n.", "抵消；补偿", "考研高频", "Her hard work offsets the team's lack of experience.", "她的努力弥补了团队经验不足的短板。", "二次元语境 · 白箱", "", ""],
+["oppress", "/əˈprɛs/", "v.", "压迫；使压力沉重", "考研高频", "The Titans oppress humanity for a hundred years.", "巨人压迫了人类一百年。", "二次元语境 · 进击的巨人", "", ""],
+["orthodox", "/ˈɔːθədɒks/", "adj.", "正统的；传统的", "考研高频", "Her style breaks every orthodox rule of animation.", "她的风格打破了动画里的每一条正统规则。", "二次元语境 · 白箱", "", ""],
+["paradox", "/ˈparədɒks/", "n.", "悖论；自相矛盾", "考研高频", "The time machine creates a paradox Okabe cannot solve.", "时间机器制造出一个冈部解不开的悖论。", "二次元语境 · 命运石之门", "", ""],
+["penetrate", "/ˈpɛnɪtreɪt/", "v.", "渗透；穿透", "考研高频", "The armor cannot penetrate the hardened skin of the Titans.", "普通武器刺不穿巨人的硬质皮肤。", "二次元语境 · 进击的巨人", "", ""],
+["pertinent", "/ˈpəːtɪnənt/", "adj.", "相关的；切题的", "考研高频", "She only writes down the most pertinent details in her notes.", "她的笔记里只记下最切题的细节。", "二次元语境 · 白箱", "", ""],
+["plausible", "/ˈplɔːz.ə.bəl/", "adj.", "貌似可信的；有道理的", "考研高频", "L's theory sounds plausible, but the proof is missing.", "L 的推论听起来合情合理，却缺少证据。", "二次元语境 · 死亡笔记", "", ""],
+["precede", "/priːˈsiːd/", "v.", "先于；在…之前", "考研高频", "A single song precedes the opening of the movie.", "电影开场前先响起了一首歌。", "二次元语境 · 超时空辉夜姬", "", ""],
+["predominant", "/prɪˈdɒmɪnənt/", "adj.", "主要的；占优势的", "考研高频", "Music is the predominant element of the film.", "音乐是这部电影最主要的元素。", "二次元语境 · 白箱", "", ""],
+["prevail", "/prɪˈveɪl/", "v.", "盛行；占上风；获胜", "考研高频", "In the end, justice does not always prevail.", "到最后，正义未必总会获胜。", "二次元语境 · 死亡笔记", "", ""],
+["probe", "/prəʊb/", "v. / n.", "探查；调查；探测器", "考研高频", "L probes deeper into Light's family background.", "L 更深入地调查了月的家庭背景。", "二次元语境 · 死亡笔记", "", ""],
+["proclaim", "/proʊˈkleɪm/", "v.", "宣告；声明", "考研高频", "Kira proclaims himself the god of a new world.", "基拉宣称自己是新世界的神。", "二次元语境 · 死亡笔记", "", ""],
+["prohibit", "/prəʊˈhɪbɪt/", "v.", "禁止", "考研高频", "The rules prohibit students from entering the music room at night.", "校规禁止学生夜里进入音乐教室。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["prolong", "/proʊˈlɑŋ/", "v.", "延长", "考研高频", "Iroha wants to prolong the summer for just one more day.", "彩叶只想让这个夏天再延长一天。", "二次元语境 · 超时空辉夜姬", "", ""],
+["prominent", "/ˈprɒmɪnənt/", "adj.", "突出的；著名的", "考研高频", "She is a prominent figure in the world of virtual music.", "她是虚拟音乐界的一位知名人物。", "二次元语境 · 超时空辉夜姬", "", ""],
+["prone", "/prəʊn/", "adj.", "易于…的；有…倾向的", "考研高频", "Bocchi is prone to imagining disasters inside her own head.", "波奇很容易在自己脑子里脑补出各种灾难。", "二次元语境 · 孤独摇滚！", "", ""],
+["provoke", "/prəˈvəʊk/", "v.", "激怒；引起；挑衅", "考研高频", "L provokes Kira on live television.", "L 在电视直播里激怒了基拉。", "二次元语境 · 死亡笔记", "", ""],
+["redeem", "/rɪˈdiːm/", "v.", "救赎；弥补；赎回", "考研高频", "Araragi wants to redeem himself for what happened that night.", "历想为那个夜晚发生的事赎罪。", "二次元语境 · 物语系列", "", ""],
+["refrain", "/rɪˈfreɪn/", "v. / n.", "克制；避免；副歌", "考研高频", "Anon cannot refrain from saying what she really thinks.", "爱音总是克制不住，把真心话说了出来。", "二次元语境 · MyGO!!!!!", "", ""],
+["reinforce", "/ˌriːɪnˈfɔː(r)s/", "v.", "加强；强化", "考研高频", "The broadcast only reinforces the public's fear of Kira.", "这次广播反而加深了公众对基拉的恐惧。", "二次元语境 · 死亡笔记", "", ""],
+["retain", "/rɪˈteɪn/", "v.", "保留；保持；记住", "考研高频", "Kaguya slowly begins to retain memories of her life on Earth.", "辉夜慢慢开始留住人间生活的记忆。", "二次元语境 · 超时空辉夜姬", "", ""],
+["rigorous", "/ˈrɪɡərəs/", "adj.", "严谨的；严格的", "考研高频", "A rigorous schedule keeps the whole studio on time.", "严谨的日程让整个工作室都按时推进。", "二次元语境 · 白箱", "", ""],
+["scrutinize", "/ˈskruːtɪnaɪz/", "v.", "仔细检查；细看", "考研高频", "L scrutinizes every second of the video for a clue.", "L 细细检查了视频的每一秒，想从中找到线索。", "二次元语境 · 死亡笔记", "", ""],
+["simulate", "/-jə-/", "v.", "模拟；模仿", "考研高频", "Okabe simulates the past inside his mind over and over.", "冈部在脑海里一遍遍模拟过去。", "二次元语境 · 命运石之门", "", ""],
+["sophisticated", "/səˈfɪstɪkeɪtɪd/", "adj.", "复杂的；精密的；老练的", "考研高频", "The stage is more sophisticated than any real concert hall.", "这个舞台比任何真实音乐厅都更精密。", "二次元语境 · 超时空辉夜姬", "", ""],
+["spontaneous", "/spɒnˈteɪ.ni.əs/", "adj.", "自发的；即兴的", "考研高频", "Tomori's most moving lines are completely spontaneous.", "灯最打动人的那些句子完全是即兴的。", "二次元语境 · MyGO!!!!!", "", ""],
+["subsequent", "/ˈsʌbsəkwənt/", "adj.", "随后的；后来的", "考研高频", "Subsequent streams draw even larger audiences.", "随后的几场直播吸引了更多观众。", "二次元语境 · 超时空辉夜姬", "", ""],
+["subtle", "/ˈsʌt(ə)l/", "adj.", "微妙的；不易察觉的", "考研高频", "There is a subtle change in Hitagi's voice when she lies.", "战场原说谎时，声音里有种微妙的变化。", "二次元语境 · 物语系列", "", ""],
+["superficial", "/ˌs(j)uːpəˈfɪʃəl/", "adj.", "表面的；肤浅的", "考研高频", "His comment is superficial and misses the point of the story.", "他的评论很肤浅，没抓住故事的重点。", "二次元语境 · 白箱", "", ""],
+["supplement", "/ˈsʌpləmənt/", "n. / v.", "补充；增补", "考研高频", "Part-time jobs supplement the family's small income.", "打工补贴着这个家微薄的收入。", "二次元语境 · CLANNAD", "", ""],
+["suppress", "/səˈprɛs/", "v.", "压制；抑制；隐瞒", "考研高频", "Kumiko suppresses her real feelings during practice.", "久美子在练习时压抑着真实的心情。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["surpass", "/sərˈpæs/", "v.", "超越；胜过", "考研高频", "Kaguya's streams surpass every record Yachiyo once set.", "辉夜的直播数据超过了八千代创下的所有纪录。", "二次元语境 · 超时空辉夜姬", "", ""],
+["sustain", "/səˈsteɪn/", "v.", "维持；支撑；承受", "考研高频", "One cup of Dr Pepper is enough to sustain Okabe all night.", "一杯 Dr Pepper 就够冈部撑过一整夜。", "二次元语境 · 命运石之门", "", ""],
+["tangible", "/ˈtæn(d)ʒɪb(ə)l/", "adj.", "有形的；可触摸的；明确的", "考研高频", "Iroha works hard to give Kaguya a tangible body.", "彩叶拼命努力，想给辉夜一个能触碰现实的身体。", "二次元语境 · 超时空辉夜姬", "", ""],
+["tentative", "/ˈtɛntətɪv/", "adj.", "试探性的；暂定的", "考研高频", "The studio made a tentative plan for the next season.", "工作室为下一季拟了一份暂定计划。", "二次元语境 · 白箱", "", ""],
+["transcend", "/træn(t)ˈsɛnd/", "v.", "超越；胜过；跨越", "考研高频", "Their song transcends time and distance.", "她们的歌跨越了时间和距离。", "二次元语境 · 超时空辉夜姬", "", ""],
+["transient", "/ˈtrænziənt/", "adj.", "短暂的；转瞬即逝的", "考研高频", "The oddity's power is transient, but its lesson remains.", "怪异的力量转瞬即逝，留下的教训却一直在。", "二次元语境 · 物语系列", "", ""],
+["trigger", "/ˈtrɪɡə/", "v. / n.", "触发；引起；扳机", "考研高频", "One phone call triggers a chain of terrible events.", "一个电话触发了一连串可怕的事件。", "二次元语境 · 命运石之门", "", ""],
+["undermine", "/ʌndəˈmaɪn/", "v.", "削弱；暗中破坏", "考研高频", "Kira's growing power undermines the authority of the police.", "基拉日益强大的力量不断削弱着警方的权威。", "二次元语境 · 死亡笔记", "", ""],
+["unify", "/ˈjuːnɪfaɪ/", "v.", "统一；使联合", "考研高频", "One enemy can unify people who once hated each other.", "一个共同的敌人能让曾经互相憎恨的人联合起来。", "二次元语境 · 进击的巨人", "", ""],
+["utilize", "/ˈjuːtɪlaɪz/", "v.", "利用；使用", "考研高频", "She utilizes every tool in Tsukuyomi to make the show better.", "她利用月读里的每一种工具让节目更出彩。", "二次元语境 · 超时空辉夜姬", "", ""],
+["validate", "/ˈvæl.ɪ.deɪt/", "v.", "验证；证实；使生效", "考研高频", "The second death proves L's theory and validates his plan.", "第二起死亡证实了 L 的推论，也让他的计划成立。", "二次元语境 · 死亡笔记", "", ""],
+["versatile", "/ˈvɜːrsətl̩/", "adj.", "多才多艺的；多用途的", "考研高频", "Kaguya is a versatile performer: she sings, dances and acts.", "辉夜是个多才多艺的表演者：能唱、能跳、还能演。", "二次元语境 · 超时空辉夜姬", "", ""],
+["viable", "/ˈvaɪəbəl/", "adj.", "可行的；能存活的", "考研高频", "Retaking the wall is the only viable plan.", "夺回城墙是唯一可行的计划。", "二次元语境 · 进击的巨人", "", ""],
+["vicinity", "/vəˈsɪnəti/", "n.", "附近；邻近", "考研高频", "Kira is somewhere in the vicinity of the school.", "基拉就在学校附近某个地方。", "二次元语境 · 死亡笔记", "", ""],
+["vigorous", "/ˈvɪɡərəs/", "adj.", "精力充沛的；有力的", "考研高频", "The band's vigorous performance wins over the whole hall.", "乐团充满活力的演奏征服了全场。", "二次元语境 · 吹响吧！上低音号", "", ""],
+["vivid", "/ˈvɪvɪd/", "adj.", "生动的；鲜明的；鲜艳的", "考研高频", "The vivid colors of Tsukuyomi make Iroha feel truly alive.", "月读鲜艳的色彩让彩叶觉得自己真正活着。", "二次元语境 · 超时空辉夜姬", "", ""],
+["withhold", "/wɪðˈhəʊld/", "v.", "扣留；隐瞒", "考研高频", "Light withholds the truth from his own father.", "月对亲生父亲也隐瞒了真相。", "二次元语境 · 死亡笔记", "", ""],
+["yield", "/jiːld/", "v. / n.", "屈服；产出；产量", "考研高频", "The old computer yields a message from the future.", "旧电脑里“产出”了一封来自未来的消息。", "二次元语境 · 命运石之门", "", ""],
+["zeal", "/ziːl/", "n.", "热情；热忱", "考研高频", "Her zeal for guitar never fades, even after every failure.", "就算屡屡失败，她对吉他的热忱也从未退却。", "二次元语境 · 孤独摇滚！", "", ""]
+]).map(it => (it.book = "kaoyan", it));
+
+
+EN_CET6.forEach(it => { if (!it.book) it.book = "cet6"; });
+const EN_BOOKS = {
+  basic: { name:"二次元入门", sub:"零基础 · " + EN_WORDS.length + " 词", desc:"官方简介里的高频基础词，先热热身", list: EN_WORDS, basic: true },
+  cet4: { name:"四级核心", sub:"CET-4 · " + EN_CET4_NEW.length + " 词", desc:"四级阅读 / 听力常考词 · 动漫语境例句", list: EN_CET4_NEW },
+  cet6: { name:"六级核心", sub:"CET-6 · " + EN_CET6.length + " 词", desc:"六级考纲核心 + 物语系列 / MyGO / 超时空辉夜姬 作品词库", list: EN_CET6 },
+  kaoyan: { name:"考研高频", sub:"考研 · " + EN_KAOYAN_NEW.length + " 词", desc:"考研英语一 / 二高频词 · 动漫语境例句", list: EN_KAOYAN_NEW }
+};
+const EN_BOOK_KEYS = ["basic", "cet4", "cet6", "kaoyan"];
+let enBook = "";
+function enGetBook(){
+  if (!enBook || !EN_BOOKS[enBook]){
+    let b = "cet6";
+    try{ b = localStorage.getItem("xzEngBook") || "cet6"; }catch(e){}
+    enBook = EN_BOOKS[b] ? b : "cet6";
+  }
+  return enBook;
+}
+function enSetBook(b){ if (EN_BOOKS[b]){ enBook = b; try{ localStorage.setItem("xzEngBook", b); }catch(e){} } }
+function enBookList(bk){ bk = bk || enGetBook(); return (EN_BOOKS[bk] || EN_BOOKS.cet6).list; }
+function enWordKey(it, bk){ bk = bk || enGetBook(); return bk === "basic" ? it.w : "c6:" + it.w; }
+function enQuizPool(){ return EN_BOOKS.cet4.list.concat(EN_BOOKS.cet6.list, EN_BOOKS.kaoyan.list); }
+function enTotalWords(){ return EN_BOOK_KEYS.reduce((n, k) => n + EN_BOOKS[k].list.length, 0); }
+
 const EN_CET6_MAP = (function(){
   const m = {};
   EN_CET6.forEach(it => { (it.alt.length ? it.alt : [it.w]).forEach(f => { m[String(f).toLowerCase()] = it.w; }); });
@@ -8798,22 +9277,65 @@ let enQ6 = "", enF6 = "all";
 const EN_C6_FILTERS = [["all","全部"],["official","官方原文"],["high","六级高频"],["core","六级核心"],["ext","拓展词"],["eg","例句补充"]];
 function enC6Official(it){ return !it.frm || it.frm.indexOf("官方") >= 0; }
 
-function drawEnCet6(host){
-  const nOf = w => EN_CET6.filter(it => it.work === w).length;
+function enBookLearned(bk){
+  const b = EN_BOOKS[bk];
+  if (!b) return 0;
+  return b.list.filter(it => enLearned.has(bk === "basic" ? it.w : "c6:" + it.w)).length;
+}
+
+function enRefreshBookProgress(){
+  document.querySelectorAll("[data-bk]").forEach(b => {
+    const k = b.dataset.bk, bb = EN_BOOKS[k]; if (!bb) return;
+    const n = bb.list.length, d = enBookLearned(k);
+    const p = b.querySelector(".en-bk-p"); if (p) p.textContent = "已学 " + d + " / " + n;
+    const bar = b.querySelector(".en-bk-bar i"); if (bar) bar.style.width = (n ? Math.round(d / n * 100) : 0) + "%";
+  });
+  const wrap = document.getElementById("enC6List"), cnt = document.getElementById("enC6Count");
+  if (wrap && cnt){
+    const bk = enGetBook(), list = enBookList(bk);
+    cnt.textContent = "共 " + wrap.dataset.n + " 词 · 已学 " + enBookLearned(bk) + " / " + list.length + (wrap.dataset.q ? " · 搜索「" + wrap.dataset.q + "」" : "");
+  }
+}
+
+function drawEnBook(host){
+  if (!host) return;
+  const bk = enGetBook(), book = EN_BOOKS[bk];
+  const nWork = w => EN_CET6.filter(it => it.work === w).length;
   host.innerHTML = `
-    <div class="en-c6-banner">
-      <b>三部作品英文 × 六级词汇</b>
-      <p>词条来自《物语系列》英文版剧情与官方英文书名、MyGO!!!!! 官方英文资料（Crunchyroll / Apple TV）、Netflix 官方《Cosmic Princess Kaguya!》英文简介，以及二次元语境例句。共 <b style="display:inline;font-size:11.5px">${EN_CET6.length}</b> 词：物语 ${nOf("monogatari")} · MyGO ${nOf("mygo")} · 辉夜姬 ${nOf("kaguya")} · 综合 ${nOf("other")}。全部带音标、例句和考点。</p>
+    <div class="en-bk-hd">
+      <div class="en-bk-tt"><b>选择词书</b><span>选一本开始学 · 打卡词单和小测验跟着切换</span></div>
+      <div class="en-bks">${EN_BOOK_KEYS.map(k => {
+        const b = EN_BOOKS[k], n = b.list.length, d = enBookLearned(k);
+        return `<button class="en-bk${k === bk ? " on" : ""}" data-bk="${k}">
+          <span class="en-bk-n">${esc(b.name)}</span>
+          <span class="en-bk-s">${esc(b.sub)}</span>
+          <span class="en-bk-bar"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></span>
+          <span class="en-bk-p">已学 ${d} / ${n}</span>
+        </button>`;
+      }).join("")}</div>
+    </div>
+    <div class="en-bk-info"><b>当前：${esc(book.name)}</b><span>${esc(book.desc)}</span></div>
+    ${bk === "cet6" ? `<div class="en-c6-banner">
+      <b>物语系列 × MyGO!!!!! × 超时空辉夜姬 × 六级词汇</b>
+      <p>词条来自三部作品的官方英文资料（Crunchyroll / Netflix 英文简介、Vertical 英文书名）与二次元语境例句，共 <b style="display:inline;font-size:11.5px">${EN_CET6.length}</b> 词：物语 ${nWork("monogatari")} · MyGO ${nWork("mygo")} · 辉夜姬 ${nWork("kaguya")} · 综合 ${nWork("other")}，全部带音标、例句和考点。</p>
     </div>
     <div class="en-m-hd"><b>① MyGO 官方原文精读</b><span>点高亮的词 → 跳到词卡</span></div>
-    <div class="en-c6-reads">${EN_CET6_READ.map(r => `<div class="en-c6-read"><div class="en-c6-src">${esc(r.src)}</div><div class="en-c6-txt">${enC6Mark(r.txt)}</div></div>`).join("")}</div>
-    <div class="en-m-hd"><b>② 作品词卡</b><span>${EN_CET6.length} 词 · 含考点</span></div>
-    <div class="en-bar"><input class="en-search" id="enQ6" placeholder="搜单词 / 中文 / 考点" value="${esc(enQ6)}"></div>
-    <div class="en-cats" id="enC6Works">${EN_WORK_FILTERS.map(([k, t]) => `<button class="chip ${enW6 === k ? "on" : ""}" data-w6="${k}">${t}</button>`).join("")}</div>
-    <div class="en-cats" id="enC6Cats">${EN_C6_FILTERS.map(([k, t]) => `<button class="chip ${enF6 === k ? "on" : ""}" data-f6="${k}">${t}</button>`).join("")}</div>
+    <div class="en-c6-reads">${EN_CET6_READ.map(r => `<div class="en-c6-read"><div class="en-c6-src">${esc(r.src)}</div><div class="en-c6-txt">${enC6Mark(r.txt)}</div></div>`).join("")}</div>` : ""}
+    <div class="en-m-hd"><b>${bk === "cet6" ? "② " : ""}词表</b><span>${book.list.length} 词 · ${bk === "basic" ? "零基础热身" : bk === "cet4" ? "四级核心 + 动漫例句" : bk === "kaoyan" ? "考研高频 + 动漫例句" : "含考点"} · 点 🔊 听发音</span></div>
+    <div class="en-bar"><input class="en-search" id="enQ6" placeholder="${bk === "basic" ? "搜单词 / 中文 / 例句" : "搜单词 / 中文 / 释义 / 例句 / 考点"}" value="${esc(enQ6)}"></div>
+    <div class="en-cats" id="enC6Cats">${[["all","全部"],["todo","未学会"],["done","已学会"]].map(([k, t]) => `<button class="chip ${enF6 === k ? "on" : ""}" data-f6="${k}">${t}</button>`).join("")}</div>
+    ${bk === "cet6" ? `<div class="en-cats" id="enC6Works">${EN_WORK_FILTERS.map(([k, t]) => `<button class="chip ${enW6 === k ? "on" : ""}" data-w6="${k}">${t}</button>`).join("")}</div>` : ""}
     <div id="enC6List"></div>`;
   const qi = host.querySelector("#enQ6");
   if (qi) qi.oninput = e => { enQ6 = e.target.value; drawEnC6List(); };
+  host.querySelectorAll("[data-bk]").forEach(b => b.onclick = () => {
+    const nb = b.dataset.bk;
+    if (nb === bk) return;
+    enSetBook(nb); enQ6 = ""; enF6 = "all"; enW6 = "all";
+    toast("已切换到《" + EN_BOOKS[nb].name + "》");
+    drawEnBook(host);
+    try{ host.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
+  });
   host.querySelectorAll("[data-f6]").forEach(b => b.onclick = () => {
     enF6 = b.dataset.f6;
     host.querySelectorAll("[data-f6]").forEach(x => x.classList.toggle("on", x === b));
@@ -8843,34 +9365,44 @@ function drawEnCet6(host){
   drawEnC6List();
 }
 
-function enC6Card(it){
+function enBookCard(it){
   const k = "c6:" + it.w;
   const on = enLearned.has(k);
-  const fLabel = it.freq === "高频" ? "六级高频" : it.freq === "核心" ? "六级核心" : "拓展词";
+  const tag = it.book === "cet4" ? "四级核心" : it.book === "kaoyan" ? "考研高频" : it.freq === "高频" ? "六级高频" : it.freq === "核心" ? "六级核心" : "六级拓展";
+  const srcLine = it.frm || it.src || "";
   return `<div class="en-card" data-cw="${esc(it.w)}">
     <div class="en-c-top">
-      <div class="en-c-w"><b class="serif">${esc(it.w)}</b><span>${esc(it.ipa)}</span>${enWorkBadge(it)}</div>
+      <div class="en-c-w"><b class="serif">${esc(it.w)}</b><span>${esc(it.ipa || "")}</span>${enWorkBadge(it)}</div>
       <button class="en-say" data-say="${esc(it.w)}" title="朗读">🔊</button>
       <button class="en-learn${on ? " on" : ""}" data-learn="${esc(k)}">${on ? "已学会 ✓" : "学会了"}</button>
     </div>
-    <div class="en-c-cn"><i>${esc(it.pos)}</i>${esc(it.cn)}<span class="en-c6-freq${it.freq === "高频" ? "" : " mid"}">${fLabel}</span></div>
+    <div class="en-c-cn"><i>${esc(it.pos)}</i>${esc(it.cn)}<span class="en-c6-freq${(it.book !== "cet4" && it.book !== "kaoyan" && it.freq !== "高频") ? " mid" : ""}">${tag}</span></div>
     <div class="en-c-en"><span class="en-quote">“</span>${esc(it.en)}</div>
     <div class="en-c-zh">${esc(it.zh)}</div>
-    <div class="en-c-src">—— ${esc(it.frm || ("BanG Dream! It's MyGO!!!!! · " + it.src))}</div>
-    <div class="en-c6-note"><b>六级考点</b>${esc(it.note)}</div>
+    <div class="en-c-src">—— ${esc(srcLine)}</div>
+    ${it.note ? `<div class="en-c6-note"><b>考点</b>${esc(it.note)}</div>` : ""}
   </div>`;
 }
+function enC6Card(it){ return enBookCard(it); }
 
 function drawEnC6List(){
   const wrap = document.getElementById("enC6List");
   if (!wrap) return;
+  const bk = enGetBook(), list = enBookList(bk);
   const q = enQ6.trim().toLowerCase();
-  let items = EN_CET6.filter(it => (enW6 === "all" || it.work === enW6) && (enF6 === "all" || (enF6 === "official" ? enC6Official(it) : enF6 === "high" ? it.freq === "高频" : enF6 === "core" ? it.freq === "核心" : enF6 === "ext" ? it.freq === "拓展" : !enC6Official(it))));
-  if (q) items = items.filter(it => (it.w + " " + it.cn + " " + it.en + " " + it.zh + " " + it.note).toLowerCase().includes(q));
-  wrap.innerHTML = `<div class="en-count">共 ${items.length} 词${q ? " · 搜索「" + esc(enQ6) + "」" : ""}</div>` +
-    (items.length ? items.map(enC6Card).join("") : `<div class="hint">没有找到匹配的词，换个关键词试试</div>`);
+  let items = list.filter(it => {
+    const kk = bk === "basic" ? it.w : "c6:" + it.w;
+    const okSt = enF6 === "all" || (enF6 === "todo" ? !enLearned.has(kk) : enF6 === "done" ? enLearned.has(kk) : true);
+    const okW = bk !== "cet6" || enW6 === "all" || (it.work || "other") === enW6;
+    return okSt && okW;
+  });
+  if (q) items = items.filter(it => (it.w + " " + it.cn + " " + it.en + " " + it.zh + " " + (it.note || "") + " " + (it.src || "") + " " + (it.frm || "")).toLowerCase().includes(q));
+  wrap.dataset.n = items.length; wrap.dataset.q = q ? enQ6 : "";
+  wrap.innerHTML = `<div class="en-count" id="enC6Count">共 ${items.length} 词 · 已学 ${enBookLearned(bk)} / ${list.length}${q ? " · 搜索「" + esc(enQ6) + "」" : ""}</div>` +
+    (items.length ? items.map(it => bk === "basic" ? enCard(it, true) : enBookCard(it)).join("") : `<div class="hint">没有找到匹配的词，换个关键词试试</div>`);
   enBindSayLearn(wrap);
 }
+
 boot();
 </script>
 </body>
