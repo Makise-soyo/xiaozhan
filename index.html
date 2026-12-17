@@ -1504,6 +1504,80 @@ button.logo{border:none;background:transparent;padding:0;color:inherit;cursor:po
 html[data-theme="dark"] .subnav{box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 html[data-theme="dark"] .sub-btn.on{background:rgba(242,130,154,.16);color:#f293a8;border-color:rgba(242,130,154,.4)}
 .ht-wide{grid-column:1/-1}
+/* ---- 英语角 · 作品标签 / 打卡 / 阅读 ---- */
+.en-wb{display:inline-block;font-size:8.5px;line-height:1.55;border-radius:99px;padding:0 6px;border:1px solid var(--line);color:var(--muted);background:var(--card);vertical-align:1px;white-space:nowrap;font-weight:500}
+.en-wb.w-mono{color:#7a5cc4;border-color:rgba(122,92,196,.45);background:rgba(122,92,196,.08)}
+.en-wb.w-mygo{color:#d2587a;border-color:rgba(210,88,122,.45);background:rgba(210,88,122,.08)}
+.en-wb.w-kaguya{color:#3d7fc4;border-color:rgba(61,127,196,.45);background:rgba(61,127,196,.08)}
+.en-wb.w-other{color:var(--faint)}
+html[data-theme="dark"] .en-wb.w-mono{color:#c0a8ff;border-color:rgba(192,168,255,.4);background:rgba(192,168,255,.12)}
+html[data-theme="dark"] .en-wb.w-mygo{color:#f293a8;border-color:rgba(242,147,168,.4);background:rgba(242,147,168,.12)}
+html[data-theme="dark"] .en-wb.w-kaguya{color:#8ec4ff;border-color:rgba(142,196,255,.4);background:rgba(142,196,255,.12)}
+
+.en-ck{position:relative;overflow:hidden;border-radius:18px;padding:15px 15px 14px;margin:2px 0 12px;color:#f4f1ee;background:linear-gradient(150deg,#2c2440 0%,#3d2f5c 46%,#1f2438 100%);box-shadow:0 12px 34px -20px rgba(26,24,60,.6)}
+.en-ck-glow{position:absolute;left:-50px;bottom:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(240,150,190,.42),transparent 68%);filter:blur(6px)}
+.en-ck-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative}
+.en-ck-tt{font-size:9.5px;color:#cfc8e4;letter-spacing:1px}
+.en-ck-streak{position:relative;text-align:right;flex:none}
+.en-ck-streak b{display:block;font-family:"Noto Serif SC",serif;font-size:28px;line-height:1;color:#f5d9a6;font-variant-numeric:tabular-nums}
+.en-ck-streak span{display:block;font-size:9.5px;color:#c5bfdc;margin-top:3px}
+.en-ck-h{font-family:"Noto Serif SC",serif;font-size:18px;margin:8px 0 3px;position:relative}
+.en-ck-sub{font-size:10.5px;color:#c7c0de;margin:0;position:relative;line-height:1.65;max-width:270px}
+.en-ck-prog{position:relative;margin-top:12px}
+.en-ck-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.en-ck-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f08aa8,#f5c06e);transition:width .3s}
+.en-ck-pn{display:flex;justify-content:space-between;font-size:10px;color:#c5bfdc;margin-top:5px;font-variant-numeric:tabular-nums}
+.en-ck-btn{position:relative;display:block;width:100%;margin-top:11px;border:none;border-radius:12px;padding:11px 10px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;color:#2a2440;background:linear-gradient(90deg,#f6c584,#f29ab4);letter-spacing:.4px}
+.en-ck-btn:disabled{opacity:.55;cursor:default;filter:saturate(.7)}
+.en-ck-btn.on{background:rgba(255,255,255,.15);color:#f4f1ee;font-weight:600;opacity:1;filter:none}
+.en-ck-grid{position:relative;display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:12px}
+.en-ck-cell{aspect-ratio:1/1;border-radius:4px;background:rgba(255,255,255,.08)}
+.en-ck-cell.l1{background:rgba(245,192,110,.35)}
+.en-ck-cell.l3{background:#f0a98a}
+.en-ck-cell.l4{background:#f6c584}
+.en-ck-cell.today{outline:1.5px solid #fff;outline-offset:1px}
+.en-ck-legend{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:#b9b3d2;margin-top:8px;position:relative}
+.en-ck-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 2px -1px 6px;background:rgba(255,255,255,.16)}
+.en-ck-legend i.l4{background:#f6c584}
+.en-ck-legend i.l3{background:#f0a98a}
+.en-ck-legend i.l1{background:rgba(245,192,110,.4)}
+
+.en-pw{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow);transition:border-color .2s}
+.en-pw.ok{border-color:rgba(47,158,111,.45)}
+.en-pw.fog{border-color:rgba(210,150,60,.5)}
+.en-pw-en{margin-top:7px;padding:7px 9px;border-radius:10px;background:var(--accent-soft);font-size:11.5px;line-height:1.6;color:var(--ink)}
+.en-pw-zh{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+.en-pw-btns{display:flex;gap:7px;margin-top:9px}
+.en-pw-btn{flex:1;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:11.5px;padding:7px 6px;cursor:pointer;font-family:inherit}
+.en-pw-btn.on[data-st="ok"]{background:rgba(47,158,111,.14);border-color:rgba(47,158,111,.5);color:var(--ok);font-weight:700}
+.en-pw-btn.on[data-st="fog"]{background:rgba(210,150,60,.14);border-color:rgba(210,150,60,.5);color:#b47a1e;font-weight:700}
+html[data-theme="dark"] .en-pw-btn.on[data-st="fog"]{color:#f0c069}
+
+.en-rd-banner{border-radius:16px;padding:13px 14px 12px;margin:2px 0 10px;background:linear-gradient(150deg,#1d3348 0%,#274b6e 52%,#221f34 100%);color:#f2f5f8}
+.en-rd-banner b{display:block;font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:.3px}
+.en-rd-banner p{margin:5px 0 0;font-size:10.5px;line-height:1.65;color:#c6d5e6}
+.en-rd-list{display:flex;flex-direction:column;gap:8px}
+.en-rd-card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px 12px;box-shadow:var(--shadow);cursor:pointer}
+.en-rd-card:active{opacity:.85}
+.en-rd-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.en-rd-card h4{margin:0;font-family:"Noto Serif SC",serif;font-size:14.5px;line-height:1.45}
+.en-rd-zt{font-size:11px;color:var(--muted);margin-top:3px}
+.en-rd-meta{display:flex;justify-content:space-between;align-items:flex-end;font-size:10px;color:var(--faint);margin-top:7px;gap:8px}
+.en-rd-head{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.en-rd-head .en-btn{padding:7px 11px;font-size:11.5px;border-radius:10px}
+.en-rd-head .en-rd-sp{flex:1}
+.en-rd-article{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:13px 13px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.en-rd-article h3{margin:6px 0 2px;font-family:"Noto Serif SC",serif;font-size:18px;line-height:1.4}
+.en-rd-p{padding:10px 0;border-bottom:1px dashed var(--line)}
+.en-rd-p:last-of-type{border-bottom:none}
+.en-rd-en{font-size:13px;line-height:1.95;color:var(--ink);letter-spacing:.1px}
+.en-rd-zh{font-size:11px;line-height:1.75;color:var(--muted);margin-top:5px}
+.en-rd-voc-hd{display:flex;align-items:baseline;gap:7px;margin:16px 0 7px}
+.en-rd-voc-hd b{font-size:12.5px}
+.en-rd-voc-hd span{font-size:10px;color:var(--faint)}
+.en-rd-src{font-size:9.5px;color:var(--faint);margin-top:8px;line-height:1.6}
+.en-rd-done{display:block;width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);padding:10px;font-size:12.5px;font-family:inherit;cursor:pointer}
+.en-rd-done.on{background:rgba(47,158,111,.13);border-color:rgba(47,158,111,.45);color:var(--ok);font-weight:700}
 
 </style>
 </head>
@@ -7805,7 +7879,8 @@ const EN_MYGO = {
   wordnote:"小知识：日语「迷子（maigo）」＝迷路的孩子，和「MyGO」同音；「It's my go」＝轮到我了。所以这支乐队就是「迷路的孩子也要往前走」。"
 };
 
-let enSub = "words", enCat = "all", enQ = "", enLearned = new Set(), enQuiz = null;
+let enSub = "checkin", enCat = "all", enQ = "", enLearned = new Set(), enQuiz = null;
+let enW6 = "all";
 try{ enLearned = new Set(JSON.parse(localStorage.getItem("xzEngLearned") || "[]")); }catch(e){ enLearned = new Set(); }
 
 function enSaveLearned(){ try{ localStorage.setItem("xzEngLearned", JSON.stringify([...enLearned])); }catch(e){} }
@@ -7821,7 +7896,7 @@ function enSpeak(txt){
 }
 
 function enDaily(){
-  const all = EN_WORDS.concat(EN_PHRASES.map(p => Object.assign({}, p, { w: p.p, pos: "" })));
+  const all = EN_WORDS.concat(EN_PHRASES.map(p => Object.assign({}, p, { w: p.p, pos: "" })), EN_CET6.filter(c => c.work && c.work !== "other"));
   const d = new Date();
   const seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
   return all[seed % all.length];
@@ -7836,21 +7911,21 @@ function renderEnglish(){
   main.innerHTML = `
     <div class="en-hero">
       <div class="en-glow"></div>
-      <div class="en-hero-top"><span class="hh-crest">ANIME ENGLISH</span><span class="en-date">${now.getMonth() + 1}月${now.getDate()}日 · 每日一词</span></div>
+      <div class="en-hero-top"><span class="hh-crest">ANIME ENGLISH</span><span class="en-date">${now.getMonth() + 1}月${now.getDate()}日 · 追番学英语</span></div>
       <h2 class="serif">二次元英语角</h2>
-      <p>一句台词一个单词 · 用喜欢的作品把英语学进去</p>
+      <p>《物语系列》×《MyGO!!!!!》×《超时空辉夜姬》 · 每天 12 词，读完就能打卡</p>
       <div class="en-stats">
-        <div><b>${EN_WORDS.length}</b><span>单词</span></div>
-        <div><b>${EN_PHRASES.length}</b><span>短语</span></div>
-        <div><b>${EN_CET6.length}</b><span>六级词</span></div>
+        <div><b>${EN_CET6.length}</b><span>作品词库</span></div>
+        <div><b>${EN_READING.length}</b><span>精读文章</span></div>
+        <div><b id="enStreakN">${enStreak()}</b><span>连续打卡</span></div>
         <div><b id="enLearnedN">${enLearned.size}</b><span>已学会</span></div>
       </div>
     </div>
     <div id="enDaily"></div>
-    <div class="en-tabs">${[["words", "单词本"], ["phrases", "短语"], ["cet6", "六级词"], ["mygo", "MyGO 专区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-esub="${k}" class="${enSub === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="en-tabs">${[["checkin", "打卡"], ["words", "单词本"], ["phrases", "短语"], ["cet6", "作品词库"], ["reading", "阅读"], ["mygo", "MyGO 专区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-esub="${k}" class="${enSub === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <div id="enBody"></div>`;
   main.querySelectorAll("[data-esub]").forEach(b => b.onclick = () => {
-    enSub = b.dataset.esub; enQuiz = null; enQ = "";
+    enSub = b.dataset.esub; enQuiz = null; enQ = ""; enRdId = null;
     main.querySelectorAll("[data-esub]").forEach(x => x.classList.toggle("on", x === b));
     drawEnBody();
   });
@@ -7863,7 +7938,7 @@ function drawEnDaily(){
   if (!host) return;
   const d = enDaily();
   host.innerHTML = `<div class="en-dcard">
-    <div class="en-dhd"><span class="en-dtag">每日一词</span><span>${d.tag === "官方" ? "官方英文" : d.tag === "名句" ? "名台词" : "二次元例句"}</span></div>
+    <div class="en-dhd"><span class="en-dtag">每日一词</span><span>${d.tag === "官方" ? "官方英文" : d.tag === "名句" ? "名台词" : d.work ? (EN_WORK_META[d.work] || EN_WORK_META.other)[0] + " · 词库" : "二次元例句"}</span></div>
     <div class="en-dw"><b class="serif">${esc(d.w)}</b><span>${esc(d.ipa || "")}</span><button class="en-say" data-say="${esc(d.w)}" title="朗读">🔊</button></div>
     <div class="en-dcn">${esc(d.pos || "")} ${esc(d.cn)}</div>
     <div class="en-den">“${esc(d.en)}”</div>
@@ -7876,6 +7951,10 @@ function drawEnDaily(){
 function drawEnBody(){
   const host = document.getElementById("enBody");
   if (!host) return;
+  const dcard = document.getElementById("enDaily");
+  if (dcard) dcard.style.display = (enSub === "checkin" || enSub === "reading") ? "none" : "";
+  if (enSub === "checkin"){ drawEnCheckin(host); return; }
+  if (enSub === "reading"){ drawEnReading(host); return; }
   if (enSub === "cet6"){ drawEnCet6(host); return; }
   if (enSub === "mygo"){ drawEnMygo(host); return; }
   if (enSub === "quiz"){ drawEnQuiz(host); return; }
@@ -7933,6 +8012,203 @@ function drawEnList(){
     b.textContent = on ? "已学会 ✓" : "学会了";
     const n = document.getElementById("enLearnedN");
     if (n) n.textContent = enLearned.size;
+  });
+}
+
+/* ---- 英语角 · 单词打卡 ---- */
+let enCheck = {};
+try{ enCheck = JSON.parse(localStorage.getItem("xzEngCheckin") || "{}") || {}; }catch(e){ enCheck = {}; }
+function enSaveCheck(){ try{ localStorage.setItem("xzEngCheckin", JSON.stringify(enCheck)); }catch(e){} }
+function enDateStr(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function enCk(){
+  const ds = enDateStr();
+  if (!enCheck[ds] || typeof enCheck[ds] !== "object") enCheck[ds] = { words:{}, done:false };
+  if (!enCheck[ds].words) enCheck[ds].words = {};
+  if (!enCheck[ds].read) enCheck[ds].read = {};
+  return enCheck[ds];
+}
+function enHash(s){ let h = 0; for (let i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) | 0; } return Math.abs(h); }
+function enPlanPool(){ const p = EN_CET6.filter(it => it.work && it.work !== "other"); return p.length >= 12 ? p : EN_CET6; }
+function enTodayPlan(){
+  const base = enDateStr();
+  return enPlanPool().map(w => ({ w: w, k: enHash(base + "|" + w.w) })).sort((x, y) => x.k - y.k).slice(0, 12).map(o => o.w);
+}
+function enStreak(){
+  let n = 0; const d = new Date();
+  if (!(enCheck[enDateStr(d)] && enCheck[enDateStr(d)].done)) d.setDate(d.getDate() - 1);
+  while (enCheck[enDateStr(d)] && enCheck[enDateStr(d)].done){ n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function enDoneDays(){ return Object.keys(enCheck).filter(k => enCheck[k] && enCheck[k].done).length; }
+const EN_CK_GOAL = 10;
+
+function drawEnCheckin(host){
+  if (!host) return;
+  const ds = enDateStr(), rec = enCk(), plan = enTodayPlan();
+  const learned = plan.filter(w => rec.words[w.w]).length;
+  const can = learned >= EN_CK_GOAL;
+  const done = !!rec.done;
+  const streak = enStreak(), total = enDoneDays();
+  const now = new Date();
+  let cells = "";
+  for (let i = 27; i >= 0; i--){
+    const dd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    const k = enDateStr(dd), r = enCheck[k];
+    let lv = 0;
+    if (r){ const c = Object.keys(r.words || {}).length; lv = r.done ? (c >= 12 ? 4 : 3) : (c > 0 ? 1 : 0); }
+    cells += `<span class="en-ck-cell l${lv}${k === ds ? " today" : ""}" title="${k}${r && r.done ? " 已打卡" : ""}"></span>`;
+  }
+  const pct = Math.min(100, Math.round(learned / Math.max(1, plan.length) * 100));
+  host.innerHTML = `
+    <div class="en-ck">
+      <div class="en-ck-glow"></div>
+      <div class="en-ck-top">
+        <div><span class="en-ck-tt">DAILY CHECK-IN · ${now.getMonth() + 1}月${now.getDate()}日</span>
+          <div class="en-ck-h">今日单词打卡</div>
+          <p class="en-ck-sub">每日 12 词，全部出自物语系列 / MyGO / 超时空辉夜姬词库；记住 ${EN_CK_GOAL} 个即可打卡。</p></div>
+        <div class="en-ck-streak"><b>${streak}</b><span>连续打卡（天）</span></div>
+      </div>
+      <div class="en-ck-prog">
+        <div class="en-ck-bar"><i style="width:${pct}%"></i></div>
+        <div class="en-ck-pn"><span>今日已学 ${learned} / ${plan.length} 词</span><span>累计打卡 ${total} 天</span></div>
+      </div>
+      <button class="en-ck-btn${done ? " on" : ""}" id="enCkGo"${done || !can ? " disabled" : ""}>${done ? "✅ 今日已打卡 · 明天再来" : can ? "今日打卡 ✓" : "还差 " + (EN_CK_GOAL - learned) + " 个词就能打卡"}</button>
+      <div class="en-ck-grid">${cells}</div>
+      <div class="en-ck-legend"><span>近 28 天</span><span>少<i></i><i class="l1"></i><i class="l3"></i><i class="l4"></i>多</span></div>
+    </div>
+    <div class="en-m-hd"><b>今日词单</b><span>${plan.length} 词 · 点 🔊 听发音 · 先自己回忆，再看释义</span></div>
+    <div id="enPlan">${plan.map(w => {
+      const st = rec.words[w.w];
+      return `<div class="en-pw${st === "ok" ? " ok" : st === "fog" ? " fog" : ""}">
+        <div class="en-c-top">
+          <div class="en-c-w"><b class="serif">${esc(w.w)}</b><span>${esc(w.ipa)}</span>${enWorkBadge(w)}</div>
+          <button class="en-say" data-say="${esc(w.w)}" title="朗读">🔊</button>
+        </div>
+        <div class="en-c-cn"><i>${esc(w.pos)}</i>${esc(w.cn)}</div>
+        <div class="en-pw-en">${esc(w.en)}</div>
+        <div class="en-pw-zh">${esc(w.zh)}</div>
+        <div class="en-pw-btns">
+          <button class="en-pw-btn${st === "ok" ? " on" : ""}" data-pw="${esc(w.w)}" data-st="ok">记住了 ✓</button>
+          <button class="en-pw-btn${st === "fog" ? " on" : ""}" data-pw="${esc(w.w)}" data-st="fog">还要再看看 ↻</button>
+        </div>
+      </div>`;
+    }).join("")}</div>`;
+  host.querySelectorAll("#enPlan [data-say]").forEach(b => b.onclick = () => enSpeak(b.dataset.say));
+  host.querySelectorAll("[data-pw]").forEach(b => b.onclick = () => {
+    const w = b.dataset.pw, st = b.dataset.st, r = enCk();
+    if (r.words[w] === st) delete r.words[w]; else r.words[w] = st;
+    enSaveCheck();
+    drawEnCheckin(host);
+  });
+  const go = host.querySelector("#enCkGo");
+  if (go) go.onclick = () => {
+    const r = enCk();
+    if (r.done) return;
+    if (Object.keys(r.words).length < EN_CK_GOAL){ toast("还差一点点，先记住 " + EN_CK_GOAL + " 个词"); return; }
+    r.done = true; r.ts = Date.now(); enSaveCheck();
+    toast("打卡成功！已连续打卡 " + enStreak() + " 天");
+    drawEnCheckin(host);
+    const sn = document.getElementById("enStreakN");
+    if (sn) sn.textContent = enStreak();
+  };
+}
+
+/* ---- 英语角 · 文章阅读 ---- */
+let enRdWork = "all", enRdId = null, enRdZh = true;
+function enRdDoneSet(){ const r = enCk(); if (!r.read) r.read = {}; return r.read; }
+function enRdPlain(t){ return String(t).replace(/\{([^{}|]+)\|[^{}|]+\}/g, "$1"); }
+function enRdMark(text){
+  return esc(text).replace(/\{([^{}|]+)\|([^{}|]+)\}/g, (m, s, k) => `<b class="en-hl" data-hw="${k}">${s}</b>`);
+}
+function enBindSayLearn(wrap){
+  if (!wrap) return;
+  wrap.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); enSpeak(b.dataset.say); });
+  wrap.querySelectorAll("[data-learn]").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const k = b.dataset.learn;
+    if (enLearned.has(k)) enLearned.delete(k); else enLearned.add(k);
+    enSaveLearned();
+    const on = enLearned.has(k);
+    b.classList.toggle("on", on);
+    b.textContent = on ? "已学会 ✓" : "学会了";
+    const n = document.getElementById("enLearnedN");
+    if (n) n.textContent = enLearned.size;
+  });
+}
+
+function drawEnReading(host){
+  if (!host) return;
+  const a = enRdId ? EN_READING.filter(x => x.id === enRdId)[0] : null;
+  if (a) return drawEnArticle(host, a);
+  const items = EN_READING.filter(x => enRdWork === "all" || x.work === enRdWork);
+  const rd = enRdDoneSet();
+  host.innerHTML = `
+    <div class="en-rd-banner">
+      <b>文章阅读 · 三部作品精读</b>
+      <p>不背孤立的句子：每篇文章都从一个场景出发。读原文、看译文、点高亮词跳到词卡；文章用词全部收在「作品词库」里，读过的词第二天会在打卡词单里等你。</p>
+    </div>
+    <div class="en-cats">${[["all","全部"],["monogatari","物语系列"],["mygo","MyGO!!!!!"],["kaguya","超时空辉夜姬"]].map(([k, t]) => `<button class="chip ${enRdWork === k ? "on" : ""}" data-rw="${k}">${t}</button>`).join("")}</div>
+    <div class="en-count">共 ${items.length} 篇 · 已读完 ${Object.keys(rd).filter(k => rd[k]).length} 篇</div>
+    <div class="en-rd-list">${items.map(x => {
+      const m = EN_WORK_META[x.work] || EN_WORK_META.other;
+      const done = !!rd[x.id];
+      return `<div class="en-rd-card" data-rd="${x.id}">
+        <div class="en-rd-badges"><span class="en-wb ${m[1]}">${m[0]}</span><span class="en-tag">${esc(x.level)}</span><span class="en-tag">${x.mins} 分钟</span>${done ? `<span class="en-tag o">✓ 已读完</span>` : ""}</div>
+        <h4>${esc(x.title)}</h4>
+        <div class="en-rd-zt">${esc(x.zt)}</div>
+        <div class="en-rd-meta"><span>${esc(x.desc)}</span><span style="flex:none">阅读 →</span></div>
+      </div>`;
+    }).join("")}</div>`;
+  host.querySelectorAll("[data-rw]").forEach(b => b.onclick = () => {
+    enRdWork = b.dataset.rw;
+    drawEnReading(host);
+  });
+  host.querySelectorAll("[data-rd]").forEach(c => c.onclick = () => {
+    enRdId = c.dataset.rd;
+    drawEnReading(host);
+    try{ host.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
+  });
+}
+
+function drawEnArticle(host, a){
+  const m = EN_WORK_META[a.work] || EN_WORK_META.other;
+  const rd = enRdDoneSet();
+  const done = !!rd[a.id];
+  const voc = (a.words || []).map(k => EN_CET6.filter(x => x.w === k)[0]).filter(Boolean);
+  host.innerHTML = `
+    <div class="en-rd-head">
+      <button class="en-btn" id="enRdBack">← 全部文章</button>
+      <span class="en-rd-sp"></span>
+      <button class="en-btn" id="enRdZh">译文：${enRdZh ? "开" : "关"}</button>
+      <button class="en-btn" id="enRdSay">🔊 读全文</button>
+    </div>
+    <div class="en-rd-article">
+      <div class="en-rd-badges"><span class="en-wb ${m[1]}">${m[0]}</span><span class="en-tag">${esc(a.level)}</span><span class="en-tag">${a.mins} 分钟</span></div>
+      <h3>${esc(a.title)}</h3>
+      <div class="en-rd-zt">${esc(a.zt)}</div>
+      ${a.paras.map(p => `<div class="en-rd-p"><div class="en-rd-en">${enRdMark(p.en)}</div>${enRdZh && p.zh ? `<div class="en-rd-zh">${esc(p.zh)}</div>` : ""}</div>`).join("")}
+      <div class="en-rd-src">依据：${esc(a.frm)}</div>
+      <button class="en-rd-done${done ? " on" : ""}" id="enRdDone">${done ? "✓ 已读完这篇" : "读完了 ✓"}</button>
+    </div>
+    <div class="en-rd-voc-hd"><b>本文生词</b><span>${voc.length} 词 · 点高亮跳到词卡 · 点 🔊 听发音</span></div>
+    <div id="enRdVoc">${voc.map(enC6Card).join("")}</div>`;
+  host.querySelector("#enRdBack").onclick = () => { enRdId = null; drawEnReading(host); };
+  host.querySelector("#enRdZh").onclick = () => { enRdZh = !enRdZh; drawEnArticle(host, a); };
+  host.querySelector("#enRdSay").onclick = () => enSpeak(a.paras.map(p => enRdPlain(p.en)).join(" "));
+  host.querySelector("#enRdDone").onclick = () => {
+    const r = enRdDoneSet();
+    if (r[a.id]) delete r[a.id]; else { r[a.id] = 1; toast("读完一篇！已记入今日阅读"); }
+    enSaveCheck();
+    drawEnArticle(host, a);
+  };
+  enBindSayLearn(host);
+  host.querySelectorAll(".en-hl").forEach(b => b.onclick = () => {
+    const w = b.dataset.hw;
+    const card = host.querySelector('.en-card[data-cw="' + w + '"]');
+    if (card){
+      card.scrollIntoView({ behavior:"smooth", block:"center" });
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+    }
   });
 }
 
@@ -8005,8 +8281,8 @@ function drawEnQuiz(host){
         <div class="en-q-ico">✎</div>
         <b>单词小测验</b>
         <p>共 8 题 · 看中文释义，选出对应的英文单词</p>
-        <div class="en-q-btns"><button class="en-btn primary" id="enQuizGo">二次元词库</button><button class="en-btn" id="enQuizGo6">六级词库</button></div>
-        <p class="en-q-tip">六级词库专练 MyGO 官方英文里的六级考纲词</p>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizGo">入门词 37</button><button class="en-btn" id="enQuizGo6">作品词库</button></div>
+        <p class="en-q-tip">作品词库：物语系列 · MyGO!!!!! · 超时空辉夜姬 里的考纲词</p>
       </div>`;
     host.querySelector("#enQuizGo").onclick = () => enQuizStart("basic");
     host.querySelector("#enQuizGo6").onclick = () => enQuizStart("cet6");
@@ -8018,7 +8294,7 @@ function drawEnQuiz(host){
         <div class="en-q-ico">${sc === n ? "🏆" : sc >= n * 0.6 ? "🎉" : "💪"}</div>
         <b>答对 ${sc} / ${n} 题</b>
         <p>${sc === n ? "全对！小站英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
-        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button><button class="en-btn" id="enQuizBack">${enQuiz.mode === "cet6" ? "回六级词表" : "回单词本"}</button></div>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button><button class="en-btn" id="enQuizBack">${enQuiz.mode === "cet6" ? "回作品词库" : "回单词本"}</button></div>
       </div>`;
     host.querySelector("#enQuizAgain").onclick = () => enQuizStart(enQuiz.mode);
     host.querySelector("#enQuizBack").onclick = () => { const m = enQuiz.mode; enQuiz = null; enSub = m === "cet6" ? "cet6" : "words"; enQ = ""; renderEnglish(); };
@@ -8330,6 +8606,183 @@ const EN_CET6_EXTRA = enC6Pack([
 ]);
 EN_CET6.push.apply(EN_CET6, EN_CET6_EXTRA);
 
+/* ---- 三部作品词库归属：物语系列 / MyGO / 超时空辉夜姬 / 综合 ---- */
+EN_CET6.forEach((it, i) => { if (!it.work) it.work = (i < 32 || i >= 144) ? "mygo" : "other"; });
+const EN_WORK_META = { monogatari:["物语系列","w-mono"], mygo:["MyGO!!!!!","w-mygo"], kaguya:["超时空辉夜姬","w-kaguya"], other:["综合词汇","w-other"] };
+const EN_WORK_FILTERS = [["all","全部作品"],["monogatari","物语系列"],["mygo","MyGO!!!!!"],["kaguya","超时空辉夜姬"],["other","综合词汇"]];
+function enWorkBadge(it){ const m = EN_WORK_META[it.work] || EN_WORK_META.other; return `<span class="en-wb ${m[1]}">${m[0]}</span>`; }
+
+/* ---- 物语系列词条（Wikipedia 剧情梗概 / Vertical 官方英文书名） ---- */
+const EN_MONO_WORDS = enC6Pack([
+["apparition","/ˌæpəˈrɪʃn/","n.","幽灵；幻影；怪异","核心","helping girls involved with a variety of apparitions, ghosts, beasts, spirits, and other supernatural phenomena.","帮助那些被各种灵异、幽灵、妖兽、精怪等超自然现象缠上的少女。","Wikipedia 剧情梗概","apparitions","apparition 与 appear（出现）同源，本义是“显现出来的东西”。搭配：a ghostly apparition 幽灵般的幻影；同义 specter、phantom。"],
+["reclusive","/rɪˈkluːsɪv/","adj.","隐居的；独来独往的；深居简出的","核心","his classmate, the reclusive Hitagi Senjōgahara, falls down a flight of stairs","他的同班同学——独来独往的战场原黑仪从楼梯上摔了下来。","Wikipedia 剧情梗概","","recluse n. 隐士；派生：reclusion n. 隐居；近义 solitary、withdrawn；反义 sociable。原作里是班长说的“不合群的怪人”。"],
+["defiance","/dɪˈfaɪəns/","n.","违抗；蔑视；无视；挑战","高频","she weighs almost nothing at all, in defiance of physics.","她几乎没什么重量，完全无视物理规律。","Wikipedia 剧情梗概","","固定短语 in defiance of 公然无视、违抗（阅读高频）。动词 defy v. 违抗；形容词 defiant adj. 挑衅的。defiance 与 defend 形近义不同。"],
+["restore","/rɪˈstɔː(r)/","v.","恢复；修复；归还；重建","高频","he has almost restored his humanity after briefly becoming a vampire during spring break.","春假时他曾一度变成吸血鬼，如今几乎恢复了人类之身。","Wikipedia 剧情梗概","restored|restores","搭配：restore order 恢复秩序；restore one's faith 重拾信心；restore sth. to sb. 把某物归还某人。派生：restoration n. 修复；restorative adj. 有助于恢复的。"],
+["humanity","/hjuːˈmænəti/","n.","人性；人类；仁慈","高频","he has almost restored his humanity after briefly becoming a vampire during spring break.","春假时他曾一度变成吸血鬼，如今几乎恢复了人类之身。","Wikipedia 剧情梗概","","human adj. 人的、有人情味的；humanities n. 人文学科；humanitarian adj. 人道主义的。注意与 humidity（湿度）易混。"],
+["supernatural","/ˌsuːpəˈnætʃrəl/","adj.","超自然的；神奇的","高频","apparitions, ghosts, beasts, spirits, and other supernatural phenomena.","灵异、幽灵、妖兽、精怪以及其它超自然现象。","Wikipedia 剧情梗概","","构词：super-（超越）+ natural（自然的）。同族：supernature n. 超自然；supernaturally adv. 超自然地。同类词：paranormal adj. 超常的。"],
+["phenomenon","/fəˈnɒmɪnən/","n.","现象；非凡的人（或事物）","高频","apparitions, ghosts, beasts, spirits, and other supernatural phenomena.","灵异、幽灵、妖兽、精怪以及其它超自然现象。","Wikipedia 剧情梗概","phenomena|phenomenon","复数 phenomena（f 变 ph + a 结尾）。搭配：a natural phenomenon 自然现象；a global phenomenon 全球风靡的现象；派生：phenomenal adj. 非凡的、惊人的。"],
+["threaten","/ˈθretn/","v.","威胁；恐吓；预示（坏事）","高频","Despite being threatened to keep away, Koyomi offers his help.","尽管被威胁不许靠近，历还是主动提出帮忙。","Wikipedia 剧情梗概","threatened|threatens","搭配：threaten to do 威胁要做；threaten sb. with sth. 用某物威胁某人；be threatened with 受到…威胁。派生：threat n. 威胁；threatening adj. 威胁的。"],
+["solve","/sɒlv/","v.","解决；解答；破解","高频","Once Koyomi helps solve Hitagi's problem, she decides to become his girlfriend.","历帮战场原解决了麻烦之后，她决定做他的女朋友。","Wikipedia 剧情梗概","solves|solved","搭配：solve a problem 解决问题；solve a puzzle 解谜。派生：solution n. 解决办法（solution to）；solvable adj. 可解决的。辨析：solve 解决（问题），answer 回答（提问）。"],
+["vampire","/ˈvæmpaɪə(r)/","n.","吸血鬼","核心","he was attacked by a vampire during spring break","他在春假期间被吸血鬼袭击。","Wikipedia 剧情梗概","vampires","派生：vampirism n. 吸血鬼化（Kizumonogatari 伤物语的核心词）。常识：Dracula 德古拉是最著名的吸血鬼形象；vampire bat 吸血蝙蝠。"],
+["brief","/briːf/","adj. / v. / n.","短暂的；简洁的；简要汇报","高频","he has almost restored his humanity after briefly becoming a vampire","在短暂地变成吸血鬼之后，他几乎恢复了人类之身。","Wikipedia 剧情梗概","briefly","副词 briefly 意为“短暂地；简要地”（句中用法）。短语：in brief 简而言之；to be brief 简单说；a brief visit 短暂的拜访。名词 brief 还指“摘要、任务书”。"],
+["arc","/ɑːk/","n.","篇章；单元；弧；弧光","核心","Each arc adds a different word before monogatari.","每个篇章都在 monogatari 前加上一个不同的词。","语境例句 · 物语系列","arcs","剧情里的一个完整单元常叫 arc（如 Hitagi Crab arc 战场原黑仪·蟹篇）；几何里的“弧”也是它；构词：arch 拱形。搭配：story arc 故事篇章。"],
+["decoy","/dɪˈkɔɪ/","n. / v.","诱饵；圈套；诱骗","核心","Otorimonogatari: Decoy Tale","《囮物语》：官方英文副标题 Decoy Tale。","Vertical 官方英文书名","","来自《囮物语》官方英文书名；囮（oto）本义是捕鸟的诱饵。搭配：act as a decoy 充当诱饵；decoy sb. into doing 诱骗某人做某事。"],
+["fake","/feɪk/","adj. / n. / v.","假的；赝品；伪造","核心","Nisemonogatari: Fake Tale","《伪物语》：官方英文副标题 Fake Tale。","Vertical 官方英文书名","","来自《伪物语》官方英文书名。搭配：fake it 装样子；a fake smile 假笑。派生：faker n. 骗子。反义：genuine、authentic。"],
+["wound","/wuːnd/","n. / v.","伤口；创伤；伤害","核心","Kizumonogatari: Wound Tale","《伤物语》：官方英文副标题 Wound Tale。","Vertical 官方英文书名","wounded","来自《伤物语》官方英文书名。注意：wound 作“伤口”读 /wuːnd/；作为 wind 的过去式读 /waʊnd/。搭配：heal a wound 愈合伤口；a wounded soldier 伤兵。"],
+["possession","/pəˈzeʃn/","n.","拥有；着魔；财产","高频","Tsukimonogatari: Possession Tale","《凭物语》：官方英文副标题 Possession Tale。","Vertical 官方英文书名","possessions","来自《凭物语》官方英文书名（凭物 = 凭附/附身）。possess v. 拥有、被附身；in possession of 拥有；possessions n. 财产；派生：possessive adj. 占有欲强的。"],
+["monogatari","/mɔːnəʊˈɡɑːtəri/","n.","物语；故事（日语借词）","拓展","Each arc adds a different word before monogatari, such as bakemono (monster), neko (cat), or owari (end).","每个篇章都在 monogatari 前加上不同的词，例如 bakemono（怪异）、neko（猫）或 owari（终）。","Wikipedia 剧情梗概","","日语“物語”的罗马音，相当于英语 story、tale。同族：bakemonogatari 化物語、nekomonogatari 猫物語；英文版统一保留罗马音 + 意译副标题。"],
+]).map(it => (it.work = "monogatari", it));
+
+/* ---- 超时空辉夜姬词条（Netflix 官方英文简介 / 官方英文一句话简介） ---- */
+const EN_KAGUYA_WORDS = enC6Pack([
+["realm","/relm/","n.","领域；王国；世界","高频","Tsukuyomi is a virtual realm where hopes and dreams come together.","“月读”是一个让希望与梦想汇聚的虚拟世界。","Netflix 官方英文简介","realms","搭配：in the realm of 在…领域；the realm of dreams 梦的国度；virtual realm 虚拟世界。同义 domain、kingdom。注意与 real（真实的）易混。"],
+["virtual","/ˈvɜːtʃuəl/","adj.","虚拟的；实质上的","高频","the administrator of an online virtual space called Tsukuyomi","线上虚拟空间“月读”的管理员。","Netflix 官方英文简介","","搭配：virtual reality 虚拟现实（VR）；virtual world 虚拟世界；a virtual meeting 线上会议。派生：virtually adv. 几乎、实际上；virtuality n. 虚拟性。"],
+["administrator","/ədˈmɪnɪstreɪtə(r)/","n.","管理员；管理者；行政人员","高频","a popular streamer named Yachiyo Runami, who is the administrator of an online virtual space called Tsukuyomi.","人气主播月见八千代——线上虚拟空间“月读”的管理员。","Netflix 官方英文简介","administrators","动词 administer v. 管理；名词 administration n. 管理、行政部门（the administration 也可指政府）；形容词 administrative adj. 行政的。"],
+["frequent","/v. friˈkwent/","v.","常去；频繁光顾（形容词读 /ˈfriːkwənt/）","高频","Iroha frequents Tsukuyomi, where people can live different lives and freely pursue their creativity","彩叶常去月读——在那里，人们可以过不一样的人生，自由挥洒创意。","Netflix 官方英文简介","frequents|frequented","作动词时重音在后 /friˈkwent/，作形容词“频繁的”重音在前 /ˈfriːkwənt/。派生：frequency n. 频率；frequently adv. 经常地。搭配：a frequent visitor 常客。"],
+["creativity","/ˌkriːeɪˈtɪvəti/","n.","创造力；创意","高频","where people can live different lives and freely pursue their creativity","在那里人们可以过不一样的人生、自由挥洒创意。","Netflix 官方英文简介","","词族：create v. 创造 → creator n. 创作者 → creative adj. 有创造力的 → creativity n. 创造力 → creation n. 创作、作品。搭配：boost creativity 激发创造力。"],
+["iridescent","/ˌɪrɪˈdesnt/","adj.","彩虹色的；闪光的；随视角变色的","拓展","Iroha finds a telephone pole shining with iridescent hues.","彩叶发现一根闪烁着七彩光芒的电线杆。","Netflix 官方英文简介","","构词：Iris（希腊神话彩虹女神）+ -escent（逐渐呈现…的）。“虹光电线杆”是全片关键意象。名词 hue n. 色调；同族 iridescence n. 彩虹色；动词 iridesce。"],
+["emerge","/iˈmɜːdʒ/","v.","出现；浮现；冒出；摆脱困境","高频","an adorable baby emerges from the pole.","一个可爱的婴儿从电线杆里钻了出来。","Netflix 官方英文简介","emerges|emerged|emerging","搭配：emerge from 从…中出现（本句用法）；emerge as 成长为…；it emerged that… 事后才知道……。派生：emergence n. 出现；emergency n. 紧急情况（易混）。反义：disappear、vanish。"],
+["adorable","/əˈdɔːrəbl/","adj.","可爱的；讨人喜爱的","核心","an adorable baby emerges from the pole.","一个讨人喜爱的婴儿从电线杆里钻了出来。","Netflix 官方英文简介","","动词 adore v. 喜爱、爱慕；adorably adv. 可爱地；同义 cute、lovable；名词 adoration n. 爱慕。"],
+["infant","/ˈɪnfənt/","n. / adj.","婴儿；婴儿的；初期的","高频","Iroha takes the infant home","彩叶把这个婴儿带回了家。","Netflix 官方英文简介","infants","同义 baby；派生：infancy n. 婴儿期、初期（in its infancy 处于萌芽阶段）；infantile adj. 幼稚的。注意 infant 也可作形容词，如 infant care 婴儿护理。"],
+["rapidly","/ˈræpɪdli/","adv.","迅速地；飞快地","核心","watches her rapidly grow into a girl her own age.","看着她飞快长成和自己年纪相仿的少女。","Netflix 官方英文简介","","形容词 rapid adj. 快速的（rapid growth 高速增长）；同义 quickly、swiftly；反义 slowly。名词 rapid 也可指急流。"],
+["self-indulgent","/ˌself ɪnˈdʌldʒənt/","adj.","放纵自己的；任性的；纵情的","拓展","The grown-up Kaguya develops a self-indulgent personality.","长大后的辉夜养成了任性妄为的性子。","Netflix 官方英文简介","","构词：self（自己）+ indulgent（纵容的）。indulge v. 纵容、沉迷（indulge in 沉溺于）；indulgence n. 放纵；indulge yourself 犒劳自己。"],
+["fervent","/ˈfɜːvənt/","adj.","热烈的；热切的；强烈的","拓展","At Kaguya's fervent request, Iroha helps her start streaming in Tsukuyomi.","在辉夜的热切请求下，彩叶帮她在月读开始了直播。","Netflix 官方英文简介","","搭配：a fervent request 热切的请求；fervent supporters 狂热的支持者。同义 passionate、ardent；派生：fervently adv. 热烈地；fervor n. 热情。"],
+["steadily","/ˈstedəli/","adv.","稳定地；稳步地；持续地","核心","With Iroha as producer and songwriter and Kaguya as streamer and singer, the two grow steadily closer.","彩叶当制作人和词曲作者、辉夜当主播和歌手，两人的距离一点点拉近。","Netflix 官方英文简介","","形容词 steady adj. 稳定的（a steady job 稳定的工作）；名词 steadiness；搭配：steadily improve 稳步提高。"],
+["ominous","/ˈɒmɪnəs/","adj.","不祥的；凶兆的；预示凶事的","高频","Little do they know that ominous forces lie in wait, eager to take Kaguya back to the moon.","她们并不知道，不祥的势力正伺机而动，急于把辉夜带回月球。","Netflix 官方英文简介","","名词 omen n. 预兆（a bad omen 凶兆）；副词 ominously adv. 不祥地。本句 lie in wait 意为“埋伏等待、伺机而动”。"],
+["eager","/ˈiːɡə(r)/","adj.","渴望的；热切的","高频","Little do they know that ominous forces lie in wait, eager to take Kaguya back to the moon.","她们并不知道，不祥的势力正伺机而动，急于把辉夜带回月球。","Netflix 官方英文简介","","搭配：be eager to do sth. 渴望做；be eager for sth. 渴求；eager eyes 热切的目光。派生：eagerness n. 渴望；eagerly adv. 急切地。反义：reluctant、indifferent。"],
+["orbit","/ˈɔːbɪt/","n. / v.","轨道；运行轨道；沿轨道运行","高频","Iroha's life gets knocked off its orbit when Kaguya, a carefree runaway from the Moon, moves in and convinces her to perform in a virtual world together.","当从月球逃出来、无忧无虑的辉夜搬进她家，并说服她一起在虚拟世界登台表演时，彩叶的生活彻底脱离了轨道。","Netflix 官方英文一句话简介","orbits|orbited","搭配：in orbit 在轨道上；knock…off its orbit 使…脱离轨道（比喻生活被打乱）；orbit around 围绕…运行。日常里的“地球轨道”是 Earth's orbit。"],
+["carefree","/ˈkeəfriː/","adj.","无忧无虑的；无牵挂的；随性的","核心","Kaguya, a carefree runaway from the Moon","从月球逃出来的无忧无虑的辉夜。","Netflix 官方英文一句话简介","","构词：care（烦恼）+ free（免除的）。同义 light-hearted、untroubled；反义 anxious、worried。注意：carefree 多形容人的心态，careless 则是“粗心的”（贬义），别混用。"],
+["runaway","/ˈrʌnəweɪ/","n. / adj.","离家出走者；逃跑者；失控的","核心","Kaguya, a carefree runaway from the Moon","从月球逃出来的无忧无虑的少女辉夜。","Netflix 官方英文一句话简介","runaways","构词：run away（逃跑）合成。搭配：a runaway train 失控的火车；runaway success 意外的巨大成功；a teenage runaway 离家出走的少年。"],
+["streamer","/ˈstriːmə(r)/","n.","网络主播；流媒体设备；彩带","核心","Iroha finds peace by watching a popular streamer named Yachiyo Runami","彩叶靠看人气主播月见八千代的直播来放松。","Netflix 官方英文简介","streamers","词族：stream n. 溪流、数据流；v. 直播、流播放；live stream 直播；streaming 流媒体。句中的 Yachiyo Runami 是“月见八千代”（日文名）的英文拼写。"],
+["producer","/prəˈdjuːsə(r)/","n.","制作人；生产者；制片人","高频","With Iroha as producer and songwriter","彩叶担任制作人兼词曲作者。","Netflix 官方英文简介","producers","词族：produce v. 生产、制作 → product n. 产品 → production n. 制作、产量 → productive adj. 高效的 → productivity n. 生产力。"],
+["songwriter","/ˈsɒŋraɪtə(r)/","n.","词曲作者；创作歌手","核心","With Iroha as producer and songwriter and Kaguya as streamer and singer","彩叶当制作人和词曲作者、辉夜当主播和歌手。","Netflix 官方英文简介","songwriters","构词：song（歌曲）+ writer（作者）。相关：compose 作曲；lyricist 词作者；lyrics 歌词；singer-songwriter 创作型歌手。"],
+["tale","/teɪl/","n.","故事；传说；叙述","核心","This is the tale of Princess Kaguya as never seen before.","这是一个从未有人见过的辉夜姬故事。","Netflix 官方英文简介","tales","搭配：a fairy tale 童话；folk tale 民间故事；tall tale 荒诞不经的故事。同义 story、legend；与 tail（尾巴）同音异义。"],
+["suitor","/ˈsuːtə(r)/","n.","求婚者；追求者；起诉人","拓展","suitors come from far away to ask for her hand","求婚者从远方赶来向她提亲。","语境例句 · 竹取物语","suitors","旧时用法 suit 指“求婚”；ask for her hand 意为“向她求婚”。现代日常更多用 pursue sb.；法律语境里 suitor 也可指原告。"],
+["stalk","/stɔːk/","n. / v.","茎；秆；悄悄跟踪","核心","a bamboo cutter finds a tiny girl inside a bamboo stalk.","砍竹人在一根竹竿里发现了一个小小的女孩。","语境例句 · 竹取物语","stalks","作名词指植物的茎、秆（bamboo stalk 竹竿）；作动词是“蹑手蹑脚地跟踪”。搭配：rose stalk 玫瑰茎。"],
+["task","/tɑːsk/","n. / v.","任务；作业；工作；交给…任务","高频","She sets impossible tasks for them, and none of them succeed.","她给他们出了不可能完成的任务，没有一个人成功。","语境例句 · 竹取物语","tasks|tasked","搭配：set a task 布置任务；complete a task 完成任务；task sb. with sth. 把某事交给某人；同义 assignment、job。"],
+["compete","/kəmˈpiːt/","v.","竞争；比赛；参加竞赛","高频","people compete in a virtual world called Tsukuyomi.","人们在名为月读的虚拟世界里一较高下。","语境例句 · 辉夜姬","competes|competed|competing","搭配：compete with / against sb. 与某人竞争；compete for sth. 争夺某物；compete in 参加（比赛）。派生：competition n. 比赛；competitor n. 竞争者；competitive adj. 有竞争力的。"],
+]).map(it => (it.work = "kaguya", it));
+
+EN_CET6.push.apply(EN_CET6, EN_MONO_WORDS.concat(EN_KAGUYA_WORDS));
+
+/* ---- 文章阅读：物语系列 / MyGO!!!!! / 超时空辉夜姬（{surface|key} 标记高亮词） ---- */
+const EN_READING = [
+{
+  id:"mono-1", work:"monogatari", level:"CET-6 · 精读", mins:3,
+  title:"Bakemonogatari: A Boy Who Meets Monsters",
+  zt:"化物语：一个遇见怪异的少年",
+  desc:"从阿良良木历出发，读懂《物语系列》的世界观",
+  frm:"依据 Wikipedia《Monogatari (series)》剧情梗概整理改写；末句名台词为官方英文字幕通行译法。",
+  words:["arc","vampire","restore","humanity","apparition","reclusive","defiance","physics","threaten","abandon","solve","supernatural"],
+  paras:[
+    {en:"The Monogatari series is a Japanese light novel series written by Nisio Isin. Its title comes from the Japanese word monogatari, which means story. Each {arc|arc} adds a different word before monogatari, such as bakemono (monster), neko (cat), or owari (end).",
+     zh:"《物语系列》是西尾维新创作的日本轻小说系列。标题来自日语单词 monogatari，意思是“故事”。每个篇章都在 monogatari 前面加一个不同的词，比如 bakemono（怪异）、neko（猫）或 owari（终）。"},
+    {en:"The story centers on Koyomi Araragi, a third-year high school student. During spring break, he was attacked by a {vampire|vampire}, and he has almost {restored|restore} his {humanity|humanity}. Now he finds himself helping girls who are troubled by strange {apparitions|apparition}, ghosts, and spirits.",
+     zh:"故事围绕高三学生阿良良木历展开。春假期间他被吸血鬼袭击，如今几乎恢复了人类之身。现在的他，总在帮助那些被怪异、幽灵和精灵困扰的少女。"},
+    {en:"One day, his classmate Hitagi Senjogahara, a {reclusive|reclusive} girl, falls down a flight of stairs and lands in his arms. To his surprise, she weighs almost nothing at all, in {defiance|defiance} of physics. Although she {threatens|threaten} to keep him away, Koyomi offers his help and introduces her to Meme Oshino, a strange middle-aged man who lives in an {abandoned|abandon} cram school.",
+     zh:"一天，他的同班同学、独来独往的战场原黑仪从楼梯上摔了下来，落进他怀里。令他吃惊的是，她几乎没有一点重量，完全无视物理规律。尽管她威胁他不许靠近，历还是主动帮忙，并把她介绍给忍野咩咩——一个住在废弃补习班里的奇怪中年男人。"},
+    {en:"Once Koyomi helps {solve|solve} Hitagi's problem, she decides to become his girlfriend. From then on, the two of them face one {supernatural|supernatural} case after another. The monsters in the series are not only enemies; they often stand for the worries and feelings that the girls cannot say aloud.",
+     zh:"历帮战场原解决了麻烦之后，她决定做他的女朋友。从那以后，两人一起面对一个又一个超自然事件。系列里的怪异不只是敌人，它们往往代表着少女们说不出口的烦恼和心事。"},
+    {en:"“I don't know everything, I just know what I know.” — Hitagi Senjogahara",
+     zh:"“我并不是什么都知道，我只是知道自己知道的事。”—— 战场原黑仪"}
+  ]
+},
+{
+  id:"mono-2", work:"monogatari", level:"CET-6 · 词根", mins:2,
+  title:"Why Every Title Ends in -monogatari",
+  zt:"为什么每本书的标题都以 -monogatari 结尾",
+  desc:"从英文版官方书名，记住 wound / decoy / fake / possession",
+  frm:"书名依据 Vertical（Kodansha USA）官方英文版 Monogatari 系列书名。",
+  words:["wound","decoy","fake","possession"],
+  paras:[
+    {en:"Fans of the Monogatari series love its word games. Every book title is a compound: one word plus monogatari. English publishers give each book an English subtitle, and those subtitles are a small vocabulary lesson in themselves.",
+     zh:"物语系列的粉丝都很喜欢它的文字游戏。每本书的标题都是一个合成词：一个词加上 monogatari。英文出版商给每本书起了英文副标题，而这些副标题本身就是一堂小小的词汇课。"},
+    {en:"Kizumonogatari is published as Kizumonogatari: {Wound|wound} Tale. Nisemonogatari becomes {Fake|fake} Tale, and Nekomonogatari becomes Cat Tale. Otorimonogatari is translated as {Decoy|decoy} Tale, while Tsukimonogatari is {Possession|possession} Tale. The last one, Zoku Owarimonogatari, is End Tale (Cont.).",
+     zh:"《伤物语》的英文版叫 Kizumonogatari: Wound Tale；《伪物语》是 Fake Tale；《猫物语》是 Cat Tale；《囮物语》译作 Decoy Tale；《凭物语》是 Possession Tale。最后一部《续·终物语》则是 End Tale (Cont.)。"},
+    {en:"These names are more than jokes. Ki means wound, nise means fake, and oto is a decoy used to trap birds. The English subtitles keep the original meanings and make them easy for readers around the world to remember.",
+     zh:"这些名字不只是玩笑。ki（伤）是伤口，nise（伪）是假的，oto（囮）是捕鸟用的诱饵。英文副标题保留了原意，也让全世界的读者容易记住。"},
+    {en:"So the next time you see a -monogatari title, look at the word in front of it. You are reading a story about that word.",
+     zh:"所以下次看到以 -monogatari 结尾的标题时，看看前面的那个词吧——你正在读的，就是一个关于那个词的故事。"}
+  ]
+},
+{
+  id:"mygo-1", work:"mygo", level:"CET-6 · 官方原文", mins:3,
+  title:"BanG Dream! It's MyGO!!!!!: The Official Synopsis",
+  zt:"MyGO!!!!! 官方英文简介逐句精读",
+  desc:"Crunchyroll 官方英文简介 + 官方标语，一句一句读",
+  frm:"Crunchyroll 官方英文简介；标语 “Will you be in a band with me, forever?” 为官方英文标语。",
+  words:["transfer","academy","rage","recruit","misfit","hesitant","determined","persuade","experience"],
+  paras:[
+    {en:"The best way to fit in at a new school? Start a band! Anon has just {transferred|transfer} to Haneoka Girls' {Academy|academy} where girl bands are all the {rage|rage}.",
+     zh:"在新学校融入大家的最好办法是什么？组一支乐队！爱音刚刚转学到羽丘女子学园，这里的女子乐队正风靡一时。"},
+    {en:"But she started school late, so there aren't many girls left to {recruit|recruit}. Then she meets her first friend and Haneoka's {misfit|misfit}, Tomori, who's {hesitant|hesitant} to join.",
+     zh:"可她入学晚了，能招募的女生已经不多。接着她遇到了第一个朋友、羽丘格格不入的灯——灯对加入乐队犹豫不决。"},
+    {en:"Still, Anon is {determined|determined} to {persuade|persuade} Tomori and {experience|experience} the true power of friendship and music.",
+     zh:"尽管如此，爱音还是下定决心要说服灯，去亲身体验友情与音乐的真正力量。"},
+    {en:"The official slogan asks, “Will you be in a band with me, forever?” And the story answers, “It's fine to be lost, go on even if you are lost.” In Japanese, maigo means a lost child, and it sounds just like MyGO.",
+     zh:"官方标语问：“你愿意和我组一辈子乐队吗？”而故事回答：“迷路也没关系，就算迷路了也要继续前进。”日语里 maigo 是“迷路的孩子”，读音恰好和 MyGO 一样。"}
+  ]
+},
+{
+  id:"mygo-2", work:"mygo", level:"CET-6 · 标题", mins:2,
+  title:"Reading the Thirteen Episode Titles",
+  zt:"读完十三集英文标题，就读完了 MyGO 的故事",
+  desc:"用 13 集官方英文标题串起 invite / concert / disband / trust",
+  frm:"13 集官方英文字幕标题（Crunchyroll）。",
+  words:["invite","concert","disband","trust"],
+  paras:[
+    {en:"The thirteen episode titles of It's MyGO!!!!! are short, but they hide a story. Episode 1, Haneoka's Quirky Girl, introduces Tomori. Episode 2, I Won't {Invite|invite} You Anymore, shows Anon's hurt after a fight.",
+     zh:"《It's MyGO!!!!!》的十三集标题很短，却藏着一个故事。第 1 集《羽丘的怪女生》引出了灯；第 2 集《我再也不会邀请你了》写出了爱音吵架后的委屈。"},
+    {en:"Episode 4 asks For Our Whole Lives?! — a question Tomori takes very seriously. Episode 5 answers it: I'm Not Running Away! In episode 7, Even after Today's {Concert|concert} Ends, the band finally stands on stage.",
+     zh:"第 4 集发出疑问《一辈子？！》——灯把这个约定当真了。第 5 集给出回答《我不会逃避！》。第 7 集《就算今天的演出结束了》，乐队终于站上了舞台。"},
+    {en:"Episode 9 is called {Disbanding|disband}, the word every band fears. And the last title, The Only One I Can {Trust|trust} Is Myself, brings the story back to its beginning: a girl learning to believe in herself.",
+     zh:"第 9 集叫《解散》——每支乐队最害怕的词。而最后一集的标题《我唯一能相信的只有我自己》，把故事带回了起点：一个女孩学着相信自己。"},
+    {en:"When you put the titles together, they read like a poem: invite, whole lives, run away, concert, disband, trust. Learn these words, and you have learned MyGO's whole journey.",
+     zh:"把这些标题连起来，它们像一首诗：邀请、一辈子、逃避、演出、解散、相信。记住这些词，你就记住了 MyGO 的整段旅程。"}
+  ]
+},
+{
+  id:"kaguya-1", work:"kaguya", level:"CET-6 · 官方原文", mins:4,
+  title:"Cosmic Princess Kaguya!: The Official Netflix Synopsis",
+  zt:"超时空辉夜姬：Netflix 官方英文简介精读",
+  desc:"官方英文简介 + 一句话简介，读懂月读与辉夜的故事",
+  frm:"Netflix 官方英文简介（2026 原创动画电影 Cosmic Princess Kaguya!）。",
+  words:["realm","streamer","administrator","frequent","pursue","creativity","iridescent","adorable","emerge","abandon","infant","rapidly","self-indulgent","fervent","producer","songwriter","steadily","ominous","eager","tale"],
+  paras:[
+    {en:"Tsukuyomi is a virtual {realm|realm} where hopes and dreams come together. Iroha Sakayori, a 17-year-old high school student in Tokyo, leads an extremely busy life trying to balance part-time work and academics. She finds peace by watching a popular {streamer|streamer} named Yachiyo Runami, who is the {administrator|administrator} of an online virtual space called Tsukuyomi.",
+     zh:"“月读”是一个让希望与梦想汇聚的虚拟世界。东京的 17 岁高中生酒寄彩叶，正一边打工一边念书，过着极其忙碌的生活。她靠看人气主播月见八千代的直播来放松——八千代正是线上虚拟空间“月读”的管理员。"},
+    {en:"Iroha {frequents|frequent} Tsukuyomi, where people can live different lives and freely {pursue|pursue} their {creativity|creativity}, and she passes the time by supporting Yachiyo and playing battle games to earn a little extra money.",
+     zh:"彩叶常去月读。在那里，人们可以过不一样的人生，自由挥洒创意；她则一边为八千代应援，一边靠玩对战游戏赚点外快打发时间。"},
+    {en:"On her way home one day, Iroha finds a telephone pole shining with {iridescent|iridescent} hues. To her surprise, an {adorable|adorable} baby {emerges|emerge} from the pole. Unable to {abandon|abandon} it, Iroha takes the {infant|infant} home and watches her {rapidly|rapidly} grow into a girl her own age.",
+     zh:"有一天回家的路上，彩叶发现一根电线杆闪烁着七彩光芒。令她惊讶的是，一个可爱的婴儿从电线杆里钻了出来。狠不下心丢下她，彩叶把婴儿带回了家，眼睁睁看着她飞快长成和自己年纪相仿的少女。"},
+    {en:"“Are you Princess Kaguya?” The grown-up Kaguya develops a {self-indulgent|self-indulgent} personality. At Kaguya's {fervent|fervent} request, Iroha helps her start streaming in Tsukuyomi. With Iroha as {producer|producer} and {songwriter|songwriter} and Kaguya as streamer and singer, the two grow {steadily|steadily} closer.",
+     zh:"“你……该不会是辉夜姬吧？”长大后的辉夜养成了任性妄为的性子。在她的热切请求下，彩叶帮她在月读开始直播。彩叶当制作人和词曲作者，辉夜当主播和歌手，两人的距离一点点拉近。"},
+    {en:"Little do they know that {ominous|ominous} forces lie in wait, {eager|eager} to take Kaguya back to the moon. This is the {tale|tale} of Princess Kaguya as never seen before.",
+     zh:"她们并不知道，不祥的势力正伺机而动，急于把辉夜带回月球。这就是一个从未有人见过的辉夜姬故事。"},
+    {en:"“Iroha's life gets knocked off its orbit when Kaguya, a carefree runaway from the Moon, moves in and convinces her to perform in a virtual world together.” — Netflix official logline",
+     zh:"“当从月球逃出来、无忧无虑的辉夜搬进她家，并说服她一起在虚拟世界登台时，彩叶的生活彻底脱离了轨道。”—— Netflix 官方一句话简介"}
+  ]
+},
+{
+  id:"kaguya-2", work:"kaguya", level:"CET-6 · 文化", mins:3,
+  title:"From Tsukuyomi to the Moon: A Tale a Thousand Years Old",
+  zt:"从月读到月球：一个一千年前的故事",
+  desc:"竹取物语 × 近未来：读懂辉夜姬改编背后的文化词",
+  frm:"依据《竹取物语》传统情节与电影公开剧情简介整理改写。",
+  words:["suitor","stalk","task","compete","orbit","runaway"],
+  paras:[
+    {en:"Cosmic Princess Kaguya! is based on The Tale of the Bamboo Cutter, one of the oldest stories in Japan. In the old tale, a bamboo cutter finds a tiny girl inside a bamboo {stalk|stalk}. She grows up to be the most beautiful woman in the land, and {suitors|suitor} come from far away to ask for her hand.",
+     zh:"《超时空辉夜姬！》改编自《竹取物语》——日本最古老的物语之一。在古老的故事里，砍竹人在一根竹竿中发现了一个小小的女孩。她长大后成了全国最美的姑娘，求婚者从远方赶来向她提亲。"},
+    {en:"She sets impossible {tasks|task} for them, and none of them succeed. In the end, she turns out to be a princess from the Moon. When the Moon's messengers arrive, she must go back and forget her life on Earth.",
+     zh:"她给求婚者出了不可能完成的任务，没有一个人成功。最后大家才知道，她其实是来自月球的公主。当月亮使者到来时，她必须回去，并忘掉在人间的日子。"},
+    {en:"The film moves this old story into the near future. Instead of a bamboo stalk, Iroha finds baby Kaguya in a glowing telephone pole. Instead of asking for her hand, people {compete|compete} in a virtual world called Tsukuyomi. And instead of a sad ending, Kaguya wants to write her own good ending.",
+     zh:"电影把这个古老的故事搬到了近未来。竹竿换成了发光的电线杆，求婚换成了在虚拟世界“月读”里的竞争，而结局也不再悲伤——辉夜想要亲手写出属于自己的美好结局。"},
+    {en:"In the film, Iroha is a producer who writes songs, and Kaguya is a streamer who sings them. The two grow closer through music, and when the Moon finally comes for Kaguya, their songs carry an answer across time. Even a {runaway|runaway} can find her own {orbit|orbit}.",
+     zh:"在电影里，彩叶是写歌的制作人，辉夜是唱歌的主播。两人因音乐越走越近；当月亮最终来带辉夜走时，她们的歌把回答送过了时间。就算是一个“逃出来的人”，也能找到属于自己的轨道。"}
+  ]
+},
+];
+
 const EN_CET6_MAP = (function(){
   const m = {};
   EN_CET6.forEach(it => { (it.alt.length ? it.alt : [it.w]).forEach(f => { m[String(f).toLowerCase()] = it.w; }); });
@@ -8346,15 +8799,17 @@ const EN_C6_FILTERS = [["all","全部"],["official","官方原文"],["high","六
 function enC6Official(it){ return !it.frm || it.frm.indexOf("官方") >= 0; }
 
 function drawEnCet6(host){
+  const nOf = w => EN_CET6.filter(it => it.work === w).length;
   host.innerHTML = `
     <div class="en-c6-banner">
-      <b>MyGO 官方英文 × 六级词汇</b>
-      <p>素材来自 Crunchyroll 官方英文简介、MyGO 官方英文剧情简介、Apple TV 官方分集介绍、13 集官方英文标题和 Ave Mujica 官方英文简介。先读原文，点高亮词跳到词卡。共 <b style="display:inline;font-size:11.5px">${EN_CET6.length}</b> 词：${EN_CET6.filter(enC6Official).length} 个直接出自官方英文，其余配二次元语境例句，全都带音标和六级考点。</p>
+      <b>三部作品英文 × 六级词汇</b>
+      <p>词条来自《物语系列》英文版剧情与官方英文书名、MyGO!!!!! 官方英文资料（Crunchyroll / Apple TV）、Netflix 官方《Cosmic Princess Kaguya!》英文简介，以及二次元语境例句。共 <b style="display:inline;font-size:11.5px">${EN_CET6.length}</b> 词：物语 ${nOf("monogatari")} · MyGO ${nOf("mygo")} · 辉夜姬 ${nOf("kaguya")} · 综合 ${nOf("other")}。全部带音标、例句和考点。</p>
     </div>
-    <div class="en-m-hd"><b>① 官方原文精读</b><span>点高亮的词 → 跳到词卡</span></div>
+    <div class="en-m-hd"><b>① MyGO 官方原文精读</b><span>点高亮的词 → 跳到词卡</span></div>
     <div class="en-c6-reads">${EN_CET6_READ.map(r => `<div class="en-c6-read"><div class="en-c6-src">${esc(r.src)}</div><div class="en-c6-txt">${enC6Mark(r.txt)}</div></div>`).join("")}</div>
-    <div class="en-m-hd"><b>② 六级词卡</b><span>${EN_CET6.length} 词 · 含考点</span></div>
+    <div class="en-m-hd"><b>② 作品词卡</b><span>${EN_CET6.length} 词 · 含考点</span></div>
     <div class="en-bar"><input class="en-search" id="enQ6" placeholder="搜单词 / 中文 / 考点" value="${esc(enQ6)}"></div>
+    <div class="en-cats" id="enC6Works">${EN_WORK_FILTERS.map(([k, t]) => `<button class="chip ${enW6 === k ? "on" : ""}" data-w6="${k}">${t}</button>`).join("")}</div>
     <div class="en-cats" id="enC6Cats">${EN_C6_FILTERS.map(([k, t]) => `<button class="chip ${enF6 === k ? "on" : ""}" data-f6="${k}">${t}</button>`).join("")}</div>
     <div id="enC6List"></div>`;
   const qi = host.querySelector("#enQ6");
@@ -8364,13 +8819,19 @@ function drawEnCet6(host){
     host.querySelectorAll("[data-f6]").forEach(x => x.classList.toggle("on", x === b));
     drawEnC6List();
   });
+  host.querySelectorAll("[data-w6]").forEach(b => b.onclick = () => {
+    enW6 = b.dataset.w6;
+    host.querySelectorAll("[data-w6]").forEach(x => x.classList.toggle("on", x === b));
+    drawEnC6List();
+  });
   host.querySelectorAll(".en-hl").forEach(b => b.onclick = () => {
     const w = b.dataset.hw;
     let card = host.querySelector('.en-card[data-cw="' + w + '"]');
     if (!card){
-      enQ6 = ""; enF6 = "all";
+      enQ6 = ""; enF6 = "all"; enW6 = "all";
       if (qi) qi.value = "";
       host.querySelectorAll("[data-f6]").forEach(x => x.classList.toggle("on", x.dataset.f6 === "all"));
+      host.querySelectorAll("[data-w6]").forEach(x => x.classList.toggle("on", x.dataset.w6 === "all"));
       drawEnC6List();
       card = host.querySelector('.en-card[data-cw="' + w + '"]');
     }
@@ -8388,7 +8849,7 @@ function enC6Card(it){
   const fLabel = it.freq === "高频" ? "六级高频" : it.freq === "核心" ? "六级核心" : "拓展词";
   return `<div class="en-card" data-cw="${esc(it.w)}">
     <div class="en-c-top">
-      <div class="en-c-w"><b class="serif">${esc(it.w)}</b><span>${esc(it.ipa)}</span></div>
+      <div class="en-c-w"><b class="serif">${esc(it.w)}</b><span>${esc(it.ipa)}</span>${enWorkBadge(it)}</div>
       <button class="en-say" data-say="${esc(it.w)}" title="朗读">🔊</button>
       <button class="en-learn${on ? " on" : ""}" data-learn="${esc(k)}">${on ? "已学会 ✓" : "学会了"}</button>
     </div>
@@ -8404,22 +8865,11 @@ function drawEnC6List(){
   const wrap = document.getElementById("enC6List");
   if (!wrap) return;
   const q = enQ6.trim().toLowerCase();
-  let items = EN_CET6.filter(it => enF6 === "all" || (enF6 === "official" ? enC6Official(it) : enF6 === "high" ? it.freq === "高频" : enF6 === "core" ? it.freq === "核心" : enF6 === "ext" ? it.freq === "拓展" : !enC6Official(it)));
+  let items = EN_CET6.filter(it => (enW6 === "all" || it.work === enW6) && (enF6 === "all" || (enF6 === "official" ? enC6Official(it) : enF6 === "high" ? it.freq === "高频" : enF6 === "core" ? it.freq === "核心" : enF6 === "ext" ? it.freq === "拓展" : !enC6Official(it))));
   if (q) items = items.filter(it => (it.w + " " + it.cn + " " + it.en + " " + it.zh + " " + it.note).toLowerCase().includes(q));
   wrap.innerHTML = `<div class="en-count">共 ${items.length} 词${q ? " · 搜索「" + esc(enQ6) + "」" : ""}</div>` +
     (items.length ? items.map(enC6Card).join("") : `<div class="hint">没有找到匹配的词，换个关键词试试</div>`);
-  wrap.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); enSpeak(b.dataset.say); });
-  wrap.querySelectorAll("[data-learn]").forEach(b => b.onclick = e => {
-    e.stopPropagation();
-    const k = b.dataset.learn;
-    if (enLearned.has(k)) enLearned.delete(k); else enLearned.add(k);
-    enSaveLearned();
-    const on = enLearned.has(k);
-    b.classList.toggle("on", on);
-    b.textContent = on ? "已学会 ✓" : "学会了";
-    const n = document.getElementById("enLearnedN");
-    if (n) n.textContent = enLearned.size;
-  });
+  enBindSayLearn(wrap);
 }
 boot();
 </script>
