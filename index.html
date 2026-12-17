@@ -1364,6 +1364,117 @@ html[data-theme="dark"] .st-tag.ok{color:#7dc79a;border-color:rgba(125,199,154,.
 .mu3-vol input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.45);cursor:pointer}
 .mu3-vol input[type=range]::-moz-range-thumb{width:15px;height:15px;border:none;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.45);cursor:pointer}
 .mu3-vol input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:transparent}
+/* ---- 二次元英语角 ---- */
+.en-hero{position:relative;overflow:hidden;border-radius:18px;padding:16px 15px 14px;margin:2px 0 12px;background:linear-gradient(150deg,#1f2740 0%,#2c3558 45%,#1c1c2a 100%);color:#f4f1ee;box-shadow:0 12px 34px -20px rgba(26,34,70,.6)}
+.en-glow{position:absolute;right:-46px;top:-64px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(126,150,255,.55),transparent 68%);filter:blur(6px)}
+.en-hero-top{display:flex;align-items:center;justify-content:space-between;position:relative}
+.en-date{font-size:10px;color:#c5c8dc;font-variant-numeric:tabular-nums}
+.en-hero h2{font-family:"Noto Serif SC",serif;font-size:23px;margin:9px 0 5px;letter-spacing:.5px;position:relative}
+.en-hero p{margin:0;font-size:11px;color:#c7cadd;position:relative}
+.en-stats{display:flex;gap:8px;margin-top:13px;position:relative}
+.en-stats>div{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:11px;padding:7px 9px}
+.en-stats b{display:block;font-size:17px;font-family:"Noto Serif SC",serif;color:#f5d9a6;line-height:1.15;font-variant-numeric:tabular-nums}
+.en-stats span{display:block;font-size:9.5px;color:#b9bdd2;margin-top:2px}
+
+.en-dcard{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px 13px;margin-bottom:13px;box-shadow:var(--shadow)}
+.en-dhd{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:var(--faint)}
+.en-dtag{font-size:9px;color:var(--accent);border:1px solid rgba(226,96,123,.4);border-radius:99px;padding:1px 7px;letter-spacing:1px}
+.en-dw{display:flex;align-items:baseline;gap:7px;margin-top:7px}
+.en-dw b{font-size:20px;font-family:"Noto Serif SC",serif}
+.en-dw span{font-size:11px;color:var(--muted)}
+.en-dw .en-say{margin-left:auto;width:26px;height:26px}
+.en-dcn{font-size:11.5px;color:var(--muted);margin-top:1px}
+.en-den{margin-top:7px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+.en-dzh{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.en-src{font-size:9.5px;color:var(--faint);margin-top:5px}
+
+.en-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.en-tabs::-webkit-scrollbar{display:none}
+.en-tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:6px 13px;font-size:12px;cursor:pointer;font-family:inherit}
+.en-tabs button.on{background:var(--ink);color:var(--card);border-color:transparent;font-weight:600}
+
+.en-bar{margin-bottom:8px}
+.en-search{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:9px 12px;font-size:12.5px;color:var(--ink);font-family:inherit;outline:none}
+.en-search:focus{border-color:rgba(226,96,123,.5)}
+.en-cats{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.en-count{font-size:10.5px;color:var(--faint);margin:2px 0 8px}
+
+.en-card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px 12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.en-c-top{display:flex;align-items:center;gap:7px}
+.en-c-w{flex:1;min-width:0;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.en-c-w b{font-size:18px;font-family:"Noto Serif SC",serif;line-height:1.3}
+.en-c-w span{font-size:11px;color:var(--muted)}
+.en-say{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);width:28px;height:28px;border-radius:50%;font-size:12.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.en-say:active{transform:scale(.94)}
+.en-learn{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:10.5px;border-radius:99px;padding:4px 9px;cursor:pointer;font-family:inherit}
+.en-learn.on{background:rgba(47,158,111,.14);border-color:rgba(47,158,111,.45);color:var(--ok);font-weight:600}
+.en-c-cn{font-size:12px;color:var(--ink);margin-top:3px}
+.en-c-cn i{font-style:normal;color:var(--accent);font-size:10.5px;margin-right:4px;border:1px solid rgba(226,96,123,.35);border-radius:5px;padding:0 4px}
+.en-c-en{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--accent-soft);font-size:12px;line-height:1.55;color:var(--ink)}
+.en-c-en .en-quote{color:var(--accent);font-weight:700;margin-right:2px}
+.en-c-zh{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.55}
+.en-c-src{font-size:9.5px;color:var(--faint);margin-top:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.en-tag{font-size:8.5px;border:1px solid var(--line);border-radius:99px;padding:0 5px;color:var(--faint)}
+.en-tag.o{color:#a8841f;border-color:rgba(201,162,39,.45);background:rgba(201,162,39,.08)}
+.en-tag.m{color:var(--accent);border-color:rgba(226,96,123,.4)}
+
+.en-m-intro{border-radius:16px;padding:14px 14px 12px;margin:2px 0 12px;background:linear-gradient(150deg,#2a2340 0%,#3a2d55 50%,#221e30 100%);color:#f6f2ee}
+.en-m-badge{display:inline-block;font-size:9.5px;letter-spacing:.5px;color:#e9c8ff;border:1px solid rgba(233,200,255,.35);border-radius:99px;padding:2px 8px}
+.en-m-intro h3{font-family:"Noto Serif SC",serif;font-size:19px;margin:8px 0 4px}
+.en-m-intro p{margin:0;font-size:10.5px;color:#cfc6de}
+.en-m-hd{display:flex;align-items:baseline;gap:7px;margin:15px 0 7px}
+.en-m-hd b{font-size:12.5px}
+.en-m-hd span{font-size:10px;color:var(--faint)}
+.en-sent{border:1px solid var(--line);border-radius:13px;background:var(--card);padding:10px 12px;margin-bottom:7px}
+.en-s-en{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.55;font-weight:600}
+.en-s-en span{flex:1}
+.en-s-en .en-say{width:26px;height:26px;font-size:11.5px}
+.en-s-zh{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+.en-s-tips{margin:7px 0 0;padding-left:16px;font-size:10.5px;color:var(--muted);line-height:1.6}
+.en-s-tips li{margin-bottom:2px}
+.en-slogan{border:1px solid rgba(226,96,123,.28);border-left:3px solid var(--accent);border-radius:12px;background:var(--card);padding:10px 12px;margin-bottom:7px}
+.en-eps{display:flex;flex-direction:column;gap:5px}
+.en-ep{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:7px 10px}
+.en-ep-n{flex:none;font-size:9.5px;color:var(--accent);font-weight:700;letter-spacing:.5px;width:32px}
+.en-ep b{display:block;font-size:12px;line-height:1.35}
+.en-ep div span{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+.en-roles{display:flex;flex-direction:column;gap:6px}
+.en-role{display:flex;gap:9px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:9px 11px}
+.en-role-av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-weight:700;font-size:15px}
+.en-role-b b{font-size:12px}
+.en-role-b b i{font-style:normal;font-weight:400;font-size:10.5px;color:var(--muted);margin-left:4px}
+.en-role-b span{display:inline-block;font-size:9.5px;color:var(--accent);margin-top:2px}
+.en-role-b p{margin:3px 0 0;font-size:10.5px;color:var(--muted);line-height:1.5}
+.en-m-note{font-size:10.5px;line-height:1.7;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:12px 0 6px}
+
+.en-quiz-intro{text-align:center;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:26px 16px;box-shadow:var(--shadow)}
+.en-q-ico{font-size:28px;margin-bottom:6px}
+.en-quiz-intro b{font-size:15px;display:block}
+.en-quiz-intro p{font-size:11px;color:var(--muted);margin:6px 0 14px}
+.en-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:9px 16px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.en-btn.primary{background:var(--ink);color:var(--card);border-color:transparent;font-weight:600}
+.en-q-btns{display:flex;gap:8px;justify-content:center}
+.en-quiz{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:13px 13px 14px;box-shadow:var(--shadow)}
+.en-q-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.en-q-top b{color:var(--accent)}
+.en-q-bar{height:4px;border-radius:99px;background:var(--line);margin:8px 0 12px;overflow:hidden}
+.en-q-bar i{display:block;height:100%;background:linear-gradient(90deg,#e2607b,#e2a05c);border-radius:99px;transition:width .25s}
+.en-q-q{font-size:13px;line-height:1.6;margin-bottom:11px}
+.en-q-q b{color:var(--accent)}
+.en-q-opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.en-opt{border:1px solid var(--line);border-radius:11px;background:var(--card);padding:10px 8px;font-size:12.5px;color:var(--ink);cursor:pointer;font-family:inherit}
+.en-opt:disabled{cursor:default}
+.en-opt.right{border-color:rgba(47,158,111,.6);background:rgba(47,158,111,.12);color:var(--ok);font-weight:700}
+.en-opt.wrong{border-color:rgba(210,75,75,.5);background:rgba(210,75,75,.1);color:var(--danger)}
+.en-q-fb{margin-top:11px;border-radius:11px;padding:9px 11px;font-size:11px;line-height:1.55}
+.en-q-fb.ok{background:rgba(47,158,111,.1);border:1px solid rgba(47,158,111,.35)}
+.en-q-fb.no{background:rgba(210,75,75,.08);border:1px solid rgba(210,75,75,.3)}
+.en-q-fb b{display:block;font-size:11.5px}
+.en-q-ex{font-size:11px;margin-top:4px}
+.en-q-zh{font-size:10px;color:var(--muted);margin-top:2px}
+.en-q-fb .en-btn{margin-top:9px;width:100%}
+html[data-theme="dark"] .en-tag.o{color:#e0bb4a;border-color:rgba(224,187,74,.4)}
+html[data-theme="dark"] .en-role-av{background:rgba(242,130,154,.16)}
 </style>
 </head>
 <body>
@@ -6601,7 +6712,7 @@ compress = function(file, maxSide = 1600, quality = .85){
 };
 
 /* --- 顶部栏重写：加动态页 / 搜索 / 主题 --- */
-const NAV_LIST = [["home","首页"],["album","相册"],["anime","动漫"],["rating","榜单"],["topics","殿堂"],["wall","留言"],["feed","动态"],["members","成员"],["music","音乐"]];
+const NAV_LIST = [["home","首页"],["album","相册"],["anime","动漫"],["rating","榜单"],["topics","殿堂"],["wall","留言"],["feed","动态"],["members","成员"],["music","音乐"],["english","英语"]];
 renderApp = function(){
   if (document.getElementById("adSheet")) closeAnimeSheet();
   root.innerHTML = `<header><div class="hd">
@@ -6635,6 +6746,7 @@ renderApp = function(){
   else if (tab === "wall") renderWall();
   else if (tab === "feed") renderFeed();
   else if (tab === "music") renderMusic();
+  else if (tab === "english") renderEnglish();
   else renderMembers();
 
   injectBell();
@@ -7389,6 +7501,500 @@ function renderMusic(){
   document.getElementById("muAutoCk").onchange = e => { muAuto = e.target.checked; localStorage.setItem("muAuto", muAuto ? "1" : "0"); };
   muQueue();
 }
+/* ===================== 二次元英语学习区 ===================== */
+const EN_CATS = [["all","全部"],["band","乐队"],["school","校园"],["feel","情绪"],["life","人生"],["battle","战斗"]];
+
+const EN_WORDS = [
+  {w:"band", ipa:"/bænd/", pos:"n.", cn:"乐队；一伙人", cat:"band",
+   en:"The best way to fit in at a new school? Start a band!",
+   zh:"在新学校融入大家的最好办法是什么？组一支乐队！", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {w:"stage", ipa:"/steɪdʒ/", pos:"n.", cn:"舞台；阶段", cat:"band",
+   en:"Even after today's concert ends, the stage is still the place where I can be myself.",
+   zh:"就算今天的演唱会结束，舞台也仍然是能让我做自己的地方。", src:"BanG Dream! It's MyGO!!!!!", who:"第 7 集英文标题改编", tag:"例句"},
+  {w:"concert", ipa:"/ˈkɒnsət/", pos:"n.", cn:"演唱会；音乐会", cat:"band",
+   en:"Even after today's concert ends, the song stays in our hearts.",
+   zh:"就算今天的演唱会结束，这首歌也会留在我们心里。", src:"BanG Dream! It's MyGO!!!!!", who:"第 7 集英文标题 Even after Today's Concert Ends", tag:"官方"},
+  {w:"guitar", ipa:"/ɡɪˈtɑː(r)/", pos:"n.", cn:"吉他", cat:"band",
+   en:"I want to be a guitar hero!",
+   zh:"我想成为吉他英雄！", src:"孤独摇滚！", who:"后藤一里的梦想", tag:"例句"},
+  {w:"lyric", ipa:"/ˈlɪrɪk/", pos:"n.", cn:"歌词（常用复数 lyrics）", cat:"band",
+   en:"Her lyrics are so honest that they always reach people's hearts.",
+   zh:"她的歌词真诚得总能触动人心。", src:"BanG Dream! It's MyGO!!!!!", who:"高松灯 · 作词", tag:"例句"},
+  {w:"melody", ipa:"/ˈmelədi/", pos:"n.", cn:"旋律；曲调", cat:"band",
+   en:"That melody was still playing in my head long after the show.",
+   zh:"演出结束很久，那段旋律还在我脑海里回响。", src:"孤独摇滚！", who:"语境例句", tag:"例句"},
+  {w:"drum", ipa:"/drʌm/", pos:"n.", cn:"鼓；鼓声", cat:"band",
+   en:"Taki Shiina is the drummer of MyGO!!!!!.",
+   zh:"椎名立希是 MyGO!!!!! 的鼓手。", src:"BanG Dream! It's MyGO!!!!!", who:"角色设定", tag:"官方"},
+  {w:"bass", ipa:"/beɪs/", pos:"n.", cn:"贝斯；低音", cat:"band",
+   en:"Soyo Nagasaki plays the bass in the band.",
+   zh:"长崎素世在乐队里弹贝斯。", src:"BanG Dream! It's MyGO!!!!!", who:"角色设定", tag:"官方"},
+  {w:"vocalist", ipa:"/ˈvəʊkəlɪst/", pos:"n.", cn:"主唱", cat:"band",
+   en:"Tomori Takamatsu is the vocalist and lyricist of MyGO!!!!!.",
+   zh:"高松灯是 MyGO!!!!! 的主唱兼作词。", src:"BanG Dream! It's MyGO!!!!!", who:"角色设定", tag:"官方"},
+  {w:"encore", ipa:"/ˈɒŋkɔː(r)/", pos:"n.", cn:"安可；返场", cat:"band",
+   en:"One more song! The whole crowd shouted for an encore.",
+   zh:"再来一首！全场都在喊安可。", src:"演唱会现场", who:"语境例句", tag:"例句"},
+  {w:"transfer", ipa:"/trænsˈfɜː(r)/", pos:"v.", cn:"转学；转移", cat:"school",
+   en:"Anon has just transferred to Haneoka Girls' Academy.",
+   zh:"爱音刚刚转学到羽丘女子学园。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {w:"academy", ipa:"/əˈkædəmi/", pos:"n.", cn:"学院；学园", cat:"school",
+   en:"At Haneoka Girls' Academy, girl bands are all the rage.",
+   zh:"在羽丘女子学园，女子乐队风靡一时。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {w:"recruit", ipa:"/rɪˈkruːt/", pos:"v.", cn:"招募；吸收（成员）", cat:"school",
+   en:"There aren't many girls left to recruit.",
+   zh:"剩下能招募的女生不多了。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {w:"persuade", ipa:"/pəˈsweɪd/", pos:"v.", cn:"说服；劝说", cat:"school",
+   en:"Anon is determined to persuade Tomori.",
+   zh:"爱音下定决心要说服灯。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {w:"quirky", ipa:"/ˈkwɜːki/", pos:"adj.", cn:"古怪的；古灵精怪的", cat:"school",
+   en:"Haneoka's Quirky Girl",
+   zh:"羽丘的怪女孩（第 1 集英文标题）", src:"BanG Dream! It's MyGO!!!!!", who:"第 1 集官方英文标题", tag:"官方"},
+  {w:"misfit", ipa:"/ˈmɪsfɪt/", pos:"n.", cn:"格格不入的人；不合群的人", cat:"school",
+   en:"Tomori is Haneoka's misfit.",
+   zh:"灯是羽丘那个格格不入的人。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {w:"classmate", ipa:"/ˈklɑːsmeɪt/", pos:"n.", cn:"同班同学", cat:"school",
+   en:"I want to make friends with my new classmates.",
+   zh:"我想和新同学交朋友。", src:"校园日常", who:"语境例句", tag:"例句"},
+  {w:"uniform", ipa:"/ˈjuːnɪfɔːm/", pos:"n.", cn:"制服；校服", cat:"school",
+   en:"She looks great in the school uniform.",
+   zh:"她穿校服很好看。", src:"校园日常", who:"语境例句", tag:"例句"},
+  {w:"hesitant", ipa:"/ˈhezɪtənt/", pos:"adj.", cn:"犹豫的；踌躇的", cat:"feel",
+   en:"Tomori, who's hesitant to join.",
+   zh:"灯，那个对加入犹豫不决的人。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {w:"lonely", ipa:"/ˈləʊnli/", pos:"adj.", cn:"孤独的；寂寞的", cat:"feel",
+   en:"Even in a crowded classroom, she still felt lonely.",
+   zh:"就算在坐满人的教室里，她还是觉得孤独。", src:"校园日常", who:"语境例句", tag:"例句"},
+  {w:"courage", ipa:"/ˈkʌrɪdʒ/", pos:"n.", cn:"勇气；胆量", cat:"feel",
+   en:"It takes courage to say what you really feel.",
+   zh:"说出自己真正的感受需要勇气。", src:"青春物语", who:"语境例句", tag:"例句"},
+  {w:"tear", ipa:"/tɪə(r)/", pos:"n.", cn:"眼泪；泪滴", cat:"feel",
+   en:"Tears rolled down her face at the last song.",
+   zh:"最后一首歌响起时，眼泪从她脸上滑落。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {w:"smile", ipa:"/smaɪl/", pos:"v. / n.", cn:"微笑；笑容", cat:"feel",
+   en:"I want to see you smile again.",
+   zh:"我想再看到你的笑容。", src:"校园日常", who:"语境例句", tag:"例句"},
+  {w:"anxiety", ipa:"/æŋˈzaɪəti/", pos:"n.", cn:"焦虑；不安", cat:"feel",
+   en:"She hides her anxiety behind a smile.",
+   zh:"她用微笑掩饰自己的不安。", src:"青春物语", who:"语境例句", tag:"例句"},
+  {w:"hope", ipa:"/həʊp/", pos:"n. / v.", cn:"希望；盼望", cat:"feel",
+   en:"As long as we keep singing, there is still hope.",
+   zh:"只要我们继续唱下去，就还有希望。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {w:"regret", ipa:"/rɪˈɡret/", pos:"v. / n.", cn:"后悔；遗憾", cat:"feel",
+   en:"I don't want to regret anything anymore.",
+   zh:"我再也不想留下任何遗憾了。", src:"青春物语", who:"语境例句", tag:"例句"},
+  {w:"destiny", ipa:"/ˈdestəni/", pos:"n.", cn:"命运；天命", cat:"battle",
+   en:"I don't believe in destiny. I believe in the choice I make today.",
+   zh:"我不相信命运，我相信我今天做出的选择。", src:"Fate/stay night", who:"语境例句", tag:"例句"},
+  {w:"contract", ipa:"/ˈkɒntrækt/", pos:"n.", cn:"契约；合同", cat:"battle",
+   en:"Will you make a contract with me and become a magical girl?",
+   zh:"你愿意和我签订契约，成为魔法少女吗？", src:"魔法少女小圆", who:"丘比", tag:"名句"},
+  {w:"despair", ipa:"/dɪˈspeə(r)/", pos:"n.", cn:"绝望", cat:"battle",
+   en:"Even in despair, I won't stop hoping.",
+   zh:"就算身处绝望，我也不会停止怀抱希望。", src:"魔法少女小圆", who:"语境例句", tag:"例句"},
+  {w:"freedom", ipa:"/ˈfriːdəm/", pos:"n.", cn:"自由", cat:"battle",
+   en:"Freedom.",
+   zh:"自由。", src:"进击的巨人", who:"艾伦·耶格尔", tag:"名句"},
+  {w:"sacrifice", ipa:"/ˈsækrɪfaɪs/", pos:"n.", cn:"牺牲；献出", cat:"battle",
+   en:"Every victory comes with a sacrifice.",
+   zh:"每一场胜利都伴随着牺牲。", src:"进击的巨人", who:"语境例句", tag:"例句"},
+  {w:"alchemist", ipa:"/ˈælkəmɪst/", pos:"n.", cn:"炼金术师", cat:"battle",
+   en:"Edward Elric is the Fullmetal Alchemist.",
+   zh:"爱德华·艾尔利克是钢之炼金术师。", src:"钢之炼金术师", who:"作品设定", tag:"官方"},
+  {w:"equal", ipa:"/ˈiːkwəl/", pos:"adj.", cn:"相等的；平等的", cat:"battle",
+   en:"To obtain, something of equal value must be lost.",
+   zh:"想要得到什么，就必须失去同等价值的东西。", src:"钢之炼金术师", who:"等价交换原则", tag:"名句"},
+  {w:"believe", ipa:"/bɪˈliːv/", pos:"v.", cn:"相信；信任", cat:"life",
+   en:"Don't believe in yourself. Believe in the me that believes in you.",
+   zh:"不要相信你自己，要相信那个相信着你的我。", src:"天元突破 红莲螺岩", who:"卡米那", tag:"名句"},
+  {w:"forward", ipa:"/ˈfɔːwəd/", pos:"adv.", cn:"向前；前进", cat:"life",
+   en:"Keep moving forward.",
+   zh:"继续前进。", src:"进击的巨人", who:"艾伦·耶格尔", tag:"名句"},
+  {w:"cruel", ipa:"/ˈkruːəl/", pos:"adj.", cn:"残酷的；无情的", cat:"life",
+   en:"The world is cruel, and also very beautiful.",
+   zh:"这个世界很残酷，但也很美丽。", src:"进击的巨人", who:"三笠·阿克曼", tag:"名句"},
+  {w:"pirate", ipa:"/ˈpaɪrət/", pos:"n.", cn:"海贼；海盗", cat:"life",
+   en:"I'm gonna be the King of the Pirates!",
+   zh:"我要成为海贼王！", src:"海贼王", who:"蒙奇·D·路飞", tag:"名句"}
+];
+
+const EN_PHRASES = [
+  {p:"fit in", ipa:"/fɪt ɪn/", cn:"融入；适应（新环境）",
+   en:"The best way to fit in at a new school? Start a band!",
+   zh:"在新学校融入大家的最好办法是什么？组一支乐队！", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {p:"be all the rage", ipa:"/ɔːl ðə reɪdʒ/", cn:"风靡一时；特别流行",
+   en:"Girl bands are all the rage at Haneoka Girls' Academy.",
+   zh:"在羽丘女子学园，女子乐队风靡一时。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {p:"be determined to", ipa:"/dɪˈtɜːmɪnd/", cn:"下定决心要做…",
+   en:"Anon is determined to persuade Tomori.",
+   zh:"爱音下定决心要说服灯。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {p:"be hesitant to", ipa:"/ˈhezɪtənt/", cn:"犹豫着要不要做…",
+   en:"Tomori, who's hesitant to join the band.",
+   zh:"灯，那个对加入乐队犹豫不决的人。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文简介", tag:"官方"},
+  {p:"go on", ipa:"/ɡəʊ ɒn/", cn:"继续向前；继续下去",
+   en:"It's fine to be lost. Go on even if you are lost.",
+   zh:"迷路也没关系，就算迷路了也要往前走。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文标语", tag:"官方"},
+  {p:"even if", ipa:"/ˈiːvn ɪf/", cn:"即使；就算",
+   en:"Go on even if you are lost.",
+   zh:"就算迷路了也要往前走。", src:"BanG Dream! It's MyGO!!!!!", who:"官方英文标语", tag:"官方"},
+  {p:"even so", ipa:"/ˈiːvn səʊ/", cn:"即便如此；尽管如此",
+   en:"Even So",
+   zh:"即便如此（第 11 集英文标题）", src:"BanG Dream! It's MyGO!!!!!", who:"第 11 集官方英文标题", tag:"官方"},
+  {p:"even after", ipa:"/ˈiːvn ˈɑːftə(r)/", cn:"即使在…之后",
+   en:"Even after Today's Concert Ends",
+   zh:"就算今天的演唱会结束（第 7 集英文标题）", src:"BanG Dream! It's MyGO!!!!!", who:"第 7 集官方英文标题", tag:"官方"},
+  {p:"run away", ipa:"/rʌn əˈweɪ/", cn:"逃跑；逃避",
+   en:"I'm Not Running Away!",
+   zh:"我才不会逃！（第 5 集英文标题）", src:"BanG Dream! It's MyGO!!!!!", who:"第 5 集官方英文标题", tag:"官方"},
+  {p:"not ... anymore", ipa:"/ˈeni mɔː(r)/", cn:"不再…",
+   en:"I Won't Invite You Anymore",
+   zh:"我不会再邀请你了（第 2 集英文标题）", src:"BanG Dream! It's MyGO!!!!!", who:"第 2 集官方英文标题", tag:"官方"},
+  {p:"the only one I can trust", ipa:"/trʌst/", cn:"我唯一能相信的人",
+   en:"The Only One I Can Trust Is Myself",
+   zh:"我唯一能相信的人，是我自己（第 13 集英文标题）", src:"BanG Dream! It's MyGO!!!!!", who:"第 13 集官方英文标题", tag:"官方"},
+  {p:"for our whole lives", ipa:"/həʊl laɪvz/", cn:"一辈子；一生",
+   en:"For Our Whole Lives?!",
+   zh:"一辈子？！（第 4 集英文标题）", src:"BanG Dream! It's MyGO!!!!!", who:"第 4 集官方英文标题", tag:"官方"},
+  {p:"be born into", ipa:"/bɔːn ˈɪntuː/", cn:"出生在…；生于…",
+   en:"Because I was born into this world.",
+   zh:"因为，我降生到了这个世界上。", src:"进击的巨人", who:"艾伦·耶格尔", tag:"名句"},
+  {p:"keep moving forward", ipa:"/ˈmuːvɪŋ ˈfɔːwəd/", cn:"继续前进",
+   en:"Keep moving forward.",
+   zh:"继续前进。", src:"进击的巨人", who:"艾伦·耶格尔", tag:"名句"},
+  {p:"take risks", ipa:"/teɪk rɪsks/", cn:"冒险；承担风险",
+   en:"If you don't take risks, you can't create a future.",
+   zh:"如果不去冒险，就无法创造未来。", src:"海贼王", who:"蒙奇·D·路飞", tag:"名句"},
+  {p:"in return", ipa:"/ɪn rɪˈtɜːn/", cn:"作为回报；反过来",
+   en:"Humankind cannot gain anything without first giving something in return.",
+   zh:"人如果不先付出什么，就什么也得不到。", src:"钢之炼金术师", who:"等价交换原则", tag:"名句"},
+  {p:"of equal value", ipa:"/ˈiːkwəl ˈvæljuː/", cn:"同等价值的",
+   en:"To obtain, something of equal value must be lost.",
+   zh:"想要得到什么，就必须失去同等价值的东西。", src:"钢之炼金术师", who:"等价交换原则", tag:"名句"},
+  {p:"believe in", ipa:"/bɪˈliːv ɪn/", cn:"相信（某人 / 某事）",
+   en:"Don't believe in yourself. Believe in the me that believes in you.",
+   zh:"不要相信你自己，要相信那个相信着你的我。", src:"天元突破 红莲螺岩", who:"卡米那", tag:"名句"},
+  {p:"make a contract with", ipa:"/ˈkɒntrækt/", cn:"与…签订契约",
+   en:"Will you make a contract with me and become a magical girl?",
+   zh:"你愿意和我签订契约，成为魔法少女吗？", src:"魔法少女小圆", who:"丘比", tag:"名句"},
+  {p:"stand up", ipa:"/stænd ʌp/", cn:"站起来",
+   en:"Stand up and walk. Keep moving forward.",
+   zh:"站起来，向前走。继续前进。", src:"钢之炼金术师", who:"爱德华·艾尔利克", tag:"名句"},
+  {p:"go back on one's word", ipa:"/ɡəʊ bæk ɒn wɜːd/", cn:"食言；违背诺言",
+   en:"I never go back on my word. That is my ninja way.",
+   zh:"我从不食言，这就是我的忍道。", src:"火影忍者", who:"漩涡鸣人", tag:"名句"},
+  {p:"come true", ipa:"/kʌm truː/", cn:"（梦想）成真",
+   en:"One day, my dream will come true.",
+   zh:"总有一天，我的梦想会实现。", src:"青春物语", who:"语境例句", tag:"例句"},
+  {p:"at all costs", ipa:"/æt ɔːl kɒsts/", cn:"不惜一切代价",
+   en:"I will protect my friends at all costs.",
+   zh:"我会不惜一切代价保护我的朋友。", src:"战斗系语境", who:"语境例句", tag:"例句"},
+  {p:"look forward to", ipa:"/lʊk ˈfɔːwəd tuː/", cn:"期待；盼望（后接名词或 doing）",
+   en:"I'm looking forward to our next live.",
+   zh:"我很期待我们的下一场演出。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {p:"by my side", ipa:"/baɪ maɪ saɪd/", cn:"在我身边",
+   en:"Please stay by my side.",
+   zh:"请留在我身边。", src:"青春物语", who:"语境例句", tag:"例句"},
+  {p:"no matter what", ipa:"/nəʊ ˈmætə wɒt/", cn:"无论发生什么",
+   en:"No matter what happens, keep singing.",
+   zh:"无论发生什么，都要继续唱下去。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {p:"in the first place", ipa:"/ɪn ðə fɜːst pleɪs/", cn:"起初；原本",
+   en:"I never wanted to join a band in the first place.",
+   zh:"我原本根本不想加入乐队。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"}
+];
+
+const EN_MYGO = {
+  intro: [
+    { en:"The best way to fit in at a new school? Start a band!",
+      zh:"在新学校融入大家的最好方法是什么？组一支乐队！",
+      tips:["fit in：融入、合得来", "a new school：新学校（单数可数名词前要加 a）", "Start a band!：省略主语的祈使句，等于 You should start a band."] },
+    { en:"Anon has just transferred to Haneoka Girls' Academy where girl bands are all the rage.",
+      zh:"爱音刚转入羽丘女子学园，这里女子乐队风靡一时。",
+      tips:["has just transferred to：刚刚转入（现在完成时）", "where girl bands are all the rage：where 引导定语从句，修饰 Academy", "be all the rage：风靡一时、特别流行"] },
+    { en:"But she started school late, so there aren't many girls left to recruit.",
+      zh:"但她入学较晚，所以剩下能招募的女生不多了。",
+      tips:["start school late：入学晚", "there aren't many ... left：剩下的不多了", "left to recruit：left 是过去分词作后置定语，表示“剩下可以招募的”"] },
+    { en:"Then she meets her first friend and Haneoka's misfit, Tomori, who's hesitant to join.",
+      zh:"接着她遇见了第一个朋友——羽丘那个格格不入的灯，一个犹豫着要不要加入的人。",
+      tips:["misfit：格格不入的人、不合群的人", "who's hesitant to join：非限制性定语从句，who 指 Tomori", "be hesitant to do：犹豫着不想做某事"] },
+    { en:"Still, Anon is determined to persuade Tomori and experience the true power of friendship and music.",
+      zh:"不过，爱音还是下定决心要说服灯，一起去体验友情与音乐的真正力量。",
+      tips:["be determined to do：下定决心要做", "persuade sb. to do：说服某人做某事", "the true power of ...：…的真正力量"] }
+  ],
+  slogans: [
+    { en:"Will you be in a band with me, forever?", zh:"你愿意和我组一辈子的乐队吗？" },
+    { en:"It's fine to be lost. Go on even if you are lost.", zh:"迷路也没关系，就算迷路了也要往前走。" }
+  ],
+  eps: [
+    ["1","Haneoka's Quirky Girl","羽丘的怪女孩"],
+    ["2","I Won't Invite You Anymore","我不会再邀请你了"],
+    ["3","CRYCHIC","CRYCHIC"],
+    ["4","For Our Whole Lives?!","一辈子？！"],
+    ["5","I'm Not Running Away!","我才不会逃！"],
+    ["6","Why, When It's Too Late","为什么，总是在太晚之后"],
+    ["7","Even after Today's Concert Ends","就算今天的演唱会结束"],
+    ["8","Why","为什么"],
+    ["9","Disbanding","解散"],
+    ["10","Always Lost","总是迷路"],
+    ["11","Even So","即便如此"],
+    ["12","It's my go!!!!!","轮到我上场了！！！！!"],
+    ["13","The Only One I Can Trust Is Myself","我唯一能相信的人，是我自己"]
+  ],
+  roles: [
+    ["Tomori Takamatsu","高松灯","Vocalist","Haneoka's quirky girl. She collects the things she loves."],
+    ["Anon Chihaya","千早爱音","Guitarist","A transfer student who wants to fit in at her new school."],
+    ["Rana Kaname","要乐奈","Guitarist","A free-spirited girl who comes and goes as she pleases."],
+    ["Soyo Nagasaki","长崎素世","Bassist","Gentle and caring, she is like the mother of the band."],
+    ["Taki Shiina","椎名立希","Drummer","Serious about music, and fiercely protective of Tomori."]
+  ],
+  wordnote:"小知识：日语「迷子（maigo）」＝迷路的孩子，和「MyGO」同音；「It's my go」＝轮到我了。所以这支乐队就是「迷路的孩子也要往前走」。"
+};
+
+let enSub = "words", enCat = "all", enQ = "", enLearned = new Set(), enQuiz = null;
+try{ enLearned = new Set(JSON.parse(localStorage.getItem("xzEngLearned") || "[]")); }catch(e){ enLearned = new Set(); }
+
+function enSaveLearned(){ try{ localStorage.setItem("xzEngLearned", JSON.stringify([...enLearned])); }catch(e){} }
+
+function enSpeak(txt){
+  try{
+    if (!window.speechSynthesis) return toast("这个浏览器不支持朗读");
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "en-US"; u.rate = 0.9;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }catch(e){ toast("朗读失败"); }
+}
+
+function enDaily(){
+  const all = EN_WORDS.concat(EN_PHRASES.map(p => Object.assign({}, p, { w: p.p, pos: "" })));
+  const d = new Date();
+  const seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
+  return all[seed % all.length];
+}
+
+function enTagCls(t){ return t === "官方" ? " o" : t === "名句" ? " m" : ""; }
+
+function renderEnglish(){
+  const main = document.getElementById("main");
+  if (!main) return;
+  const now = new Date();
+  main.innerHTML = `
+    <div class="en-hero">
+      <div class="en-glow"></div>
+      <div class="en-hero-top"><span class="hh-crest">ANIME ENGLISH</span><span class="en-date">${now.getMonth() + 1}月${now.getDate()}日 · 每日一词</span></div>
+      <h2 class="serif">二次元英语角</h2>
+      <p>一句台词一个单词 · 用喜欢的作品把英语学进去</p>
+      <div class="en-stats">
+        <div><b>${EN_WORDS.length}</b><span>单词</span></div>
+        <div><b>${EN_PHRASES.length}</b><span>短语</span></div>
+        <div><b id="enLearnedN">${enLearned.size}</b><span>已学会</span></div>
+      </div>
+    </div>
+    <div id="enDaily"></div>
+    <div class="en-tabs">${[["words", "单词本"], ["phrases", "短语"], ["mygo", "MyGO 专区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-esub="${k}" class="${enSub === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div id="enBody"></div>`;
+  main.querySelectorAll("[data-esub]").forEach(b => b.onclick = () => {
+    enSub = b.dataset.esub; enQuiz = null; enQ = "";
+    main.querySelectorAll("[data-esub]").forEach(x => x.classList.toggle("on", x === b));
+    drawEnBody();
+  });
+  drawEnDaily();
+  drawEnBody();
+}
+
+function drawEnDaily(){
+  const host = document.getElementById("enDaily");
+  if (!host) return;
+  const d = enDaily();
+  host.innerHTML = `<div class="en-dcard">
+    <div class="en-dhd"><span class="en-dtag">每日一词</span><span>${d.tag === "官方" ? "官方英文" : d.tag === "名句" ? "名台词" : "二次元例句"}</span></div>
+    <div class="en-dw"><b class="serif">${esc(d.w)}</b><span>${esc(d.ipa || "")}</span><button class="en-say" data-say="${esc(d.w)}" title="朗读">🔊</button></div>
+    <div class="en-dcn">${esc(d.pos || "")} ${esc(d.cn)}</div>
+    <div class="en-den">“${esc(d.en)}”</div>
+    <div class="en-dzh">${esc(d.zh)}</div>
+    <div class="en-src">—— ${esc(d.src)}${d.who ? " · " + esc(d.who) : ""}</div>
+  </div>`;
+  host.querySelector("[data-say]").onclick = () => enSpeak(d.w);
+}
+
+function drawEnBody(){
+  const host = document.getElementById("enBody");
+  if (!host) return;
+  if (enSub === "mygo"){ drawEnMygo(host); return; }
+  if (enSub === "quiz"){ drawEnQuiz(host); return; }
+  const isW = enSub === "words";
+  host.innerHTML = `
+    <div class="en-bar"><input class="en-search" id="enQ" placeholder="${isW ? "搜单词 / 中文 / 例句" : "搜短语 / 中文 / 例句"}" value="${esc(enQ)}"></div>
+    ${isW ? `<div class="en-cats">${EN_CATS.map(([k, t]) => `<button class="chip ${enCat === k ? "on" : ""}" data-ecat="${k}">${t}</button>`).join("")}</div>` : ""}
+    <div id="enList"></div>`;
+  const qi = host.querySelector("#enQ");
+  if (qi) qi.oninput = e => { enQ = e.target.value; drawEnList(); };
+  host.querySelectorAll("[data-ecat]").forEach(b => b.onclick = () => {
+    enCat = b.dataset.ecat;
+    host.querySelectorAll("[data-ecat]").forEach(x => x.classList.toggle("on", x === b));
+    drawEnList();
+  });
+  drawEnList();
+}
+
+function enListKey(it){ return it.w || it.p; }
+
+function enCard(it, isW){
+  const k = enListKey(it);
+  const on = enLearned.has(k);
+  return `<div class="en-card">
+    <div class="en-c-top">
+      <div class="en-c-w"><b class="serif">${esc(k)}</b><span>${esc(it.ipa || "")}</span></div>
+      <button class="en-say" data-say="${esc(k)}" title="朗读">🔊</button>
+      <button class="en-learn${on ? " on" : ""}" data-learn="${esc(k)}">${on ? "已学会 ✓" : "学会了"}</button>
+    </div>
+    <div class="en-c-cn">${it.pos ? `<i>${esc(it.pos)}</i>` : ""}${esc(it.cn)}</div>
+    <div class="en-c-en"><span class="en-quote">“</span>${esc(it.en)}</div>
+    <div class="en-c-zh">${esc(it.zh)}</div>
+    <div class="en-c-src">—— ${esc(it.src)}${it.who ? " · " + esc(it.who) : ""}<span class="en-tag${enTagCls(it.tag)}">${esc(it.tag || "例句")}</span></div>
+  </div>`;
+}
+
+function drawEnList(){
+  const wrap = document.getElementById("enList");
+  if (!wrap) return;
+  const isW = enSub === "words";
+  const list = isW ? EN_WORDS : EN_PHRASES;
+  const q = enQ.trim().toLowerCase();
+  let items = list.filter(it => isW ? (enCat === "all" || it.cat === enCat) : true);
+  if (q) items = items.filter(it => (enListKey(it) + " " + it.cn + " " + it.en + " " + it.zh + " " + (it.src || "")).toLowerCase().includes(q));
+  wrap.innerHTML = `<div class="en-count">共 ${items.length} 条${q ? " · 搜索「" + esc(enQ) + "」" : ""}</div>` +
+    (items.length ? items.map(it => enCard(it, isW)).join("") : `<div class="hint">没有找到匹配的内容，换个关键词试试</div>`);
+  wrap.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); enSpeak(b.dataset.say); });
+  wrap.querySelectorAll("[data-learn]").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const k = b.dataset.learn;
+    if (enLearned.has(k)) enLearned.delete(k); else enLearned.add(k);
+    enSaveLearned();
+    const on = enLearned.has(k);
+    b.classList.toggle("on", on);
+    b.textContent = on ? "已学会 ✓" : "学会了";
+    const n = document.getElementById("enLearnedN");
+    if (n) n.textContent = enLearned.size;
+  });
+}
+
+function drawEnMygo(host){
+  const M = EN_MYGO;
+  host.innerHTML = `
+    <div class="en-m-intro">
+      <span class="en-m-badge">BanG Dream! It's MyGO!!!!!</span>
+      <h3 class="serif">用官方英语读懂 MyGO</h3>
+      <p>官方英文简介逐句拆解 · 官方标语 · 13 集英文标题 · 角色英文名</p>
+    </div>
+
+    <div class="en-m-hd"><b>① 官方英文简介</b><span>一句一句读</span></div>
+    ${M.intro.map((s, i) => `
+      <div class="en-sent">
+        <div class="en-s-en"><span>${esc(s.en)}</span><button class="en-say" data-mygo="en${i}" title="朗读">🔊</button></div>
+        <div class="en-s-zh">${esc(s.zh)}</div>
+        <ul class="en-s-tips">${s.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>`).join("")}
+
+    <div class="en-m-hd"><b>② 官方标语</b><span>MyGO 的两句灵魂台词</span></div>
+    <div class="en-slogans">${M.slogans.map((s, i) => `
+      <div class="en-slogan">
+        <div class="en-s-en"><span>“${esc(s.en)}”</span><button class="en-say" data-mygo="sl${i}" title="朗读">🔊</button></div>
+        <div class="en-s-zh">${esc(s.zh)}</div>
+      </div>`).join("")}</div>
+
+    <div class="en-m-hd"><b>③ 13 集英文标题</b><span>Crunchyroll 官方英文字幕</span></div>
+    <div class="en-eps">${M.eps.map(e => `
+      <div class="en-ep"><span class="en-ep-n">EP${e[0]}</span>
+        <div><b>${esc(e[1])}</b><span>${esc(e[2])}</span></div></div>`).join("")}</div>
+
+    <div class="en-m-hd"><b>④ 五个人，五个英文名</b><span>角色 / 声部 / 一句话</span></div>
+    <div class="en-roles">${M.roles.map(r => `
+      <div class="en-role">
+        <div class="en-role-av">${esc(r[1].slice(0, 1))}</div>
+        <div class="en-role-b"><b>${esc(r[0])} <i>${esc(r[1])}</i></b>
+          <span>${esc(r[2])}</span><p>${esc(r[3])}</p></div>
+      </div>`).join("")}</div>
+
+    <div class="en-m-note">${esc(M.wordnote)}</div>`;
+  host.querySelectorAll("[data-mygo]").forEach(b => b.onclick = () => {
+    const k = b.dataset.mygo;
+    let txt = "";
+    if (k.indexOf("en") === 0) txt = M.intro[+k.slice(2)].en;
+    else if (k.indexOf("sl") === 0) txt = M.slogans[+k.slice(2)].en;
+    enSpeak(String(txt).replace(/^“|”$/g, ""));
+  });
+}
+
+function enQuizOptions(cur){
+  const wrong = EN_WORDS.map(w => w.w).filter(w => w !== cur.ans).sort(() => Math.random() - 0.5).slice(0, 3);
+  return [cur.ans].concat(wrong).sort(() => Math.random() - 0.5);
+}
+
+function enQuizStart(){
+  const pool = EN_WORDS.slice().sort(() => Math.random() - 0.5).slice(0, 8)
+    .map(w => ({ ans: w.w, q: w.cn, en: w.en, zh: w.zh }));
+  enQuiz = { i: 0, score: 0, list: pool, opts: null, picked: null, done: false };
+  drawEnQuiz(document.getElementById("enBody"));
+}
+
+function drawEnQuiz(host){
+  if (!host) return;
+  if (!enQuiz){
+    host.innerHTML = `
+      <div class="en-quiz-intro">
+        <div class="en-q-ico">✎</div>
+        <b>单词小测验</b>
+        <p>共 8 题 · 看中文释义，选出对应的英文单词</p>
+        <button class="en-btn primary" id="enQuizGo">开始测验</button>
+      </div>`;
+    host.querySelector("#enQuizGo").onclick = enQuizStart;
+    return;
+  }
+  if (enQuiz.done){
+    const n = enQuiz.list.length, sc = enQuiz.score;
+    host.innerHTML = `<div class="en-quiz-intro">
+        <div class="en-q-ico">${sc === n ? "🏆" : sc >= n * 0.6 ? "🎉" : "💪"}</div>
+        <b>答对 ${sc} / ${n} 题</b>
+        <p>${sc === n ? "全对！小站英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button><button class="en-btn" id="enQuizBack">回单词本</button></div>
+      </div>`;
+    host.querySelector("#enQuizAgain").onclick = enQuizStart;
+    host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enSub = "words"; enQ = ""; renderEnglish(); };
+    return;
+  }
+  const cur = enQuiz.list[enQuiz.i];
+  if (!enQuiz.opts) enQuiz.opts = enQuizOptions(cur);
+  const picked = enQuiz.picked;
+  host.innerHTML = `<div class="en-quiz">
+    <div class="en-q-top"><span>第 ${enQuiz.i + 1} / ${enQuiz.list.length} 题</span><span>得分 <b>${enQuiz.score}</b></span></div>
+    <div class="en-q-bar"><i style="width:${Math.round(enQuiz.i / enQuiz.list.length * 100)}%"></i></div>
+    <div class="en-q-q">哪个单词的意思是：<b>${esc(cur.q)}</b>？</div>
+    <div class="en-q-opts">${enQuiz.opts.map(o => {
+      let cls = "";
+      if (picked){ if (o === cur.ans) cls = " right"; else if (o === picked) cls = " wrong"; }
+      return `<button class="en-opt${cls}" data-opt="${esc(o)}"${picked ? " disabled" : ""}>${esc(o)}</button>`;
+    }).join("")}</div>
+    ${picked ? `<div class="en-q-fb ${picked === cur.ans ? "ok" : "no"}">
+      <b>${picked === cur.ans ? "✓ 回答正确" : "✗ 正确答案是 " + esc(cur.ans)}</b>
+      <div class="en-q-ex">“${esc(cur.en)}”</div>
+      <div class="en-q-zh">${esc(cur.zh)}</div>
+      <button class="en-btn primary" id="enQuizNext">${enQuiz.i + 1 >= enQuiz.list.length ? "看成绩" : "下一题 →"}</button>
+    </div>` : ""}
+  </div>`;
+  host.querySelectorAll(".en-opt").forEach(b => b.onclick = () => {
+    if (enQuiz.picked) return;
+    enQuiz.picked = b.dataset.opt;
+    if (enQuiz.picked === cur.ans) enQuiz.score++;
+    drawEnQuiz(host);
+  });
+  const nx = host.querySelector("#enQuizNext");
+  if (nx) nx.onclick = () => {
+    enQuiz.i++; enQuiz.picked = null; enQuiz.opts = null;
+    if (enQuiz.i >= enQuiz.list.length) enQuiz.done = true;
+    drawEnQuiz(host);
+  };
+}
+
 boot();
 </script>
 </body>
