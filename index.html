@@ -1475,6 +1475,23 @@ html[data-theme="dark"] .st-tag.ok{color:#7dc79a;border-color:rgba(125,199,154,.
 .en-q-fb .en-btn{margin-top:9px;width:100%}
 html[data-theme="dark"] .en-tag.o{color:#e0bb4a;border-color:rgba(224,187,74,.4)}
 html[data-theme="dark"] .en-role-av{background:rgba(242,130,154,.16)}
+/* ---- 英语角 · 六级词 ---- */
+.en-c6-banner{border-radius:16px;padding:13px 14px 12px;margin:2px 0 4px;background:linear-gradient(150deg,#243a36 0%,#2f5550 52%,#1f2a2c 100%);color:#f2f5f2}
+.en-c6-banner b{display:block;font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:.3px}
+.en-c6-banner p{margin:5px 0 0;font-size:10.5px;line-height:1.65;color:#c9d9d4}
+.en-c6-read{border:1px solid var(--line);border-radius:13px;background:var(--card);padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.en-c6-src{font-size:9.5px;color:var(--faint);letter-spacing:.3px;margin-bottom:5px}
+.en-c6-txt{font-size:12.5px;line-height:1.9;color:var(--ink)}
+.en-hl{color:var(--accent);font-weight:700;border-bottom:1.5px dashed rgba(226,96,123,.55);cursor:pointer;padding:0 1px}
+.en-c6-freq{display:inline-block;font-size:8.5px;border-radius:99px;padding:1px 6px;background:var(--accent);color:#fff;margin-left:6px;vertical-align:1px;font-weight:600}
+.en-c6-freq.mid{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+.en-c6-note{margin-top:8px;border-radius:10px;border:1px dashed var(--line);padding:7px 9px;font-size:10.5px;line-height:1.7;color:var(--muted)}
+.en-c6-note b{color:var(--ink);font-size:10.5px;margin-right:5px;letter-spacing:.3px}
+.en-card.flash{animation:enFlash 1.7s ease}
+@keyframes enFlash{0%{box-shadow:0 0 0 0 rgba(226,96,123,.6)}35%{box-shadow:0 0 0 6px rgba(226,96,123,.2)}100%{box-shadow:var(--shadow)}}
+.en-q-tip{font-size:10px!important;color:var(--faint)!important;margin:9px 0 0!important}
+html[data-theme="dark"] .en-hl{color:#f293a8;border-bottom-color:rgba(242,147,168,.55)}
+html[data-theme="dark"] .en-c6-freq{color:#1f1f1f}
 </style>
 </head>
 <body>
@@ -7786,11 +7803,12 @@ function renderEnglish(){
       <div class="en-stats">
         <div><b>${EN_WORDS.length}</b><span>单词</span></div>
         <div><b>${EN_PHRASES.length}</b><span>短语</span></div>
+        <div><b>${EN_CET6.length}</b><span>六级词</span></div>
         <div><b id="enLearnedN">${enLearned.size}</b><span>已学会</span></div>
       </div>
     </div>
     <div id="enDaily"></div>
-    <div class="en-tabs">${[["words", "单词本"], ["phrases", "短语"], ["mygo", "MyGO 专区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-esub="${k}" class="${enSub === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="en-tabs">${[["words", "单词本"], ["phrases", "短语"], ["cet6", "六级词"], ["mygo", "MyGO 专区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-esub="${k}" class="${enSub === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <div id="enBody"></div>`;
   main.querySelectorAll("[data-esub]").forEach(b => b.onclick = () => {
     enSub = b.dataset.esub; enQuiz = null; enQ = "";
@@ -7819,6 +7837,7 @@ function drawEnDaily(){
 function drawEnBody(){
   const host = document.getElementById("enBody");
   if (!host) return;
+  if (enSub === "cet6"){ drawEnCet6(host); return; }
   if (enSub === "mygo"){ drawEnMygo(host); return; }
   if (enSub === "quiz"){ drawEnQuiz(host); return; }
   const isW = enSub === "words";
@@ -7925,15 +7944,17 @@ function drawEnMygo(host){
   });
 }
 
-function enQuizOptions(cur){
-  const wrong = EN_WORDS.map(w => w.w).filter(w => w !== cur.ans).sort(() => Math.random() - 0.5).slice(0, 3);
+function enQuizOptions(cur, src){
+  const wrong = src.map(w => w.w).filter(w => w !== cur.ans).sort(() => Math.random() - 0.5).slice(0, 3);
   return [cur.ans].concat(wrong).sort(() => Math.random() - 0.5);
 }
 
-function enQuizStart(){
-  const pool = EN_WORDS.slice().sort(() => Math.random() - 0.5).slice(0, 8)
+function enQuizStart(mode){
+  mode = mode === "cet6" ? "cet6" : "basic";
+  const bank = mode === "cet6" ? EN_CET6 : EN_WORDS;
+  const pool = bank.slice().sort(() => Math.random() - 0.5).slice(0, 8)
     .map(w => ({ ans: w.w, q: w.cn, en: w.en, zh: w.zh }));
-  enQuiz = { i: 0, score: 0, list: pool, opts: null, picked: null, done: false };
+  enQuiz = { mode: mode, i: 0, score: 0, list: pool, opts: null, picked: null, done: false };
   drawEnQuiz(document.getElementById("enBody"));
 }
 
@@ -7945,9 +7966,11 @@ function drawEnQuiz(host){
         <div class="en-q-ico">✎</div>
         <b>单词小测验</b>
         <p>共 8 题 · 看中文释义，选出对应的英文单词</p>
-        <button class="en-btn primary" id="enQuizGo">开始测验</button>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizGo">二次元词库</button><button class="en-btn" id="enQuizGo6">六级词库</button></div>
+        <p class="en-q-tip">六级词库专练 MyGO 官方英文里的六级考纲词</p>
       </div>`;
-    host.querySelector("#enQuizGo").onclick = enQuizStart;
+    host.querySelector("#enQuizGo").onclick = () => enQuizStart("basic");
+    host.querySelector("#enQuizGo6").onclick = () => enQuizStart("cet6");
     return;
   }
   if (enQuiz.done){
@@ -7956,14 +7979,14 @@ function drawEnQuiz(host){
         <div class="en-q-ico">${sc === n ? "🏆" : sc >= n * 0.6 ? "🎉" : "💪"}</div>
         <b>答对 ${sc} / ${n} 题</b>
         <p>${sc === n ? "全对！小站英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
-        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button><button class="en-btn" id="enQuizBack">回单词本</button></div>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button><button class="en-btn" id="enQuizBack">${enQuiz.mode === "cet6" ? "回六级词表" : "回单词本"}</button></div>
       </div>`;
-    host.querySelector("#enQuizAgain").onclick = enQuizStart;
-    host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enSub = "words"; enQ = ""; renderEnglish(); };
+    host.querySelector("#enQuizAgain").onclick = () => enQuizStart(enQuiz.mode);
+    host.querySelector("#enQuizBack").onclick = () => { const m = enQuiz.mode; enQuiz = null; enSub = m === "cet6" ? "cet6" : "words"; enQ = ""; renderEnglish(); };
     return;
   }
   const cur = enQuiz.list[enQuiz.i];
-  if (!enQuiz.opts) enQuiz.opts = enQuizOptions(cur);
+  if (!enQuiz.opts) enQuiz.opts = enQuizOptions(cur, enQuiz.mode === "cet6" ? EN_CET6 : EN_WORDS);
   const picked = enQuiz.picked;
   host.innerHTML = `<div class="en-quiz">
     <div class="en-q-top"><span>第 ${enQuiz.i + 1} / ${enQuiz.list.length} 题</span><span>得分 <b>${enQuiz.score}</b></span></div>
@@ -7995,6 +8018,228 @@ function drawEnQuiz(host){
   };
 }
 
+/* ---- 六级词汇：取材自 MyGO!!!!! 官方英文资料 ---- */
+const EN_CET6 = [
+  { w:"transfer", ipa:"/trænsˈfɜː(r)/", pos:"v.", cn:"转学；转移；调动", freq:"高频",
+    en:"Anon has just transferred to Haneoka Girls' Academy.", zh:"爱音刚刚转学到羽丘女子学园。", src:"Crunchyroll 官方英文简介",
+    alt:["transferred","transfers"],
+    note:"搭配：transfer to 转入（新学校/新岗位）；transfer A from B to C 把 A 从 B 调到 C。派生：transformation n. 转变。易混：transmit v. 传送。" },
+  { w:"academy", ipa:"/əˈkædəmi/", pos:"n.", cn:"学院；学园；研究会", freq:"高频",
+    en:"Anon has just transferred to Haneoka Girls' Academy.", zh:"爱音刚刚转学到羽丘女子学园。", src:"Crunchyroll 官方英文简介",
+    alt:["Academy"],
+    note:"专有名词：Haneoka Girls' Academy 羽丘女子学园。派生：academic adj. 学术的；academic performance 学业表现。" },
+  { w:"rage", ipa:"/reɪdʒ/", pos:"n. / v.", cn:"盛怒；风靡一时；肆虐", freq:"高频",
+    en:"girl bands are all the rage", zh:"女子乐队风靡一时", src:"Crunchyroll 官方英文简介",
+    alt:[],
+    note:"固定搭配：be all the rage = be very popular 风靡一时（阅读常考）；rage at / against sb. 对某人大发雷霆。易混：raise v. 举起。" },
+  { w:"recruit", ipa:"/rɪˈkruːt/", pos:"v. / n.", cn:"招募；招收；新成员", freq:"高频",
+    en:"there aren't many girls left to recruit.", zh:"剩下能招募的女生不多了。", src:"Crunchyroll 官方英文简介",
+    alt:[],
+    note:"搭配：recruit sb. to do sth. 招募某人做某事；recruit members 招新。派生：recruitment n. 招募；recruiter n. 招聘者。" },
+  { w:"misfit", ipa:"/ˈmɪsfɪt/", pos:"n.", cn:"格格不入的人；不合群的人", freq:"拓展",
+    en:"Haneoka's misfit, Tomori", zh:"羽丘那个格格不入的人——灯", src:"Crunchyroll 官方英文简介",
+    alt:[],
+    note:"构词：mis-（错误）+ fit（适合）→ 与周围合不来的人。相关：fit in 融入。misfit 也可指“不合身的衣服”。" },
+  { w:"hesitant", ipa:"/ˈhezɪtənt/", pos:"adj.", cn:"犹豫的；迟疑的", freq:"高频",
+    en:"Tomori, who's hesitant to join.", zh:"灯，那个对加入犹豫不决的人。", src:"Crunchyroll 官方英文简介",
+    alt:[],
+    note:"搭配：be hesitant to do sth. 犹豫着不想做；be hesitant about 对…犹豫。派生：hesitate v. 犹豫；hesitation n. 犹豫。" },
+  { w:"determined", ipa:"/dɪˈtɜːmɪnd/", pos:"adj.", cn:"坚决的；下定决心的", freq:"高频",
+    en:"Anon is determined to persuade Tomori.", zh:"爱音下定决心要说服灯。", src:"Crunchyroll 官方英文简介",
+    alt:[],
+    note:"搭配：be determined to do 下定决心做（= make up one's mind to do）。派生：determine v. 决定；determination n. 决心。" },
+  { w:"persuade", ipa:"/pəˈsweɪd/", pos:"v.", cn:"说服；劝说", freq:"高频",
+    en:"Anon is determined to persuade Tomori.", zh:"爱音下定决心要说服灯。", src:"Crunchyroll 官方英文简介",
+    alt:[],
+    note:"搭配：persuade sb. to do / into doing 说服某人做；persuade sb. of sth. 使某人相信。派生：persuasion n.；persuasive adj. 有说服力的。" },
+  { w:"experience", ipa:"/ɪkˈspɪəriəns/", pos:"v. / n.", cn:"体验；经历；经验", freq:"高频",
+    en:"experience the true power of friendship and music.", zh:"体验友情与音乐的真正力量。", src:"Crunchyroll 官方英文简介",
+    alt:[],
+    note:"名词“经验”不可数，“经历”可数（two experiences 两次经历）。派生：experienced adj. 有经验的。" },
+  { w:"awkward", ipa:"/ˈɔːkwəd/", pos:"adj.", cn:"尴尬的；笨拙的；棘手的", freq:"高频",
+    en:"Tomori is awkward, unable to fit in with those around her.", zh:"灯很笨拙，无法融入周围的人。", src:"Apple TV 官方 EP3 分集介绍",
+    alt:[],
+    note:"搭配：an awkward silence 尴尬的沉默；an awkward question 难以回答的问题。派生：awkwardly adv.；awkwardness n." },
+  { w:"scratch", ipa:"/skrætʃ/", pos:"v. / n.", cn:"抓；刮；划伤", freq:"核心",
+    en:"This is our song — scratched and awkward.", zh:"这是我们的歌——磕磕绊绊、笨拙不堪。", src:"MyGO 官方英文剧情简介",
+    alt:["scratched"],
+    note:"搭配：from scratch 从零开始、白手起家；up to scratch 达到标准；scratch one's head 挠头。句中 scratched 为过去分词作形容词。" },
+  { w:"rush", ipa:"/rʌʃ/", pos:"v. / n.", cn:"冲；急忙做；匆忙", freq:"核心",
+    en:"Anon, who entered the school late, also rushes to find band members", zh:"入学晚了的爱音也急忙去找乐队成员", src:"MyGO 官方英文剧情简介",
+    alt:["rushes"],
+    note:"搭配：rush to do sth. 急忙做某事；in a rush 匆忙地；rush hour 高峰时段。同义副词：hurriedly。" },
+  { w:"realize", ipa:"/ˈrɪəlaɪz/", pos:"v.", cn:"意识到；实现", freq:"高频",
+    en:"she soon realizes that almost everyone at school is in a band", zh:"她很快意识到，学校里几乎人人都在乐队里", src:"Apple TV 官方 EP1 分集介绍",
+    alt:["realizes"],
+    note:"英式拼写 realise。用法：realize that… 意识到；realize one's dream 实现梦想。派生：realization n. 认识；实现。" },
+  { w:"hurriedly", ipa:"/ˈhʌrɪdli/", pos:"adv.", cn:"匆忙地；仓促地", freq:"核心",
+    en:"and hurriedly begins building one of her own", zh:"并匆忙开始组建自己的乐队", src:"Apple TV 官方 EP1 分集介绍",
+    alt:[],
+    note:"由形容词 hurried（匆忙的）+ -ly 构成；注意拼写双写 r。同义：in a hurry、quickly。反义：calmly。" },
+  { w:"invite", ipa:"/ɪnˈvaɪt/", pos:"v.", cn:"邀请", freq:"核心",
+    en:"she tries inviting Haneoka's quirky girl, Tomori, to join her.", zh:"她试着邀请羽丘那个古灵精怪的灯加入自己。", src:"Apple TV 官方 EP1 分集介绍",
+    alt:["inviting"],
+    note:"搭配：invite sb. to do / to a party。辨析：try doing 尝试做（try to do 努力做）。派生：invitation n. 邀请；请柬。" },
+  { w:"blossom", ipa:"/ˈblɒsəm/", pos:"n. / v.", cn:"花；开花；兴旺", freq:"高频",
+    en:"a blossom from a fragrant snowbell tree leads her to a chance encounter", zh:"一朵芳香的野茉莉花引她走向一场偶然的相遇", src:"Apple TV 官方 EP3 分集介绍",
+    alt:[],
+    note:"搭配：in blossom 正在盛开；blossom into 发展成（She blossomed into a confident singer.）。" },
+  { w:"fragrant", ipa:"/ˈfreɪɡrənt/", pos:"adj.", cn:"芳香的；芬芳的", freq:"高频",
+    en:"a fragrant snowbell tree", zh:"一棵芬芳的野茉莉树", src:"Apple TV 官方 EP3 分集介绍",
+    alt:[],
+    note:"派生：fragrance n. 芳香；香水。反义：stinky、smelly。易混：flagrant adj. 臭名昭著的。" },
+  { w:"encounter", ipa:"/ɪnˈkaʊntə(r)/", pos:"n. / v.", cn:"邂逅；偶遇；遭遇", freq:"高频",
+    en:"leads her to a chance encounter that changes everything.", zh:"引她走向一场改变一切的偶然相遇。", src:"Apple TV 官方 EP3 分集介绍",
+    alt:[],
+    note:"搭配：a chance encounter 偶遇；encounter difficulties 遭遇困难。辨析：encounter 偏正式（遭遇 / 邂逅），meet 最普通。" },
+  { w:"rehearsal", ipa:"/rɪˈhɜːsl/", pos:"n.", cn:"排练；预演", freq:"高频",
+    en:"Band rehearsals aren't going well", zh:"乐队排练不太顺利", src:"Apple TV 官方 EP6 分集介绍",
+    alt:["rehearsals"],
+    note:"派生：rehearse v. 排练。相关：dress rehearsal 彩排；in rehearsal 在排练中。注意 gh 不发音。" },
+  { w:"annoyed", ipa:"/əˈnɔɪd/", pos:"adj.", cn:"恼怒的；生气的", freq:"高频",
+    en:"making Taki more and more annoyed", zh:"让立希越来越烦躁", src:"Apple TV 官方 EP6 分集介绍",
+    alt:[],
+    note:"搭配：be annoyed with sb. 生某人的气；be annoyed at / about sth. 对某事恼火。派生：annoy v.；annoying adj. 令人烦的（修饰物），annoyed 修饰人。" },
+  { w:"stray", ipa:"/streɪ/", pos:"adj. / n. / v.", cn:"走失的；流浪的；走失的动物；偏离", freq:"高频",
+    en:"RiNG's stray cat, Rāna", zh:"RiNG 的流浪猫——乐奈", src:"Apple TV 官方 EP6 分集介绍",
+    alt:[],
+    note:"搭配：a stray cat / dog 流浪猫 / 狗；stray from 偏离（stray from the topic 跑题）。" },
+  { w:"unexpectedly", ipa:"/ˌʌnɪkˈspektɪdli/", pos:"adv.", cn:"出乎意料地；意外地", freq:"核心",
+    en:"she leaves as unexpectedly as she arrived", zh:"她来得突然，走得也突然", src:"Apple TV 官方 EP6 分集介绍",
+    alt:[],
+    note:"构词：expect v. 期待 → expected → unexpected → unexpectedly。搭配：as unexpectedly as… 像…一样突然。" },
+  { w:"frustration", ipa:"/frʌˈstreɪʃn/", pos:"n.", cn:"沮丧；挫败感；懊恼", freq:"高频",
+    en:"increasing Taki's frustration.", zh:"让立希更加挫败。", src:"Apple TV 官方 EP6 分集介绍",
+    alt:[],
+    note:"派生：frustrate v. 使沮丧；frustrated adj. 感到挫败的；frustrating adj. 令人沮丧的。搭配：in frustration 沮丧地。" },
+  { w:"conclude", ipa:"/kənˈkluːd/", pos:"v.", cn:"结束；得出结论；缔结", freq:"高频",
+    en:"After successfully concluding their live performance", zh:"在成功完成演出之后", src:"Crunchyroll 官方 EP13 分集介绍",
+    alt:["concluding"],
+    note:"搭配：conclude with 以…结束；to conclude 总而言之；conclude that… 得出结论。派生：conclusion n. 结论；in conclusion 总之。" },
+  { w:"successfully", ipa:"/səkˈsesfəli/", pos:"adv.", cn:"成功地", freq:"核心",
+    en:"After successfully concluding their live performance", zh:"在成功完成演出之后", src:"Crunchyroll 官方 EP13 分集介绍",
+    alt:[],
+    note:"词族：succeed v. → success n. → successful adj. → successfully adv.。搭配：succeed in doing sth. 成功做某事。" },
+  { w:"performance", ipa:"/pəˈfɔːməns/", pos:"n.", cn:"表演；表现；业绩", freq:"高频",
+    en:"their live performance", zh:"他们的现场演出", src:"Crunchyroll 官方 EP13 分集介绍",
+    alt:[],
+    note:"派生：perform v. 表演、执行；performer n. 表演者。搭配：live performance 现场演出；academic performance 学业表现。" },
+  { w:"gather", ipa:"/ˈɡæðə(r)/", pos:"v.", cn:"聚集；集合；收集", freq:"核心",
+    en:"the members of MyGO!!!!! gather at RiNG for an after party.", zh:"MyGO!!!!! 的成员们聚在 RiNG 办庆功会。", src:"Crunchyroll 官方 EP13 分集介绍",
+    alt:[],
+    note:"搭配：gather round 围拢过来；gather information 收集信息；a family gathering 家庭聚会。" },
+  { w:"meanwhile", ipa:"/ˈmiːnwaɪl/", pos:"adv.", cn:"与此同时；在此期间", freq:"高频",
+    en:"Meanwhile, she finds out that Tomori is not in a band yet.", zh:"与此同时，她发现灯还没有加入任何乐队。", src:"MyGO 官方英文剧情简介",
+    alt:["Meanwhile"],
+    note:"同义：in the meantime。写作常用过渡词，表示两条线索同时推进（六级作文、阅读可用）。" },
+  { w:"somehow", ipa:"/ˈsʌmhaʊ/", pos:"adv.", cn:"不知怎么地；以某种方式", freq:"核心",
+    en:"Anon somehow talks to her, but……", zh:"爱音不知怎么地和她搭上了话，可是……", src:"MyGO 官方英文剧情简介",
+    alt:[],
+    note:"由 some + how 合成。易混：somewhat adv. 稍微；anyhow adv. 无论如何。" },
+  { w:"trust", ipa:"/trʌst/", pos:"v. / n.", cn:"信任；信赖；托付", freq:"高频",
+    en:"The Only One I Can Trust Is Myself", zh:"我唯一能相信的人，是我自己（第 13 集英文标题）", src:"EP13 官方英文标题",
+    alt:[],
+    note:"搭配：trust sb. to do sth. 放心让某人做某事；trust in 信仰。派生：trustworthy adj. 值得信赖的；distrust v. 不信任。" },
+  { w:"disband", ipa:"/dɪsˈbænd/", pos:"v.", cn:"解散；遣散", freq:"拓展",
+    en:"Disbanding", zh:"解散（第 9 集英文标题）", src:"EP9 官方英文标题",
+    alt:["Disbanding"],
+    note:"构词：dis-（分离）+ band（乐队 / 队伍）→ 乐队解散。相关：band 作名词是“乐队”，作动词是“联合”。" },
+  { w:"concert", ipa:"/ˈkɒnsət/", pos:"n.", cn:"音乐会；演唱会", freq:"核心",
+    en:"Even after Today's Concert Ends", zh:"就算今天的演唱会结束（第 7 集英文标题）", src:"EP7 官方英文标题",
+    alt:["Concert"],
+    note:"搭配：at a concert 在音乐会上；concert hall 音乐厅；in concert with 与…合作。" }
+];
+
+const EN_CET6_READ = [
+  { src:"Crunchyroll 官方英文简介", txt:"The best way to fit in at a new school? Start a band! Anon has just transferred to Haneoka Girls' Academy where girl bands are all the rage. But she started school late, so there aren't many girls left to recruit. Then she meets her first friend and Haneoka's misfit, Tomori, who's hesitant to join. Still, Anon is determined to persuade Tomori and experience the true power of friendship and music." },
+  { src:"MyGO 官方英文剧情简介", txt:"「Will you be in a band with me, forever?」 It's the end of spring in the first year of high school. Everyone is already in a band at Haneoka Girls' Academy. Anon, who entered the school late, also rushes to find band members to quickly get along with her class. Meanwhile, she finds out that Tomori, Haneoka's quirky girl, is not in a band yet. Anon somehow talks to her, but…… This is our song — scratched and awkward. It's fine to be lost, go on even if you are lost." },
+  { src:"Apple TV 官方分集介绍 · EP1", txt:"Anon transfers into Haneoka Girls Academy late, just before Golden Week; she soon realizes that almost everyone at school is in a band and hurriedly begins building one of her own; she tries inviting Haneoka's quirky girl, Tomori, to join her." },
+  { src:"Apple TV 官方分集介绍 · EP3", txt:"Tomori is awkward, unable to fit in with those around her; in her third year of middle school, a blossom from a fragrant snowbell tree leads her to a chance encounter that changes everything." },
+  { src:"Apple TV 官方分集介绍 · EP6", txt:"Band rehearsals aren't going well, making Taki more and more annoyed; RiNG's stray cat, Rāna, appears to say she'll do the band, but she leaves as unexpectedly as she arrived, increasing Taki's frustration." },
+  { src:"Crunchyroll 官方分集介绍 · EP13", txt:"After successfully concluding their live performance, the members of MyGO!!!!! gather at RiNG for an after party. But not everyone is happy for them." },
+  { src:"官方英文分集标题 · EP2 / EP7 / EP9 / EP13", txt:"I Won't Invite You Anymore · Even after Today's Concert Ends · Disbanding · The Only One I Can Trust Is Myself" }
+];
+
+const EN_CET6_MAP = (function(){
+  const m = {};
+  EN_CET6.forEach(it => { (it.alt.length ? it.alt : [it.w]).forEach(f => { m[String(f).toLowerCase()] = it.w; }); });
+  return m;
+})();
+const EN_CET6_RE = new RegExp("\\b(" + Object.keys(EN_CET6_MAP).sort((a, b) => b.length - a.length).join("|") + ")\\b", "gi");
+
+function enC6Mark(text){
+  return esc(text).replace(EN_CET6_RE, m => `<b class="en-hl" data-hw="${EN_CET6_MAP[m.toLowerCase()]}">${m}</b>`);
+}
+
+let enQ6 = "";
+
+function drawEnCet6(host){
+  host.innerHTML = `
+    <div class="en-c6-banner">
+      <b>MyGO 官方英文 × 六级词汇</b>
+      <p>素材来自 Crunchyroll 官方英文简介、MyGO 官方英文剧情简介、Apple TV 官方分集介绍和 13 集官方英文标题。先读原文，点高亮词跳到词卡；${EN_CET6.length} 个词全部出自这些官方英文。</p>
+    </div>
+    <div class="en-m-hd"><b>① 官方原文精读</b><span>点高亮的词 → 跳到词卡</span></div>
+    <div class="en-c6-reads">${EN_CET6_READ.map(r => `<div class="en-c6-read"><div class="en-c6-src">${esc(r.src)}</div><div class="en-c6-txt">${enC6Mark(r.txt)}</div></div>`).join("")}</div>
+    <div class="en-m-hd"><b>② 六级词卡</b><span>${EN_CET6.length} 词 · 含考点</span></div>
+    <div class="en-bar"><input class="en-search" id="enQ6" placeholder="搜单词 / 中文 / 考点" value="${esc(enQ6)}"></div>
+    <div id="enC6List"></div>`;
+  const qi = host.querySelector("#enQ6");
+  if (qi) qi.oninput = e => { enQ6 = e.target.value; drawEnC6List(); };
+  host.querySelectorAll(".en-hl").forEach(b => b.onclick = () => {
+    const w = b.dataset.hw;
+    let card = host.querySelector('.en-card[data-cw="' + w + '"]');
+    if (!card){
+      enQ6 = ""; if (qi) qi.value = "";
+      drawEnC6List();
+      card = host.querySelector('.en-card[data-cw="' + w + '"]');
+    }
+    if (card){
+      card.scrollIntoView({ behavior:"smooth", block:"center" });
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+    }
+  });
+  drawEnC6List();
+}
+
+function enC6Card(it){
+  const k = "c6:" + it.w;
+  const on = enLearned.has(k);
+  const fLabel = it.freq === "高频" ? "六级高频" : it.freq === "核心" ? "六级核心" : "拓展词";
+  return `<div class="en-card" data-cw="${esc(it.w)}">
+    <div class="en-c-top">
+      <div class="en-c-w"><b class="serif">${esc(it.w)}</b><span>${esc(it.ipa)}</span></div>
+      <button class="en-say" data-say="${esc(it.w)}" title="朗读">🔊</button>
+      <button class="en-learn${on ? " on" : ""}" data-learn="${esc(k)}">${on ? "已学会 ✓" : "学会了"}</button>
+    </div>
+    <div class="en-c-cn"><i>${esc(it.pos)}</i>${esc(it.cn)}<span class="en-c6-freq${it.freq === "高频" ? "" : " mid"}">${fLabel}</span></div>
+    <div class="en-c-en"><span class="en-quote">“</span>${esc(it.en)}</div>
+    <div class="en-c-zh">${esc(it.zh)}</div>
+    <div class="en-c-src">—— BanG Dream! It's MyGO!!!!! · ${esc(it.src)}</div>
+    <div class="en-c6-note"><b>六级考点</b>${esc(it.note)}</div>
+  </div>`;
+}
+
+function drawEnC6List(){
+  const wrap = document.getElementById("enC6List");
+  if (!wrap) return;
+  const q = enQ6.trim().toLowerCase();
+  let items = q ? EN_CET6.filter(it => (it.w + " " + it.cn + " " + it.en + " " + it.zh + " " + it.note).toLowerCase().includes(q)) : EN_CET6;
+  wrap.innerHTML = `<div class="en-count">共 ${items.length} 词${q ? " · 搜索「" + esc(enQ6) + "」" : ""}</div>` +
+    (items.length ? items.map(enC6Card).join("") : `<div class="hint">没有找到匹配的词，换个关键词试试</div>`);
+  wrap.querySelectorAll("[data-say]").forEach(b => b.onclick = e => { e.stopPropagation(); enSpeak(b.dataset.say); });
+  wrap.querySelectorAll("[data-learn]").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const k = b.dataset.learn;
+    if (enLearned.has(k)) enLearned.delete(k); else enLearned.add(k);
+    enSaveLearned();
+    const on = enLearned.has(k);
+    b.classList.toggle("on", on);
+    b.textContent = on ? "已学会 ✓" : "学会了";
+    const n = document.getElementById("enLearnedN");
+    if (n) n.textContent = enLearned.size;
+  });
+}
 boot();
 </script>
 </body>
