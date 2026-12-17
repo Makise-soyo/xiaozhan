@@ -1355,6 +1355,15 @@ html[data-theme="dark"] .st,html[data-theme="dark"] .st-pill{background:#1c1c21}
 .st-tag.ok{border-color:rgba(94,160,120,.5);color:#4f9f6a}
 html[data-theme="dark"] .st-tag.ok{color:#7dc79a;border-color:rgba(125,199,154,.4)}
 .st.off{opacity:.82}
+/* ---- 播放条 · 音量滑块 ---- */
+.mu3-vol{display:flex;align-items:center;gap:8px;margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.09)}
+.mu3-vl{font-size:10px;color:rgba(255,255,255,.55);flex:none;letter-spacing:.5px}
+.mu3-vol #muVolP{font-size:10px;color:rgba(255,255,255,.6);flex:none;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.mu3-vol input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:99px;margin:0;
+  background:linear-gradient(90deg,#e2607b 0%,#e2a05c var(--p,90%),rgba(255,255,255,.18) var(--p,90%));outline:none;cursor:pointer}
+.mu3-vol input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.45);cursor:pointer}
+.mu3-vol input[type=range]::-moz-range-thumb{width:15px;height:15px;border:none;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.45);cursor:pointer}
+.mu3-vol input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:transparent}
 </style>
 </head>
 <body>
@@ -7101,6 +7110,11 @@ function muAudioPlay(a){
       <i class="mu3-seek" id="muSeek"><i id="muProg"></i></i>
       <span id="muTD">--:--</span>
       <button id="muNextA" class="mu3-nx">⏭</button>
+    </div>
+    <div class="mu3-vol">
+      <span class="mu3-vl">音量</span>
+      <input type="range" id="muVolR" min="0" max="100" step="1" value="${Math.round(muVol * 100)}" style="--p:${Math.round(muVol * 100)}%" aria-label="音量">
+      <span id="muVolP">${Math.round(muVol * 100)}%</span>
     </div>`;
   const prog = document.getElementById("muProg"), tc = document.getElementById("muTC"), td = document.getElementById("muTD"), sub = document.getElementById("muSub2");
   audio.ontimeupdate = () => {
@@ -7134,11 +7148,26 @@ function muAudioPlay(a){
     e.currentTarget.style.background = muLoop ? "rgba(226,96,123,.55)" : "";
     toast(muLoop ? "单曲循环开" : "单曲循环关");
   };
-  document.getElementById("muVolB").onclick = (e) => {
-    if (audio.volume > 0){ muLastVol = audio.volume; muVol = 0; } else { muVol = muLastVol || 0.9; }
-    audio.volume = muVol; localStorage.setItem("muVol", String(muVol));
-    e.currentTarget.textContent = muVol > 0 ? "🔊" : "🔇";
+  const setVol = (v) => {
+    v = Math.min(1, Math.max(0, Math.round(v * 100) / 100));
+    if (v > 0) muLastVol = v;
+    muVol = v;
+    audio.volume = v;
+    try{ localStorage.setItem("muVol", String(v)); }catch(e){}
+    const ico = document.getElementById("muVolB"); if (ico){ ico.textContent = v > 0 ? "🔊" : "🔇"; ico.title = v > 0 ? "静音" : "取消静音"; }
+    const rg = document.getElementById("muVolR"), pct = document.getElementById("muVolP");
+    if (rg){ rg.value = Math.round(v * 100); rg.style.setProperty("--p", Math.round(v * 100) + "%"); }
+    if (pct) pct.textContent = Math.round(v * 100) + "%";
   };
+  document.getElementById("muVolB").onclick = () => {
+    setVol(audio.volume > 0 ? 0 : (muLastVol || 0.9));
+    toast(muVol > 0 ? "音量 " + Math.round(muVol * 100) + "%" : "已静音");
+  };
+  const volR = document.getElementById("muVolR");
+  if (volR){
+    volR.oninput = () => setVol(+volR.value / 100);
+    volR.onchange = () => { try{ volR.blur(); }catch(e){} };
+  }
   const seek = document.getElementById("muSeek");
   if (seek) seek.onclick = (ev) => {
     ev.stopPropagation();
