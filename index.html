@@ -1597,6 +1597,40 @@ html[data-theme="dark"] .en-pw-btn.on[data-st="fog"]{color:#f0c069}
 .en-bk-info{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;border-left:3px solid var(--accent);padding:2px 0 2px 9px;margin:0 0 10px}
 .en-bk-info b{font-size:12.5px}
 .en-bk-info span{font-size:10px;color:var(--muted);line-height:1.5}
+
+/* ---- 英语角 · 卡片背单词 ---- */
+.en-bk-go{display:flex;gap:8px;margin:0 0 12px}
+.en-bk-go .en-btn{flex:1;justify-content:center;min-height:42px;font-size:13px}
+.en-st{max-width:520px;margin:0 auto}
+.en-st-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.en-st-top .en-btn{padding:6px 10px;font-size:11px;flex:none}
+.en-st-prog{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.en-st-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e2607b,#e2a05c);transition:width .25s}
+.en-st-n{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.en-st-book{text-align:center;font-size:10.5px;color:var(--faint);margin:2px 0 10px;letter-spacing:.4px}
+.en-st-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px 20px 24px;text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;overflow:hidden}
+.en-st-card:before{content:"";position:absolute;left:-30%;top:-60%;width:160%;height:70%;background:radial-gradient(circle at 50% 50%,rgba(226,96,123,.12),transparent 70%);pointer-events:none}
+.en-st-w{font-size:34px;font-weight:700;letter-spacing:.5px;line-height:1.2;word-break:break-word;position:relative}
+.en-st-ipa{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;justify-content:center}
+.en-st-badge{margin-top:2px}
+.en-st-reveal{margin-top:22px;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:9px 22px;font-size:12px;font-family:inherit;cursor:pointer}
+.en-st-reveal:hover{color:var(--accent);border-color:var(--accent)}
+.en-st-def{margin-top:14px;width:100%;border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.en-st-cn{font-size:15px;font-weight:600;color:var(--ink)}
+.en-st-cn i{font-style:normal;font-size:10.5px;color:var(--accent);margin-right:6px;font-weight:600}
+.en-st-en{font-family:"Playfair Display","Noto Serif SC",serif;font-style:italic;font-size:13px;line-height:1.6;color:var(--ink);padding:8px 10px;border-radius:10px;background:var(--accent-soft);text-align:left}
+.en-st-zh{font-size:11.5px;color:var(--muted);line-height:1.6;text-align:left}
+.en-st-src{font-size:9.5px;color:var(--faint);text-align:left}
+.en-st-tip{text-align:center;font-size:10.5px;color:var(--faint);margin-top:12px}
+.en-st-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.en-st-btn{border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:600;padding:14px 8px;cursor:pointer;box-shadow:var(--shadow)}
+.en-st-btn.fog{color:var(--muted)}
+.en-st-btn.ok{background:linear-gradient(135deg,#e2607b,#e8895c);border-color:transparent;color:#fff}
+.en-st-done{text-align:center;padding:26px 16px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.en-st-done .en-st-ico{font-size:34px;margin-bottom:6px}
+.en-st-done b{display:block;font-size:20px}
+.en-st-done p{font-size:12px;color:var(--muted);margin:8px 0 16px;line-height:1.7}
+.en-st-done-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 </style>
 </head>
 <body>
@@ -7944,7 +7978,7 @@ function renderEnglish(){
     <div class="en-tabs">${[["checkin", "打卡"], ["cet6", "词书"], ["reading", "阅读"], ["phrases", "短语"], ["mygo", "MyGO 专区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-esub="${k}" class="${enSub === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <div id="enBody"></div>`;
   main.querySelectorAll("[data-esub]").forEach(b => b.onclick = () => {
-    enSub = b.dataset.esub; enQuiz = null; enQ = ""; enRdId = null;
+    enSub = b.dataset.esub; enQuiz = null; enQ = ""; enRdId = null; enStudy = null;
     main.querySelectorAll("[data-esub]").forEach(x => x.classList.toggle("on", x === b));
     drawEnBody();
   });
@@ -8045,6 +8079,7 @@ function enCk(){
   if (!enCheck[ds] || typeof enCheck[ds] !== "object") enCheck[ds] = { words:{}, done:false };
   if (!enCheck[ds].words) enCheck[ds].words = {};
   if (!enCheck[ds].read) enCheck[ds].read = {};
+  if (!enCheck[ds].study) enCheck[ds].study = {};
   return enCheck[ds];
 }
 function enHash(s){ let h = 0; for (let i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) | 0; } return Math.abs(h); }
@@ -8066,7 +8101,9 @@ function drawEnCheckin(host){
   if (!host) return;
   const ds = enDateStr(), rec = enCk(), plan = enTodayPlan();
   const learned = plan.filter(w => rec.words[w.w]).length;
-  const can = learned >= EN_CK_GOAL;
+  const studyN = Object.keys(rec.study || {}).length;
+  const learnedAll = Math.max(learned, studyN);
+  const can = learnedAll >= EN_CK_GOAL;
   const done = !!rec.done;
   const streak = enStreak(), total = enDoneDays();
   const now = new Date();
@@ -8075,10 +8112,10 @@ function drawEnCheckin(host){
     const dd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
     const k = enDateStr(dd), r = enCheck[k];
     let lv = 0;
-    if (r){ const c = Object.keys(r.words || {}).length; lv = r.done ? (c >= 12 ? 4 : 3) : (c > 0 ? 1 : 0); }
+    if (r){ const c = Math.max(Object.keys(r.words || {}).length, Object.keys(r.study || {}).length); lv = r.done ? (c >= 12 ? 4 : 3) : (c > 0 ? 1 : 0); }
     cells += `<span class="en-ck-cell l${lv}${k === ds ? " today" : ""}" title="${k}${r && r.done ? " 已打卡" : ""}"></span>`;
   }
-  const pct = Math.min(100, Math.round(learned / Math.max(1, plan.length) * 100));
+  const pct = Math.min(100, Math.round(learnedAll / Math.max(1, EN_CK_GOAL) * 100));
   host.innerHTML = `
     <div class="en-ck">
       <div class="en-ck-glow"></div>
@@ -8090,9 +8127,9 @@ function drawEnCheckin(host){
       </div>
       <div class="en-ck-prog">
         <div class="en-ck-bar"><i style="width:${pct}%"></i></div>
-        <div class="en-ck-pn"><span>今日已学 ${learned} / ${plan.length} 词</span><span>累计打卡 ${total} 天</span></div>
+        <div class="en-ck-pn"><span>今日已学 ${learnedAll} 词（词单 ${learned}/${plan.length}）</span><span>累计打卡 ${total} 天</span></div>
       </div>
-      <button class="en-ck-btn${done ? " on" : ""}" id="enCkGo"${done || !can ? " disabled" : ""}>${done ? "✅ 今日已打卡 · 明天再来" : can ? "今日打卡 ✓" : "还差 " + (EN_CK_GOAL - learned) + " 个词就能打卡"}</button>
+      <button class="en-ck-btn${done ? " on" : ""}" id="enCkGo"${done || !can ? " disabled" : ""}>${done ? "✅ 今日已打卡 · 明天再来" : can ? "今日打卡 ✓" : "还差 " + (EN_CK_GOAL - learnedAll) + " 个词就能打卡"}</button>
       <div class="en-ck-grid">${cells}</div>
       <div class="en-ck-legend"><span>近 28 天</span><span>少<i></i><i class="l1"></i><i class="l3"></i><i class="l4"></i>多</span></div>
     </div>
@@ -8124,7 +8161,8 @@ function drawEnCheckin(host){
   if (go) go.onclick = () => {
     const r = enCk();
     if (r.done) return;
-    if (Object.keys(r.words).length < EN_CK_GOAL){ toast("还差一点点，先记住 " + EN_CK_GOAL + " 个词"); return; }
+    const doneNow = Math.max(enTodayPlan().filter(w => r.words[w.w]).length, Object.keys(r.study || {}).length);
+    if (doneNow < EN_CK_GOAL){ toast("今日还差 " + (EN_CK_GOAL - doneNow) + " 个词，去「词书」卡片背几个吧"); return; }
     r.done = true; r.ts = Date.now(); enSaveCheck();
     toast("打卡成功！已连续打卡 " + enStreak() + " 天");
     drawEnCheckin(host);
@@ -9299,6 +9337,8 @@ function enRefreshBookProgress(){
 
 function drawEnBook(host){
   if (!host) return;
+  if (enStudy){ drawEnStudy(host); return; }
+  const dc0 = document.getElementById("enDaily"); if (dc0) dc0.style.display = "";
   const bk = enGetBook(), book = EN_BOOKS[bk];
   const nWork = w => EN_CET6.filter(it => it.work === w).length;
   host.innerHTML = `
@@ -9315,6 +9355,7 @@ function drawEnBook(host){
       }).join("")}</div>
     </div>
     <div class="en-bk-info"><b>当前：${esc(book.name)}</b><span>${esc(book.desc)}</span></div>
+    <div class="en-bk-go"><button class="en-btn primary" id="enBkStart">▶ 卡片背单词 · 《${esc(book.name)}》每次 20 词</button></div>
     ${bk === "cet6" ? `<div class="en-c6-banner">
       <b>物语系列 × MyGO!!!!! × 超时空辉夜姬 × 六级词汇</b>
       <p>词条来自三部作品的官方英文资料（Crunchyroll / Netflix 英文简介、Vertical 英文书名）与二次元语境例句，共 <b style="display:inline;font-size:11.5px">${EN_CET6.length}</b> 词：物语 ${nWork("monogatari")} · MyGO ${nWork("mygo")} · 辉夜姬 ${nWork("kaguya")} · 综合 ${nWork("other")}，全部带音标、例句和考点。</p>
@@ -9328,6 +9369,8 @@ function drawEnBook(host){
     <div id="enC6List"></div>`;
   const qi = host.querySelector("#enQ6");
   if (qi) qi.oninput = e => { enQ6 = e.target.value; drawEnC6List(); };
+  const bkStart = host.querySelector("#enBkStart");
+  if (bkStart) bkStart.onclick = () => enStudyStart();
   host.querySelectorAll("[data-bk]").forEach(b => b.onclick = () => {
     const nb = b.dataset.bk;
     if (nb === bk) return;
@@ -9401,6 +9444,123 @@ function drawEnC6List(){
   wrap.innerHTML = `<div class="en-count" id="enC6Count">共 ${items.length} 词 · 已学 ${enBookLearned(bk)} / ${list.length}${q ? " · 搜索「" + esc(enQ6) + "」" : ""}</div>` +
     (items.length ? items.map(it => bk === "basic" ? enCard(it, true) : enBookCard(it)).join("") : `<div class="hint">没有找到匹配的词，换个关键词试试</div>`);
   enBindSayLearn(wrap);
+}
+
+
+/* ---- 英语角 · 卡片背单词（类背单词 App） ---- */
+let enStudy = null;
+
+function enStudyStart(subset){
+  const bk = enGetBook();
+  const all = enBookList(bk);
+  let arr;
+  if (subset && subset.length){
+    arr = subset.slice();
+  } else {
+    const un = all.filter(it => !enLearned.has(enWordKey(it, bk))).sort(() => Math.random() - 0.5);
+    arr = un.slice(0, 20);
+    if (arr.length < 20){
+      const rest = all.filter(it => arr.indexOf(it) < 0).sort(() => Math.random() - 0.5);
+      arr = arr.concat(rest.slice(0, 20 - arr.length));
+    }
+  }
+  enStudy = { bk: bk, list: arr, i: 0, ok: 0, fog: 0, fogItems: [], show: false, done: false };
+  enSub = "cet6";
+  drawEnStudy(document.getElementById("enBody"));
+  if (arr[0]) enSpeak(arr[0].w);
+}
+
+function enStudyNext(){
+  const S = enStudy;
+  if (!S) return;
+  S.i++; S.show = false;
+  if (S.i >= S.list.length){ S.done = true; S.i = S.list.length; drawEnStudy(document.getElementById("enBody")); return; }
+  drawEnStudy(document.getElementById("enBody"));
+  enSpeak(S.list[S.i].w);
+}
+
+function enStudyTag(it){
+  return it.book === "cet4" ? "四级核心" : it.book === "kaoyan" ? "考研高频" : it.freq === "高频" ? "六级高频" : it.freq === "核心" ? "六级核心" : "六级拓展";
+}
+
+function drawEnStudy(host){
+  host = host || document.getElementById("enBody");
+  if (!host || !enStudy) return;
+  const dc = document.getElementById("enDaily"); if (dc) dc.style.display = "none";
+  const S = enStudy, book = EN_BOOKS[S.bk] || EN_BOOKS.cet6;
+  if (S.done){
+    const n = S.list.length;
+    host.innerHTML = `
+      <div class="en-st">
+        <div class="en-st-done">
+          <div class="en-st-ico">${S.ok === n ? "🏆" : S.ok >= n * 0.6 ? "🎉" : "💪"}</div>
+          <b class="serif">这一组学完了</b>
+          <p>《${esc(book.name)}》 · 认识 ${S.ok} / ${n} 词 · 不熟 ${S.fog} 词<br>认识的词已自动加入「已学会」</p>
+          <div class="en-st-done-btns">
+            <button class="en-btn primary" id="enStAgain">再来一组</button>
+            ${S.fogItems.length ? `<button class="en-btn" id="enStRedo">只练不熟的 ${S.fogItems.length} 词</button>` : ""}
+            <button class="en-btn" id="enStBack">回词书</button>
+          </div>
+        </div>
+      </div>`;
+    host.querySelector("#enStAgain").onclick = () => enStudyStart();
+    const redo = host.querySelector("#enStRedo");
+    if (redo) redo.onclick = () => enStudyStart(S.fogItems);
+    host.querySelector("#enStBack").onclick = () => { enStudy = null; drawEnBook(host); };
+    return;
+  }
+  const it = S.list[S.i];
+  const total = S.list.length;
+  const pct = Math.round(S.i / total * 100);
+  const kk = enWordKey(it, S.bk);
+  const srcLine = it.frm || it.src || "";
+  const basic = S.bk === "basic";
+  host.innerHTML = `
+    <div class="en-st">
+      <div class="en-st-top">
+        <button class="en-btn" id="enStQuit">← 退出</button>
+        <div class="en-st-prog"><i style="width:${pct}%"></i></div>
+        <span class="en-st-n">${S.i + 1} / ${total}</span>
+      </div>
+      <div class="en-st-book">《${esc(book.name)}》 · 卡片背单词 · 已认识 ${S.ok} · 不熟 ${S.fog}</div>
+      <div class="en-st-card${S.show ? " show" : ""}">
+        <div class="en-st-w serif">${esc(it.w)}</div>
+        <div class="en-st-ipa">${esc(it.ipa || "")}<button class="en-say" data-say="${esc(it.w)}" title="朗读">🔊</button></div>
+        ${it.work && EN_WORK_META[it.work] ? `<div class="en-st-badge">${enWorkBadge(it)}</div>` : ""}
+        ${basic && it.tag ? `<div class="en-st-badge"><span class="en-tag${enTagCls(it.tag)}">${esc(it.tag)}</span></div>` : ""}
+        ${S.show ? `
+          <div class="en-st-def">
+            <div class="en-st-cn">${it.pos ? `<i>${esc(it.pos)}</i>` : ""}${esc(it.cn)}<span class="en-c6-freq${(it.book !== "cet4" && it.book !== "kaoyan" && it.freq !== "高频") ? " mid" : ""}">${basic ? "入门" : enStudyTag(it)}</span></div>
+            <div class="en-st-en">“${esc(it.en)}”</div>
+            <div class="en-st-zh">${esc(it.zh)}</div>
+            <div class="en-st-src">—— ${esc(srcLine)}${it.who ? " · " + esc(it.who) : ""}</div>
+            ${it.note ? `<div class="en-c6-note"><b>考点</b>${esc(it.note)}</div>` : ""}
+          </div>` : `<button class="en-st-reveal" id="enStReveal">点击显示释义</button>`}
+      </div>
+      ${S.show ? `<div class="en-st-acts">
+          <button class="en-st-btn fog" id="enStFog">不认识 · 再看看</button>
+          <button class="en-st-btn ok" id="enStOk">认识 ✓</button>
+        </div>` : `<div class="en-st-tip">先在脑海里回想它的意思，再点「点击显示释义」</div>`}
+    </div>`;
+  host.querySelectorAll(".en-st [data-say]").forEach(b => b.onclick = () => enSpeak(b.dataset.say));
+  host.querySelector("#enStQuit").onclick = () => { enStudy = null; drawEnBook(host); };
+  const rv = host.querySelector("#enStReveal");
+  if (rv) rv.onclick = () => { S.show = true; drawEnStudy(host); };
+  const ok = host.querySelector("#enStOk"), fog = host.querySelector("#enStFog");
+  if (ok) ok.onclick = () => {
+    const it2 = S.list[S.i];
+    if (!enLearned.has(kk)){ enLearned.add(kk); enSaveLearned(); }
+    const r = enCk(); r.words[it2.w] = "ok"; if (!r.study) r.study = {}; r.study[it2.w] = 1; enSaveCheck();
+    S.ok++;
+    const n = document.getElementById("enLearnedN"); if (n) n.textContent = enLearned.size;
+    enStudyNext();
+  };
+  if (fog) fog.onclick = () => {
+    const it2 = S.list[S.i];
+    const r = enCk(); if (!r.study) r.study = {}; if (r.words[it2.w] !== "ok") r.words[it2.w] = "fog"; enSaveCheck();
+    S.fog++; S.fogItems.push(it2);
+    enStudyNext();
+  };
 }
 
 boot();
