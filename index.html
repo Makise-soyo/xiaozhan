@@ -1855,6 +1855,15 @@ html[data-theme="dark"] .chip.gw-kaguya.on,html[data-theme="dark"] .en-tabs butt
 .en-q-words em{font-style:normal;font-size:9.5px;border:1px solid var(--line);border-radius:99px;padding:1px 6px;color:var(--muted);margin-right:3px}
 html[data-theme="dark"] .en-qcard{background:rgba(255,255,255,.045)}
 html[data-theme="dark"] .en-exsay{background:rgba(255,255,255,.04)}
+
+/* ===== v15：先评分后显示释义 · 记错了 / 太简单 ===== */
+.en-st-reveal{cursor:default}
+.en-st-card:hover .en-st-reveal{color:var(--muted);border-color:var(--line)}
+.en-st-chosen{margin-top:12px;padding:7px 10px;border-radius:11px;background:rgba(226,96,123,.075);font-size:10.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;justify-content:center}
+.en-st-chosen b{color:var(--accent);font-size:12px}
+.en-st-chosen span:last-child{font-size:9.5px;color:var(--faint)}
+.en-st-btn.easy{color:#a9741a;border-color:rgba(224,154,43,.55);background:rgba(224,154,43,.09)}
+html[data-theme="dark"] .en-st-btn.easy{color:#f0bd5a}
 </style>
 </head>
 <body>
@@ -20928,7 +20937,7 @@ function enStartTodaySession(){
     more.forEach(it => queue.push({ it, kind: "new" }));
     extra = true;
   }
-  enStudy = { bk: bk, queue: queue, i: 0, ok: 0, fog: 0, again: 0, show: false, done: false, extra: extra, busy: false };
+  enStudy = { bk: bk, queue: queue, i: 0, ok: 0, fog: 0, again: 0, easy: 0, wrong: 0, show: false, chosen: null, done: false, extra: extra, busy: false };
   drawEnStudy(document.getElementById("enBody"));
   if (queue[0] && EN_AUTO_SPEAK) enSpeak(queue[0].it.w);
   try{ document.getElementById("enBody").scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
@@ -20937,7 +20946,7 @@ function enStartTodaySession(){
 function enStudyNext(){
   const S = enStudy; if (!S) return;
   if (!document.getElementById("enBody")) return;
-  S.i++; S.show = false;
+  S.i++; S.show = false; S.chosen = null;
   const host = document.getElementById("enBody");
   if (S.i >= S.queue.length){ S.done = true; drawEnStudy(host); return; }
   drawEnStudy(host);
@@ -20948,22 +20957,27 @@ function enAnswerStudy(it, kind, ans){
   const now = Date.now();
   const old = enSrs[it.w] || null;
   const prevS = old ? old.s : 0;
-  let s, due;
+  let s, due, easy = false;
   if (ans === "ok"){ s = Math.min(6, prevS + 1); due = now + EN_IV_DAYS[s] * EN_DAY; }
+  else if (ans === "easy"){ s = 6; due = now + 21 * EN_DAY; easy = true; }
   else if (ans === "fog"){ s = Math.max(1, prevS); due = now + 15 * EN_MIN; }
   else { s = 0; due = now + 5 * EN_MIN; }
-  enSrs[it.w] = { s: s, due: due, ts: now, n: (old ? old.n : 0) + 1, lapse: (old ? old.lapse : 0) + (ans === "again" ? 1 : 0) };
+  enSrs[it.w] = { s: s, due: due, ts: now, n: (old ? old.n : 0) + 1, lapse: (old ? old.lapse : 0) + ((ans === "again" || ans === "wrong") ? 1 : 0), easy: easy };
   enSrsSave();
   const rec = enCk();
   if (kind === "review"){ if (!rec.revIds) rec.revIds = []; if (rec.revIds.indexOf(it.w) < 0) rec.revIds.push(it.w); }
   else { if (!rec.newIds) rec.newIds = []; if (rec.newIds.indexOf(it.w) < 0) rec.newIds.push(it.w); }
   enSaveCheck();
-  if (ans === "ok"){
+  if (ans === "ok" || ans === "easy"){
     enLearned.add("c6:" + it.w);
     if (enStudy && enStudy.bk === "basic") enLearned.add(it.w);
     enSaveLearned();
-    const n = document.getElementById("enLearnedN"); if (n) n.textContent = enLearned.size;
+  } else if (ans === "again" || ans === "wrong"){
+    enLearned.delete("c6:" + it.w);
+    enLearned.delete(it.w);
+    enSaveLearned();
   }
+  const n = document.getElementById("enLearnedN"); if (n) n.textContent = enLearned.size;
 }
 
 function enHiWord(text, w){
@@ -21007,7 +21021,7 @@ function drawEnStudy(host){
         <div class="en-st-done">
           <div class="en-st-ico">${(justDone || st2.rec.done) ? "🏆" : "🎉"}</div>
           <b class="serif">${justDone ? "今日任务完成，打卡成功！" : (st2.rec.done ? "这一组学完了 · 今日已打卡" : "这一组学完了")}</b>
-          <p>本次 ${n} 词 · 认识 ${S.ok} · 模糊 ${S.fog} · 忘记 ${S.again}<br>
+          <p>本次 ${n} 词 · 认识 ${S.ok} · 模糊 ${S.fog} · 忘记 ${S.again}${S.wrong ? " · 记错 " + S.wrong : ""}${S.easy ? " · 太简单 " + S.easy : ""}<br>
           今日新学 ${st2.newDone}/${EN_NEW_GOAL} · 复习 ${st2.revDone}/${EN_REV_GOAL} · 连续打卡 ${enStreak()} 天</p>
           <div class="en-st-bookprog"><span>《${esc(book.name)}》进度 ${enBookLearned(S.bk)} / ${book.list.length} 词</span><div class="en-bk-bar"><i style="width:${pctBook}%"></i></div></div>
           <div class="en-st-done-btns">
@@ -21041,7 +21055,7 @@ function drawEnStudy(host){
       <div class="en-st-book">
         <span class="en-st-kind${kind === "review" ? " rev" : ""}">${kind === "review" ? "↻ 复习" : "＋ 新学"}${cur.re ? " · 再来一遍" : ""}</span>
         <span>新学 ${stNow.newDone}/${EN_NEW_GOAL}</span><span class="sep">·</span><span>复习 ${stNow.revDone}/${EN_REV_GOAL}</span>
-        <span class="sep">·</span><span class="ok">✓ ${S.ok}</span><span class="no">✗ ${S.again + S.fog}</span>
+        <span class="sep">·</span><span class="ok">✓ ${S.ok}</span><span class="no">✗ ${S.again + S.fog + (S.wrong || 0)}</span>${S.easy ? `<span class="sep">·</span><span class="ok">⚡ ${S.easy}</span>` : ""}
       </div>
       <div class="en-st-card${S.show ? " show" : ""}" id="enStCard">
         <div class="en-st-tags">
@@ -21059,15 +21073,22 @@ function drawEnStudy(host){
             <div class="en-st-zh">${esc(it.zh)}</div>
             <div class="en-st-src">—— ${esc(srcLine)}${it.who ? " · " + esc(it.who) : ""}</div>
             ${it.note ? `<div class="en-c6-note"><b>考点</b>${esc(it.note)}</div>` : ""}
-          </div>` : `<div class="en-st-reveal" id="enStReveal"><span>点击卡片任意处 显示释义</span></div>`}
+          </div>
+          <div class="en-st-chosen"><span>你选择了</span><b>${S.chosen === "ok" ? "认识 ✓" : S.chosen === "fog" ? "模糊" : "忘记"}</b><span>看完释义后可以改判 ↓</span></div>`
+        : `<div class="en-st-reveal" id="enStReveal"><span>先自己回想一下，再选下方按钮</span></div>`}
       </div>
       ${S.show ? `<div class="en-st-acts en-st-acts3">
-          <button class="en-st-btn again" id="enStAgain">忘记<small>5 分钟后再来</small></button>
-          <button class="en-st-btn fog" id="enStFog">模糊<small>15 分钟后</small></button>
-          <button class="en-st-btn ok" id="enStOk">认识 ✓<small>${nextDays} 天后复习</small></button>
+          <button class="en-st-btn again" id="enStWrong">记错了<small>还没学会 · 稍后重来</small></button>
+          <button class="en-st-btn easy" id="enStEasy">太简单 ⚡<small>21 天内不再复习</small></button>
+          <button class="en-st-btn ok" id="enStNext">继续 →<small>按「${S.chosen === "ok" ? "认识" : S.chosen === "fog" ? "模糊" : "忘记"}」记录</small></button>
         </div>
-        <div class="en-st-keys"><kbd>1</kbd> 忘记 · <kbd>2</kbd> 模糊 · <kbd>3</kbd> 认识</div>`
-        : `<div class="en-st-keys"><kbd>空格</kbd> 显示释义 · 先回想再看看</div>`}
+        <div class="en-st-keys"><kbd>空格</kbd> 继续 · <kbd>X</kbd> 记错了 · <kbd>E</kbd> 太简单</div>`
+        : `<div class="en-st-acts en-st-acts3">
+          <button class="en-st-btn again" id="enStAgain">忘记<small>按 1 · 5 分钟后再来</small></button>
+          <button class="en-st-btn fog" id="enStFog">模糊<small>按 2 · 15 分钟后</small></button>
+          <button class="en-st-btn ok" id="enStOk">认识 ✓<small>按 3 · ${nextDays} 天后复习</small></button>
+        </div>
+        <div class="en-st-keys"><kbd>1</kbd> 忘记 · <kbd>2</kbd> 模糊 · <kbd>3</kbd> 认识 · 选择后才显示释义</div>`}
     </div>`;
   const sayW = host.querySelector(".en-st-ipa [data-say]");
   if (sayW) sayW.onclick = e => { e.stopPropagation(); enSpeak(sayW.dataset.say); };
@@ -21085,30 +21106,33 @@ function drawEnStudy(host){
     toast(on ? "已收藏「" + w + "」到收藏夹 ★" : "已取消收藏「" + w + "」");
   };
   host.querySelector("#enStQuit").onclick = () => { enStudy = null; drawEnStudyHome(host); };
-  const cardEl = host.querySelector("#enStCard"), rv = host.querySelector("#enStReveal");
-  const flip = () => { if (!S.show){ S.show = true; drawEnStudy(host); } };
-  if (rv) rv.onclick = flip;
-  if (cardEl && !S.show) cardEl.onclick = flip;
-  const bindAns = (id, ans, field) => {
-    const b = host.querySelector(id);
-    if (!b) return;
-    b.onclick = () => {
+  const choose = ans => {
+    if (S.busy || S.show) return;
+    S.chosen = ans; S.show = true;
+    drawEnStudy(host);
+  };
+  if (!S.show){
+    const bindChoose = (id, ans) => { const b = host.querySelector(id); if (b) b.onclick = e => { e.stopPropagation(); choose(ans); }; };
+    bindChoose("#enStOk", "ok"); bindChoose("#enStFog", "fog"); bindChoose("#enStAgain", "again");
+  } else {
+    const commit = (ans, stat) => {
       if (S.busy) return;
       S.busy = true;
       const cur2 = S.queue[S.i];
       enAnswerStudy(cur2.it, cur2.kind, ans);
-      S[field]++;
-      if (ans !== "ok" && !cur2.re) S.queue.push({ it: cur2.it, kind: cur2.kind, re: true });
+      S[stat] = (S[stat] || 0) + 1;
+      if ((ans === "again" || ans === "fog" || ans === "wrong") && !cur2.re) S.queue.push({ it: cur2.it, kind: cur2.kind, re: true });
       const ce = host.querySelector("#enStCard");
-      if (ce) ce.classList.add(ans === "ok" ? "out-ok" : "out-no");
+      if (ce) ce.classList.add((ans === "ok" || ans === "easy") ? "out-ok" : "out-no");
       const act = host.querySelector(".en-st-acts");
       if (act) act.style.pointerEvents = "none";
-      setTimeout(() => { S.busy = false; enStudyNext(); }, 190);
+      setTimeout(() => { S.busy = false; enStudyNext(); }, 230);
     };
-  };
-  bindAns("#enStOk", "ok", "ok");
-  bindAns("#enStFog", "fog", "fog");
-  bindAns("#enStAgain", "again", "again");
+    const nb = host.querySelector("#enStNext");
+    if (nb) nb.onclick = () => commit(S.chosen || "ok", S.chosen || "ok");
+    const wb = host.querySelector("#enStWrong"); if (wb) wb.onclick = () => commit("wrong", "wrong");
+    const eb = host.querySelector("#enStEasy"); if (eb) eb.onclick = () => commit("easy", "easy");
+  }
 }
 
 /* 背单词卡片键盘快捷键 */
@@ -21120,14 +21144,15 @@ document.addEventListener("keydown", function(e){
   if (tg === "input" || tg === "textarea") return;
   const S = enStudy;
   if (S.done || S.busy) return;
-  if (e.code === "Space" || e.key === " " || e.key === "Enter"){
-    if (!S.show){ e.preventDefault(); S.show = true; drawEnStudy(host); }
+  if (!S.show){
+    if (e.key === "1" || e.key === "j" || e.key === "J"){ const b = host.querySelector("#enStAgain"); if (b){ e.preventDefault(); b.click(); } }
+    else if (e.key === "2" || e.key === "k" || e.key === "K"){ const b = host.querySelector("#enStFog"); if (b){ e.preventDefault(); b.click(); } }
+    else if (e.key === "3" || e.key === "l" || e.key === "L"){ const b = host.querySelector("#enStOk"); if (b){ e.preventDefault(); b.click(); } }
     return;
   }
-  if (!S.show) return;
-  if (e.key === "1" || e.key === "j" || e.key === "J"){ const b = host.querySelector("#enStAgain"); if (b){ e.preventDefault(); b.click(); } }
-  else if (e.key === "2" || e.key === "k" || e.key === "K"){ const b = host.querySelector("#enStFog"); if (b){ e.preventDefault(); b.click(); } }
-  else if (e.key === "3" || e.key === "l" || e.key === "L"){ const b = host.querySelector("#enStOk"); if (b){ e.preventDefault(); b.click(); } }
+  if (e.code === "Space" || e.key === " " || e.key === "Enter"){ e.preventDefault(); const b = host.querySelector("#enStNext"); if (b) b.click(); }
+  else if (e.key === "x" || e.key === "X"){ const b = host.querySelector("#enStWrong"); if (b){ e.preventDefault(); b.click(); } }
+  else if (e.key === "e" || e.key === "E"){ const b = host.querySelector("#enStEasy"); if (b){ e.preventDefault(); b.click(); } }
 });
 
 boot();
