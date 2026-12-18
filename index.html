@@ -1706,6 +1706,19 @@ html[data-theme="dark"] .en-pw-btn.on[data-st="fog"]{color:#f0c069}
 @media (prefers-color-scheme:dark){
 .en-st-hw{background:rgba(226,96,123,.22)}
 }
+
+.en-q-blank{display:block;margin:6px 0 2px;padding:10px 12px;border-radius:12px;background:rgba(128,128,128,.10);font-weight:500;line-height:1.7;letter-spacing:.2px}
+.en-q-word{font-size:22px;letter-spacing:.5px}
+.en-q-opts.cn{grid-template-columns:1fr}
+.en-q-opts.cn .en-opt{font-size:12px;font-weight:500;line-height:1.5;padding:10px 10px;text-align:left}
+.en-gloss{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}
+.en-gloss-it{padding:10px 11px;border-radius:14px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.16)}
+.en-gloss-b{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.en-gloss-b b{font-size:13.5px;font-weight:600;color:var(--accent)}
+.en-gloss-it i{display:block;font-style:normal;font-size:11px;opacity:.72;margin:1px 0 4px}
+.en-gloss-it p{font-size:11px;line-height:1.55;opacity:.82;margin:0}
+.en-sents{display:flex;flex-direction:column;gap:10px}
+@media (max-width:340px){.en-gloss{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -8003,7 +8016,10 @@ const EN_MYGO = {
     ["Soyo Nagasaki","长崎素世","Bassist","Gentle and caring, she is like the mother of the band."],
     ["Taki Shiina","椎名立希","Drummer","Serious about music, and fiercely protective of Tomori."]
   ],
-  wordnote:"小知识：日语「迷子（maigo）」＝迷路的孩子，和「MyGO」同音；「It's my go」＝轮到我了。所以这支乐队就是「迷路的孩子也要往前走」。"
+  wordnote:"小知识：日语「迷子（maigo）」＝迷路的孩子，和「MyGO」同音；「It's my go」＝轮到我了。所以这支乐队就是「迷路的孩子也要往前走」。",
+  story: [{"en": "Five girls who are each a little lost end up in the same band.", "zh": "五个各自有些迷茫的女孩，最终走到了同一支乐队里。", "tips": ["end up in：最后来到、最终加入", "each a little lost：独立主格结构，修饰 five girls", "a little：一点点、带着一点"]}, {"en": "Tomori's words, Anon's persistence and Taki's temper keep pulling the band back together.", "zh": "灯的词句、爱音的执着和立希的脾气，一次次把乐队重新拉回一起。", "tips": ["keep doing sth.：不断做某事", "pull ... back together：把……重新拉到一起", "temper：脾气（have a temper 性情急躁）"]}, {"en": "Just as the band begins to shine, it breaks apart because everyone hides what she really feels.", "zh": "就在乐队开始发光的时候，因为每个人都藏着真实感受，它散掉了。", "tips": ["just as：就在……的时候", "break apart：裂开、解散", "hide：隐瞒；第三人称单数 hides /haɪdz/"]}, {"en": "Even after the concert ends, the question remains: will they stay together for a whole life?", "zh": "就算今天的演出结束了，问题仍然存在：她们能一辈子在一起吗？", "tips": ["even after：即使……之后", "remains：仍然是（不及物动词，不用被动）", "a whole life：一辈子，对应官方标语 for a whole life"]}, {"en": "MyGO!!!!! answers with a song: it is fine to be lost, as long as you keep going.", "zh": "MyGO!!!!! 用一首歌回答：迷路没关系，只要一直往前走。", "tips": ["answer with：用……来回答", "as long as：只要", "keep going：继续前进"]}],
+  fanviews: [{"en": "Many fans say they came for the band and stayed because the girls felt painfully real.", "zh": "许多粉丝说，他们为乐队而来，却因为这几个女孩真实得让人心疼而留下。", "tips": ["come for：为……而来", "painfully real：真实得令人难受（painfully 作程度副词）"]}, {"en": "Some viewers dislike Anon at first, then admit that her persistence is exactly what the band needs.", "zh": "有些观众一开始不喜欢爱音，后来承认正是她的执着为乐队所需要。", "tips": ["at first：起初", "admit：承认（后接宾语从句）", "exactly what ...：正是……所需要的"]}, {"en": "Fans love to joke about the heavy mood, yet they agree that every awkward silence pushes the story forward.", "zh": "粉丝爱调侃剧情“沉重”，却也认同每一次尴尬的沉默都在推动故事向前。", "tips": ["joke about：拿……开玩笑", "yet：然而（表转折）", "push ... forward：推动……向前发展"]}, {"en": "A popular fan theory compares the five members to pieces of a broken mirror: each reflects a different way of being lost.", "zh": "一个流行的粉丝说法把五名成员比作碎镜子的镜片：每一块都映出迷路的不同模样。", "tips": ["compare A to B：把 A 比作 B", "reflect：映出、反映", "a way of being lost：一种迷路的状态"]}, {"en": "For many viewers, the final episode is not a happy ending but a brave beginning: the band finally chooses to be honest.", "zh": "对许多观众而言，最后一集不是圆满结局，而是一个勇敢的开始：乐队终于选择了坦诚。", "tips": ["not ... but ...：不是……而是……", "brave：勇敢的", "choose to be honest：选择坦诚"]}],
+  glossary: [["band practice", "乐队排练", "A scheduled time when the members play together to prepare for a show. 例：We have band practice after school."], ["live house", "小型演出场", "A small venue where young bands perform live in front of a close crowd. MyGO 第 10 集的名场面就发生在这里。"], ["vocalist", "主唱", "The member who sings the main parts of a song. 来自 vocal（声音的）+ -ist（从事……的人）。"], ["guitarist", "吉他手", "A musician who plays the guitar. 构词：guitar + -ist。MyGO!!!!! 有两位吉他手：爱音和乐奈。"], ["bassist", "贝斯手", "A musician who plays the bass guitar. 读音 /ˈbeɪsɪst/，前面的 bass 读 /beɪs/，和我们说的「贝斯」一致。"], ["drummer", "鼓手", "A musician who plays the drums. 来自 drum（鼓）+ -er；-er 和 -or 都能表示「人」。"], ["lyricist", "作词人", "A person who writes lyrics（歌词）。MyGO!!!!! 的歌词出自高松灯之手。"], ["composer", "作曲人", "A person who writes music. 构词：compose（创作；作曲）+ -er。动词 compose 还有「使平静」的意思，如 compose oneself。"], ["audition", "试音；试镜", "A short performance to test whether someone can join a band or a show. 搭配：go to an audition 去试音。"], ["disband", "解散", "To break up as a band. 构词：dis-（分开）+ band（乐队）。第 9 集英文标题正是 Disbanding。"]]
 };
 
 let enSub = "checkin", enCat = "all", enQ = "", enLearned = new Set(), enQuiz = null;
@@ -8292,13 +8308,13 @@ function drawEnMygo(host){
     <div class="en-m-intro">
       <span class="en-m-badge">BanG Dream! It's MyGO!!!!!</span>
       <h3 class="serif">用官方英语读懂 MyGO</h3>
-      <p>官方英文简介逐句拆解 · 官方标语 · 13 集英文标题 · 角色英文名</p>
+      <p>官方英文简介逐句拆解 · 官方标语 · 13 集英文标题 · 五名成员 · 故事梗概 · 乐队词汇 · 粉丝英文表达</p>
     </div>
 
     <div class="en-m-hd"><b>① 官方英文简介</b><span>一句一句读</span></div>
     ${M.intro.map((s, i) => `
       <div class="en-sent">
-        <div class="en-s-en"><span>${esc(s.en)}</span><button class="en-say" data-mygo="en${i}" title="朗读">🔊</button></div>
+        <div class="en-s-en"><span>${esc(s.en)}</span><button class="en-say" data-mygo="${esc(s.en)}" title="朗读">🔊</button></div>
         <div class="en-s-zh">${esc(s.zh)}</div>
         <ul class="en-s-tips">${s.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
       </div>`).join("")}
@@ -8306,7 +8322,7 @@ function drawEnMygo(host){
     <div class="en-m-hd"><b>② 官方标语</b><span>MyGO 的两句灵魂台词</span></div>
     <div class="en-slogans">${M.slogans.map((s, i) => `
       <div class="en-slogan">
-        <div class="en-s-en"><span>“${esc(s.en)}”</span><button class="en-say" data-mygo="sl${i}" title="朗读">🔊</button></div>
+        <div class="en-s-en"><span>“${esc(s.en)}”</span><button class="en-say" data-mygo="${esc(s.en)}" title="朗读">🔊</button></div>
         <div class="en-s-zh">${esc(s.zh)}</div>
       </div>`).join("")}</div>
 
@@ -8323,40 +8339,84 @@ function drawEnMygo(host){
           <span>${esc(r[2])}</span><p>${esc(r[3])}</p></div>
       </div>`).join("")}</div>
 
+    <div class="en-m-hd"><b>⑤ 故事梗概 · Story in Five Lines</b><span>用五句英文讲完 MyGO · 点 🔊 听读</span></div>
+    <div class="en-sents">${M.story.map(s => `
+      <div class="en-sent">
+        <div class="en-s-en"><span>${esc(s.en)}</span><button class="en-say" data-mygo="${esc(s.en)}" title="朗读">🔊</button></div>
+        <div class="en-s-zh">${esc(s.zh)}</div>
+        <ul class="en-s-tips">${s.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>
+
+    <div class="en-m-hd"><b>⑥ 读懂粉丝怎么说</b><span>同人讨论观点 → 英文表达 · 附语言点</span></div>
+    <div class="en-sents">${M.fanviews.map(s => `
+      <div class="en-sent">
+        <div class="en-s-en"><span>${esc(s.en)}</span><button class="en-say" data-mygo="${esc(s.en)}" title="朗读">🔊</button></div>
+        <div class="en-s-zh">${esc(s.zh)}</div>
+        <ul class="en-s-tips">${s.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>
+
+    <div class="en-m-hd"><b>⑦ 乐队的十个英文词</b><span>看番前先学会</span></div>
+    <div class="en-gloss">${M.glossary.map(g => `
+      <div class="en-gloss-it">
+        <div class="en-gloss-b"><b>${esc(g[0])}</b><button class="en-say" data-mygo="${esc(g[0])}" title="朗读">🔊</button></div>
+        <i>${esc(g[1])}</i>
+        <p>${esc(g[2])}</p>
+      </div>`).join("")}</div>
+
     <div class="en-m-note">${esc(M.wordnote)}</div>`;
-  host.querySelectorAll("[data-mygo]").forEach(b => b.onclick = () => {
-    const k = b.dataset.mygo;
-    let txt = "";
-    if (k.indexOf("en") === 0) txt = M.intro[+k.slice(2)].en;
-    else if (k.indexOf("sl") === 0) txt = M.slogans[+k.slice(2)].en;
-    enSpeak(String(txt).replace(/^“|”$/g, ""));
-  });
+  host.querySelectorAll("[data-mygo]").forEach(b => b.onclick = () => enSpeak(b.dataset.mygo));
 }
 
-function enQuizOptions(cur, src){
-  const wrong = src.map(w => w.w).filter(w => w !== cur.ans).sort(() => Math.random() - 0.5).slice(0, 3);
-  return [cur.ans].concat(wrong).sort(() => Math.random() - 0.5);
+function enQuizShuffle(a){ return a.slice().sort(() => Math.random() - 0.5); }
+function enQuizBlank(en, w){
+  try{
+    const src = String(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return esc(String(en).replace(new RegExp("\\b" + src + "[a-z]*", "i"), "______"));
+  }catch(e){ return esc(en); }
 }
+function enQuizBest(){
+  try{ return +(localStorage.getItem("xzEngQuizBest") || 0) || 0; }catch(e){ return 0; }
+}
+const EN_QUIZ_TYPE = { cn2en: "看中文 · 选单词", en2cn: "看单词 · 选释义", cloze: "例句填空 · 选单词" };
 
 function enQuizStart(mode){
   mode = mode === "basic" ? "basic" : "book";
   const bank = mode === "basic" ? EN_WORDS : enBookList(enGetBook());
-  const pool = bank.slice().sort(() => Math.random() - 0.5).slice(0, 8)
-    .map(w => ({ ans: w.w, q: w.cn, en: w.en, zh: w.zh }));
-  enQuiz = { mode: mode, i: 0, score: 0, list: pool, opts: null, picked: null, done: false };
+  const pool = mode === "basic" ? EN_WORDS : enQuizPool();
+  const picked = enQuizShuffle(bank).slice(0, 10);
+  const wordRe = w => new RegExp("\\b" + String(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z]*\\b", "i");
+  const list = picked.map(w => {
+    const types = ["cn2en", "en2cn"];
+    if (w.en && wordRe(w.w).test(w.en)) types.push("cloze");
+    const type = types[Math.floor(Math.random() * types.length)];
+    if (type === "en2cn"){
+      const wrong = enQuizShuffle(pool).filter(o => o.w !== w.w && o.cn && o.cn !== w.cn).slice(0, 3).map(o => o.cn);
+      return { type: type, ans: w.cn, opts: enQuizShuffle([w.cn].concat(wrong)),
+        qHtml: `单词 <b class="serif en-q-word">${esc(w.w)}</b> 的中文意思是？`, en: w.en, zh: w.zh };
+    }
+    const wrong = enQuizShuffle(pool).filter(o => o.w !== w.w && o.w !== w.w).slice(0, 3).map(o => o.w);
+    if (type === "cloze"){
+      return { type: type, ans: w.w, opts: enQuizShuffle([w.w].concat(wrong)),
+        qHtml: `选词填空：<b class="en-q-blank">${enQuizBlank(w.en, w.w)}</b>`, en: w.en, zh: w.zh };
+    }
+    return { type: "cn2en", ans: w.w, opts: enQuizShuffle([w.w].concat(wrong)),
+      qHtml: `哪个单词的意思是：<b>${esc(w.cn)}</b>？`, en: w.en, zh: w.zh };
+  });
+  enQuiz = { mode: mode, i: 0, score: 0, list: list, picked: null, done: false };
   drawEnQuiz(document.getElementById("enBody"));
 }
 
 function drawEnQuiz(host){
   if (!host) return;
   if (!enQuiz){
+    const best = enQuizBest();
     host.innerHTML = `
       <div class="en-quiz-intro">
         <div class="en-q-ico">✎</div>
         <b>单词小测验</b>
-        <p>共 8 题 · 看中文释义，选出对应的英文单词</p>
+        <p>每次 10 题 · 三种题型随机混合：看中文选单词 / 看单词选释义 / 例句填空</p>
         <div class="en-q-btns"><button class="en-btn primary" id="enQuizGo">当前词书 · ${esc(EN_BOOKS[enGetBook()].name)}</button><button class="en-btn" id="enQuizGo6">入门词 ${EN_WORDS.length}</button></div>
-        <p class="en-q-tip">题目从当前所选词书里随机抽，先去「背单词」选一本词书更配套</p>
+        <p class="en-q-tip">${best ? `🏅 历史最佳：<b>${best} / 10</b> · ` : ""}题目从当前所选词书里随机抽，先去「背单词」选一本词书更配套</p>
       </div>`;
     host.querySelector("#enQuizGo").onclick = () => enQuizStart("book");
     host.querySelector("#enQuizGo6").onclick = () => enQuizStart("basic");
@@ -8364,10 +8424,13 @@ function drawEnQuiz(host){
   }
   if (enQuiz.done){
     const n = enQuiz.list.length, sc = enQuiz.score;
+    let best = enQuizBest(), isNew = false;
+    if (sc > best){ best = sc; isNew = true; try{ localStorage.setItem("xzEngQuizBest", String(sc)); }catch(e){} }
     host.innerHTML = `<div class="en-quiz-intro">
         <div class="en-q-ico">${sc === n ? "🏆" : sc >= n * 0.6 ? "🎉" : "💪"}</div>
         <b>答对 ${sc} / ${n} 题</b>
         <p>${sc === n ? "全对！小站英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
+        <p class="en-q-tip">${isNew ? "🎊 刷新历史最佳！" : "🏅 历史最佳：" + best + " / " + n}</p>
         <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button><button class="en-btn" id="enQuizBack">回背单词</button></div>
       </div>`;
     host.querySelector("#enQuizAgain").onclick = () => enQuizStart(enQuiz.mode);
@@ -8375,33 +8438,32 @@ function drawEnQuiz(host){
     return;
   }
   const cur = enQuiz.list[enQuiz.i];
-  if (!enQuiz.opts) enQuiz.opts = enQuizOptions(cur, enQuiz.mode === "basic" ? EN_WORDS : enQuizPool());
   const picked = enQuiz.picked;
   host.innerHTML = `<div class="en-quiz">
-    <div class="en-q-top"><span>第 ${enQuiz.i + 1} / ${enQuiz.list.length} 题</span><span>得分 <b>${enQuiz.score}</b></span></div>
+    <div class="en-q-top"><span>第 ${enQuiz.i + 1} / ${enQuiz.list.length} 题 · ${EN_QUIZ_TYPE[cur.type] || ""}</span><span>得分 <b>${enQuiz.score}</b></span></div>
     <div class="en-q-bar"><i style="width:${Math.round(enQuiz.i / enQuiz.list.length * 100)}%"></i></div>
-    <div class="en-q-q">哪个单词的意思是：<b>${esc(cur.q)}</b>？</div>
-    <div class="en-q-opts">${enQuiz.opts.map(o => {
+    <div class="en-q-q">${cur.qHtml}</div>
+    <div class="en-q-opts${cur.type === "en2cn" ? " cn" : ""}">${cur.opts.map((o, j) => {
       let cls = "";
-      if (picked){ if (o === cur.ans) cls = " right"; else if (o === picked) cls = " wrong"; }
-      return `<button class="en-opt${cls}" data-opt="${esc(o)}"${picked ? " disabled" : ""}>${esc(o)}</button>`;
+      if (picked !== null){ if (o === cur.ans) cls = " right"; else if (j === picked) cls = " wrong"; }
+      return `<button class="en-opt${cls}" data-idx="${j}"${picked !== null ? " disabled" : ""}>${esc(o)}</button>`;
     }).join("")}</div>
-    ${picked ? `<div class="en-q-fb ${picked === cur.ans ? "ok" : "no"}">
-      <b>${picked === cur.ans ? "✓ 回答正确" : "✗ 正确答案是 " + esc(cur.ans)}</b>
+    ${picked !== null ? `<div class="en-q-fb ${cur.opts[picked] === cur.ans ? "ok" : "no"}">
+      <b>${cur.opts[picked] === cur.ans ? "✓ 回答正确" : "✗ 正确答案：" + esc(cur.ans)}</b>
       <div class="en-q-ex">“${esc(cur.en)}”</div>
       <div class="en-q-zh">${esc(cur.zh)}</div>
       <button class="en-btn primary" id="enQuizNext">${enQuiz.i + 1 >= enQuiz.list.length ? "看成绩" : "下一题 →"}</button>
     </div>` : ""}
   </div>`;
   host.querySelectorAll(".en-opt").forEach(b => b.onclick = () => {
-    if (enQuiz.picked) return;
-    enQuiz.picked = b.dataset.opt;
-    if (enQuiz.picked === cur.ans) enQuiz.score++;
+    if (enQuiz.picked !== null) return;
+    enQuiz.picked = +b.dataset.idx;
+    if (cur.opts[enQuiz.picked] === cur.ans) enQuiz.score++;
     drawEnQuiz(host);
   });
   const nx = host.querySelector("#enQuizNext");
   if (nx) nx.onclick = () => {
-    enQuiz.i++; enQuiz.picked = null; enQuiz.opts = null;
+    enQuiz.i++; enQuiz.picked = null;
     if (enQuiz.i >= enQuiz.list.length) enQuiz.done = true;
     drawEnQuiz(host);
   };
@@ -8747,7 +8809,7 @@ const EN_READING = [
   zt:"化物语：一个遇见怪异的少年",
   desc:"从阿良良木历出发，读懂《物语系列》的世界观",
   frm:"依据 Wikipedia《Monogatari (series)》剧情梗概整理改写；末句名台词为官方英文字幕通行译法。",
-  words:["arc","vampire","restore","humanity","apparition","reclusive","defiance","physics","threaten","abandon","solve","supernatural"],
+  words:["arc","vampire","restore","humanity","apparition","reclusive","defiance","threaten","abandon","solve","supernatural"],
   paras:[
     {en:"The Monogatari series is a Japanese light novel series written by Nisio Isin. Its title comes from the Japanese word monogatari, which means story. Each {arc|arc} adds a different word before monogatari, such as bakemono (monster), neko (cat), or owari (end).",
      zh:"《物语系列》是西尾维新创作的日本轻小说系列。标题来自日语单词 monogatari，意思是“故事”。每个篇章都在 monogatari 前面加一个不同的词，比如 bakemono（怪异）、neko（猫）或 owari（终）。"},
@@ -9775,6 +9837,324 @@ function enBookList(bk){ bk = bk || enGetBook(); return (EN_BOOKS[bk] || EN_BOOK
 function enWordKey(it, bk){ bk = bk || enGetBook(); return bk === "basic" ? it.w : "c6:" + it.w; }
 function enQuizPool(){ return EN_BOOKS.cet4.list.concat(EN_BOOKS.cet6.list, EN_BOOKS.kaoyan.list); }
 function enTotalWords(){ return EN_BOOK_KEYS.reduce((n, k) => n + EN_BOOKS[k].list.length, 0); }
+
+/* ===== 阅读区扩充：物语系列 / MyGO!!!!! / 超时空辉夜姬 精读文章 ===== */
+EN_READING.push.apply(EN_READING, [
+ {
+  "id": "mono-3",
+  "work": "monogatari",
+  "level": "CET-6 · 剧情精读",
+  "mins": 4,
+  "title": "Hitagi Senjogahara: Weightless and Unwilling to Ask for Help",
+  "zt": "战场原黑仪：失重，却不肯开口求助",
+  "desc": "螃蟹怪异 × 失重的秘密：读懂毒舌背后的盾牌",
+  "frm": "依据《化物语》战场原黑仪篇剧情（螃蟹怪异、失重设定）与粉丝讨论整理改写。",
+  "words": [
+   "blunt",
+   "sarcasm",
+   "compassion",
+   "acute",
+   "retrospect"
+  ],
+  "paras": [
+   {
+    "en": "Hitagi Senjogahara speaks with a {blunt|blunt} tongue and a constant taste for {sarcasm|sarcasm}. Classmates keep their distance, yet few of them know that her sharp words are a shield. One day, Koyomi discovers that she weighs almost nothing at all.",
+    "zh": "战场原黑仪说话直白刻薄，总带着一股讽刺的味道。同学们都与她保持距离，却很少有人知道，她锋利的言语其实是一面盾牌。有一天，阿良良木历发现她的体重几乎为零。"
+   },
+   {
+    "en": "The cause is an aberration: a giant crab once met her on the road and took her weight away. Instead of asking for help, she hides the secret and insists on facing it alone. Her fear is not the monster, but the {compassion|compassion} other people might offer.",
+    "zh": "原因是一种怪异：一只巨大的螃蟹曾在路上遇到她，带走了她的体重。她没有向任何人求助，而是藏起秘密，坚持独自面对。她害怕的不是怪物，而是别人可能给予的同情。"
+   },
+   {
+    "en": "Koyomi, who has an {acute|acute} sense of other people's pain, refuses to look away. His stubborn kindness slowly persuades her that accepting help is not weakness. Fans often argue that Hitagi's arc is less about a monster than about learning to trust again.",
+    "zh": "阿良良木历对他人的痛苦有着敏锐的感知，他拒绝移开视线。他固执的善意慢慢让她明白：接受帮助并不是软弱。粉丝常争论，战场原的故事与其说是关于怪物，不如说是关于重新学会信任。"
+   },
+   {
+    "en": "By the time the crab returns, Hitagi no longer stands alone. In {retrospect|retrospect}, the weight she lost becomes a symbol: what we refuse to share will always feel heavier than any curse.",
+    "zh": "当那只螃蟹再次出现时，战场原已不再孤身一人。回头看，她失去的体重成了一个象征：我们拒绝分担的东西，永远比任何诅咒都沉重。"
+   }
+  ]
+ },
+ {
+  "id": "mono-4",
+  "work": "monogatari",
+  "level": "CET-6 · 剧情精读",
+  "mins": 4,
+  "title": "Mayoi Hachikuji: The Lost Child on the Stairs",
+  "zt": "八九寺真宵：阶梯上的迷路孩子",
+  "desc": "蜗牛怪异 × 文字游戏：笑着笑着就鼻酸了",
+  "frm": "依据《化物语》八九寺真宵篇（蜗牛怪异）与粉丝讨论整理改写。",
+  "words": [
+   "banter",
+   "witty",
+   "succinct",
+   "anguish",
+   "wistful"
+  ],
+  "paras": [
+   {
+    "en": "Every morning, Koyomi meets a small girl with a backpack on the same set of stairs. Her name is Mayoi Hachikuji, and she claims to be a fifth-grader who is always on her way to her mother's house. Regular {banter|banter} between them is full of word games and {witty|witty} insults.",
+    "zh": "每天早上，历都会在同一段阶梯上遇到一个背着小书包的小女孩。她叫八九寺真宵，自称是五年级学生，永远都在去妈妈家的路上。两人日常的拌嘴充满文字游戏与机智的互损。"
+   },
+   {
+    "en": "Koyomi soon learns the truth: she is a spirit tied to a snail, a lost child who cannot reach home. Asking where she is going often fills her with {anguish|anguish}, so Koyomi learns to walk beside her instead. To describe her in a {succinct|succinct} way: she is a girl who never arrived.",
+    "zh": "历很快得知真相：她是与蜗牛相关的怪异，一个到不了家的迷路孩子。问她要去哪里常会让她陷入痛苦，于是历学会陪她一起走。用一句话形容她：她是一个永远没能到达的女孩。"
+   },
+   {
+    "en": "Their dialogue is famous for its absurd jokes, and even a serious question gets a clever answer. Fans call the pair the best comedy duo in the series, because their {banter|banter} hides real warmth.",
+    "zh": "两人的对话以荒诞笑话闻名，再严肃的问题也能得到巧妙的回答。粉丝称这对组合是本作最佳喜剧搭档，因为他们的拌嘴背后藏着真实的温情。"
+   },
+   {
+    "en": "In the end, Koyomi helps her move on. When he later tells the story, his voice turns {wistful|wistful}: she is the friend he could not save, only send on her way.",
+    "zh": "最后，历帮助她继续前行。后来再讲起这个故事时，他的声音带着惆怅：她是那个他没能救下、只能送她上路的友人。"
+   }
+  ]
+ },
+ {
+  "id": "mono-5",
+  "work": "monogatari",
+  "level": "CET-6 · 剧情精读",
+  "mins": 4,
+  "title": "Tsubasa Hanekawa: The Perfect Girl and Her Cat",
+  "zt": "羽川翼：完美班长和她体内的猫",
+  "desc": "黑羽川 × 情绪压抑：懂事的人也会崩溃",
+  "frm": "依据《猫物语（黑 / 白）》羽川翼剧情与粉丝讨论整理改写。",
+  "words": [
+   "cordial",
+   "brittle",
+   "underlying",
+   "chronic",
+   "compelling",
+   "compassion"
+  ],
+  "paras": [
+   {
+    "en": "Tsubasa Hanekawa is the class president every teacher trusts: {cordial|cordial}, calm and always ready to help. Her smile never cracks, even when she has stayed up all night studying or carrying someone else's trouble.",
+    "zh": "羽川翼是所有老师都信任的班长：亲切、冷静、随时乐意帮忙。即使通宵学习或者替别人扛下烦恼，她的笑容也从不崩裂。"
+   },
+   {
+    "en": "But perfection can be {brittle|brittle}. While she sleeps, a wild black cat takes over her body and lets out all the anger she never dares to show. The {underlying|underlying} problem is not a monster; it is a {chronic|chronic} habit of swallowing her own pain.",
+    "zh": "可完美是脆弱的。趁她睡着，一只野性黑猫会接管她的身体，释放她平日不敢表露的所有怒火。潜在的问题不是怪物，而是把痛苦一直吞下去的习惯。"
+   },
+   {
+    "en": "What makes her story so {compelling|compelling} is that she is neither a saint nor a villain. Fans often say that Hanekawa's kindness is real, and so is her exhaustion. She does not need {compassion|compassion} from above; she needs someone to see the real her.",
+    "zh": "她的故事之所以如此动人，在于她既非圣人也不是反派。粉丝常说，羽川的善良是真的，她的疲惫也是真的。她不需要居高临下的同情，而是需要有人看见真实的她。"
+   }
+  ]
+ },
+ {
+  "id": "mygo-3",
+  "work": "mygo",
+  "level": "CET-6 · 剧情精读",
+  "mins": 4,
+  "title": "Episode 10: The Voice That Would Not Stay Lost",
+  "zt": "第 10 集《Always Lost》：没有逃跑的声音",
+  "desc": "解散之后，灯用一首诗把所有人叫回来",
+  "frm": "依据《BanG Dream! It's MyGO!!!!!》第 10 集《Always Lost》剧情与粉丝讨论整理改写。",
+  "words": [
+   "bleak",
+   "imminent",
+   "frantic",
+   "anguish",
+   "cling"
+  ],
+  "paras": [
+   {
+    "en": "After the band falls apart, the weeks are {bleak|bleak}. Tomori goes back to sitting alone, and the lyrics notebook looks like a closed door.",
+    "zh": "乐队解散之后，日子一片晦暗。灯又回到独自坐着的生活，那本歌词笔记本像一扇关上的门。"
+   },
+   {
+    "en": "Then, with an {imminent|imminent} show she cannot bear to miss, she walks to the live house and stands on stage. She has no band and no plan — only her own voice, reading the words she has carried all along.",
+    "zh": "随后，一场她不忍错过的演出将近，她走进演出场站上舞台。没有乐队，没有计划，只有她自己的声音，念着她一直带着的那些词句。"
+   },
+   {
+    "en": "One by one, the others hear her. Taki runs in, Anon and Rana follow, and Soyo finally stops pretending not to care. The {frantic|frantic} search of five scattered hearts ends under one light.",
+    "zh": "其他人一个接一个听见了她。立希冲了进来，爱音和乐奈跟了进来，素世终于不再假装不在乎。五颗散落的心，在一束灯下结束了慌乱的找寻。"
+   },
+   {
+    "en": "Fans call this the turning point of the whole story. The episode does not say that being lost disappears; it says that {anguish|anguish} is easier when you stop {cling|cling}ing to the past and walk on together.",
+    "zh": "粉丝把这一集称为整部作品的转折点。它说的不是迷路会消失，而是当你不再死死抓着过去、选择一起往前走时，痛苦会轻一些。"
+   }
+  ]
+ },
+ {
+  "id": "mygo-4",
+  "work": "mygo",
+  "level": "CET-6 · 角色精读",
+  "mins": 4,
+  "title": "Sakiko Togawa: Pride on an Icy Stage",
+  "zt": "丰川祥子：冰冷舞台上的自尊",
+  "desc": "从 CRYCHIC 到 Ave Mujica：读懂“祥子没有错”",
+  "frm": "依据《It's MyGO!!!!!》及《Ave Mujica》丰川祥子剧情线与粉丝讨论整理改写。",
+  "words": [
+   "haughty",
+   "affluent",
+   "brittle",
+   "disdain",
+   "contempt",
+   "avenge"
+  ],
+  "paras": [
+   {
+    "en": "Sakiko Togawa was once the proud keyboardist of CRYCHIC, a band that seemed perfect to everyone around it. After a sudden change in her family's fortunes, she walked away without a word.",
+    "zh": "丰川祥子曾是 CRYCHIC 引以为傲的键盘手，这支乐队在旁人眼里似乎完美无缺。家庭境况突变之后，她一言不发地离开了。"
+   },
+   {
+    "en": "Many outsiders see only a {haughty|haughty} girl from an {affluent|affluent} family. They do not see the nights she works to pay for her own music, or how tightly she holds her {brittle|brittle} pride so that no one will pity her.",
+    "zh": "很多局外人只看见一个出身富裕的傲慢女孩，却看不见她为了自己的音乐辛苦打工的夜晚，也看不见她把脆弱的自尊攥得多紧，不让任何人可怜她。"
+   },
+   {
+    "en": "Her {disdain|disdain} for excuses is almost an obsession. Fans famously joke that Sakiko did nothing wrong, yet her silence hurt her old friends deeply — both things can be true at once.",
+    "zh": "她对借口的不屑几乎近乎执念。粉丝的名梗“祥子没有错”广为人知，可她的沉默也确实深深伤害了旧友，两件事可以同时成立。"
+   },
+   {
+    "en": "A song full of {contempt|contempt} for the world becomes, in her hands, a song about refusing to be broken. Whether she is trying to {avenge|avenge} her lost pride or reclaim it is left for us to decide.",
+    "zh": "一首充满对世界蔑视的歌在她手里变成了拒绝被打碎的歌。她到底是在为失去的自尊复仇，还是要重新夺回它，留给我们自己判断。"
+   }
+  ]
+ },
+ {
+  "id": "mygo-5",
+  "work": "mygo",
+  "level": "CET-6 · 角色精读",
+  "mins": 4,
+  "title": "Anon Chihaya: The Girl Who Kept Knocking",
+  "zt": "千早爱音：一直敲门的女孩",
+  "desc": "虚荣又真诚， clumsy 又坚韧——为什么大家最后都离不开她",
+  "frm": "依据《It's MyGO!!!!!》千早爱音剧情与粉丝讨论整理改写。",
+  "words": [
+   "impetuous",
+   "buoyant",
+   "cordial",
+   "thwart",
+   "resilient"
+  ],
+  "paras": [
+   {
+    "en": "Anon Chihaya comes home from studying abroad with one plan: to shine at her new school. Some people call her {impetuous}; her friends simply call her all talk with a heart of gold.",
+    "zh": "千早爱音结束了海外留学回国，心里只有一个计划：在新学校闪闪发光。有人觉得她冲动，朋友们却说她只是嘴上浮夸、心地很好。"
+   },
+   {
+    "en": "She is far more {buoyant|buoyant} than she looks. Even when nobody picks her for a band, she keeps smiling and keeps asking, until Tomori finally says yes.",
+    "zh": "她远比看上去乐观。即使没人想让她入队，她也一直笑着、一直询问，直到灯终于点了头。"
+   },
+   {
+    "en": "Her {cordial|cordial} words sometimes ring hollow, yet they open doors. When the others {thwart|thwart} her plans, she does not walk away; she starts a new plan from scratch.",
+    "zh": "她亲切的话有时显得空洞，却总能打开一扇扇门。当其他人打乱她的计划，她不会一走了之，而是从头开始新的计划。"
+   },
+   {
+    "en": "Fans love to say that Anon is the most {resilient|resilient} member of MyGO!!!!!: she is vain, clumsy and loud, and somehow she is exactly what the band needs.",
+    "zh": "粉丝爱说爱音是 MyGO!!!!! 里最坚韧的成员：她虚荣、笨拙、吵闹，却不知怎的正是这支乐队所需要的。"
+   }
+  ]
+ },
+ {
+  "id": "kaguya-3",
+  "work": "kaguya",
+  "level": "CET-6 · 设定精读",
+  "mins": 4,
+  "title": "Tsukuyomi: A Second Life in a Virtual World",
+  "zt": "月读：虚拟世界里的第二人生",
+  "desc": "读懂 Netflix 官方简介里的“虚拟空间”设定",
+  "frm": "依据 Netflix 官方英文简介中关于月读（Tsukuyomi）的设定描述整理改写。",
+  "words": [
+   "virtual",
+   "creativity",
+   "lavish",
+   "exquisite",
+   "elaborate",
+   "aspiration"
+  ],
+  "paras": [
+   {
+    "en": "In the film, Tsukuyomi is a {virtual|virtual} realm where hopes and dreams come together. Users log in to live different lives, and many of them devote themselves to {creativity|creativity} inside it.",
+    "zh": "在电影里，月读是一个让希望与梦想汇聚的虚拟世界。用户登录后可以过不一样的人生，许多人在其中尽情挥洒创意。"
+   },
+   {
+    "en": "The virtual stages are {lavish|lavish} and {exquisite|exquisite}: floating lights, holographic idols, and fans cheering in real time. Behind every show stands an {elaborate|elaborate} system that turns ordinary users into stars.",
+    "zh": "虚拟舞台奢华而精致：漂浮的灯光、全息偶像、实时欢呼的粉丝。每场演出背后都有一套精密的系统，把普通用户变成明星。"
+   },
+   {
+    "en": "For Iroha, who balances school and part-time work, Tsukuyomi is not an escape but a place to catch her breath. For Kaguya, it is a stage where her {aspiration|aspiration} to sing can finally be heard.",
+    "zh": "对一边上学一边打工的彩叶来说，月读不是逃避，而是可以喘口气的地方。对辉夜来说，这里则是她的歌唱渴望终于能被听见的舞台。"
+   },
+   {
+    "en": "Viewers note that the digital world is drawn as both bright and lonely — the same feeling you get scrolling a phone late at night. In that sense, the film's science fiction is closer to our everyday life than it looks.",
+    "zh": "观众注意到，这个数字世界既明亮又孤独——就像深夜刷手机时的那种感觉。从这个意义上说，电影里的科幻比看上去更接近我们的日常。"
+   }
+  ]
+ },
+ {
+  "id": "kaguya-4",
+  "work": "kaguya",
+  "level": "CET-6 · 文化精读",
+  "mins": 4,
+  "title": "From Bamboo Cutter to Telephone Pole",
+  "zt": "从竹取物语到电线杆",
+  "desc": "一千年老故事 × 近未来舞台：改编的得与失",
+  "frm": "依据《竹取物语》传统情节、Netflix 官方英文简介及影评观点整理改写。",
+  "words": [
+   "dazzling",
+   "acclaim",
+   "compelling",
+   "anticipation",
+   "exquisite"
+  ],
+  "paras": [
+   {
+    "en": "The old tale begins with a bamboo cutter who finds a tiny girl in a bamboo stalk. It is one of the earliest stories in Japan, and its heroine, Princess Kaguya, is famous for setting impossible tasks to her suitors.",
+    "zh": "古老的故事从一位砍竹人在竹竿里发现小女孩开始。它是日本最古老的物语之一，女主角辉夜姬以给求婚者出不可能完成的任务而闻名。"
+   },
+   {
+    "en": "The film keeps the heart of the old tale but moves it to the near future. A glowing telephone pole replaces the bamboo, and a virtual stage replaces the palace. The change is {dazzling|dazzling} in the most literal sense: every frame shines with iridescent colors.",
+    "zh": "电影保留了古老故事的内核，却把它搬到了近未来。一根发光的电线杆取代了竹子，虚拟舞台取代了宫殿。这种变化炫目得名副其实：每一帧都闪烁着七彩的光。"
+   },
+   {
+    "en": "This is why the film earned such wide {acclaim|acclaim}. Critics call it a {compelling|compelling} example of how a thousand-year-old story can still speak to teenagers who spend their nights online.",
+    "zh": "这正是影片赢得广泛赞誉的原因。影评人称它是一个动人的例子：一个千年前的故事，依然能和夜夜在线的少年少女对话。"
+   },
+   {
+    "en": "For longtime fans of the tale, the film is full of small echoes of the original. Each echo builds {anticipation|anticipation} for the next scene, and the final concert gathers them all into one answer.",
+    "zh": "对熟悉原故事的观众来说，电影处处是原作的细小回响。每一次回响都让人对下一幕更加期待，而最后的演唱会把它们全部汇成一个回答。"
+   }
+  ]
+ },
+ {
+  "id": "kaguya-5",
+  "work": "kaguya",
+  "level": "CET-6 · 结局精读",
+  "mins": 3,
+  "title": "Writing Her Own Good Ending",
+  "zt": "亲手写下属于自己的好结局",
+  "desc": "结局争议 × 主题解读：如果命运能重写",
+  "frm": "依据 Netflix 官方英文简介中“write her own good ending”的设定与观众讨论整理改写。",
+  "words": [
+   "pivotal",
+   "flourish",
+   "ecstasy",
+   "acclaim",
+   "aspiration"
+  ],
+  "paras": [
+   {
+    "en": "In the old tale, Kaguya has no choice: when the people of the moon arrive, she must go home. The film gives its heroine something new — the will to write her own ending.",
+    "zh": "在古老的故事里，辉夜没有选择：月亮的人到来时，她必须回去。电影给了女主角新的东西——亲手写下自己结局的意志。"
+   },
+   {
+    "en": "As the final concert approaches, the two girls stand at a {pivotal|pivotal} moment. Iroha must decide whether music is worth the pain, and Kaguya must decide whether she can {flourish|flourish} away from the moon.",
+    "zh": "随着最后一场演唱会临近，两个女孩站在关键的时刻。彩叶要决定音乐是否值得那些痛苦，辉夜要决定自己能否离开月球绽放。"
+   },
+   {
+    "en": "The stage rises in a burst of light, and the crowd loses itself in {ecstasy|ecstasy}. Critics describe the scene as the film's emotional peak and a grand showcase for its songs.",
+    "zh": "舞台在光芒中升起，人群沉浸在狂喜之中。影评人把这一幕称为影片的情感高潮，也是其歌曲的盛大展示。"
+   },
+   {
+    "en": "Not every viewer is satisfied: some say the ending comes too fast, while others praise the film to {acclaim|acclaim} for turning a sad legend into a story of hope. Whatever we feel, the film leaves us with a question: if you could rewrite your fate, what ending would you choose?",
+    "zh": "并非每位观众都满意：有人说结局来得太快，也有人赞誉影片把一个悲伤传说变成了希望的故事。无论感受如何，电影都留给我们一个问题：如果你能改写自己的命运，你会选怎样的结局？"
+   }
+  ]
+ }
+]);
 
 const EN_CET6_MAP = (function(){
   const m = {};
