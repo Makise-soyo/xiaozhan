@@ -1778,6 +1778,38 @@ html[data-theme="dark"] .chip.gw-kaguya.on,html[data-theme="dark"] .en-tabs butt
 .en-rd-article.gw-art .en-rd-zt{color:var(--gw);opacity:.9}
 .en-rd-article.gw-art .en-rd-eval{border-left-color:var(--gw)}
 .en-rd-article.gw-art .en-rd-eval b{color:var(--gw)}
+
+/* ===== 英语区优化：收藏夹、学习报告、每日一句、错题本、拼写挑战 ===== */
+.en-fav{flex:none;border:1px solid var(--line);background:transparent;color:var(--faint);width:26px;height:26px;border-radius:50%;font-size:13px;line-height:1;cursor:pointer;font-family:inherit;padding:0}
+.en-fav.on{color:#e09a2b;border-color:rgba(224,154,43,.55);background:rgba(224,154,43,.12)}
+.en-st-fav{margin:0}
+.en-folds{grid-template-columns:repeat(3,1fr)}
+.en-fold-btn{font-size:11px;padding:9px 4px}
+.en-report{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px 12px;margin:0 0 10px;box-shadow:var(--shadow)}
+.en-rp-t{font-size:9.5px;letter-spacing:1px;color:var(--faint)}
+.en-rp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px;text-align:center}
+.en-rp-g b{display:block;font-size:18px;font-family:"Noto Serif SC","Songti SC",serif;color:var(--accent)}
+.en-rp-g i{display:block;font-style:normal;font-size:9.5px;color:var(--muted);margin-top:1px}
+.en-saycard{background:linear-gradient(160deg,rgba(226,96,123,.08),rgba(226,96,123,.02))}
+.en-dtag.q{color:var(--accent)}
+.en-q-note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:6px;background:rgba(128,128,128,.08);border-radius:10px;padding:7px 9px}
+.en-q-note b{color:var(--accent);margin-right:5px}
+.en-q-sayrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.en-q-sayrow .en-src{font-size:10px;color:var(--faint)}
+.en-q-btns{flex-wrap:wrap}
+.en-btn[disabled]{opacity:.42;cursor:default}
+.en-quiz-spell .en-sp-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 2px}
+.en-sp-play{border:1px solid var(--accent);background:rgba(226,96,123,.1);color:var(--accent);border-radius:99px;padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.en-sp-pos{font-size:13px;text-align:center;line-height:1.5}
+.en-sp-pos i{font-style:normal;color:var(--accent);font-size:11px;margin-right:4px}
+.en-sp-hint{font-size:11px;color:var(--muted);letter-spacing:.4px}
+.en-sp-hint b{color:var(--accent);font-size:13px}
+.en-sp-ex{font-size:11.5px;color:var(--muted);line-height:1.65;text-align:center;background:rgba(128,128,128,.08);border-radius:10px;padding:7px 10px;width:100%;box-sizing:border-box}
+.en-sp-input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:17px;letter-spacing:1px;padding:11px 13px;text-align:center;font-family:inherit;outline:none}
+.en-sp-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(226,96,123,.15)}
+.en-sp-input.ok{border-color:var(--ok);background:rgba(47,158,111,.08)}
+.en-sp-input.no{border-color:#d24b4b;background:rgba(210,75,75,.07)}
+.en-sp-go{width:100%}
 </style>
 </head>
 <body>
@@ -8028,7 +8060,49 @@ const EN_PHRASES = [
    zh:"无论发生什么，都要继续唱下去。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
   {p:"in the first place", ipa:"/ɪn ðə fɜːst pleɪs/", cn:"起初；原本",
    en:"I never wanted to join a band in the first place.",
-   zh:"我原本根本不想加入乐队。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"}
+   zh:"我原本根本不想加入乐队。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {p:"make up one's mind", ipa:"/meɪk ʌp wʌnz maɪnd/", cn:"下定决心（做某事）",
+   en:"Tomori finally made up her mind to stay on stage.",
+   zh:"灯终于下定决心留在舞台上。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {p:"hold on to", ipa:"/həʊld ɒn tuː/", cn:"紧紧抓住；不放手",
+   en:"Soyo tried to hold on to the days of CRYCHIC.",
+   zh:"素世拼命想抓住 CRYCHIC 的那些日子。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {p:"all of a sudden", ipa:"/ɔːl əv ə ˈsʌdn/", cn:"突然；猛地",
+   en:"All of a sudden, the telephone pole began to shine with iridescent light.",
+   zh:"突然，那根电线杆开始闪起七彩的光。", src:"超时空辉夜姬", who:"语境例句", tag:"例句"},
+  {p:"turn out to be", ipa:"/tɜːn aʊt tuː biː/", cn:"结果是；原来是",
+   en:"The little dog turned out to be Kaguya's closest partner.",
+   zh:"那只小狗原来是辉夜最亲密的伙伴。", src:"超时空辉夜姬", who:"语境例句", tag:"例句"},
+  {p:"take part in", ipa:"/teɪk pɑːt ɪn/", cn:"参加；参与",
+   en:"Rana decided to take part in the band practice.",
+   zh:"乐奈决定参加乐队排练。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {p:"in person", ipa:"/ɪn ˈpɜːsn/", cn:"亲自；本人",
+   en:"Yachiyo appeared in person at the final concert.",
+   zh:"八千代亲自出现在了最后的演唱会上。", src:"超时空辉夜姬", who:"语境例句", tag:"例句"},
+  {p:"on purpose", ipa:"/ɒn ˈpɜːpəs/", cn:"故意地；有意地",
+   en:"She did not break the promise on purpose.",
+   zh:"她不是故意违背约定的。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {p:"figure out", ipa:"/ˈfɪɡə aʊt/", cn:"弄明白；想出办法",
+   en:"Koyomi finally figured out what the crab really wanted.",
+   zh:"历终于弄明白了那只蟹到底想要什么。", src:"物语系列", who:"语境例句", tag:"例句"},
+  {p:"put up with", ipa:"/pʊt ʌp wɪð/", cn:"忍受；将就",
+   en:"Hitagi could no longer put up with the weight of her secret.",
+   zh:"战场原再也无法忍受那个秘密的重量了。", src:"物语系列", who:"语境例句", tag:"例句"},
+  {p:"be worth doing", ipa:"/wɜːθ ˈduːɪŋ/", cn:"值得做……",
+   en:"Every song they sang together was worth waiting for.",
+   zh:"她们一起唱过的每一首歌都值得等待。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {p:"have no choice but to", ipa:"/hæv nəʊ tʃɔɪs bʌt tuː/", cn:"别无选择，只能……",
+   en:"When the crab appeared again, she had no choice but to face it.",
+   zh:"当那只蟹再次出现时，她别无选择，只能去面对。", src:"物语系列", who:"语境例句", tag:"例句"},
+  {p:"keep in touch", ipa:"/kiːp ɪn tʌtʃ/", cn:"保持联系",
+   en:"Even after graduating, they promised to keep in touch.",
+   zh:"即使毕业以后，她们也约好要保持联系。", src:"校园语境", who:"语境例句", tag:"例句"},
+  {p:"depend on", ipa:"/dɪˈpend ɒn/", cn:"取决于；依靠",
+   en:"Whether the band stays together depends on how honest they are with each other.",
+   zh:"乐队能否走下去，取决于她们彼此有多坦诚。", src:"BanG Dream! It's MyGO!!!!!", who:"语境例句", tag:"例句"},
+  {p:"look up to", ipa:"/lʊk ʌp tuː/", cn:"敬仰；尊敬",
+   en:"Iroha had looked up to Yachiyo long before they met.",
+   zh:"早在相遇之前，彩叶就一直仰望着八千代。", src:"超时空辉夜姬", who:"语境例句", tag:"例句"}
 ];
 
 const EN_MYGO = {
@@ -8083,7 +8157,106 @@ const EN_MYGO = {
 
 let enSub = "checkin", enCat = "all", enQ = "", enLearned = new Set(), enQuiz = null;
 let enW6 = "all";
-let enZone = "study", enReadSub = "reading", enShowList = false, enShowPhr = false;
+let enZone = "study", enReadSub = "reading", enShowList = false, enShowPhr = false, enShowFav = false;
+/* ---- 每日一句 · 动漫口语 ---- */
+const EN_DAILY_SAY = [
+ {
+  "en": "Long time no see! How have you been?",
+  "zh": "好久不见！你最近怎么样？",
+  "note": "How have you been? 是问近况的常用问候，比 How are you 更关心「这段时间过得怎样」。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "Don't worry. Take your time.",
+  "zh": "别着急，慢慢来。",
+  "note": "take one's time：从容地慢慢做，用来安慰催促中的人。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "I'm not sure whether I can make it.",
+  "zh": "我不确定自己能不能赶到 / 能不能做到。",
+  "note": "make it：赶上；做到；成功，口语超高频。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "It's up to you.",
+  "zh": "由你决定。",
+  "note": "be up to sb.：由某人决定，例：The choice is up to you.",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "I can't help laughing when I watch this scene.",
+  "zh": "看到这一幕我忍不住笑了。",
+  "note": "can't help doing sth.：忍不住做某事；注意后面接 doing。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "What do you think of the ending?",
+  "zh": "你觉得这个结局怎么样？",
+  "note": "What do you think of ...? 问看法最常用的句型，of 后接名词或 doing。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "Let's give it a try!",
+  "zh": "我们试一试吧！",
+  "note": "give it a try 比 try 更口语化，语气轻松。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "I've been looking forward to this concert for months.",
+  "zh": "我期待这场演唱会好几个月了。",
+  "note": "have been doing：现在完成进行时，表示从过去一直持续到现在；look forward to 后接名词或 doing。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "No wonder everyone loves her.",
+  "zh": "难怪大家都喜欢她。",
+  "note": "No wonder + 陈述句：难怪……（wonder 后不加 that 也可以）。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "It reminds me of my first live.",
+  "zh": "这让我想起我的第一场 live。",
+  "note": "remind sb. of sth.：使某人想起某事。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "I'm really into this song lately.",
+  "zh": "我最近真的很迷这首歌。",
+  "note": "be into sth.：对……很感兴趣、很着迷（口语）。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "Never mind. It's not a big deal.",
+  "zh": "没关系，没什么大不了的。",
+  "note": "It's not a big deal：没什么大不了；Never mind 用来回应道歉。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "Could you say that again a little slower?",
+  "zh": "你能再慢一点说一遍吗？",
+  "note": "请对方重复时用 Could you ...? 比 Can you 更礼貌；a little slower 更委婉。",
+  "src": "日常口语 · 二次元例句"
+ },
+ {
+  "en": "I couldn't agree more.",
+  "zh": "我再同意不过了。",
+  "note": "couldn't agree more：用否定形式表达「最同意」，语气很强。",
+  "src": "日常口语 · 二次元例句"
+ }
+];
+
+/* ---- 收藏夹（localStorage: xzEngFav） ---- */
+let enFav = new Set();
+try{ enFav = new Set(JSON.parse(localStorage.getItem("xzEngFav") || "[]")); }catch(e){ enFav = new Set(); }
+function enFavSave(){ try{ localStorage.setItem("xzEngFav", JSON.stringify([...enFav])); }catch(e){} }
+function enFavToggle(w){ if (enFav.has(w)) enFav.delete(w); else enFav.add(w); enFavSave(); }
+function enDailySay(){
+  const d = new Date();
+  const seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
+  return EN_DAILY_SAY[seed % EN_DAILY_SAY.length];
+}
+
 try{ enLearned = new Set(JSON.parse(localStorage.getItem("xzEngLearned") || "[]")); }catch(e){ enLearned = new Set(); }
 
 function enSaveLearned(){ try{ localStorage.setItem("xzEngLearned", JSON.stringify([...enLearned])); }catch(e){} }
@@ -8149,7 +8322,7 @@ function renderEnglish(){
 function drawEnDaily(){
   const host = document.getElementById("enDaily");
   if (!host) return;
-  const d = enDaily();
+  const d = enDaily(), q = enDailySay();
   host.innerHTML = `<div class="en-dcard">
     <div class="en-dhd"><span class="en-dtag">每日一词</span><span>${d.tag === "官方" ? "官方英文" : d.tag === "名句" ? "名台词" : d.work ? (EN_WORK_META[d.work] || EN_WORK_META.other)[0] + " · 词库" : "二次元例句"}</span></div>
     <div class="en-dw"><b class="serif">${esc(d.w)}</b><span>${esc(d.ipa || "")}</span><button class="en-say" data-say="${esc(d.w)}" title="朗读">🔊</button></div>
@@ -8157,8 +8330,16 @@ function drawEnDaily(){
     <div class="en-den">“${esc(d.en)}”</div>
     <div class="en-dzh">${esc(d.zh)}</div>
     <div class="en-src">—— ${esc(d.src)}${d.who ? " · " + esc(d.who) : ""}</div>
+  </div>
+  <div class="en-dcard en-saycard">
+    <div class="en-dhd"><span class="en-dtag q">每日一句</span><span>动漫口语 · 今天这样说</span></div>
+    <div class="en-den" style="margin-top:7px">“${esc(q.en)}”</div>
+    <div class="en-dzh">${esc(q.zh)}</div>
+    <div class="en-q-note"><b>口语点</b>${esc(q.note)}</div>
+    <div class="en-q-sayrow"><button class="en-btn" id="enSayPlay">🔊 跟读一遍</button><span class="en-src">${esc(q.src)}</span></div>
   </div>`;
   host.querySelector("[data-say]").onclick = () => enSpeak(d.w);
+  const qb = host.querySelector("#enSayPlay"); if (qb) qb.onclick = () => enSpeak(q.en);
 }
 
 function drawEnBody(){
@@ -8186,6 +8367,7 @@ function enCard(it, isW){
   return `<div class="en-card">
     <div class="en-c-top">
       <div class="en-c-w"><b class="serif">${esc(k)}</b><span>${esc(it.ipa || "")}</span></div>
+      ${isW ? `<button class="en-fav${enFav.has(k) ? " on" : ""}" data-fav="${esc(k)}" title="收藏到收藏夹">${enFav.has(k) ? "★" : "☆"}</button>` : ""}
       <button class="en-say" data-say="${esc(k)}" title="朗读">🔊</button>
       <button class="en-learn${on ? " on" : ""}" data-learn="${esc(k)}">${on ? "已学会 ✓" : "学会了"}</button>
     </div>
@@ -8270,6 +8452,16 @@ function enBindSayLearn(wrap){
     const n = document.getElementById("enLearnedN");
     if (n) n.textContent = enLearned.size;
     if (typeof enRefreshBookProgress === "function") enRefreshBookProgress();
+  });
+  wrap.querySelectorAll("[data-fav]").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const w = b.dataset.fav;
+    enFavToggle(w);
+    const on = enFav.has(w);
+    b.classList.toggle("on", on);
+    b.textContent = on ? "★" : "☆";
+    const n = document.getElementById("enFavN"); if (n) n.textContent = enFav.size;
+    toast(on ? "已收藏「" + w + "」到收藏夹 ★" : "已取消收藏「" + w + "」");
   });
 }
 
@@ -8414,11 +8606,37 @@ function enQuizBlank(en, w){
 function enQuizBest(){
   try{ return +(localStorage.getItem("xzEngQuizBest") || 0) || 0; }catch(e){ return 0; }
 }
+function enSpellBest(){
+  try{ return +(localStorage.getItem("xzEngSpellBest") || 0) || 0; }catch(e){ return 0; }
+}
 const EN_QUIZ_TYPE = { cn2en: "看中文 · 选单词", en2cn: "看单词 · 选释义", cloze: "例句填空 · 选单词" };
 
+/* ---- 错题本（localStorage: xzEngQuizWrong） ---- */
+function enWrongGet(){
+  try{ const a = JSON.parse(localStorage.getItem("xzEngQuizWrong") || "[]"); return Array.isArray(a) ? a.filter(x => typeof x === "string") : []; }catch(e){ return []; }
+}
+function enWrongSave(a){ try{ localStorage.setItem("xzEngQuizWrong", JSON.stringify(a)); }catch(e){} }
+function enFindWord(w){
+  const all = EN_WORDS.concat(EN_BOOKS.cet4.list, EN_BOOKS.cet6.list, EN_BOOKS.kaoyan.list);
+  return all.filter(x => x.w === w)[0] || null;
+}
+function enQuizCommitWrong(){
+  const Q = enQuiz; if (!Q || Q.wrongCommitted) return;
+  Q.wrongCommitted = true;
+  const wrongSet = new Set(Q.wrong || []);
+  let a = enWrongGet();
+  wrongSet.forEach(w => { if (w && a.indexOf(w) < 0) a.push(w); });
+  Q.list.forEach(it => { if (it.w && !wrongSet.has(it.w)) a = a.filter(x => x !== it.w); });
+  enWrongSave(a);
+}
+
 function enQuizStart(mode){
-  mode = mode === "basic" ? "basic" : "book";
-  const bank = mode === "basic" ? EN_WORDS : enBookList(enGetBook());
+  mode = mode === "basic" ? "basic" : mode === "wrong" ? "wrong" : "book";
+  let bank;
+  if (mode === "wrong"){
+    bank = enWrongGet().map(enFindWord).filter(Boolean);
+    if (!bank.length){ toast("错题本是空的，先做一组测验吧"); return; }
+  } else bank = mode === "basic" ? EN_WORDS : enBookList(enGetBook());
   const pool = mode === "basic" ? EN_WORDS : enQuizPool();
   const picked = enQuizShuffle(bank).slice(0, 10);
   const wordRe = w => new RegExp("\\b" + String(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z]*\\b", "i");
@@ -8428,49 +8646,73 @@ function enQuizStart(mode){
     const type = types[Math.floor(Math.random() * types.length)];
     if (type === "en2cn"){
       const wrong = enQuizShuffle(pool).filter(o => o.w !== w.w && o.cn && o.cn !== w.cn).slice(0, 3).map(o => o.cn);
-      return { type: type, ans: w.cn, opts: enQuizShuffle([w.cn].concat(wrong)),
+      return { type: type, w: w.w, ans: w.cn, opts: enQuizShuffle([w.cn].concat(wrong)),
         qHtml: `单词 <b class="serif en-q-word">${esc(w.w)}</b> 的中文意思是？`, en: w.en, zh: w.zh };
     }
-    const wrong = enQuizShuffle(pool).filter(o => o.w !== w.w && o.w !== w.w).slice(0, 3).map(o => o.w);
+    const wrong = enQuizShuffle(pool).filter(o => o.w !== w.w).slice(0, 3).map(o => o.w);
     if (type === "cloze"){
-      return { type: type, ans: w.w, opts: enQuizShuffle([w.w].concat(wrong)),
+      return { type: type, w: w.w, ans: w.w, opts: enQuizShuffle([w.w].concat(wrong)),
         qHtml: `选词填空：<b class="en-q-blank">${enQuizBlank(w.en, w.w)}</b>`, en: w.en, zh: w.zh };
     }
-    return { type: "cn2en", ans: w.w, opts: enQuizShuffle([w.w].concat(wrong)),
+    return { type: "cn2en", w: w.w, ans: w.w, opts: enQuizShuffle([w.w].concat(wrong)),
       qHtml: `哪个单词的意思是：<b>${esc(w.cn)}</b>？`, en: w.en, zh: w.zh };
   });
-  enQuiz = { mode: mode, i: 0, score: 0, list: list, picked: null, done: false };
+  enQuiz = { mode: mode, i: 0, score: 0, list: list, picked: null, done: false, wrong: [] };
   drawEnQuiz(document.getElementById("enBody"));
+}
+
+/* ---- 拼写挑战：听发音 + 看中文 + 例句挖空 → 输入单词 ---- */
+function enSpellStart(bkMode){
+  bkMode = bkMode === "basic" ? "basic" : "book";
+  const bank = bkMode === "basic" ? EN_WORDS : enBookList(enGetBook());
+  const picked = enQuizShuffle(bank).slice(0, 10);
+  const list = picked.map(w => ({ type: "spell", w: w.w, ans: w.w, cn: w.cn, pos: w.pos || "", ipa: w.ipa || "", en: w.en || "", zh: w.zh || "" }));
+  enQuiz = { mode: "spell", bkMode: bkMode, i: 0, score: 0, list: list, picked: null, pickedOk: false, val: "", done: false, wrong: [] };
+  drawEnQuiz(document.getElementById("enBody"));
+  if (list[0]) enSpeak(list[0].ans);
+  try{ document.getElementById("enBody").scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
+}
+
+function enQuizIntro(host){
+  const best = enQuizBest(), sBest = enSpellBest(), wn = enWrongGet().length;
+  const bkName = esc(EN_BOOKS[enGetBook()].name);
+  host.innerHTML = `
+    <div class="en-quiz-intro">
+      <div class="en-q-ico">✎</div>
+      <b>单词小测验</b>
+      <p>每次 10 题 · 四种玩法：看中文选单词 / 看单词选释义 / 例句填空 / 听音拼写</p>
+      <div class="en-q-btns">
+        <button class="en-btn primary" id="enQuizGo">选择题 · 当前词书《${bkName}》</button>
+        <button class="en-btn" id="enQuizSpell">✍️ 拼写挑战 · 听发音写单词</button>
+        <button class="en-btn" id="enQuizGo6">入门词 ${EN_WORDS.length}</button>
+        <button class="en-btn" id="enQuizWrong"${wn ? "" : " disabled"}>📕 错题重练 ${wn}</button>
+      </div>
+      <p class="en-q-tip">${best ? `🏅 选择最佳：<b>${best} / 10</b> · ` : ""}${sBest ? `✍️ 拼写最佳：<b>${sBest} / 10</b> · ` : ""}${wn ? `📕 错题本 ${wn} 词 · ` : ""}题目从当前所选词书里随机抽</p>
+    </div>`;
+  host.querySelector("#enQuizGo").onclick = () => enQuizStart("book");
+  host.querySelector("#enQuizGo6").onclick = () => enQuizStart("basic");
+  host.querySelector("#enQuizSpell").onclick = () => enSpellStart("book");
+  host.querySelector("#enQuizWrong").onclick = () => enQuizStart("wrong");
 }
 
 function drawEnQuiz(host){
   if (!host) return;
-  if (!enQuiz){
-    const best = enQuizBest();
-    host.innerHTML = `
-      <div class="en-quiz-intro">
-        <div class="en-q-ico">✎</div>
-        <b>单词小测验</b>
-        <p>每次 10 题 · 三种题型随机混合：看中文选单词 / 看单词选释义 / 例句填空</p>
-        <div class="en-q-btns"><button class="en-btn primary" id="enQuizGo">当前词书 · ${esc(EN_BOOKS[enGetBook()].name)}</button><button class="en-btn" id="enQuizGo6">入门词 ${EN_WORDS.length}</button></div>
-        <p class="en-q-tip">${best ? `🏅 历史最佳：<b>${best} / 10</b> · ` : ""}题目从当前所选词书里随机抽，先去「背单词」选一本词书更配套</p>
-      </div>`;
-    host.querySelector("#enQuizGo").onclick = () => enQuizStart("book");
-    host.querySelector("#enQuizGo6").onclick = () => enQuizStart("basic");
-    return;
-  }
+  if (!enQuiz){ enQuizIntro(host); return; }
+  if (enQuiz.mode === "spell") return drawEnSpell(host);
   if (enQuiz.done){
     const n = enQuiz.list.length, sc = enQuiz.score;
     let best = enQuizBest(), isNew = false;
     if (sc > best){ best = sc; isNew = true; try{ localStorage.setItem("xzEngQuizBest", String(sc)); }catch(e){} }
+    const wn = enWrongGet().length;
     host.innerHTML = `<div class="en-quiz-intro">
         <div class="en-q-ico">${sc === n ? "🏆" : sc >= n * 0.6 ? "🎉" : "💪"}</div>
         <b>答对 ${sc} / ${n} 题</b>
         <p>${sc === n ? "全对！小站英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
-        <p class="en-q-tip">${isNew ? "🎊 刷新历史最佳！" : "🏅 历史最佳：" + best + " / " + n}</p>
-        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button><button class="en-btn" id="enQuizBack">回背单词</button></div>
+        <p class="en-q-tip">${isNew ? "🎊 刷新历史最佳！" : "🏅 历史最佳：" + best + " / " + n}${(enQuiz.wrong || []).length ? " · 本轮错题已收录 📕" : " · 本轮全对"}${wn ? " · 错题本共 " + wn + " 词" : ""}</p>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button>${wn ? `<button class="en-btn" id="enQuizWrong2">📕 错题重练</button>` : ""}<button class="en-btn" id="enQuizBack">回背单词</button></div>
       </div>`;
     host.querySelector("#enQuizAgain").onclick = () => enQuizStart(enQuiz.mode);
+    const w2 = host.querySelector("#enQuizWrong2"); if (w2) w2.onclick = () => enQuizStart("wrong");
     host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enZone = "study"; enQ = ""; renderEnglish(); };
     return;
   }
@@ -8495,14 +8737,86 @@ function drawEnQuiz(host){
   host.querySelectorAll(".en-opt").forEach(b => b.onclick = () => {
     if (enQuiz.picked !== null) return;
     enQuiz.picked = +b.dataset.idx;
-    if (cur.opts[enQuiz.picked] === cur.ans) enQuiz.score++;
+    if (cur.opts[enQuiz.picked] === cur.ans) enQuiz.score++; else enQuiz.wrong.push(cur.w);
     drawEnQuiz(host);
   });
   const nx = host.querySelector("#enQuizNext");
   if (nx) nx.onclick = () => {
     enQuiz.i++; enQuiz.picked = null;
-    if (enQuiz.i >= enQuiz.list.length) enQuiz.done = true;
+    if (enQuiz.i >= enQuiz.list.length){ enQuiz.done = true; enQuizCommitWrong(); }
     drawEnQuiz(host);
+  };
+}
+
+function drawEnSpell(host){
+  if (!host || !enQuiz) return;
+  if (enQuiz.done){
+    const n = enQuiz.list.length, sc = enQuiz.score;
+    let best = enSpellBest(), isNew = false;
+    if (sc > best){ best = sc; isNew = true; try{ localStorage.setItem("xzEngSpellBest", String(sc)); }catch(e){} }
+    const wn = enWrongGet().length;
+    host.innerHTML = `<div class="en-quiz-intro">
+        <div class="en-q-ico">${sc === n ? "🏆" : sc >= n * 0.6 ? "🎉" : "💪"}</div>
+        <b>拼写正确 ${sc} / ${n} 题</b>
+        <p>${sc === n ? "全拼对了！听音拼写满分" : sc >= n * 0.6 ? "不错，错的词已经收进错题本，回头再拼一遍" : "听不清没关系，点 🔊 多听几遍再来"}</p>
+        <p class="en-q-tip">${isNew ? "🎊 刷新拼写最佳！" : "🏅 拼写最佳：" + best + " / " + n}${(enQuiz.wrong || []).length ? " · 错词已存入错题本 📕" : " · 本轮全对"}${wn ? " · 错题本共 " + wn + " 词" : ""}</p>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再拼一组</button>${wn ? `<button class="en-btn" id="enQuizWrong2">📕 错题重练</button>` : ""}<button class="en-btn" id="enQuizBack">回背单词</button></div>
+      </div>`;
+    host.querySelector("#enQuizAgain").onclick = () => enSpellStart(enQuiz.bkMode);
+    const w2 = host.querySelector("#enQuizWrong2"); if (w2) w2.onclick = () => enQuizStart("wrong");
+    host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enZone = "study"; enQ = ""; renderEnglish(); };
+    return;
+  }
+  const cur = enQuiz.list[enQuiz.i], total = enQuiz.list.length;
+  const checked = enQuiz.picked !== null;
+  const pattern = cur.ans[0] + " " + Array(Math.max(0, cur.ans.length - 1)).fill("·").join(" ");
+  host.innerHTML = `<div class="en-quiz en-quiz-spell">
+    <div class="en-q-top"><span>第 ${enQuiz.i + 1} / ${total} 题 · 听音拼写</span><span>得分 <b>${enQuiz.score}</b></span></div>
+    <div class="en-q-bar"><i style="width:${Math.round(enQuiz.i / total * 100)}%"></i></div>
+    <div class="en-sp-box">
+      <button class="en-sp-play" id="enSpPlay">🔊 播放发音</button>
+      <div class="en-sp-pos">${cur.pos ? `<i>${esc(cur.pos)}</i>` : ""}${esc(cur.cn)}</div>
+      <div class="en-sp-hint">${cur.ans.length} 个字母 · 首字母 <b>${esc(cur.ans[0])}</b> · ${esc(pattern)}</div>
+      ${cur.en ? `<div class="en-sp-ex">例句：${enQuizBlank(cur.en, cur.w)}</div>` : ""}
+      <input class="en-sp-input${checked ? (enQuiz.pickedOk ? " ok" : " no") : ""}" id="enSpInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="听发音，输入这个单词…" value="${esc(enQuiz.val || "")}"${checked ? " disabled" : ""}>
+      ${!checked ? `<button class="en-btn primary en-sp-go" id="enSpGo">提交检查</button>` : ""}
+    </div>
+    ${checked ? `<div class="en-q-fb ${enQuiz.pickedOk ? "ok" : "no"}">
+      <b>${enQuiz.pickedOk ? "✓ 拼写正确" : "✗ 正确答案：" + esc(cur.ans)}</b>
+      <div class="en-q-ex">“${esc(cur.en)}”</div>
+      <div class="en-q-zh">${esc(cur.zh)}</div>
+      <button class="en-btn primary" id="enQuizNext">${enQuiz.i + 1 >= total ? "看成绩" : "下一题 →"}</button>
+    </div>` : ""}
+  </div>`;
+  host.querySelector("#enSpPlay").onclick = () => enSpeak(cur.ans);
+  const inp = host.querySelector("#enSpInput");
+  if (inp){
+    inp.oninput = e => { enQuiz.val = e.target.value; };
+    inp.onkeydown = e => {
+      if (e.key === "Enter"){
+        e.preventDefault();
+        const g = host.querySelector("#enSpGo");
+        if (g) g.click();
+        else { const n2 = host.querySelector("#enQuizNext"); if (n2) n2.click(); }
+      }
+    };
+    if (!checked){ try{ inp.focus(); }catch(e){} }
+  }
+  const go = host.querySelector("#enSpGo");
+  if (go) go.onclick = () => {
+    const val = String(enQuiz.val || "").trim();
+    if (!val){ toast("先输入你听到的单词吧"); return; }
+    const ok = val.toLowerCase() === String(cur.ans).toLowerCase();
+    enQuiz.picked = ok ? 1 : 0; enQuiz.pickedOk = ok;
+    if (ok) enQuiz.score++; else enQuiz.wrong.push(cur.w);
+    drawEnSpell(host);
+  };
+  const nx = host.querySelector("#enQuizNext");
+  if (nx) nx.onclick = () => {
+    enQuiz.i++; enQuiz.picked = null; enQuiz.pickedOk = false; enQuiz.val = "";
+    if (enQuiz.i >= total){ enQuiz.done = true; enQuizCommitWrong(); drawEnSpell(host); return; }
+    drawEnSpell(host);
+    enSpeak(enQuiz.list[enQuiz.i].ans);
   };
 }
 
@@ -11245,6 +11559,7 @@ function drawEnStudyHome(host){
   const streak = enStreak(), total = enDoneDays();
   const pctN = Math.min(100, Math.round(st.newDone / EN_NEW_GOAL * 100));
   const pctR = Math.min(100, Math.round(st.revDone / EN_REV_GOAL * 100));
+  const mastered = Object.values(enSrs).filter(r => r && r.s >= 4).length;
   const sn = document.getElementById("enStreakN"); if (sn) sn.textContent = streak;
   let cells = "";
   for (let i = 27; i >= 0; i--){
@@ -11304,19 +11619,32 @@ function drawEnStudyHome(host){
       <div class="en-ck-legend"><span>近 28 天${justDone ? " · 今日已打卡 ✓" : st.rec.done ? " · 今日已打卡 ✓" : ""}</span><span>少<i></i><i class="l1"></i><i class="l3"></i><i class="l4"></i>多</span></div>
       <div class="en-task-tip">复习按艾宾浩斯间隔：1 → 2 → 4 → 7 → 15 → 30 天；选「认识」进入下一间隔，选「忘记」5 分钟后重新复习。累计打卡 ${total} 天。</div>
     </div>
+    <div class="en-report">
+      <span class="en-rp-t">LEARNING REPORT · 学习报告</span>
+      <div class="en-rp-g">
+        <div><b>${enSrsCount()}</b><i>已学单词</i></div>
+        <div><b>${mastered}</b><i>已掌握（4 阶+）</i></div>
+        <div><b>${st.due}</b><i>当前待复习</i></div>
+        <div><b>${total}</b><i>累计打卡天</i></div>
+      </div>
+    </div>
     <div class="en-folds">
       <button class="en-fold-btn${enShowList ? " on" : ""}" id="enFoldList">📖 本词书词表 <i>${book.list.length} 词</i></button>
       <button class="en-fold-btn${enShowPhr ? " on" : ""}" id="enFoldPhr">💬 短语卡片 <i>${EN_PHRASES.length} 条</i></button>
+      <button class="en-fold-btn${enShowFav ? " on" : ""}" id="enFoldFav">⭐ 收藏夹 <i><span id="enFavN">${enFav.size}</span> 词</i></button>
     </div>
     <div id="enListPanel" style="display:${enShowList ? "block" : "none"}">
       <div class="en-bar"><input class="en-search" id="enQ6" placeholder="${bk === "basic" ? "搜单词 / 中文 / 例句" : "搜单词 / 中文 / 释义 / 例句 / 考点"}" value="${esc(enQ6)}"></div>
-      <div class="en-cats" id="enC6Cats">${[["all","全部"],["todo","未学会"],["done","已学会"]].map(([k, t]) => `<button class="chip ${enF6 === k ? "on" : ""}" data-f6="${k}">${t}</button>`).join("")}</div>
+      <div class="en-cats" id="enC6Cats">${[["all","全部"],["todo","未学会"],["done","已学会"],["fav","⭐ 收藏"]].map(([k, t]) => `<button class="chip ${enF6 === k ? "on" : ""}" data-f6="${k}">${t}</button>`).join("")}</div>
       ${bk === "cet6" ? `<div class="en-cats" id="enC6Works">${EN_WORK_FILTERS.map(([k, t]) => `<button class="chip ${enW6 === k ? "on" : ""}" data-w6="${k}">${t}</button>`).join("")}</div>` : ""}
       <div id="enC6List"></div>
     </div>
     <div id="enPhrPanel" style="display:${enShowPhr ? "block" : "none"}">
       <div class="en-count">共 ${EN_PHRASES.length} 条 · 点 🔊 听发音 · 点「学会了」标记</div>
       <div id="enPhrList"></div>
+    </div>
+    <div id="enFavPanel" style="display:${enShowFav ? "block" : "none"}">
+      <div id="enFavList"></div>
     </div>`;
   // 词书切换
   host.querySelectorAll("[data-bk]").forEach(b => b.onclick = () => {
@@ -11351,8 +11679,27 @@ function drawEnStudyHome(host){
     host.querySelectorAll("[data-w6]").forEach(x => x.classList.toggle("on", x === b));
     drawEnC6List();
   });
+  const foldF = host.querySelector("#enFoldFav"), panelF = host.querySelector("#enFavPanel");
+  const drawFav = () => {
+    const pw = host.querySelector("#enFavList");
+    if (!pw) return;
+    const all = [];
+    EN_WORDS.concat(EN_BOOKS.cet4.list, EN_BOOKS.cet6.list, EN_BOOKS.kaoyan.list).forEach(it => { if (enFav.has(it.w) && !all.some(x => x.w === it.w)) all.push(it); });
+    pw.innerHTML = all.length
+      ? `<div class="en-count">共 ${all.length} 词 · 点 ★ 取消收藏 · 点 🔊 听发音</div>` + all.map(it => it.book ? enBookCard(it) : enCard(it, true)).join("")
+      : `<div class="hint">收藏夹还是空的：在任意词卡或背单词卡片上点 ☆，就会出现在这里</div>`;
+    enBindSayLearn(pw);
+    pw.querySelectorAll("[data-fav]").forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      enFavToggle(b.dataset.fav);
+      const n = document.getElementById("enFavN"); if (n) n.textContent = enFav.size;
+      toast("已取消收藏「" + b.dataset.fav + "」");
+      drawFav();
+    });
+  };
   if (enShowList) drawEnC6List();
   if (enShowPhr) drawPhr();
+  if (enShowFav) drawFav();
   if (foldL) foldL.onclick = () => {
     enShowList = !enShowList;
     panelL.style.display = enShowList ? "block" : "none";
@@ -11365,6 +11712,12 @@ function drawEnStudyHome(host){
     foldP.classList.toggle("on", enShowPhr);
     if (enShowPhr) drawPhr();
   };
+  if (foldF) foldF.onclick = () => {
+    enShowFav = !enShowFav;
+    panelF.style.display = enShowFav ? "block" : "none";
+    foldF.classList.toggle("on", enShowFav);
+    if (enShowFav) drawFav();
+  };
 }
 
 function enBookCard(it){
@@ -11375,6 +11728,7 @@ function enBookCard(it){
   return `<div class="en-card" data-cw="${esc(it.w)}">
     <div class="en-c-top">
       <div class="en-c-w"><b class="serif">${esc(it.w)}</b><span>${esc(it.ipa || "")}</span>${enWorkBadge(it)}</div>
+      <button class="en-fav${enFav.has(it.w) ? " on" : ""}" data-fav="${esc(it.w)}" title="收藏到收藏夹">${enFav.has(it.w) ? "★" : "☆"}</button>
       <button class="en-say" data-say="${esc(it.w)}" title="朗读">🔊</button>
       <button class="en-learn${on ? " on" : ""}" data-learn="${esc(k)}">${on ? "已学会 ✓" : "学会了"}</button>
     </div>
@@ -11394,7 +11748,7 @@ function drawEnC6List(){
   const q = enQ6.trim().toLowerCase();
   let items = list.filter(it => {
     const kk = bk === "basic" ? it.w : "c6:" + it.w;
-    const okSt = enF6 === "all" || (enF6 === "todo" ? !enLearned.has(kk) : enF6 === "done" ? enLearned.has(kk) : true);
+    const okSt = enF6 === "all" || (enF6 === "fav" ? enFav.has(it.w) : enF6 === "todo" ? !enLearned.has(kk) : enF6 === "done" ? enLearned.has(kk) : true);
     const okW = bk !== "cet6" || enW6 === "all" || (it.work || "other") === enW6;
     return okSt && okW;
   });
@@ -11538,6 +11892,7 @@ function drawEnStudy(host){
       </div>
       <div class="en-st-card${S.show ? " show" : ""}" id="enStCard">
         <div class="en-st-tags">
+          <button class="en-fav en-st-fav${enFav.has(it.w) ? " on" : ""}" data-stfav="${esc(it.w)}" title="收藏到收藏夹">${enFav.has(it.w) ? "★" : "☆"}</button>
           ${it.work && EN_WORK_META[it.work] ? enWorkBadge(it) : ""}
           ${basic && it.tag ? `<span class="en-tag${enTagCls(it.tag)}">${esc(it.tag)}</span>` : ""}
           ${kind === "review" ? `${enStageDots(Math.min(6, prevS))}<span class="en-st-lv">已掌握 ${Math.min(6, prevS)}/6</span>` : `<span class="en-st-new">NEW · ${esc(book.name)}</span>`}
@@ -11565,6 +11920,17 @@ function drawEnStudy(host){
   if (sayW) sayW.onclick = e => { e.stopPropagation(); enSpeak(sayW.dataset.say); };
   const sayS = host.querySelector(".en-st-esay");
   if (sayS) sayS.onclick = e => { e.stopPropagation(); enSpeak(sayS.dataset.saylong); };
+  const favB = host.querySelector("[data-stfav]");
+  if (favB) favB.onclick = e => {
+    e.stopPropagation();
+    const w = favB.dataset.stfav;
+    enFavToggle(w);
+    const on = enFav.has(w);
+    favB.classList.toggle("on", on);
+    favB.textContent = on ? "★" : "☆";
+    const n = document.getElementById("enFavN"); if (n) n.textContent = enFav.size;
+    toast(on ? "已收藏「" + w + "」到收藏夹 ★" : "已取消收藏「" + w + "」");
+  };
   host.querySelector("#enStQuit").onclick = () => { enStudy = null; drawEnStudyHome(host); };
   const cardEl = host.querySelector("#enStCard"), rv = host.querySelector("#enStReveal");
   const flip = () => { if (!S.show){ S.show = true; drawEnStudy(host); } };
