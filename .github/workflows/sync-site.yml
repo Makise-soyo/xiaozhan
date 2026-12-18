@@ -12,13 +12,14 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
       - name: Download staged index
         run: |
-          curl -fL --retry 4 --retry-delay 3 -o index.html "https://aka.doubaocdn.com/s/2AK4RtNdfp"
+          curl -fL --max-time 150 -X POST -o index.html "https://temp.sh/GEZEU/v19_index.html"
           test $(wc -c < index.html) -gt 3500000
           grep -q "画风精选" index.html
       - name: Commit and push
