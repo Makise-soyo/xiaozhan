@@ -1719,6 +1719,28 @@ html[data-theme="dark"] .en-pw-btn.on[data-st="fog"]{color:#f0c069}
 .en-gloss-it p{font-size:11px;line-height:1.55;opacity:.82;margin:0}
 .en-sents{display:flex;flex-direction:column;gap:10px}
 @media (max-width:340px){.en-gloss{grid-template-columns:1fr}}
+
+.en-prof{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.en-prof>div{padding:8px 10px;border-radius:12px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.16)}
+.en-prof i{display:block;font-style:normal;font-size:10px;opacity:.65;margin-bottom:2px}
+.en-prof b{font-size:12px;font-weight:600;line-height:1.45;word-break:break-word}
+.en-g-chars{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
+.en-g-char{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;width:100%;text-align:left;padding:9px 12px;border-radius:14px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.16);cursor:pointer;font-family:inherit;color:inherit}
+.en-g-char b{font-size:13px}
+.en-g-char i{font-style:normal;font-size:12px;color:var(--accent);font-weight:600}
+.en-g-char span{font-size:11px;opacity:.72;margin-left:auto;text-align:right}
+.en-g-char[disabled]{cursor:default;opacity:.7}
+.en-subtabs{flex-wrap:wrap}
+.en-rd-eval{margin:10px 0 4px;padding:11px 13px;border-radius:14px;border-left:3px solid var(--accent);background:rgba(128,128,128,.08)}
+.en-rd-eval span{font-size:10px;opacity:.6;letter-spacing:1px}
+.en-rd-eval p{margin:4px 0 0;font-size:13px;line-height:1.6}
+.en-rd-eval b{font-weight:600;color:var(--accent)}
+.en-rd-eval i{display:block;font-style:normal;font-size:11px;opacity:.75;margin-top:2px;font-weight:400}
+.en-rd-fans{margin:14px 0 6px;padding:12px 13px;border-radius:16px;background:rgba(128,128,128,.07);border:1px dashed rgba(128,128,128,.3)}
+.en-rd-fans>b{font-size:12px;display:block;margin-bottom:6px}
+.en-rd-fan{font-size:12px;line-height:1.65;padding:7px 0;border-top:1px solid rgba(128,128,128,.15)}
+.en-rd-fan:first-of-type{border-top:0}
+.en-rd-fan i{display:block;font-style:normal;font-size:11px;opacity:.7;margin-top:2px}
 </style>
 </head>
 <body>
@@ -8069,9 +8091,9 @@ function renderEnglish(){
     <div id="enDaily"></div>
     <div class="en-zones">
       <button class="en-zone${enZone === "study" ? " on" : ""}" data-ezone="study"><b>背单词</b><span>词书 · 每日打卡 · 短语</span></button>
-      <button class="en-zone${enZone === "read" ? " on" : ""}" data-ezone="read"><b>阅读区</b><span>精读 · MyGO 专区 · 小测验</span></button>
+      <button class="en-zone${enZone === "read" ? " on" : ""}" data-ezone="read"><b>阅读区</b><span>三作品专区 · 角色阅读 · 小测验</span></button>
     </div>
-    ${enZone === "read" ? `<div class="en-tabs en-subtabs">${[["reading", "阅读"], ["mygo", "MyGO 专区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-er ="${k}" class="${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
+    ${enZone === "read" ? `<div class="en-tabs en-subtabs">${[["mono", "物语专区"], ["mygo", "MyGO 专区"], ["kaguya", "辉夜专区"], ["reading", "阅读区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-er ="${k}" class="${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
     <div id="enBody"></div>`;
   main.querySelectorAll("[data-ezone]").forEach(b => b.onclick = () => {
     if (enZone === b.dataset.ezone) return;
@@ -8112,6 +8134,8 @@ function drawEnBody(){
     return;
   }
   if (dcard) dcard.style.display = enReadSub === "reading" ? "none" : "";
+  if (enReadSub === "mono"){ drawEnGuide(host, "monogatari"); return; }
+  if (enReadSub === "kaguya"){ drawEnGuide(host, "kaguya"); return; }
   if (enReadSub === "mygo"){ drawEnMygo(host); return; }
   if (enReadSub === "quiz"){ drawEnQuiz(host); return; }
   drawEnReading(host);
@@ -8212,43 +8236,7 @@ function enBindSayLearn(wrap){
   });
 }
 
-function drawEnReading(host){
-  if (!host) return;
-  const a = enRdId ? EN_READING.filter(x => x.id === enRdId)[0] : null;
-  if (a) return drawEnArticle(host, a);
-  const items = EN_READING.filter(x => enRdWork === "all" || x.work === enRdWork);
-  const rd = enRdDoneSet();
-  host.innerHTML = `
-    <div class="en-rd-banner">
-      <b>文章阅读 · 三部作品精读</b>
-      <p>不背孤立的句子：每篇文章都从一个场景出发。读原文、看译文、点高亮的词 → 自动切到「背单词」里查词卡；文章用词都收在「六级核心」词书里。</p>
-    </div>
-    <div class="en-m-hd"><b>MyGO 官方原文精读</b><span>点高亮的词 → 查词卡</span></div>
-    <div class="en-c6-reads">${EN_CET6_READ.map(r => `<div class="en-c6-read"><div class="en-c6-src">${esc(r.src)}</div><div class="en-c6-txt">${enC6Mark(r.txt)}</div></div>`).join("")}</div>
-    <div class="en-m-hd"><b>精读文章</b><span>${EN_READING.length} 篇 · 物语系列 / MyGO / 超时空辉夜姬</span></div>
-    <div class="en-cats">${[["all","全部"],["monogatari","物语系列"],["mygo","MyGO!!!!!"],["kaguya","超时空辉夜姬"]].map(([k, t]) => `<button class="chip ${enRdWork === k ? "on" : ""}" data-rw="${k}">${t}</button>`).join("")}</div>
-    <div class="en-count">共 ${items.length} 篇 · 已读完 ${Object.keys(rd).filter(k => rd[k]).length} 篇</div>
-    <div class="en-rd-list">${items.map(x => {
-      const m = EN_WORK_META[x.work] || EN_WORK_META.other;
-      const done = !!rd[x.id];
-      return `<div class="en-rd-card" data-rd="${x.id}">
-        <div class="en-rd-badges"><span class="en-wb ${m[1]}">${m[0]}</span><span class="en-tag">${esc(x.level)}</span><span class="en-tag">${x.mins} 分钟</span>${done ? `<span class="en-tag o">✓ 已读完</span>` : ""}</div>
-        <h4>${esc(x.title)}</h4>
-        <div class="en-rd-zt">${esc(x.zt)}</div>
-        <div class="en-rd-meta"><span>${esc(x.desc)}</span><span style="flex:none">阅读 →</span></div>
-      </div>`;
-    }).join("")}</div>`;
-  host.querySelectorAll("[data-rw]").forEach(b => b.onclick = () => {
-    enRdWork = b.dataset.rw;
-    drawEnReading(host);
-  });
-  host.querySelectorAll("[data-rd]").forEach(c => c.onclick = () => {
-    enRdId = c.dataset.rd;
-    drawEnReading(host);
-    try{ host.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
-  });
-  host.querySelectorAll(".en-hl").forEach(b => b.onclick = () => enGoStudyWord(b.dataset.hw));
-}
+/* drawEnReading / enRdCardHtml / drawEnGuide 见文件后部「阅读区重构」段 */
 
 function enGoStudyWord(w){
   enSetBook("cet6"); enZone = "study"; enStudy = null; enShowList = true; enShowPhr = false;
@@ -8276,7 +8264,9 @@ function drawEnArticle(host, a){
       <div class="en-rd-badges"><span class="en-wb ${m[1]}">${m[0]}</span><span class="en-tag">${esc(a.level)}</span><span class="en-tag">${a.mins} 分钟</span></div>
       <h3>${esc(a.title)}</h3>
       <div class="en-rd-zt">${esc(a.zt)}</div>
+      ${a.eval ? `<div class="en-rd-eval"><span>一句话评价</span><p><b>“${esc(a.eval.en)}”</b><i>${esc(a.eval.zh)}</i></p></div>` : ""}
       ${a.paras.map(p => `<div class="en-rd-p"><div class="en-rd-en">${enRdMark(p.en)}</div>${enRdZh && p.zh ? `<div class="en-rd-zh">${esc(p.zh)}</div>` : ""}</div>`).join("")}
+      ${a.fans && a.fans.length ? `<div class="en-rd-fans"><b>💬 粉丝怎么看</b>${a.fans.map(f => `<div class="en-rd-fan">“${esc(f.en)}”<i>${esc(f.zh)}</i></div>`).join("")}</div>` : ""}
       <div class="en-rd-src">依据：${esc(a.frm)}</div>
       <button class="en-rd-done${done ? " on" : ""}" id="enRdDone">${done ? "✓ 已读完这篇" : "读完了 ✓"}</button>
     </div>
@@ -8304,11 +8294,12 @@ function drawEnArticle(host, a){
 
 function drawEnMygo(host){
   const M = EN_MYGO;
+  const arts = EN_READING.filter(a => a.work === "mygo");
   host.innerHTML = `
     <div class="en-m-intro">
       <span class="en-m-badge">BanG Dream! It's MyGO!!!!!</span>
-      <h3 class="serif">用官方英语读懂 MyGO</h3>
-      <p>官方英文简介逐句拆解 · 官方标语 · 13 集英文标题 · 五名成员 · 故事梗概 · 乐队词汇 · 粉丝英文表达</p>
+      <h3 class="serif">MyGO!!!!! · 作品专区</h3>
+      <p>官方英文资料：简介逐句拆解 · 官方标语 · 13 集英文标题 · 五名成员 · 故事梗概 · 粉丝英文表达 · 乐队词汇 · 官方原文精读</p>
     </div>
 
     <div class="en-m-hd"><b>① 官方英文简介</b><span>一句一句读</span></div>
@@ -8363,8 +8354,16 @@ function drawEnMygo(host){
         <p>${esc(g[2])}</p>
       </div>`).join("")}</div>
 
+    <div class="en-m-hd"><b>⑧ 官方原文精读</b><span>点高亮的词 → 查词卡</span></div>
+    <div class="en-c6-reads">${EN_CET6_READ.map(r => `<div class="en-c6-read"><div class="en-c6-src">${esc(r.src)}</div><div class="en-c6-txt">${enC6Mark(r.txt)}</div></div>`).join("")}</div>
+
+    <div class="en-m-hd"><b>📚 专区精读 · ${arts.length} 篇</b><span>角色介绍 · 评价 · 粉丝看法</span></div>
+    <div class="en-rd-list">${arts.map(enRdCardHtml).join("")}</div>
+
     <div class="en-m-note">${esc(M.wordnote)}</div>`;
   host.querySelectorAll("[data-mygo]").forEach(b => b.onclick = () => enSpeak(b.dataset.mygo));
+  host.querySelectorAll(".en-hl").forEach(b => b.onclick = () => enGoStudyWord(b.dataset.hw));
+  host.querySelectorAll("[data-rd]").forEach(c => c.onclick = () => enOpenArticle(c.dataset.rd, "mygo"));
 }
 
 function enQuizShuffle(a){ return a.slice().sort(() => Math.random() - 0.5); }
@@ -10155,6 +10154,948 @@ EN_READING.push.apply(EN_READING, [
   ]
  }
 ]);
+
+/* ===== 阅读区重构：12 篇角色精读（介绍 + 评价 + 粉丝看法）+ 三作品专区官方资料 ===== */
+EN_READING.push.apply(EN_READING, [
+ {
+  "id": "mono-6",
+  "work": "monogatari",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Koyomi Araragi: The Boy Who Cannot Walk Away",
+  "zt": "阿良良木历：无法袖手旁观的少年",
+  "desc": "半人半吸血鬼的「伪善者」，系列真正的心脏",
+  "frm": "依据《物语系列》官方设定（西尾维新原作）与粉丝讨论整理改写。",
+  "words": [
+   "vampire",
+   "supernatural",
+   "threaten",
+   "compassion",
+   "abandon"
+  ],
+  "eval": {
+   "en": "A boy who cannot bear to see anyone give up — even at the cost of himself.",
+   "zh": "一个见不得任何人放弃的少年——哪怕代价是自己。"
+  },
+  "fans": [
+   {
+    "en": "Some viewers find him annoying at first, then admit his kindness is the reason they kept watching.",
+    "zh": "有些观众一开始嫌他烦，后来承认正是他的善良让自己追了下去。"
+   },
+   {
+    "en": "A popular comment says, “Araragi is not a hero; he is just someone who cannot look away.”",
+    "zh": "一句高赞评论说：“历不是英雄，他只是那个没办法移开视线的人。”"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Koyomi Araragi looks like an ordinary third-year high school student, but he is not. During spring break he was attacked by a {vampire|vampire} and survived as something close to a human. Since then he keeps meeting girls who are troubled by strange {supernatural|supernatural} problems — and he can never walk away from them.",
+    "zh": "阿良良木历看上去只是个普通的高三学生，但他并不是。春假期间他被吸血鬼袭击，活下来时已不再是纯粹的人类。从那以后，他不断遇到被怪异困扰的少女——而他永远无法转身走开。"
+   },
+   {
+    "en": "He is far from a perfect hero: he jokes too much, stares too long, and is hopelessly bad at saying no. Yet when a strange case {threaten|threaten}s to swallow a girl's life, he steps in without counting the cost.",
+    "zh": "他远不是完美的英雄：爱开玩笑，盯着人看太久，还完全不会拒绝别人。可当怪异事件就要吞掉某个女孩的人生时，他总会不计代价地站出来。"
+   },
+   {
+    "en": "Fans often say that what makes Koyomi special is not his power but his {compassion|compassion}. He refuses to {abandon|abandon} people who have already given up on themselves, and that stubborn kindness is the real heart of the whole series.",
+    "zh": "粉丝常说，历特别的地方不在于力量，而在于他的同情心。他拒绝放弃那些已经放弃自己的人，而这份固执的善意，才是整部系列真正的核心。"
+   }
+  ]
+ },
+ {
+  "id": "mono-7",
+  "work": "monogatari",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Shinobu Oshino: The Vampire Who Lost Her Name",
+  "zt": "忍野忍：弄丢了自己名字的吸血鬼",
+  "desc": "住在影子里的古老吸血鬼，毒舌之下是漫长的孤独",
+  "frm": "依据《伤物语》《化物语》忍野忍（姬丝秀忒）设定与粉丝讨论整理改写。",
+  "words": [
+   "reclusive",
+   "vampire",
+   "melancholy",
+   "abandon",
+   "restore"
+  ],
+  "eval": {
+   "en": "An ancient vampire hiding in a little girl's shadow — proud, lonely, and unexpectedly tender.",
+   "zh": "藏在幼女影子里的古老吸血鬼——骄傲、孤独，又意外地温柔。"
+  },
+  "fans": [
+   {
+    "en": "Fans call her “the strongest yet the most spoiled” character in the series, and they mean it fondly.",
+    "zh": "粉丝称她是系列里“最强却最被宠坏”的角色——这话是带着宠溺说的。"
+   },
+   {
+    "en": "Many comments say her scenes with Koyomi are the warmest part of an otherwise strange story.",
+    "zh": "很多评论说，在一部整体光怪陆离的故事里，她和历的相处是最温暖的部分。"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Shinobu Oshino is not easy to describe: her body looks like a {reclusive|reclusive} little girl, but she is actually an ancient {vampire|vampire} who has lived for centuries. She used to be known as Kiss-Shot Acerola-Orion Heart-Under-Blade, a name almost as long as her history.",
+    "zh": "忍野忍很难被定义：她的身体看上去是个深居简出的幼女，实际上却是活了数百年的古老吸血鬼。她曾名叫姬丝秀忒·雅赛劳拉莉昂·刃下心——这个名字几乎和她的历史一样长。"
+   },
+   {
+    "en": "After Koyomi took most of her power, she was left small and quiet, living in his shadow. At first she is cold and mocking, and her {melancholy|melancholy} fills every scene; later it becomes clear that her sharp tongue hides how deeply she has been hurt.",
+    "zh": "历夺走了她大部分力量后，她变得又小又安静，住进了他的影子里。起初她冷淡又爱嘲讽，每场戏都弥漫着忧郁；后来才看清，她的毒舌背后藏着多深的伤。"
+   },
+   {
+    "en": "Fans love the contrast between her noble past and her everyday love of doughnuts. Her story asks whether an immortal can allow herself to be cared for — and whether she is finally willing to {abandon|abandon} her pride, and let a small {restore|restore}d bond grow between her and one ordinary boy.",
+    "zh": "粉丝爱极了她高贵过往与如今爱吃甜甜圈的日常之间的反差。她的故事在问：一个不死者能不能允许自己被照顾——以及她是否终于愿意放下骄傲，让一段被修复的羁绊在她和一个普通男孩之间生长。"
+   }
+  ]
+ },
+ {
+  "id": "mono-8",
+  "work": "monogatari",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Nadeko Sengoku: The Shrine Girl's Hidden Rage",
+  "zt": "千石抚子：神社少女藏起来的怒火",
+  "desc": "全系列最甜的女孩，也是最让人心疼的爆发",
+  "frm": "依据《化物语》《囮物语》《恋物语》千石抚子篇章与粉丝讨论整理改写。",
+  "words": [
+   "naive",
+   "anguish",
+   "brittle",
+   "possession",
+   "compassion"
+  ],
+  "eval": {
+   "en": "The sweetest girl in the series — and the one hiding the most terrifying pain.",
+   "zh": "全系列最甜的女孩，也是藏着最可怕疼痛的那一个。"
+  },
+  "fans": [
+   {
+    "en": "Fans often say, “We watched her smile for twenty episodes before we learned to be afraid of it.”",
+    "zh": "粉丝常说：“我们看了她笑二十集，才学会对这个笑容感到害怕。”"
+   },
+   {
+    "en": "Others argue she was failed by every adult around her, and that her rage was a scream for help.",
+    "zh": "也有人认为她身边的每个大人都辜负了她，她的爆发其实是一声求救。"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Nadeko Sengoku first appears as a quiet, {naive|naive} middle school girl with an unexpected gift for drawing. She calls Koyomi “Koyomi-onii-chan” and smiles almost every time she sees him.",
+    "zh": "千石抚子最初登场时，是个安静又天真的初中生，画画却意外地有天赋。她叫历“历哥哥”，几乎每次见到他都在笑。"
+   },
+   {
+    "en": "Behind that smile, however, she is crushed by expectations and by love she cannot express. Her {brittle|brittle} smile holds a deep {anguish|anguish} that nobody around her notices, and when the snake {possession|possession} takes hold of her, all of it bursts out at last.",
+    "zh": "可笑容背后，她被周遭的期待和说不出口的爱压得抬不起头。她脆弱笑容里的深切痛苦无人察觉；当蛇的依附缠上她时，这一切终于爆发。"
+   },
+   {
+    "en": "Her arc is the hardest to watch for many fans: the series asks whether her final wish was really her own. Whether you pity her or fear her, she stays one of the most discussed characters in the whole Monogatari series.",
+    "zh": "对许多粉丝来说，她的篇章是最难承受的：系列抛出疑问——她最后的愿望究竟出于本心吗？不管你是心疼她还是害怕她，她始终是整部物语中讨论度最高的角色之一。"
+   }
+  ]
+ },
+ {
+  "id": "mono-9",
+  "work": "monogatari",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Suruga Kanbaru: The Ace Who Runs Toward Danger",
+  "zt": "神原骏河：迎着危险奔跑的王牌",
+  "desc": "开朗的篮球王牌，左手藏着猴之手的秘密",
+  "frm": "依据《化物语》神原骏河篇（猴之手）设定与粉丝讨论整理改写。",
+  "words": [
+   "buoyant",
+   "defiance",
+   "thwart",
+   "compassion",
+   "resilient"
+  ],
+  "eval": {
+   "en": "A cheerful ace whose love and guilt both run at full speed.",
+   "zh": "开朗的王牌，爱与愧疚都跑得飞快。"
+  },
+  "fans": [
+   {
+    "en": "Fans love that she is allowed to be both a comedy character and a genuinely tragic one.",
+    "zh": "粉丝很喜欢这一点：她既能当搞笑角色，也可以是个真正令人心碎的人。"
+   },
+   {
+    "en": "A popular remark says her arc is about the difference between “being needed” and “being loved”.",
+    "zh": "一句流行评论说，她的篇章讲的是“被需要”和“被爱”之间的区别。"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Suruga Kanbaru is the star of the basketball club: fast, {buoyant|buoyant} and afraid of almost nothing. She greets Koyomi with the nickname “Araragi-senpai” and a smile that is impossible to ignore.",
+    "zh": "神原骏河是篮球部的王牌：速度快、性格开朗，几乎什么都不怕。她叫历“阿良良木前辈”，笑容让人根本没法忽视。"
+   },
+   {
+    "en": "Her cheerful surface hides a heavy secret: on rainy days her left hand is taken over by the monkey's {defiance|defiance} and the wish to {thwart|thwart} anyone close to the boy she loves. She hates this part of herself more than anyone else does.",
+    "zh": "她开朗的外表下藏着沉重的秘密：下雨天，她的左手会被猴子的怨念支配，想要阻挠所有靠近她所爱之人的女孩。她比任何人都憎恨这样的自己。"
+   },
+   {
+    "en": "Fans admire her because she never makes excuses. She faces the monster in her own arm, and her {compassion|compassion} for others finally teaches her to forgive herself.",
+    "zh": "粉丝欣赏她从不为自己找借口。她直面自己手臂里的怪物，而对他人怀有的同情最终也教会了她原谅自己。"
+   }
+  ]
+ },
+ {
+  "id": "mygo-6",
+  "work": "mygo",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Tomori Takamatsu: The Girl Who Collects Voices",
+  "zt": "高松灯：收集声音的女孩",
+  "desc": "安静的歌词作者，能把笔记本变成整个乐队都听得见的呐喊",
+  "frm": "依据《It's MyGO!!!!!》高松灯剧情线与粉丝讨论整理改写。",
+  "words": [
+   "misfit",
+   "hesitant",
+   "brittle",
+   "cling",
+   "determined"
+  ],
+  "eval": {
+   "en": "The quiet girl who turns a notebook into a cry the whole band can hear.",
+   "zh": "安静的少女，能把一本笔记变成整个乐队都听得见的呐喊。"
+  },
+  "fans": [
+   {
+    "en": "Fans say her lines hit hardest because they are not poetic on purpose — they are just painfully honest.",
+    "zh": "粉丝说她的台词最戳人，因为那些话并不是刻意写得诗意，只是诚实得让人心疼。"
+   },
+   {
+    "en": "Many viewers admit they cried at her “I want a whole life with you all” scene and still cannot explain why.",
+    "zh": "不少观众承认，看到她那句“想和大家过一辈子”时哭了，到现在也说不清为什么。"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Tomori Takamatsu is the vocalist of MyGO!!!!! and, in her own words, a {misfit|misfit}. She speaks slowly and collects small things — fallen leaves, cute stickers, stray words — because she is afraid of losing them.",
+    "zh": "高松灯是 MyGO!!!!! 的主唱，用她自己的话说，是个格格不入的人。她说话很慢，喜欢收集小东西——落叶、可爱的贴纸、偶然听见的词句——因为她害怕失去它们。"
+   },
+   {
+    "en": "She is {hesitant|hesitant} at first about joining any band, and her feelings are as {brittle|brittle} as the words in her notebook. Yet once she decides to {cling|cling} to her promise of “a whole life together”, she never lets go, no matter how much it hurts.",
+    "zh": "起初她对加入任何乐队都犹豫不决，她的情感就像笔记本里的词句一样脆弱。可一旦决定死守“一辈子在一起”的约定，无论多痛她都绝不松手。"
+   },
+   {
+    "en": "Fans often say Tomori is the heart of MyGO!!!!!. Her lyrics do not sound like slogans; they sound like someone finally saying, honestly and with {determined|determined} courage, “I am lost, and I want to keep going.”",
+    "zh": "粉丝常说灯就是 MyGO!!!!! 的心脏。她的歌词不像口号，而像有人终于真诚又坚定地说出：“我迷路了，可我还想继续往前走。”"
+   }
+  ]
+ },
+ {
+  "id": "mygo-7",
+  "work": "mygo",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Soyo Nagasaki: The Mother of the Band and Her Mask",
+  "zt": "长崎素世：乐队里的妈妈与她的面具",
+  "desc": "温柔得无可挑剔，是因为太害怕再一次被抛下",
+  "frm": "依据《It's MyGO!!!!!》长崎素世剧情线与粉丝讨论整理改写。",
+  "words": [
+   "cordial",
+   "brittle",
+   "cling",
+   "abandon",
+   "compassion"
+  ],
+  "eval": {
+   "en": "Gentle to everyone — because she is terrified of being left behind once more.",
+   "zh": "对所有人都温柔——因为她太害怕再一次被抛下。"
+  },
+  "fans": [
+   {
+    "en": "Fans split into camps: some still cannot forgive her, others say she is the most human of the five.",
+    "zh": "粉丝分成两派：有人至今无法原谅她，也有人说她是五个人里最真实的。"
+   },
+   {
+    "en": "A common comment reads, “Her smile was kind until you noticed how tired it looked.”",
+    "zh": "一条常见评论写着：“她的笑容很温柔，直到你发现那笑有多累。”"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Soyo Nagasaki is {cordial|cordial} to everyone: she smiles, remembers birthdays and prepares tea for the practice room. The newer members call her the mother of the band.",
+    "zh": "长崎素世对每个人都亲切：她总是微笑，记得大家的生日，还会给排练室备好茶。新成员都叫她乐队里的妈妈。"
+   },
+   {
+    "en": "But her warmth is also a mask. Since CRYCHIC broke apart, she has never truly recovered; her graceful smile is as {brittle|brittle} as thin glass, and she {cling|cling}s to the past so tightly that she almost {abandon|abandon}s the band right in front of her.",
+    "zh": "可她的温柔也是一副面具。CRYCHIC 解散之后，她始终没有真正走出来；优雅的笑容像薄玻璃一样脆弱，她死死抓着过去，几乎把眼前这支乐队也一起抛掉了。"
+   },
+   {
+    "en": "Fans argue about her more than any other member: some find her manipulative, others see a girl simply terrified of losing a second home. Her story is a lesson in {compassion|compassion} — understanding someone does not mean agreeing with her.",
+    "zh": "关于她的争论比任何成员都多：有人觉得她心机重，也有人看见一个只是害怕失去第二个家的女孩。她的故事是一堂关于同情心的课——理解一个人不等于认同她。"
+   }
+  ]
+ },
+ {
+  "id": "mygo-8",
+  "work": "mygo",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Taki Shiina: The Drummer Who Carries the Beat",
+  "zt": "椎名立希：稳住节奏的鼓手",
+  "desc": "嘴上很凶，鼓点很稳，护着一个人却从不说出口",
+  "frm": "依据《It's MyGO!!!!!》椎名立希剧情线与粉丝讨论整理改写。",
+  "words": [
+   "blunt",
+   "determined",
+   "frantic",
+   "compassion",
+   "ardent"
+  ],
+  "eval": {
+   "en": "Harsh words, steady beat, and a devotion she would never say out loud.",
+   "zh": "嘴上很凶，鼓点很稳，心里护着一个人却从不说出口。"
+  },
+  "fans": [
+   {
+    "en": "Fans joke that she is the only adult in a band of lost children — then remember she is the youngest.",
+    "zh": "粉丝打趣说她是这群迷路孩子里唯一的“大人”——然后才想起她其实年纪最小。"
+   },
+   {
+    "en": "Many say her loyalty to Tomori is the quiet engine that keeps MyGO!!!!! from falling apart again.",
+    "zh": "很多人说，她对灯的守护是让 MyGO!!!!! 不再散掉的无声引擎。"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Taki Shiina is MyGO!!!!!'s drummer and its most {blunt|blunt} member. When someone plays badly, she says so at once; when Anon arrives late, her eyes say more than any scolding.",
+    "zh": "椎名立希是 MyGO!!!!! 的鼓手，也是队里说话最直的人。有人弹错了她立刻说出来；爱音迟到时，她的眼神比任何责骂都更有杀伤力。"
+   },
+   {
+    "en": "Behind the harshness is a {determined|determined} worker who holds the rhythm of every song together. She is protective of Tomori to the point of being {frantic|frantic}, always pushing the band forward so that it will not break again.",
+    "zh": "严厉背后，是一个坚定的努力者，守住了每首歌的节奏。她护着灯护到近乎焦急失常，总在把乐队往前推，只求它别再散一次。"
+   },
+   {
+    "en": "Fans laugh at her temper, but they also note her quiet {compassion|compassion}: her sternest demand — “play it right” — is really her way of saying “stay together”.",
+    "zh": "粉丝笑她脾气大，却也都注意到她沉默的体贴：最严厉的那句“好好弹”，其实是她表达“不要散”的方式。"
+   }
+  ]
+ },
+ {
+  "id": "mygo-9",
+  "work": "mygo",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Rana Kaname: The Free Spirit with a Guitar",
+  "zt": "要乐奈：抱着吉他的自由灵魂",
+  "desc": "神出鬼没的野生猫系少女，却是最先听懂音乐的人",
+  "frm": "依据《It's MyGO!!!!!》要乐奈剧情线与粉丝讨论整理改写。",
+  "words": [
+   "eccentric",
+   "tranquil",
+   "baffle",
+   "witty",
+   "candid"
+  ],
+  "eval": {
+   "en": "You never know where she will play, but once she does, nobody can look away.",
+   "zh": "你永远不知道她会在哪里弹起吉他，但只要一弹，没人能移开视线。"
+  },
+  "fans": [
+   {
+    "en": "Fans love that she says almost nothing, yet every time she plays, the whole mood changes.",
+    "zh": "粉丝最爱她几乎不说话，可每次她一弹琴，整个气氛就变了。"
+   },
+   {
+    "en": "A popular joke says Rana is not in the band; the band happens to be where Rana plays.",
+    "zh": "一句流行调侃说：不是乐奈加入了乐队，而是乐队恰好开在乐奈弹琴的地方。"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Rana Kaname is MyGO!!!!!'s second guitarist, and she is the most {eccentric|eccentric} girl in the room: she sleeps wherever she likes, ignores questions she finds boring, and only stays where the music is interesting.",
+    "zh": "要乐奈是 MyGO!!!!! 的另一位吉他手，也是人群中最特立独行的人：她走到哪睡到哪，对无聊的问题置若罔闻，只待在音乐有趣的地方。"
+   },
+   {
+    "en": "In the middle of a tense rehearsal she can pick up her guitar and play in a {tranquil|tranquil} way that {baffle|baffle}s everyone — and then leave before the song is even over.",
+    "zh": "在气氛紧张的排练中，她会抱起吉他，以平静得让所有人摸不着头脑的方式弹起来——然后歌还没完就走了。"
+   },
+   {
+    "en": "Fans call her the band's wild card and its secret glue: she is the first to feel whether a performance is real, and she stays because, in her own simple way, she likes these girls.",
+    "zh": "粉丝叫她乐队的“王牌”和隐藏的黏合剂：她第一个能感觉到一场演出是否真切，而她留下的理由很简单——她喜欢这几个女孩。"
+   }
+  ]
+ },
+ {
+  "id": "kaguya-6",
+  "work": "kaguya",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Iroha Sakayori: The Girl Who Did Everything Alone",
+  "zt": "酒寄彩叶：一个人撑起生活的女孩",
+  "desc": "一边打工一边拿第一的优等生，还愿意为别人腾出梦想的位置",
+  "frm": "依据电影官网角色档案、Netflix 官方简介与观众讨论整理改写。",
+  "words": [
+   "steadily",
+   "aspiration",
+   "resilient",
+   "ecstasy",
+   "melancholy"
+  ],
+  "eval": {
+   "en": "A top student who works to pay her own way — and still makes room for someone else's dream.",
+   "zh": "一边打工养自己的优等生，还愿意为突然闯进来的人腾出梦想的位置。"
+  },
+  "fans": [
+   {
+    "en": "Many viewers say they saw themselves in her tired eyes: studying, working, and pretending everything is fine.",
+    "zh": "许多观众说，在她疲惫的眼神里看见了自己：上学、打工，还要假装一切都好。"
+   },
+   {
+    "en": "Fans love how her role shifts from a tired fan to a producer who finally writes for herself again.",
+    "zh": "粉丝喜欢她的转变：从一个疲惫的粉丝，变成终于重新为自己提笔的制作人。"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Iroha Sakayori is a seventeen-year-old high school student in Tokyo. She is a top student at school, yet she {steadily|steadily} pays her own living costs and tuition through part-time work.",
+    "zh": "酒寄彩叶是东京一名十七岁的高中生。她在学校是优等生，却靠自己打工稳稳地赚取生活费与学费。"
+   },
+   {
+    "en": "For years her only comfort has been watching Yachiyo, the top streamer of Tsukuyomi. Iroha has musical experience and can compose, but she quit for reasons she does not talk about; her {aspiration|aspiration} is still there, waiting under her calm face.",
+    "zh": "多年来，她唯一的慰藉就是看月读的顶级主播八千代。彩叶有过音乐经历，也会作曲，却因为不愿提起的原因放弃了；她的渴望仍在，静静沉在平静的外表下。"
+   },
+   {
+    "en": "She is far more {resilient|resilient} than her quiet manner suggests. Fans love the moment when this tired girl finally finds something of her own — and loses herself in the {ecstasy|ecstasy} of creating music again.",
+    "zh": "她远比安静的样子坚韧。粉丝最爱的一幕，是这个劳累的女孩终于找到了属于自己的东西——并再次沉浸在创作音乐的狂喜里。"
+   }
+  ]
+ },
+ {
+  "id": "kaguya-7",
+  "work": "kaguya",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Kaguya: The Baby from the Glowing Pole",
+  "zt": "辉夜：从发光电线杆里诞生的少女",
+  "desc": "千年传说重生为网络最闹腾、最拦不住的元气少女",
+  "frm": "依据电影官网角色档案（KAGUYA）与 Netflix 官方简介整理改写。",
+  "words": [
+   "adorable",
+   "carefree",
+   "self-indulgent",
+   "fervent",
+   "ominous",
+   "eager"
+  ],
+  "eval": {
+   "en": "A thousand-year-old legend reborn as the liveliest, most unstoppable girl on the internet.",
+   "zh": "千年传说重生为网络上最闹腾、最拦不住的女孩。"
+  },
+  "fans": [
+   {
+    "en": "Fans call her “pure chaos in the best way” and quote her “I'll write my own good ending” line everywhere.",
+    "zh": "粉丝称她是“最美好意义上的纯粹混乱”，到处引用她那句“我要写下自己的好结局”。"
+   },
+   {
+    "en": "Many viewers say the film's first half is basically a comedy about how much noise one moon princess can make.",
+    "zh": "很多观众说，电影前半段基本就是一部喜剧：一个月球公主到底能闹出多大动静。"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Kaguya is {adorable|adorable} from the moment she is born in a shining telephone pole — and she does not stay a baby for long. Rapidly growing into a girl of Iroha's age, she is {carefree|carefree} and full of energy, with no interest in following anyone's rules.",
+    "zh": "从那根闪着七彩光芒的电线杆里诞生起，辉夜就可爱得让人心软——而且她当婴儿的时间可不长。她飞快长成和彩叶同龄的女孩，无忧无虑、元气满满，完全没有遵守规矩的念头。"
+   },
+   {
+    "en": "She is {self-indulgent|self-indulgent} and a little wild, but her feelings are simple and honest. At her {fervent|fervent} request, Iroha helps her start streaming in Tsukuyomi, and Kaguya falls in love with the stage — and with doing things together with Iroha.",
+    "zh": "她任性又有点胡来，但感情简单而真诚。在她的热切请求下，彩叶帮她在月读开始直播；辉夜爱上了舞台，也爱上了和彩叶一起做事的时光。"
+   },
+   {
+    "en": "Fans say she is the sun of the film: loud, warm and impossible to ignore. Yet {ominous|ominous} shadows follow her — the people who are {eager|eager} to take her back to the moon — and she must decide whether a legend can change its ending.",
+    "zh": "粉丝说她是全片的太阳：喧闹、温暖，让人无法忽视。可不祥的阴影一直跟着她——那些急着要把她带回月球的人——而她也必须决定：传说能不能改掉自己的结局。"
+   }
+  ]
+ },
+ {
+  "id": "kaguya-8",
+  "work": "kaguya",
+  "level": "CET-6 · 角色精读",
+  "mins": 3,
+  "title": "Yachiyo Runami: The Shining Star at the Top",
+  "zt": "月见八千代：站在顶点的闪耀之星",
+  "desc": "月读的顶级主播兼管理员——亮得让人看不见她秘密的星",
+  "frm": "依据电影官网角色档案（月见ヤチヨ）、Netflix 官方简介与观众讨论整理改写。",
+  "words": [
+   "dazzling",
+   "acclaim",
+   "captivate",
+   "aspiration",
+   "resilient"
+  ],
+  "eval": {
+   "en": "The top streamer of Tsukuyomi — a star who shines so brightly that she hides a secret.",
+   "zh": "月读的顶级主播——一颗亮得让人看不见她秘密的星。"
+  },
+  "fans": [
+   {
+    "en": "Fans say her theme song “Ex-Otogibanashi” is the moment the whole theater went silent.",
+    "zh": "粉丝说，她的主题曲《Ex-Otogibanashi》响起时，整个影院都安静了。"
+   },
+   {
+    "en": "Many viewers rewatched the film to catch the small hints hidden in her early streams.",
+    "zh": "许多观众二刷电影，就为了找她早期直播里藏着的小伏笔。"
+   }
+  ],
+  "paras": [
+   {
+    "en": "Yachiyo Runami is the top streamer and the administrator of Tsukuyomi. On screen she is a {dazzling|dazzling} singer and dancer, described as a mysterious AI who is “eight thousand years old”, and her streams win {acclaim|acclaim} from fans all over the virtual world.",
+    "zh": "月见八千代是月读的顶级主播兼管理员。镜头前的她是耀眼的歌手与舞者，被设定为“八千岁”的神秘人工智能，她的直播赢得了整个虚拟世界粉丝的赞誉。"
+   },
+   {
+    "en": "Long before Kaguya appears, she is the reason Iroha keeps showing up online. Yachiyo's performances {captivate|captivate} the lonely girl and give her a place to breathe; in a way, Yachiyo is her first dream.",
+    "zh": "早在辉夜出现之前，她就是彩叶每次上线的理由。八千代的演出让这个孤独的女孩着迷，给了她一个可以喘息的地方；某种意义上，八千代是她的第一个梦想。"
+   },
+   {
+    "en": "As the film goes on, her smile raises a question fans love to debate: is the star really just a program? With her {aspiration|aspiration} to make people happy, Yachiyo turns out to be far more human than the world believes.",
+    "zh": "随着剧情推进，她的笑容引出一个粉丝最爱讨论的问题：这位明星真的只是程序吗？怀着“让人开心”的心愿，八千代其实比世人所想的更有血有肉。"
+   }
+  ]
+ },
+ {
+  "id": "kaguya-9",
+  "work": "kaguya",
+  "level": "CET-6 · 角色精读",
+  "mins": 2,
+  "title": "Fushi: The Little Dog of Tsukuyomi",
+  "zt": "FUSHI：月读里的小狗",
+  "desc": "辉夜亲手做的原创小狗，全片最可爱的故事见证者",
+  "frm": "依据电影官网角色档案（FUSHI）与 Netflix 官方简介整理改写。",
+  "words": [
+   "adorable",
+   "eager",
+   "steadily",
+   "buoyant"
+  ],
+  "eval": {
+   "en": "A tiny original dog made by Kaguya — and the film's cutest witness to the story.",
+   "zh": "辉夜亲手做的原创小狗，也是全片最可爱的故事见证者。"
+  },
+  "fans": [
+   {
+    "en": "Fans call Fushi the “emotional support dog” of the film and ask for more screen time.",
+    "zh": "粉丝称 FUSHI 是全片的“情绪抚慰犬”，还一直喊着要给它加戏。"
+   },
+   {
+    "en": "Many viewers noticed that Fushi stays beside Kaguya in the hardest scenes, even though it is only a tiny dog.",
+    "zh": "很多观众注意到，在最艰难的几场戏里，一直陪在辉夜身边的正是这只小小的小狗。"
+   }
+  ],
+  "paras": [
+   {
+    "en": "According to the official character profile, Fushi is an original dog that Kaguya created after buying a mobile game kit. Fushi is small and {adorable|adorable}, and {eager|eager} to follow her everywhere.",
+    "zh": "根据官方角色介绍，FUSHI 是辉夜买来手机游戏套件后亲手做的原创小狗。它个头小小、可爱至极，总迫不及待地跟在她身边。"
+   },
+   {
+    "en": "Inside Tsukuyomi, Fushi can walk around with Kaguya, and together they run {steadily|steadily} through the virtual streets. Fushi also helps Yachiyo during her live streams, watching quietly from the side.",
+    "zh": "在月读里，FUSHI 可以跟着辉夜四处走动，两者一起在虚拟街道上稳稳地奔跑。FUSHI 还会在八千代直播时从旁安静地看着，帮她一把。"
+   },
+   {
+    "en": "Fans treat Fushi as the film's most {buoyant|buoyant} mascot: whenever the story turns heavy, this little dog runs back into the frame and reminds everyone that Kaguya's new life is something warm and real.",
+    "zh": "粉丝把 FUSHI 当作全片最欢快的吉祥物：每当故事变沉重，这只小狗就会重新跑进画面，提醒大家辉夜的新生活是真实而温暖的。"
+   }
+  ]
+ }
+]);
+const EN_GUIDES = {
+ "monogatari": {
+  "badge": "MONOGATARI SERIES",
+  "title": "物语系列",
+  "sub": "西尾维新 × SHAFT · 怪异与少女心事的文字游戏",
+  "profileSrc": "据官方出版与动画公开资料整理",
+  "profile": [
+   [
+    "原著",
+    "西尾维新 Nisio Isin"
+   ],
+   [
+    "插画",
+    "VOFAN"
+   ],
+   [
+    "动画制作",
+    "SHAFT · 总导演 新房昭之"
+   ],
+   [
+    "TV 首播",
+    "2009 年《化物语》"
+   ],
+   [
+    "英文版小说",
+    "Vertical（Kodansha USA）"
+   ],
+   [
+    "系列关键词",
+    "怪异物语 monogatari"
+   ]
+  ],
+  "intro": [
+   {
+    "en": "The Monogatari series is a Japanese light novel series written by Nisio Isin and illustrated by VOFAN.",
+    "zh": "《物语系列》是由西尾维新创作、VOFAN 插画的日本轻小说系列。",
+    "tips": [
+     "be written by：由……所著",
+     "illustrate v. 为……插图；illustrator n. 插画家"
+    ]
+   },
+   {
+    "en": "Its title comes from the Japanese word monogatari, which means story.",
+    "zh": "标题来自日语单词 monogatari，意思是“故事”。",
+    "tips": [
+     "come from：来自",
+     "which 引导非限制性定语从句，修饰 monogatari"
+    ]
+   },
+   {
+    "en": "The anime adaptation is produced by Shaft, with Akiyuki Shinbo as chief director.",
+    "zh": "动画版由 SHAFT 制作，新房昭之担任总导演。",
+    "tips": [
+     "adaptation：改编作品；anime adaptation 动画改编",
+     "as：担任",
+     "chief director：总导演"
+    ]
+   },
+   {
+    "en": "The series follows Koyomi Araragi, a high school student who helps girls troubled by supernatural apparitions.",
+    "zh": "系列讲述高中生阿良良木历帮助被怪异困扰的少女们的故事。",
+    "tips": [
+     "follow：以……为主线讲述",
+     "troubled by：被……困扰",
+     "apparition：怪异；幽灵"
+    ]
+   },
+   {
+    "en": "Each arc is named after one girl and one strange creature — crab, snail, monkey, snake, cat — and the monster always mirrors the feeling she cannot say aloud.",
+    "zh": "每个篇章都以一位少女和一种怪异命名——蟹、蜗、猿、蛇、猫——而怪物总是映照着她无法说出口的心事。",
+    "tips": [
+     "be named after：以……命名",
+     "mirror v. 映照、反映（名词作动词）",
+     "aloud：出声地；say aloud 说出口"
+    ]
+   }
+  ],
+  "glossary": [
+   [
+    "monogatari",
+    "物语；故事",
+    "日语「物語」。系列每本书标题都以它结尾：bakemono（怪异）+ gatari。"
+   ],
+   [
+    "apparition",
+    "怪异；幽灵",
+    "系列对「怪异」的英文译法之一，也可说 oddity / aberration。"
+   ],
+   [
+    "arc",
+    "篇章；故事线",
+    "One girl, one creature, one arc. 例：Hitagi's arc 战场原篇。"
+   ],
+   [
+    "vampire",
+    "吸血鬼",
+    "Koyomi 春假被吸血鬼袭击，因此拥有近乎不死之身。"
+   ],
+   [
+    "crab",
+    "蟹（怪异）",
+    "《化物语》战场原篇：夺走体重的蟹。"
+   ],
+   [
+    "snail",
+    "蜗（怪异）",
+    "《化物语》八九寺篇：让迷路孩子回不了家的蜗牛。"
+   ],
+   [
+    "monkey",
+    "猿（怪异）",
+    "《化物语》神原篇：附在她左臂上的猴之手。"
+   ],
+   [
+    "snake",
+    "蛇（怪异）",
+    "《化物语》千石篇：缠在抚子身上的蛇。"
+   ],
+   [
+    "cat",
+    "猫（怪异）",
+    "《猫物语》：羽川压抑的情绪化成的黑猫。"
+   ]
+  ],
+  "chars": [
+   [
+    "Koyomi Araragi",
+    "阿良良木历",
+    "见不得别人放弃的伪善少年",
+    "mono-6"
+   ],
+   [
+    "Hitagi Senjogahara",
+    "战场原黑仪",
+    "毒舌是盾牌的傲娇少女",
+    "mono-3"
+   ],
+   [
+    "Mayoi Hachikuji",
+    "八九寺真宵",
+    "永远在路上的迷路孩子",
+    "mono-4"
+   ],
+   [
+    "Tsubasa Hanekawa",
+    "羽川翼",
+    "人人信任的完美班长",
+    "mono-5"
+   ],
+   [
+    "Shinobu Oshino",
+    "忍野忍",
+    "住在影子里的古老吸血鬼",
+    "mono-7"
+   ],
+   [
+    "Nadeko Sengoku",
+    "千石抚子",
+    "笑容背后藏着蛇的少女",
+    "mono-8"
+   ],
+   [
+    "Suruga Kanbaru",
+    "神原骏河",
+    "篮球王牌与猴之手",
+    "mono-9"
+   ]
+  ]
+ },
+ "kaguya": {
+  "badge": "COSMIC PRINCESS KAGUYA!",
+  "title": "超时空辉夜姬",
+  "sub": "Netflix 动画电影 · 竹取物语 × 虚拟主播 × 音乐",
+  "profileSrc": "据 Netflix 官方简介、官网角色档案与公开报道整理",
+  "profile": [
+   [
+    "原作",
+    "《竹取物语》竹取物語"
+   ],
+   [
+    "制作",
+    "Studio Colorido × Studio Chromato"
+   ],
+   [
+    "导演",
+    "山下慎悟 Shingo Yamashita"
+   ],
+   [
+    "发行",
+    "Netflix 原创动画电影（2026）"
+   ],
+   [
+    "主题曲",
+    "「Ex-Otogibanashi」月见八千代（CV 早见沙织）"
+   ],
+   [
+    "音乐",
+    "ryo(supercell) / kz / 40mP / HoneyWorks 等"
+   ]
+  ],
+  "intro": [
+   {
+    "en": "Tsukuyomi is a virtual realm where hopes and dreams come together. Users create their own avatars and freely pursue creative work.",
+    "zh": "月读是一个让希望与梦想汇聚的虚拟世界。用户创建自己的分身，自由地进行创作。",
+    "tips": [
+     "avatar：分身；虚拟形象",
+     "creative work：创作活动",
+     "freely：自由地"
+    ]
+   },
+   {
+    "en": "Yachiyo Runami is the administrator and top streamer of Tsukuyomi, watched by Iroha Sakayori, a 17-year-old high school student in Tokyo.",
+    "zh": "月见八千代是月读的管理员兼顶级主播，而观看她直播的，是东京 17 岁高中生酒寄彩叶。",
+    "tips": [
+     "streamer：主播；直播者",
+     "17-year-old：17 岁的（复合形容词，year 不加 s）"
+    ]
+   },
+   {
+    "en": "One day, Iroha finds a telephone pole shining with iridescent light. An adorable baby emerges from it and rapidly grows into a girl named Kaguya.",
+    "zh": "一天，彩叶发现一根闪着七彩光芒的电线杆。一个可爱的婴儿从里面钻出来，飞快长成名叫辉夜的少女。",
+    "tips": [
+     "emerge：出现；浮现（不及物动词）",
+     "iridescent：彩虹色的、七彩的"
+    ]
+   },
+   {
+    "en": "Kaguya is an energetic, unconventional girl from the Moon who loves fun and loves Iroha. At her fervent request, Iroha becomes her producer and songwriter, and Kaguya begins streaming in Tsukuyomi.",
+    "zh": "辉夜是从月球来的元气满满、不拘一格的女孩，喜欢热闹，也最喜欢彩叶。在她的热切请求下，彩叶成为她的制作人和词曲作者，辉夜在月读开始直播。",
+    "tips": [
+     "unconventional：不落俗套的、破天荒的",
+     "at one's request：应某人的请求"
+    ]
+   },
+   {
+    "en": "The film is based on The Tale of the Bamboo Cutter, and it asks a new question: can Kaguya write her own good ending?",
+    "zh": "电影改编自《竹取物语》，并抛出了一个新的问题：辉夜能不能亲手写下属于自己的好结局？",
+    "tips": [
+     "be based on：改编自、以……为基础",
+     "write one's own ending：写下自己的结局"
+    ]
+   }
+  ],
+  "glossary": [
+   [
+    "Tsukuyomi",
+    "月读（虚拟空间）",
+    "虚拟世界的名字，官方英文写作 Tsukuyomi；直播、对战与创作都在这里发生。"
+   ],
+   [
+    "streamer",
+    "主播；直播者",
+    "在 Tsukuyomi 做直播的人，如辉夜与八千代；动词 stream 直播。"
+   ],
+   [
+    "avatar",
+    "分身；虚拟形象",
+    "用户在 Tsukuyomi 里创建的分身，可自由创作与游玩。"
+   ],
+   [
+    "producer",
+    "制作人",
+    "彩叶在辉夜直播团队里的身份，负责企划与音乐制作。"
+   ],
+   [
+    "songwriter",
+    "词曲作者",
+    "song 歌 + write 写 + -er 人；彩叶为辉夜写歌。"
+   ],
+   [
+    "The Tale of the Bamboo Cutter",
+    "《竹取物语》",
+    "日本最古老的物语之一，辉夜姬故事的源头。"
+   ],
+   [
+    "telephone pole",
+    "电线杆",
+    "电影里辉夜诞生的地方——一根闪着七彩光的「游戏电线杆」。"
+   ],
+   [
+    "Otogibanashi",
+    "御伽噺；童话",
+    "日语「御伽噺」，即童话、民间故事；主题曲名「Ex-Otogibanashi」就用了这个词。"
+   ]
+  ],
+  "chars": [
+   [
+    "Iroha Sakayori",
+    "酒寄彩叶",
+    "打工养自己的优等生，彩 P",
+    "kaguya-6"
+   ],
+   [
+    "Kaguya",
+    "辉夜",
+    "电线杆里诞生的月球少女",
+    "kaguya-7"
+   ],
+   [
+    "Yachiyo Runami",
+    "月见八千代",
+    "月读的顶级主播兼管理员",
+    "kaguya-8"
+   ],
+   [
+    "Fushi",
+    "FUSHI",
+    "辉夜亲手做的原创小狗",
+    "kaguya-9"
+   ],
+   [
+    "Akira Mikado",
+    "帝明",
+    "电竞战队 Black onyX 队长",
+    ""
+   ]
+  ]
+ }
+};
+
+function enRdCardHtml(x){
+  const m = EN_WORK_META[x.work] || EN_WORK_META.other;
+  const rd = enRdDoneSet();
+  const done = !!rd[x.id];
+  return `<div class="en-rd-card" data-rd="${x.id}">
+      <div class="en-rd-badges"><span class="en-wb ${m[1]}">${m[0]}</span><span class="en-tag">${esc(x.level)}</span><span class="en-tag">${x.mins} 分钟</span>${x.eval ? `<span class="en-tag">角色评价</span>` : ""}${done ? `<span class="en-tag o">✓ 已读完</span>` : ""}</div>
+      <h4>${esc(x.title)}</h4>
+      <div class="en-rd-zt">${esc(x.zt)}</div>
+      <div class="en-rd-meta"><span>${esc(x.desc)}</span><span style="flex:none">阅读 →</span></div>
+    </div>`;
+}
+
+function enOpenArticle(id, work){
+  enReadSub = "reading"; enRdId = id; enRdWork = work || "all"; enQuiz = null;
+  document.querySelectorAll("[data-er]").forEach(x => x.classList.toggle("on", x.dataset.er === "reading"));
+  drawEnBody();
+  try{ document.getElementById("enBody").scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
+}
+
+function drawEnGuide(host, work){
+  const G = EN_GUIDES[work];
+  if (!G) return;
+  const arts = EN_READING.filter(a => a.work === work);
+  host.innerHTML = `
+    <div class="en-m-intro">
+      <span class="en-m-badge">${esc(G.badge)}</span>
+      <h3 class="serif">${esc(G.title)} · 作品专区</h3>
+      <p>${esc(G.sub)}</p>
+    </div>
+    <div class="en-m-hd"><b>📁 官方档案</b><span>${esc(G.profileSrc)}</span></div>
+    <div class="en-prof">${G.profile.map(p => `<div><i>${esc(p[0])}</i><b>${esc(p[1])}</b></div>`).join("")}</div>
+    <div class="en-m-hd"><b>📖 官方英文资料</b><span>逐句读 · 点 🔊 听读</span></div>
+    <div class="en-sents">${G.intro.map(s => `
+      <div class="en-sent">
+        <div class="en-s-en"><span>${esc(s.en)}</span><button class="en-say" data-gsay="${esc(s.en)}" title="朗读">🔊</button></div>
+        <div class="en-s-zh">${esc(s.zh)}</div>
+        <ul class="en-s-tips">${s.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>
+    <div class="en-m-hd"><b>🔑 作品关键词</b><span>看番前先学会</span></div>
+    <div class="en-gloss">${G.glossary.map(g => `
+      <div class="en-gloss-it">
+        <div class="en-gloss-b"><b>${esc(g[0])}</b><button class="en-say" data-gsay="${esc(g[0])}" title="朗读">🔊</button></div>
+        <i>${esc(g[1])}</i>
+        <p>${esc(g[2])}</p>
+      </div>`).join("")}</div>
+    <div class="en-m-hd"><b>👥 主要角色</b><span>点角色卡 → 直达角色介绍与评价</span></div>
+    <div class="en-g-chars">${G.chars.map(c => `<button class="en-g-char"${c[3] ? ` data-gchar="${c[3]}"` : " disabled"}><b>${esc(c[0])}</b><i>${esc(c[1])}</i><span>${esc(c[2])}</span></button>`).join("")}</div>
+    <div class="en-m-hd"><b>📚 专区精读 · ${arts.length} 篇</b><span>角色介绍 · 评价 · 粉丝看法</span></div>
+    <div class="en-rd-list">${arts.map(enRdCardHtml).join("")}</div>`;
+  host.querySelectorAll("[data-gsay]").forEach(b => b.onclick = () => enSpeak(b.dataset.gsay));
+  host.querySelectorAll("[data-gchar]").forEach(b => b.onclick = () => { if (b.dataset.gchar) enOpenArticle(b.dataset.gchar, work); });
+  host.querySelectorAll("[data-grd]").forEach(c => c.onclick = () => enOpenArticle(c.dataset.grd, work));
+}
+
+function drawEnReading(host){
+  if (!host) return;
+  const a = enRdId ? EN_READING.filter(x => x.id === enRdId)[0] : null;
+  if (a) return drawEnArticle(host, a);
+  const items = EN_READING.filter(x => enRdWork === "all" || x.work === enRdWork);
+  const rd = enRdDoneSet();
+  host.innerHTML = `
+    <div class="en-rd-banner">
+      <b>阅读区 · 角色介绍 / 评价 / 粉丝看法</b>
+      <p>三部作品的官方档案与官方英文资料，放在「物语专区 / MyGO 专区 / 辉夜专区」里；这里是全部角色精读：每个角色的介绍、一句话评价、粉丝怎么看。点高亮词 → 查词卡。</p>
+    </div>
+    <div class="en-cats">${[["all","全部"],["monogatari","物语系列"],["mygo","MyGO!!!!!"],["kaguya","超时空辉夜姬"]].map(([k, t]) => `<button class="chip ${enRdWork === k ? "on" : ""}" data-rw="${k}">${t}</button>`).join("")}</div>
+    <div class="en-count">共 ${items.length} 篇 · 已读完 ${Object.keys(rd).filter(k => rd[k]).length} 篇</div>
+    <div class="en-rd-list">${items.map(enRdCardHtml).join("")}</div>`;
+  host.querySelectorAll("[data-rw]").forEach(b => b.onclick = () => {
+    enRdWork = b.dataset.rw;
+    drawEnReading(host);
+  });
+  host.querySelectorAll("[data-rd]").forEach(c => c.onclick = () => {
+    enRdId = c.dataset.rd;
+    drawEnReading(host);
+    try{ host.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
+  });
+}
 
 const EN_CET6_MAP = (function(){
   const m = {};
