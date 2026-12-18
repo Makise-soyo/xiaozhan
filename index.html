@@ -1690,6 +1690,34 @@ html[data-theme="dark"] .ansy-tag.gold{color:#ecc089}
 .ansy-empty{text-align:center;padding:24px 10px;color:var(--faint);font-size:11.5px;line-height:1.8;border:1px dashed var(--line);border-radius:14px}
 html[data-theme="dark"] .ansy-story,html[data-theme="dark"] .ansy-work,html[data-theme="dark"] .ansy-video,html[data-theme="dark"] .ansy-prof-card{box-shadow:none}
 
+/* ===== 爱素漫画区 ===== */
+.ansy-stats.five{grid-template-columns:repeat(5,1fr)}
+.ansy-stats.five b{font-size:15px}
+.ansy-stats.five span{font-size:8px;letter-spacing:-.2px}
+.ansy-plat.p-bili{color:#d1568e;border-color:rgba(209,86,142,.35);background:rgba(209,86,142,.08)}
+.ansy-plat.p-weibo{color:#d07a2c;border-color:rgba(208,122,44,.35);background:rgba(208,122,44,.08)}
+.ansy-plat.p-dynasty{color:#5b78b8;border-color:rgba(91,120,184,.35);background:rgba(91,120,184,.08)}
+.ansy-comic-tip{display:flex;gap:7px;align-items:flex-start;font-size:10px;line-height:1.68;color:var(--muted);background:var(--accent-soft);border:1px solid rgba(226,96,123,.18);border-radius:12px;padding:8px 10px;margin:0 0 10px}
+.ansy-comic-tip b{color:var(--accent);flex:none}
+.ansy-random{border:1px solid rgba(226,96,123,.32);background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:5px 10px;font-size:10px;font-family:inherit;cursor:pointer;font-weight:700;white-space:nowrap}
+.ansy-comic{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:0 0 10px;box-shadow:var(--shadow);overflow:hidden;display:flex;min-height:132px}
+.ansy-comic-cover{flex:none;width:98px;position:relative;display:block;text-decoration:none;background:linear-gradient(155deg,#e2607b 0%,#d99a4e 55%,#5a9cba 100%);overflow:hidden}
+.ansy-comic-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .25s}
+.ansy-comic:hover .ansy-comic-cover img{transform:scale(1.035)}
+.ansy-comic-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-family:"Noto Serif SC",serif;text-align:center;padding:7px}
+.ansy-comic-ph b{font-size:25px;opacity:.92;line-height:1}
+.ansy-comic-ph span{font-size:9px;opacity:.92;letter-spacing:.4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ansy-comic-main{flex:1;min-width:0;padding:10px 11px 9px}
+.ansy-comic .ansy-badges{margin-bottom:4px}
+.ansy-comic h3{font-family:"Noto Serif SC",serif;font-size:13.5px;line-height:1.45;margin:0}
+.ansy-comic h3 a{color:var(--ink);text-decoration:none}
+.ansy-comic .ansy-author{font-size:9.5px;color:var(--faint);margin-top:3px;line-height:1.45}
+.ansy-comic .ansy-sum{font-size:10.5px;line-height:1.68;color:var(--muted);margin:5px 0 0}
+.ansy-comic-bot{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}
+.ansy-comic-bot .ansy-tag{font-size:8.5px;padding:1px 5px;border-radius:5px}
+.ansy-comic-bot .ansy-go{font-size:9.5px;padding:5px 9px;border-radius:8px}
+html[data-theme="dark"] .ansy-comic{box-shadow:none}
+
 /* ===== 英语区 v16：阅读交互增强（查词弹窗 / 字号 / 进度条 / 体裁筛选 / 错题回顾） ===== */
 .en-rd-tools{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:10px;color:var(--faint)}
 .en-rd-prog{flex:1;height:4px;border-radius:99px;background:var(--line);overflow:hidden}
@@ -3555,7 +3583,7 @@ async function renderHome(){
     ["topics", "殿堂", "动漫 · TOP10 名人堂年度奖", "✦"],
     ["music", "音乐", "点歌台 · 一起听", "♪"],
     ["english", "英语", "单词本 · 六级词 · MyGO 专区", "✎"],
-    ["ansy", "爱素文区", "千早爱音 × 长崎素世 · CP 同人", "♡"]
+    ["ansy", "爱素文区", "千早爱音 × 长崎素世 · 小说漫画同人", "♡"]
   ];
   $("#main").innerHTML = `
     <div class="home-hero">
@@ -22455,10 +22483,362 @@ try{ const _af = JSON.parse(localStorage.getItem("xzAnsyFav") || "[]"); if (Arra
 let ANSY_READ = new Set();
 try{ const _ar = JSON.parse(localStorage.getItem("xzAnsyRead") || "[]"); if (Array.isArray(_ar)) ANSY_READ = new Set(_ar.filter(x => typeof x === "string")); }catch(e){}
 function ansySaveSet(key, set){ try{ localStorage.setItem(key, JSON.stringify([...set])); }catch(e){} }
+/* ===== 爱素漫画 · 数据（外部同人漫画仅作公开来源索引） ===== */
+const ANSY_COMICS = [
+ {
+  "id": "c1",
+  "plat": "nga",
+  "platName": "NGA",
+  "kind": "8页短漫 · 个人汉化",
+  "title": "[个人汉化] ちょくじょう老师小漫画：队内负责方向",
+  "author": "作者 ちょくじょう / NGA 个人汉化",
+  "date": "2025-07-05",
+  "url": "https://nga.178.com/read.php?page=e&tid=44532331",
+  "cover": "https://aka.doubaocdn.com/l/HaYchTBbP1",
+  "tags": [
+   "爱素",
+   "日常",
+   "搞笑",
+   "汉化"
+  ],
+  "desc": "「队内负责方向」小故事：爱音追问素世在队里到底负责什么，被素世一句话噎了回去；爱希也在旁边凑热闹。共 8 页个人汉化，原作者赞在文末。"
+ },
+ {
+  "id": "c2",
+  "plat": "nga",
+  "platName": "NGA",
+  "kind": "10页短漫 · 个人汉化",
+  "title": "[个人汉化] ちょくじょう老师：今日爱素大学习！",
+  "author": "作者 ちょくじょう / NGA 个人汉化",
+  "date": "2025-04-29",
+  "url": "https://nga.178.com/read.php?tid=43956278",
+  "cover": "https://aka.doubaocdn.com/l/sXYMRWZDKN",
+  "tags": [
+   "日常",
+   "雨天",
+   "汉化"
+  ],
+  "desc": "雨天打乱了原本的约定，素世与爱音临时改成室内‘大学习’？ちょくじょう老师的爱素短漫个人汉化，看素世如何用她的方式接住爱音的小情绪。"
+ },
+ {
+  "id": "c3",
+  "plat": "nga",
+  "platName": "NGA",
+  "kind": "8页短篇 · 汉化",
+  "title": "[mygo同人漫画][爱素糖] 最好的礼物",
+  "author": "NGA 搬运 · 汉化同人",
+  "date": "2023-11-02",
+  "url": "https://nga.178.com/read.php?tid=38237578",
+  "cover": "https://aka.doubaocdn.com/l/P1q4vV6Frj",
+  "tags": [
+   "交往",
+   "礼物",
+   "糖分超标",
+   "汉化"
+  ],
+  "desc": "爱音纠结‘交往第一步该送什么礼物’，素世嘴上嫌弃，转头却把一个包装好的盒子塞到她手里——‘只是顺便，不喜欢就还我。’阅读顺序：从右到左、从上到下。"
+ },
+ {
+  "id": "c4",
+  "plat": "bili",
+  "platName": "B站",
+  "kind": "短漫 · 个人翻译",
+  "title": "【MyGO!!!!!】[爱素] 学习会（ちょくじょう）",
+  "author": "作者 ちょくじょう / 翻译嵌字 Sinogi",
+  "date": "2023-10",
+  "url": "https://www.bilibili.com/opus/854612927570771976",
+  "cover": "https://aka.doubaocdn.com/l/dwksG1VhVg",
+  "tags": [
+   "学习会",
+   "甜向",
+   "汉化"
+  ],
+  "desc": "爱音和素世凑在一起开学习会，结果某人根本静不下心来……ちょくじょう老师的短漫个人翻译嵌字版，可在 B 站专栏直接翻图阅读。"
+ },
+ {
+  "id": "c5",
+  "plat": "nga",
+  "platName": "NGA",
+  "kind": "全彩短漫",
+  "title": "[MyGO][lyy] anon大抵也得了看见soyo的脸就想笑的病吧？",
+  "author": "作者 Lyy / NGA 搬运",
+  "date": "2024",
+  "url": "https://bbs.nga.cn/read.php?tid=40329360",
+  "cover": "https://aka.doubaocdn.com/l/6EzSgT5xjU",
+  "tags": [
+   "Lyy",
+   "全彩",
+   "Q版",
+   "喜剧"
+  ],
+  "desc": "Lyy 老师的全彩 Q 版短漫：爱音一看到素世的脸就忍不住笑出声，素世一脸无语——甜度和笑点都很密，还有 Lyy 标志性的软萌画风。"
+ },
+ {
+  "id": "c6",
+  "plat": "nga",
+  "platName": "NGA",
+  "kind": "图楼 · 多作者合集",
+  "title": "[mygo氵] 屯了好久的爱素",
+  "author": "NGA 玩家社区图楼",
+  "date": "2023-12-24",
+  "url": "https://bbs.nga.cn/read.php?tid=38786266",
+  "cover": "https://aka.doubaocdn.com/l/rTO9NcVD86",
+  "tags": [
+   "图楼",
+   "插画",
+   "短漫",
+   "合集"
+  ],
+  "desc": "楼主把攒了很久的爱素插画与短漫一次性放出来，一张接一张的双人糖图，适合存下来当壁纸；图楼形式，持续翻页慢慢磕。"
+ },
+ {
+  "id": "c7",
+  "plat": "weibo",
+  "platName": "微博",
+  "kind": "全彩短漫 · WEB再录",
+  "title": "【WEB再录/ansy】记仇狐狸心机狗",
+  "author": "周大帕里",
+  "date": "2026-08-19",
+  "url": "https://www.sina.cn/news/detail/5333739360227106.html",
+  "cover": "https://aka.doubaocdn.com/l/YGtVO0vnpv",
+  "tags": [
+   "全彩",
+   "狐狸与狗",
+   "七夕再录",
+   "喜剧"
+  ],
+  "desc": "周大帕里老师七夕解禁的 WEB 再录：记仇的狐狸素世与心机的小狗爱音，一场关于‘MyGO!!!!! 203X’的可爱拉扯。"
+ },
+ {
+  "id": "c8",
+  "plat": "weibo",
+  "platName": "微博",
+  "kind": "授权汉化 · 短篇",
+  "title": "（授权汉化）爱素小短篇",
+  "author": "原作者 YUU（X@YRK_ev）",
+  "date": "2025-06-15",
+  "url": "https://sina.cn/news/detail/5177856679478540.html",
+  "cover": "https://aka.doubaocdn.com/l/rUEtRSqGxt",
+  "tags": [
+   "授权汉化",
+   "直球",
+   "小甜饼"
+  ],
+  "desc": "原作者 YUU 的授权汉化短篇：素世不小心看到爱音手机里的秘密，被一句直球‘最喜欢你’击中，整篇甜度超标。"
+ },
+ {
+  "id": "c9",
+  "plat": "bili",
+  "platName": "B站",
+  "kind": "原创小漫画 · 47秒",
+  "title": "[Mygo／爱素同人小漫画] 愚人节的告白也算数？",
+  "author": "UP主 半杯水158",
+  "date": "2025-04-01",
+  "url": "https://www.bilibili.com/video/BV16qZxYdEaz/",
+  "cover": "https://aka.doubaocdn.com/s/GCMlJiMECf",
+  "tags": [
+   "愚人节",
+   "告白",
+   "自制手绘"
+  ],
+  "desc": "4 月 1 日的告白到底算不算数？UP 主从晚上 7 点画到凌晨 4 点的自制爱素同人小漫画，幼幼画风但意外很甜。"
+ },
+ {
+  "id": "c10",
+  "plat": "bili",
+  "platName": "B站",
+  "kind": "全彩小甜漫 · 26秒",
+  "title": "画了爱素的小甜漫…——是你擅自变成太阳照亮我的全世界",
+  "author": "UP主 预兆zzz",
+  "date": "2026-01-14",
+  "url": "https://www.bilibili.com/video/BV1K8rWBLEHF/",
+  "cover": "https://aka.doubaocdn.com/s/S370K3esgW",
+  "tags": [
+   "全彩",
+   "小甜漫",
+   "治愈"
+  ],
+  "desc": "「是你擅自变成太阳，照亮我的全世界。」UP 预兆zzz 画的全彩爱素小甜漫，画风温柔，半分钟就能被暖到。"
+ },
+ {
+  "id": "c11",
+  "plat": "bili",
+  "platName": "B站",
+  "kind": "短漫汉化 · ちょくじょう",
+  "title": "[mygo短漫汉化] 空闲时间",
+  "author": "作者 ちょくじょう / UP主 猫猫糕汉化",
+  "date": "2026-02-07",
+  "url": "https://www.bilibili.com/video/BV1rbFWzDEoa/",
+  "cover": "https://aka.doubaocdn.com/s/tpB4YSFLQ2",
+  "tags": [
+   "汉化",
+   "日常",
+   "短漫"
+  ],
+  "desc": "ちょくじょう老师短漫汉化：练习室里难得的空闲时间，爱音和素世凑在一起消磨时光的小日常。"
+ },
+ {
+  "id": "c12",
+  "plat": "bili",
+  "platName": "B站",
+  "kind": "短漫汉化 · ちょくじょう",
+  "title": "[mygo短漫汉化] 看流星",
+  "author": "作者 ちょくじょう / UP主 猫猫糕汉化",
+  "date": "2026-02-07",
+  "url": "https://www.bilibili.com/video/BV18GFWzaEnw/",
+  "cover": "https://aka.doubaocdn.com/s/b1LrIDBisg",
+  "tags": [
+   "汉化",
+   "星夜",
+   "短漫"
+  ],
+  "desc": "ちょくじょう老师短漫汉化：一起看流星的夜晚，爱音和素世之间安安静静的小片段，许下的愿望里一定有对方。"
+ },
+ {
+  "id": "c13",
+  "plat": "bili",
+  "platName": "B站",
+  "kind": "短漫汉化 · ちょくじょう",
+  "title": "[mygo短漫汉化] 早饭",
+  "author": "作者 ちょくじょう / UP主 猫猫糕汉化",
+  "date": "2026-02-07",
+  "url": "https://www.bilibili.com/video/BV1h3FWzAE31/",
+  "cover": "https://aka.doubaocdn.com/s/TnHif8uqVM",
+  "tags": [
+   "汉化",
+   "早饭",
+   "日常"
+  ],
+  "desc": "ちょくじょう老师短漫汉化：从一顿早饭开始的爱素日常，平平淡淡的小甜饼，适合早上配早餐看。"
+ },
+ {
+  "id": "c14",
+  "plat": "bili",
+  "platName": "B站",
+  "kind": "改编短漫 · 25秒",
+  "title": "【爱素/短漫】小拖油瓶（依据倒带老师的文改编）",
+  "author": "UP主 一颗西蓝花dish",
+  "date": "2025-09-24",
+  "url": "https://www.bilibili.com/video/BV1zZnpzeEpd/",
+  "cover": "https://aka.doubaocdn.com/s/uUqJmxbNS9",
+  "tags": [
+   "改编",
+   "催泪",
+   "短漫"
+  ],
+  "desc": "改编自倒带老师《去世三年的妻子给我留下了小拖油瓶！？》的爱素短漫：带一点催泪的‘假如’故事，眼泪警告。"
+ },
+ {
+  "id": "c15",
+  "plat": "bili",
+  "platName": "B站",
+  "kind": "个人汉化 · 交谊舞",
+  "title": "【yuri/短篇】敬，爱素",
+  "author": "作者 tyokujou / UP主 鹫见若叶",
+  "date": "2026-10-19",
+  "url": "https://www.bilibili.com/video/BV17Hnn63Eur/",
+  "cover": "https://aka.doubaocdn.com/s/G7b4vFG0Gi",
+  "tags": [
+   "交谊舞",
+   "个人汉化",
+   "短篇"
+  ],
+  "desc": "ちょくじょう老师《MyGO 漫画 交谊舞》个人汉化：一支交谊舞，让两个人的距离近得能听见彼此的心跳。"
+ },
+ {
+  "id": "c16",
+  "plat": "bili",
+  "platName": "B站",
+  "kind": "汉化 · 电影梗",
+  "title": "漫画分享：shika_CkA（Cヵ）爱素漫画汉化版",
+  "author": "作者 shika_CkA / UP主 三角初华爱玩嘎拉game",
+  "date": "2026-11-05",
+  "url": "https://www.bilibili.com/video/BV1Dn4h6VEdx/",
+  "cover": "https://aka.doubaocdn.com/s/vvU2IHvRRc",
+  "tags": [
+   "汉化",
+   "电影梗",
+   "情感"
+  ],
+  "desc": "shika_CkA（Cヵ）老师的爱素漫画汉化：用电影台词串联起素世与爱音的故事——‘珍惜现在的 soyo 和爱着她的 anon’。"
+ },
+ {
+  "id": "c17",
+  "plat": "dynasty",
+  "platName": "Dynasty",
+  "kind": "作品索引 · 英文站",
+  "title": "Anon x Soyo 标签页 · Anon Soyo 同人作品库",
+  "author": "Dynasty Scans",
+  "date": "持续更新",
+  "url": "https://dynasty-scans.com/pairings/anon_x_soyo",
+  "cover": "",
+  "tags": [
+   "英文站",
+   "持续更新",
+   "需代理"
+  ],
+  "desc": "Dynasty Scans 的 Anon x Soyo 标签页，持续收录英文同人漫画与全彩短漫；部分作品带 NSFW 标记，请自行留意标签。国内访问可能需要代理。"
+ },
+ {
+  "id": "c18",
+  "plat": "dynasty",
+  "platName": "Dynasty",
+  "kind": "全彩无字 · 合集",
+  "title": "AveMYGO Comics Compilation（by Lyy）",
+  "author": "Lyy",
+  "date": "持续更新",
+  "url": "https://dynasty-scans.com/series/avemygo_comics_compilation",
+  "cover": "https://aka.doubaocdn.com/l/IGMJTFaMUJ",
+  "tags": [
+   "全彩",
+   "无字",
+   "Lyy",
+   "需代理"
+  ],
+  "desc": "Lyy 老师的爱素全彩无字短漫合集：Dreaming、Date、Phone Wallpaper、Rabbit Costume、Anon Birthday 2025 等篇，不靠文字也能看懂糖点。国内可能需要代理。"
+ },
+ {
+  "id": "c19",
+  "plat": "dynasty",
+  "platName": "Dynasty",
+  "kind": "系列喜剧 · 多章",
+  "title": "Maigo Days（by Drasdr7513）",
+  "author": "Drasdr7513",
+  "date": "连载中",
+  "url": "https://dynasty-scans.com/series/maigo_days",
+  "cover": "",
+  "tags": [
+   "喜剧",
+   "假戏真做",
+   "英文站",
+   "需代理"
+  ],
+  "desc": "Drasdr7513 的迷子日常喜剧：从‘Couple?’开始，爱音与素世在一连串误会里假戏真做；系列含其他 CP 章节，部分章节带 NSFW 标签，请按标签挑选。"
+ },
+ {
+  "id": "c20",
+  "plat": "dynasty",
+  "platName": "Dynasty",
+  "kind": "全彩无字 · 生日篇",
+  "title": "Anon Birthday 2025（by Lyy）",
+  "author": "Lyy",
+  "date": "2026-09-08",
+  "url": "https://dynasty-scans.com/chapters/anon_birthday_2025",
+  "cover": "https://aka.doubaocdn.com/l/WQqr3JfFVh",
+  "tags": [
+   "全彩",
+   "无字",
+   "生日",
+   "需代理"
+  ],
+  "desc": "Lyy 老师的全彩无字生日短漫：爱音生日这天，素世准备了蛋糕，结果出了点小意外……全篇没有台词，甜度却快溢出屏幕。"
+ }
+];
 function ansyFavLabel(k){
   if (k.indexOf("orig:") === 0){ const o = ANSY_ORIGINALS.filter(x => "orig:" + x.id === k)[0]; return o ? o.title : k; }
   if (k.indexOf("work:") === 0){ const w = ANSY_WORKS.filter(x => "work:" + x.id === k)[0]; return w ? w.title : k; }
   if (k.indexOf("video:") === 0){ const v = ANSY_VIDEOS.filter(x => "video:" + x.id === k)[0]; return v ? v.title : k; }
+  if (k.indexOf("comic:") === 0){ const c = ANSY_COMICS.filter(x => "comic:" + x.id === k)[0]; return c ? c.title : k; }
   return k;
 }
 function ansyFavToggle(k, ev){
@@ -22472,6 +22852,7 @@ function ansyFavToggle(k, ev){
   });
   const n = document.getElementById("ansyFavN"); if (n) n.textContent = ANSY_FAV.size;
   const n2 = document.getElementById("ansyWorkFavChip"); if (n2) n2.textContent = "♥ 收藏 " + ANSY_FAV.size;
+  const n3 = document.getElementById("ansyComicFavChip"); if (n3) n3.textContent = "♥ 收藏 " + ANSY_FAV.size;
   if (ansyFavOnly && !on && !(ansySub === "orig" && ansyReadId)) drawAnsyBody();
 }
 function ansyBindFavs(root){
@@ -22496,24 +22877,81 @@ if (typeof window !== "undefined" && !window.__ansyProgBound){
   window.addEventListener("resize", ansyUpdateProg);
 }
 
+let ansyComicPlat = "all", ansyComicQ = "";
+function ansyComicCard(c){
+  const k = "comic:" + c.id, on = ANSY_FAV.has(k);
+  const ph = `<div class="ansy-comic-ph"><b>♡</b><span>${esc(c.title)}</span></div>`;
+  return `<div class="ansy-comic">
+    <a class="ansy-comic-cover" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.title)}">${ph}${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.title)}" loading="lazy" onerror="this.style.display='none'">` : ""}</a>
+    <div class="ansy-comic-main">
+      <div class="ansy-badges"><span class="ansy-plat p-${esc(c.plat)}">${esc(c.platName)}</span>${c.kind ? `<span class="ansy-tag gold">${esc(c.kind)}</span>` : ""}<button class="ansy-fav ${on ? "on" : ""}" data-ansyfav="${k}">${on ? "♥ 已收藏" : "♡ 收藏"}</button></div>
+      <h3><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a></h3>
+      <div class="ansy-author">${esc(c.author)}${c.date ? " · " + esc(c.date) : ""}</div>
+      <p class="ansy-sum">${esc(c.desc)}</p>
+      <div class="ansy-comic-bot">${c.tags.slice(0, 4).map(t => `<span class="ansy-tag${/[A-Za-z]/.test(t) ? " blue" : ""}">${esc(t)}</span>`).join("")}<a class="ansy-go" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">去漫画页 →</a></div>
+    </div>
+  </div>`;
+}
+function ansyComicFiltered(){
+  const q = ansyComicQ.trim().toLowerCase();
+  return ANSY_COMICS.filter(c => (ansyComicPlat === "all" || c.plat === ansyComicPlat) && (!ansyFavOnly || ANSY_FAV.has("comic:" + c.id)) && (!q || [c.title, c.author, c.desc, c.kind || "", c.tags.join(" "), c.platName].join(" ").toLowerCase().indexOf(q) >= 0));
+}
+function drawAnsyComics(host){
+  const plats = [["all", "全部平台"]];
+  ANSY_COMICS.forEach(c => { if (!plats.some(p => p[0] === c.plat)) plats.push([c.plat, c.platName]); });
+  host.innerHTML = `
+    <div class="ansy-note">📖 爱素漫画 · 从 NGA、B站、微博和 Dynasty Scans 搜罗来的公开同人漫画与短漫汉化，点『去漫画页』直接跳原帖阅读。版权归原作者与汉化者所有，小站只做导航索引，喜欢请去原帖点赞支持～</div>
+    <div class="ansy-comic-tip"><b>💡 读漫提示</b><span>NGA 原帖若提示风控/验证，用浏览器打开或换网络即可；Dynasty / Pixiv 为海外站点，国内可能需要代理；标注「需代理」或「NSFW」的条目请按自己情况选择。</span></div>
+    <div class="ansy-tools"><input class="ansy-search" id="ansyCQ" placeholder="搜标题 / 作者 / 标签，如：Lyy、汉化、全彩…" value="${esc(ansyComicQ)}"><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" id="ansyComicFavChip">♥ 收藏 ${ANSY_FAV.size}</button></div>
+    <div class="ansy-chips" id="ansyCPlats">${plats.map(([k, t]) => { const n = k === "all" ? ANSY_COMICS.length : ANSY_COMICS.filter(c => c.plat === k).length; return `<button class="ansy-chip ${ansyComicPlat === k ? "on" : ""}" data-ansycplat="${k}">${esc(t)} ${n}</button>`; }).join("")}</div>
+    <div class="ansy-subhd"><b>📖 爱素漫画图鉴</b><span id="ansyComicCount"></span><button class="ansy-random" id="ansyRandomComic">🎲 随机翻一部</button></div>
+    <div id="ansyComicsList"></div>`;
+  const inp = host.querySelector("#ansyCQ");
+  inp.oninput = () => { ansyComicQ = inp.value; drawAnsyComicsList(); };
+  host.querySelectorAll("[data-ansycplat]").forEach(b => b.onclick = () => { ansyComicPlat = b.dataset.ansycplat; drawAnsyComics(host); });
+  const fc = host.querySelector("#ansyComicFavChip");
+  if (fc) fc.onclick = () => { ansyFavOnly = !ansyFavOnly; drawAnsyComics(host); };
+  const rb = host.querySelector("#ansyRandomComic");
+  if (rb) rb.onclick = () => {
+    const list = ansyComicFiltered();
+    if (!list.length){ toast("当前筛选下没有漫画可翻～"); return; }
+    const pick = list[Math.floor(Math.random() * list.length)];
+    toast("🎲 随机翻开：「" + pick.title + "」");
+    const a = document.createElement("a");
+    a.href = pick.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  drawAnsyComicsList();
+}
+function drawAnsyComicsList(){
+  const box = document.getElementById("ansyComicsList");
+  if (!box) return;
+  const list = ansyComicFiltered();
+  const cnt = document.getElementById("ansyComicCount");
+  if (cnt) cnt.textContent = `共 ${list.length} 部 · 已收藏 ${ANSY_FAV.size}`;
+  box.innerHTML = list.length ? list.map(ansyComicCard).join("") : `<div class="ansy-empty">没有找到匹配的漫画～<br>换个关键词，或点「全部平台」看看。</div>`;
+  ansyBindFavs(box);
+}
+
 function renderAnsy(){
   const host = document.getElementById("main");
   if (!host) return;
   host.innerHTML = `<div class="ansy-wrap">
     <div class="ansy-hero">
-      <div class="ansy-hero-top"><span>ANON ♡ SOYO</span><span>CP FANFIC ZONE</span></div>
+      <div class="ansy-hero-top"><span>ANON ♡ SOYO</span><span>FANFIC &amp; COMICS</span></div>
       <h2>爱音 <em>×</em> 素世 · CP 文区</h2>
-      <p class="ansy-sub">千早爱音 × 长崎素世 · 粉毛小狗与温柔大小姐的同人自留地：站内原创短篇、全网精选文单、CP 档案与二创视频，都在这里。</p>
+      <p class="ansy-sub">千早爱音 × 长崎素世 · 粉毛小狗与温柔大小姐的同人自留地：站内原创短篇、全网精选漫画与文单、CP 档案与二创视频，都在这里。</p>
       <div class="ansy-hero-tags"><span>♡ Soyorin～</span><span>♡ 爱素 / AnSy</span><span>♡ 假笑与假面</span><span>♡ 迷路也要并排走</span></div>
-      <div class="ansy-stats">
-        <div><b>${ANSY_ORIGINALS.length}</b><span>站内原创</span></div>
+      <div class="ansy-stats five">
+        <div><b>${ANSY_ORIGINALS.length}</b><span>原创短篇</span></div>
+        <div><b>${ANSY_COMICS.length}</b><span>爱素漫画</span></div>
         <div><b>${ANSY_WORKS.length}</b><span>精选文单</span></div>
         <div><b>${ANSY_VIDEOS.length}</b><span>二创视频</span></div>
         <div><b id="ansyFavN">${ANSY_FAV.size}</b><span>我的收藏</span></div>
       </div>
     </div>
     <div class="ansy-tabs">
-      ${[["orig","📚 原创短篇"],["works","✨ 精选文单"],["profile","♡ CP 档案"],["videos","🎬 二创视频"]].map(([k,t]) => `<button class="ansy-tab ${ansySub === k ? "on" : ""}" data-ansy-sub="${k}">${t}</button>`).join("")}
+      ${[["orig","📚 原创短篇"],["comics","📖 爱素漫画"],["works","✨ 精选文单"],["profile","♡ CP 档案"],["videos","🎬 二创视频"]].map(([k,t]) => `<button class="ansy-tab ${ansySub === k ? "on" : ""}" data-ansy-sub="${k}">${t}</button>`).join("")}
     </div>
     <div id="ansyBody"></div>
   </div>`;
@@ -22529,6 +22967,7 @@ function drawAnsyBody(){
   const host = document.getElementById("ansyBody");
   if (!host) return;
   if (ansySub === "orig"){ if (ansyReadId) drawAnsyReader(host); else drawAnsyOrig(host); }
+  else if (ansySub === "comics") drawAnsyComics(host);
   else if (ansySub === "works") drawAnsyWorks(host);
   else if (ansySub === "profile") drawAnsyProfile(host);
   else if (ansySub === "videos") drawAnsyVideos(host);
