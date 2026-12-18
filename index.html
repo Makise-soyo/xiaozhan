@@ -1581,6 +1581,115 @@ html[data-theme="dark"] .en-pw-btn.on[data-st="fog"]{color:#f0c069}
 
 
 #enBody{scroll-margin-top:64px}
+/* ===== 爱素 CP 文区（千早爱音 × 长崎素世） ===== */
+.ansy-wrap{--ap:#e2607b;--ap2:#d99a4e;--ab:#4f93b5;--agrad:linear-gradient(135deg,#e2607b 0%,#e99a74 48%,#5a9cba 100%);max-width:680px;margin:0 auto;padding:0 0 24px}
+.ansy-hero{position:relative;overflow:hidden;border-radius:20px;padding:18px 16px 15px;margin:2px 0 12px;color:#fff;background:linear-gradient(135deg,#5b2a46 0%,#9c4a63 42%,#b9775a 70%,#35657e 100%);box-shadow:0 10px 28px rgba(120,50,80,.25)}
+.ansy-hero:before{content:"♡";position:absolute;right:-8px;top:-24px;font-size:120px;line-height:1;color:rgba(255,255,255,.09);font-family:serif}
+.ansy-hero:after{content:"✦";position:absolute;left:12px;bottom:8px;font-size:22px;color:rgba(255,255,255,.18)}
+.ansy-hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9.5px;letter-spacing:1.6px;opacity:.78;text-transform:uppercase;position:relative;z-index:1}
+.ansy-hero h2{font-family:"Noto Serif SC",serif;margin:8px 0 2px;font-size:25px;letter-spacing:1px;position:relative;z-index:1}
+.ansy-hero h2 em{font-style:normal;color:#ffd9c8}
+.ansy-hero .ansy-sub{font-size:11.5px;line-height:1.65;color:#f6dfe2;margin:5px 0 0;position:relative;z-index:1}
+.ansy-hero-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;position:relative;z-index:1}
+.ansy-hero-tags span{font-size:9.5px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.1);border-radius:99px;padding:2px 8px}
+.ansy-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:13px;position:relative;z-index:1}
+.ansy-stats div{background:rgba(12,18,32,.24);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:7px 4px;text-align:center}
+.ansy-stats b{display:block;font-size:17px;line-height:1.25;font-variant-numeric:tabular-nums}
+.ansy-stats span{display:block;font-size:8.5px;opacity:.72;margin-top:1px}
+.ansy-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;margin:0 0 10px;scrollbar-width:none}
+.ansy-tabs::-webkit-scrollbar{display:none}
+.ansy-tab{flex:none;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--muted);padding:7px 13px;font-size:11.5px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.ansy-tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(226,96,123,.25)}
+.ansy-note{font-size:10px;color:var(--faint);line-height:1.65;margin:0 0 10px;padding:8px 10px;border:1px dashed var(--line);border-radius:11px;background:var(--card)}
+.ansy-subhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 8px;flex-wrap:wrap}
+.ansy-subhd:first-child{margin-top:0}
+.ansy-subhd b{font-family:"Noto Serif SC",serif;font-size:14px}
+.ansy-subhd span{font-size:10px;color:var(--faint)}
+.ansy-story{border:1px solid var(--line);border-left:3px solid var(--ap);border-radius:15px;background:var(--card);padding:12px 12px 11px;margin:0 0 9px;box-shadow:var(--shadow);cursor:pointer;position:relative}
+.ansy-story:active{opacity:.88}
+.ansy-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:6px}
+.ansy-tag{display:inline-block;font-size:9.5px;line-height:1.4;padding:1px 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(226,96,123,.22)}
+.ansy-tag.blue{background:rgba(79,147,181,.12);color:#3d7c9d;border-color:rgba(79,147,181,.3)}
+.ansy-tag.gold{background:rgba(217,154,78,.13);color:#a86e23;border-color:rgba(217,154,78,.35)}
+html[data-theme="dark"] .ansy-tag.blue{color:#8fc3de}
+html[data-theme="dark"] .ansy-tag.gold{color:#ecc089}
+.ansy-story h3{margin:0;font-family:"Noto Serif SC",serif;font-size:15.5px;line-height:1.45}
+.ansy-story .ansy-sum{font-size:11px;line-height:1.7;color:var(--muted);margin:5px 0 0}
+.ansy-story .ansy-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:10px;color:var(--faint)}
+.ansy-story .ansy-meta .go{color:var(--accent);font-weight:700;white-space:nowrap}
+.ansy-fav{flex:none;margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--faint);border-radius:99px;padding:3px 9px;font-size:10px;font-family:inherit;cursor:pointer;line-height:1.4}
+.ansy-fav.on{color:#d9426a;border-color:rgba(217,66,106,.45);background:rgba(217,66,106,.1);font-weight:700}
+.ansy-tools{display:flex;gap:7px;align-items:center;margin:0 0 8px;flex-wrap:wrap}
+.ansy-search{flex:1;min-width:150px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);padding:8px 11px;font-size:11.5px;font-family:inherit;outline:none}
+.ansy-search:focus{border-color:var(--accent)}
+.ansy-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+.ansy-chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:4px 9px;font-size:10px;font-family:inherit;cursor:pointer}
+.ansy-chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.ansy-work{border:1px solid var(--line);border-radius:15px;background:var(--card);padding:12px;margin:0 0 9px;box-shadow:var(--shadow)}
+.ansy-work-top{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:5px}
+.ansy-plat{font-size:9px;font-weight:700;letter-spacing:.3px;border-radius:6px;padding:1.5px 6px;border:1px solid var(--line);color:var(--muted)}
+.ansy-plat.p-lofter{color:#2e9c7a;border-color:rgba(46,156,122,.35);background:rgba(46,156,122,.08)}
+.ansy-plat.p-nga{color:#b98a2c;border-color:rgba(185,138,44,.35);background:rgba(185,138,44,.09)}
+.ansy-plat.p-jjwxc{color:#c0576b;border-color:rgba(192,87,107,.35);background:rgba(192,87,107,.08)}
+.ansy-plat.p-fanqie{color:#d06a2c;border-color:rgba(208,106,44,.35);background:rgba(208,106,44,.08)}
+.ansy-plat.p-site{color:#7e63b8;border-color:rgba(126,99,184,.35);background:rgba(126,99,184,.08)}
+.ansy-work h3{margin:0;font-family:"Noto Serif SC",serif;font-size:15px;line-height:1.45}
+.ansy-work .ansy-author{font-size:10px;color:var(--faint);margin-top:3px}
+.ansy-work .ansy-sum{font-size:11px;line-height:1.75;color:var(--muted);margin:6px 0 0}
+.ansy-work-bot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ansy-work-bot .ansy-tag{font-size:9px}
+.ansy-go{display:inline-flex;align-items:center;gap:3px;margin-left:auto;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;font-size:10.5px;font-weight:700;padding:6px 11px;white-space:nowrap}
+.ansy-go:hover{filter:brightness(1.06)}
+.ansy-reader-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.ansy-btn{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:7px 10px;font-size:11px;font-family:inherit;cursor:pointer;line-height:1.2}
+.ansy-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.ansy-btn:disabled{opacity:.35}
+.ansy-reader-prog-row{display:flex;align-items:center;gap:6px;margin:0 0 9px;font-size:9.5px;color:var(--faint)}
+.ansy-prog{flex:1;height:4px;border-radius:99px;background:var(--line);overflow:hidden}
+.ansy-prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#e2607b,#d99a4e,#4f93b5);transition:width .15s}
+.ansy-article{border:1px solid var(--line);border-radius:17px;background:var(--card);padding:15px 14px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.ansy-article:before{content:"♡";position:absolute;right:10px;top:2px;font-size:48px;line-height:1;color:var(--accent-soft);font-family:serif;pointer-events:none}
+.ansy-article h3{font-family:"Noto Serif SC",serif;font-size:20px;line-height:1.45;margin:7px 0 5px;position:relative;z-index:1}
+.ansy-article .ansy-art-meta{font-size:10px;color:var(--faint);margin:0 0 10px}
+.ansy-article p{font-size:14px;line-height:2.05;color:var(--ink);margin:0 0 11px;text-indent:2em;letter-spacing:.2px}
+.ansy-article.sz-0 p{font-size:12.5px;line-height:1.95}
+.ansy-article.sz-2 p{font-size:16px;line-height:2.1}
+.ansy-article .ansy-quote{margin:14px 0 4px;padding:9px 11px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:11.5px;line-height:1.75;color:var(--ink);font-style:italic}
+.ansy-article .ansy-end{text-align:center;font-size:10px;color:var(--faint);margin:12px 0 2px;letter-spacing:1px}
+.ansy-reader-nav{display:flex;gap:7px;margin-top:10px}
+.ansy-reader-nav .ansy-btn{flex:1;text-align:center}
+.ansy-done{display:block;width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);padding:10px;font-size:12px;font-family:inherit;cursor:pointer}
+.ansy-done.on{background:rgba(47,158,111,.13);border-color:rgba(47,158,111,.45);color:var(--ok,#2f9e6f);font-weight:700}
+.ansy-prof-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,var(--card),var(--accent-soft));padding:13px;margin:0 0 10px;box-shadow:var(--shadow)}
+.ansy-prof-head{display:flex;align-items:center;gap:10px}
+.ansy-ava{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;font-family:"Noto Serif SC",serif;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.ansy-ava.a{background:linear-gradient(135deg,#e2607b,#f0a184)}
+.ansy-ava.s{background:linear-gradient(135deg,#6c7fb8,#84b8c4)}
+.ansy-prof-head b{display:block;font-family:"Noto Serif SC",serif;font-size:16px}
+.ansy-prof-head i{display:block;font-style:normal;font-size:9px;letter-spacing:1.2px;color:var(--faint);text-transform:uppercase;margin-top:1px}
+.ansy-prof-card p{font-size:11.5px;line-height:1.8;color:var(--muted);margin:8px 0 0}
+.ansy-prof-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ansy-tl{position:relative;margin:5px 0 0;padding-left:16px}
+.ansy-tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;border-radius:99px;background:linear-gradient(#e2607b,#d99a4e,#4f93b5)}
+.ansy-tl-item{position:relative;padding:0 0 13px}
+.ansy-tl-item:before{content:"";position:absolute;left:-14.5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--card);border:2px solid var(--accent)}
+.ansy-tl-item b{display:block;font-size:12.5px}
+.ansy-tl-item span{display:inline-block;font-size:9px;color:var(--accent);margin-left:5px}
+.ansy-tl-item p{font-size:11px;line-height:1.75;color:var(--muted);margin:3px 0 0}
+.ansy-line{border-radius:15px;padding:12px 13px;background:linear-gradient(135deg,rgba(226,96,123,.1),rgba(79,147,181,.1));border:1px solid rgba(226,96,123,.2);margin:0 0 10px}
+.ansy-line b{display:block;font-size:10px;color:var(--faint);letter-spacing:1px;margin-bottom:5px}
+.ansy-line p{font-size:12.5px;line-height:1.8;color:var(--ink);margin:0 0 8px;font-family:"Noto Serif SC",serif}
+.ansy-line button{border:1px solid rgba(226,96,123,.35);background:var(--card);color:var(--accent);border-radius:99px;padding:5px 10px;font-size:10px;font-family:inherit;cursor:pointer}
+.ansy-video{border:1px solid var(--line);border-radius:15px;background:var(--card);padding:11px 12px;margin:0 0 9px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-start}
+.ansy-play{flex:none;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#e2607b,#d99a4e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 10px rgba(226,96,123,.25)}
+.ansy-video-main{flex:1;min-width:0}
+.ansy-video h3{font-family:"Noto Serif SC",serif;font-size:13.5px;line-height:1.45;margin:0}
+.ansy-video .ansy-sum{font-size:10.5px;line-height:1.65;color:var(--muted);margin:4px 0 0}
+.ansy-video-meta{font-size:9.5px;color:var(--faint);margin-top:5px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.ansy-video-meta a{color:var(--accent);text-decoration:none;font-weight:700}
+.ansy-empty{text-align:center;padding:24px 10px;color:var(--faint);font-size:11.5px;line-height:1.8;border:1px dashed var(--line);border-radius:14px}
+html[data-theme="dark"] .ansy-story,html[data-theme="dark"] .ansy-work,html[data-theme="dark"] .ansy-video,html[data-theme="dark"] .ansy-prof-card{box-shadow:none}
+
 /* ===== 英语区 v16：阅读交互增强（查词弹窗 / 字号 / 进度条 / 体裁筛选 / 错题回顾） ===== */
 .en-rd-tools{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:10px;color:var(--faint)}
 .en-rd-prog{flex:1;height:4px;border-radius:99px;background:var(--line);overflow:hidden}
@@ -3445,7 +3554,8 @@ async function renderHome(){
     ["anime", "动漫库", `${ANIME.length} 部 · 追番与评分`, "▤"],
     ["topics", "殿堂", "动漫 · TOP10 名人堂年度奖", "✦"],
     ["music", "音乐", "点歌台 · 一起听", "♪"],
-    ["english", "英语", "单词本 · 六级词 · MyGO 专区", "✎", 1]
+    ["english", "英语", "单词本 · 六级词 · MyGO 专区", "✎"],
+    ["ansy", "爱素文区", "千早爱音 × 长崎素世 · CP 同人", "♡"]
   ];
   $("#main").innerHTML = `
     <div class="home-hero">
@@ -7147,7 +7257,7 @@ compress = function(file, maxSide = 1600, quality = .85){
 /* --- 顶部栏：社交 / 动漫 / 音乐 / 英语 四大板块 --- */
 const BOARDS = [
   { id:"social", name:"社交", icon:"✿", tabs:[["album","相册"],["wall","留言"],["feed","动态"],["members","成员"]] },
-  { id:"anime", name:"动漫", icon:"✦", tabs:[["anime","动漫"],["rating","榜单"],["topics","殿堂"]] },
+  { id:"anime", name:"动漫", icon:"✦", tabs:[["anime","动漫"],["rating","榜单"],["topics","殿堂"],["ansy","爱素文区"]] },
   { id:"music", name:"音乐", icon:"♪", tabs:[["music","点歌台"]] },
   { id:"english", name:"英语", icon:"✎", tabs:[["english","英语角"]] }
 ];
@@ -7205,6 +7315,7 @@ renderApp = function(){
   else if (tab === "feed") renderFeed();
   else if (tab === "music") renderMusic();
   else if (tab === "english") renderEnglish();
+  else if (tab === "ansy") renderAnsy();
   else renderMembers();
 
   injectBell();
@@ -21884,6 +21995,710 @@ document.addEventListener("keydown", function(e){
   else if (e.key === "e" || e.key === "E"){ const b = host.querySelector("#enStEasy"); if (b){ e.preventDefault(); b.click(); } }
 });
 
+
+/* ===== 爱素 CP 文区 · 数据（原创为小站编辑部创作，外部文单仅作链接索引） ===== */
+const ANSY_ORIGINALS = [
+ {
+  "id": "o1",
+  "title": "素世的第二杯红茶",
+  "tags": [
+   "甜饼",
+   "日常",
+   "红茶"
+  ],
+  "mins": 3,
+  "chars": 720,
+  "summary": "练习结束后的录音室只剩两个人。爱音嫌素世泡的红茶太苦，却发现素世自己那杯早就凉透了。",
+  "quote": "凉了更苦。加了糖，至少能喝完。",
+  "paras": [
+   "练习结束，录音室里只剩收拾器材的两个人。爱音把吉他背带一甩，整个人陷进沙发：“Soyorin～喉咙好干～”",
+   "“不要用那种撒娇的语气叫我。”素世把贝斯放进琴盒，扣好锁扣，语气和平时一样不紧不慢，“还有，把沙发上的靠垫放好。”",
+   "话虽这么说，十分钟后，桌上还是多了一只白瓷杯。热气从杯沿升起来，红茶香混着录音室旧木头的味道。爱音捧起来喝了一大口，立刻皱起脸：“好苦！Soyorin，你是不是忘了放糖？”",
+   "“红茶本来就该是这个味道。”素世坐在对面，低头擦着杯沿，“不喜欢的话，可以倒掉。”",
+   "“才不要。”爱音小声嘟囔，双手却把杯子捧得更紧。她瞄了一眼素世面前那只杯子——从刚才起就没动过，茶面上已经结了一层薄薄的膜。",
+   "“Soyorin，你怎么不喝？” “不渴。” “骗人。”爱音伸手把那只凉掉的杯子拿过来，倒掉一半，又往里面加了一小勺糖，轻轻推回去，“凉了更苦。加了糖，至少能喝完。”",
+   "素世看着杯子，好一会儿才端起来，抿了一口。甜味在舌尖化开，她垂下眼睛，轻轻地“嗯”了一声。",
+   "“怎么样？”爱音凑过去，眼睛亮亮的。 “……多管闲事。”素世把杯子往怀里收了收，耳尖却有一点红，“明天要是还这么闲，就再给你泡一杯。”",
+   "“真的？那约好了！”爱音举起手，像是要和她击掌。素世没有拍上去，只是用杯沿碰了碰她的指尖。叮的一声，很轻。窗外天已经黑了，杯子里的热气却刚刚好。"
+  ]
+ },
+ {
+  "id": "o2",
+  "title": "爱音忘记带伞的那天",
+  "tags": [
+   "甜饼",
+   "雨天",
+   "接送"
+  ],
+  "mins": 3,
+  "chars": 760,
+  "summary": "放学突然下雨，爱音在鞋柜前发愁，素世撑着一把透明伞出现：“顺路，一起走吧。”——可她家明明在反方向。",
+  "quote": "因为下雨天，Soyorin会变得特别温柔。",
+  "paras": [
+   "放学时突然下起雨，爱音站在鞋柜前看着窗外的雨幕，书包侧袋空空如也。“不是吧……天气预报明明说今天晴的。”",
+   "身后传来不紧不慢的脚步声。素世撑着一把透明的伞站在台阶下，歪了歪头：“爱音酱，你在等雨停吗？”",
+   "“Soyorin！”爱音像看到救星，“你有多余的伞吗？” “没有。”素世回答得很干脆，却把伞往前递了一点，“不过，可以一起走。反正顺路。”",
+   "“顺路？”爱音愣了一下。素世的家和她家明明在反方向。但她没有拆穿，只是钻进伞下：“那我不客气啦！”",
+   "雨点落在透明伞面上，噼里啪啦。爱音肩膀挨着素世的肩，怕淋湿，不由自主往中间挤。素世看了她一眼，把伞柄往她那边偏了偏，自己的半边肩膀却露在了雨里。",
+   "“Soyorin，你那边湿了。”爱音伸手把伞抢过来，举高：“我来撑吧，我比较高！” “你只高一点点。” “一点点也是高！”",
+   "两个人挤在一把伞下，走得很慢。路边的水洼映着便利店的灯，爱音忽然说：“其实我挺喜欢下雨天的。” “为什么？” “因为下雨天，Soyorin会变得特别温柔。”",
+   "素世没说话。过了几秒，才轻轻开口：“我平时不温柔吗？” “平时也温柔，但是平时会装作不温柔。”爱音笑着往前跑了两步，又退回来把伞举回她头顶，“你看，现在这样就很好了。”",
+   "到了路口，雨小了一些。素世把伞收起来，塞到爱音手里：“拿着吧，我家就在前面。” “可是你……” “明天练习的时候还给我。”她转身走了两步，又回头补了一句，“别弄丢了。”",
+   "爱音抱着还带着余温的伞柄，对着她的背影喊：“Soyorin——明天见！” 雨声里，她好像看见素世抬起手，很轻地挥了一下。"
+  ]
+ },
+ {
+  "id": "o3",
+  "title": "凌晨两点的便利店",
+  "tags": [
+   "日常",
+   "关东煮",
+   "夜谈"
+  ],
+  "mins": 3,
+  "chars": 780,
+  "summary": "过了零点的街角便利店，两碗关东煮，一个关于“组一辈子乐队”的问题，和一个只属于今晚的回答。",
+  "quote": "但今天晚上，这碗关东煮很好吃。",
+  "paras": [
+   "MyGO 的练习结束时已经过了午夜。RING 的灯一盏盏熄灭，爱音拉着素世拐进街角亮着白光的便利店：“饿着肚子睡觉会做噩梦的，Soyorin！”",
+   "“我只是陪你进来，并不代表我要吃。”素世站在门口，和货架上的饭团保持礼貌距离。五分钟后，她面前多了一碗热气腾腾的关东煮。",
+   "“喏，萝卜和魔芋。”爱音把一次性筷子掰开递过去，“我请客！” “你上次也是这么说的，结果钱包里只有硬币。” “……这次是真的啦。”",
+   "凌晨两点，店里只有她们两个人。爱音咬着鱼丸，说话含糊不清：“素世，你说 MyGO 能一直、一直走下去吗？”",
+   "素世夹起一块萝卜，吹了吹热气：“谁知道呢。乐队又不是结婚。” “可是你说过要组一辈子的乐队吧？” “那是灯说的。” “Soyorin也答应了！”",
+   "素世安静了一会儿，把萝卜放回碗里：“我不知道以后会怎样。但今天晚上，这碗关东煮很好吃。”",
+   "爱音眨了眨眼，随即笑得眼睛都弯起来：“那就是好答案！” “哪里好了。” “因为说明你也在想‘今天晚上’的事啊。”",
+   "素世没有反驳，只是把最后一块魔芋夹到爱音碗里：“快吃。吃完我送你到楼下。” “诶，顺路吗？” “不顺路。”素世站起身，端起托盘，“但这么晚了，总不能让你一个人走。”",
+   "便利店的自动门在身后合上，夜风带着一点凉意。爱音提着装饮料的塑料袋，走在素世半步之后，忽然觉得凌晨两点也没有那么冷了。"
+  ]
+ },
+ {
+  "id": "o4",
+  "title": "断了的那根弦",
+  "tags": [
+   "微涩",
+   "吉他",
+   "练习室"
+  ],
+  "mins": 3,
+  "chars": 790,
+  "summary": "live 前一天，爱音的吉他弦断了，信心也跟着断了。素世没有说“加油”，只是留了下来，听她弹完。",
+  "quote": "你弹得很好，爱音酱。至少，我从来没觉得你只是个爱出风头的人。",
+  "paras": [
+   "“又断了？！”爱音看着垂在琴弦钮上的细弦，整个人像被抽掉了骨头，“明天就要 live 了……”",
+   "练习室里其他人已经走了，只有素世还在整理谱架。她走过来，低头看了看：“只是第一弦，换一根就好。”",
+   "“我是不是真的不适合弹吉他啊。”爱音坐在地上，难得没有笑，“成绩普普通通，吉他也不算天才，还总爱说大话……素世也是这么觉得的吧？觉得我就是个爱出风头的人。”",
+   "素世没有马上回答。她把备用的琴弦包装拆开，放在爱音手边：“你觉得我为什么会留在这里？”",
+   "“诶？” “我可以说，‘顺路’，或者‘怕灯担心’。”素世顿了顿，“但真正的原因是，我想听你弹完。你弹得很好，爱音酱。至少，我从来没觉得你只是个爱出风头的人。”",
+   "爱音抬头看她，眼眶有点热：“Soyorin……你刚才是不是夸我了？” “只是陈述事实。” “你夸我了！我要记下来，发到群里！” “不准发。”",
+   "素世把琴弦往她怀里一塞，语气恢复成平时那样淡淡的样子：“快换。换完弹给我听。弹错也没关系。” “那弹对了有奖励吗？” “没有。” “小气。”",
+   "话虽如此，当爱音低头把新弦穿好，调好音，轻轻拨响第一个和弦时，素世还是靠在了窗边，没有走。练习室的灯把两个人的影子拉得很长。琴弦在指尖下震动，那声音又清又亮，像把什么断了的东西重新接上了。"
+  ]
+ },
+ {
+  "id": "o5",
+  "title": "素世观察日记·第101条",
+  "tags": [
+   "甜饼",
+   "日记",
+   "反差"
+  ],
+  "mins": 3,
+  "chars": 780,
+  "summary": "爱音的手机备忘录里藏着一本《素世观察日记》。第101条写到一半，被本人当场抓包。",
+  "quote": "因为素世太好了，不记下来会忘记的。",
+  "paras": [
+   "爱音的手机里有一个备忘录，名字很不起眼：《今天也是努力的素世观察日记》。翻到最下面，正好写到第 100 条。",
+   "“第 100 条：素世今天也说了‘我没事’。但是她说这句话的时候，捏着手机壳的边角。其实她每次口是心非都会这样。”",
+   "练习间隙，爱音坐在角落里写得起劲，完全没注意到素世已经站到了身后。“爱音酱，你在写什么？” “哇啊！没、没什么！”",
+   "手机在两个人之间差点飞出去。素世接住，垂下眼，屏幕上那行字清清楚楚：“第101条：素世今天喝了我买的奶茶，虽然嘴上说太甜，但是喝完了。开心。”",
+   "练习室安静了三秒。素世把手机递回去，脸上看不出什么表情：“删掉。” “不要！”爱音把手机抱在胸前，“这是我的宝物！”",
+   "“哪里算宝物了。” “因为素世太好了，不记下来会忘记的。”爱音理直气壮，“而且你看，第98条是你帮我留了最后一个饭团，第99条是你说我写的歌词很好。全都记得清清楚楚！”",
+   "素世叹了口气，伸手点了点她的额头：“写这种东西，不如多练会儿吉他。” “那素世下次做了让我开心的事，我还要记哦。” “随便你。”",
+   "她转身走了两步，又停下，声音小得几乎听不见：“写的时候……别加那么多奇怪的形容词。” 爱音低头在新的一行敲下：“第102条：素世今天也没让我删掉。她只是不好意思。♡”",
+   "练习开始，素世低头调着贝斯弦，嘴角却有一点没藏好的弧度。爱音把手机收进口袋，觉得今天的第 101 条，可以改成——“素世今天很开心。”"
+  ]
+ }
+];
+const ANSY_WORKS = [
+ {
+  "id": "w1",
+  "plat": "jjwxc",
+  "platName": "晋江文学城",
+  "title": "【mygo!!!!!】【爱素】情愫",
+  "author": "錵生",
+  "date": "",
+  "status": "连载",
+  "url": "https://www.jjwxc.net/onebook.php?novelid=9133376",
+  "tags": [
+   "甜文",
+   "日常",
+   "救赎",
+   "OOC预警"
+  ],
+  "desc": "在 RING 的 livehouse 门口，千早爱音和长崎素世相遇了。如果素世和爱音真的碰撞出爱情火花会怎样？作者自标 OOC 预警，走甜文、日常与救赎路线。"
+ },
+ {
+  "id": "w2",
+  "plat": "nga",
+  "platName": "NGA",
+  "title": "[爱素]长崎大小姐想让我告白",
+  "author": "NGA 玩家社区",
+  "date": "2024-03-14",
+  "status": "短篇",
+  "url": "https://nga.178.com/read.php?tid=39314314",
+  "tags": [
+   "恋爱喜剧",
+   "吃醋",
+   "告白"
+  ],
+  "desc": "素世为了让爱音吃醋，轻描淡写地说自己周末要去相亲，结果玩脱了；迟钝的爱音一路追上去，把藏在心里的话全都喊了出来。"
+ },
+ {
+  "id": "w3",
+  "plat": "nga",
+  "platName": "NGA",
+  "title": "[同人][MyGO][爱素]之后的两人",
+  "author": "NGA 玩家社区",
+  "date": "2023-10-06",
+  "status": "短篇",
+  "url": "https://bbs.nga.cn/read.php?tid=37651959",
+  "tags": [
+   "探病",
+   "细腻",
+   "温柔"
+  ],
+  "desc": "素世生病后，爱音带着探病的东西去她家。安静的房间里，两个人把平时说不出口的温柔一点点说开，也终于正面回应了彼此的心意。"
+ },
+ {
+  "id": "w4",
+  "plat": "nga",
+  "platName": "NGA",
+  "title": "[同人][MyGO!!!!!][爱素]银叶与春之歌",
+  "author": "NGA 玩家社区",
+  "date": "2023-10-16",
+  "status": "长文",
+  "url": "https://bbs.nga.cn/read.php?tid=38026325",
+  "tags": [
+   "治愈",
+   "陪伴",
+   "情感"
+  ],
+  "desc": "关于“迷失”与陪伴的故事：素世握住爱音的手，说这只手不会松开——我能够一直陪在你的身边，也愿意与你一起承担苦痛与悲伤。"
+ },
+ {
+  "id": "w5",
+  "plat": "nga",
+  "platName": "NGA",
+  "title": "[MyGO][爱素文][完结]爱音只是在帮soyorin忘记一切",
+  "author": "NGA 玩家社区",
+  "date": "2023-09-11",
+  "status": "已完结",
+  "url": "https://ngabbs.com/read.php?tid=37675120",
+  "tags": [
+   "完结",
+   "情感",
+   "虐甜"
+  ],
+  "desc": "从素世逃避的那条新闻开始，爱音用自己的方式陪她面对无法忘记的过去。一篇已经完结的爱素情感向作品。"
+ },
+ {
+  "id": "w6",
+  "plat": "nga",
+  "platName": "NGA",
+  "title": "[同人][Mygo][爱素无差]一念之差",
+  "author": "NGA 玩家社区",
+  "date": "2024-05-15",
+  "status": "AU",
+  "url": "https://ngabbs.com/read.php?forder_by=postdatedesc&page=e&tid=40175728",
+  "tags": [
+   "AU",
+   "初中同校",
+   "爱素无差",
+   "理性爱音"
+  ],
+  "desc": "假如素世和爱音读同一所初中会怎么样？换一个时间相遇：理性到近乎冷酷的爱音，遇上渴望被爱的素世，一切会不会不一样？"
+ },
+ {
+  "id": "w7",
+  "plat": "nga",
+  "platName": "NGA",
+  "title": "[同人][爱素][MyGO x 博德之门3]砂星舟·浮生梦",
+  "author": "NGA 玩家社区",
+  "date": "2024-09-02",
+  "status": "已完结",
+  "url": "https://nga.178.com/read.php?page=e&rand=582&tid=40764701",
+  "tags": [
+   "博德之门3",
+   "奇幻",
+   "跨世界观",
+   "完结"
+  ],
+  "desc": "MyGO × 博德之门3 的跨世界观长篇：星云之下，素世小心地为爱音戴上戒指，把练习过几十次的誓词一字一句念给她听。"
+ },
+ {
+  "id": "w8",
+  "plat": "jjwxc",
+  "platName": "晋江文学城",
+  "title": "《爱素合集》沿途的风（HP AU）",
+  "author": "沿途的风",
+  "date": "",
+  "status": "连载",
+  "url": "https://wap.jjwxc.net/book2/9523387/2",
+  "tags": [
+   "HP AU",
+   "魔法",
+   "校园",
+   "合集"
+  ],
+  "desc": "霍格沃茨设定：斯莱特林级长爱音在走廊撞上素世，洒落的纸张像蝴蝶一样飞回手里，魔法与小心思一起飞了起来。"
+ },
+ {
+  "id": "w9",
+  "plat": "lofter",
+  "platName": "LOFTER",
+  "title": "【2026爱素左右固定情人节接力】请为我落泪",
+  "author": "寒凌",
+  "date": "",
+  "status": "1.5万字",
+  "url": "https://www.lofter.com/app/hanling0111",
+  "tags": [
+   "幽灵设",
+   "冬日",
+   "情人节接力",
+   "长文"
+  ],
+  "desc": "东京的雪夜，素世隔着印着圣诞花纹的玻璃看爱音手舞足蹈，推门时风铃晃荡作响。soyo 幽灵设，全文约 1.5 万字。"
+ },
+ {
+  "id": "w10",
+  "plat": "lofter",
+  "platName": "LOFTER",
+  "title": "【ansy】醉酒化妆挑战？！",
+  "author": "寒凌",
+  "date": "",
+  "status": "已交往",
+  "url": "https://www.lofter.com/app/hanling0111",
+  "tags": [
+   "已交往",
+   "日常",
+   "小甜饼"
+  ],
+  "desc": "已交往前提：素世回家，沙发上的粉色后脑勺摇摇晃晃，一场醉酒化妆挑战就此开始。轻松黏糊的日常小甜饼。"
+ },
+ {
+  "id": "w11",
+  "plat": "lofter",
+  "platName": "LOFTER",
+  "title": "【爱吃疯狂星期素】一觉起来变成猫猫了？！",
+  "author": "寒凌",
+  "date": "",
+  "status": "短篇",
+  "url": "https://www.lofter.com/app/hanling0111",
+  "tags": [
+   "猫化",
+   "短篇",
+   "甜饼"
+  ],
+  "desc": "女朋友一觉醒来长出猫耳猫尾——爱音的“求摸摸”作战能否大成功？篇幅很短的小甜饼，适合睡前吃糖。"
+ },
+ {
+  "id": "w12",
+  "plat": "lofter",
+  "platName": "LOFTER",
+  "title": "【爱素/ansy】未接来电",
+  "author": "Perfect Blue",
+  "date": "2025-03-01",
+  "status": "现代情感",
+  "url": "https://www.lofter.com/app/perfectblue452",
+  "tags": [
+   "大学",
+   "分手",
+   "雨夜",
+   "破镜重圆向"
+  ],
+  "desc": "大学时在一起的两个人，纪念日的一通未接来电，一句隔着屏幕发出的“素世，我们分手吧”。雨夜里，谁都没有真正放下。"
+ },
+ {
+  "id": "w13",
+  "plat": "fanqie",
+  "platName": "番茄小说",
+  "title": "AnSy：凋零往事",
+  "author": "独一无二的香酥鸭",
+  "date": "2025-06-17",
+  "status": "连载 · 19.6万字",
+  "url": "https://fanqienovel.com/t/6VLPPJ1PG8k/",
+  "tags": [
+   "科幻",
+   "悬疑",
+   "救赎",
+   "长篇原创设定"
+  ],
+  "desc": "以第三人称“我”的视角听来的“凋零”故事：梦境、轮回与救赎交织，爱素仍是中心视角；含大量原创设定，适合想啃长篇的读者。"
+ },
+ {
+  "id": "w14",
+  "plat": "site",
+  "platName": "爱素资料站",
+  "title": "素年锦音 · 非官方爱素同人爱好者网站",
+  "author": "anon-soyo.love",
+  "date": "",
+  "status": "考据 / 资料",
+  "url": "https://anon-soyo.love/",
+  "tags": [
+   "CP考据",
+   "关系线",
+   "糖点"
+  ],
+  "desc": "专注爱素关系线的民间考据站：从“爱素追逐战”到第十集《诗超绊》的坦诚相见，拆解两个人为什么能看透彼此的脆弱并选择接纳。"
+ },
+ {
+  "id": "w15",
+  "plat": "site",
+  "platName": "AO3",
+  "title": "AO3 · Chihaya Anon/Nagasaki Soyo 作品库",
+  "author": "Archive of Our Own",
+  "date": "",
+  "status": "作品库",
+  "url": "https://archiveofourown.org/tags/Chihaya%20Anon%2FNagasaki%20Soyo/works",
+  "tags": [
+   "英文/中文",
+   "作品合集",
+   "需代理"
+  ],
+  "desc": "AO3 上爱素 tag 的作品合集，包含中英文创作；国内网络可能需要代理才能打开，适合想继续淘文的读者。"
+ }
+];
+const ANSY_VIDEOS = [
+ {
+  "id": "v1",
+  "title": "【爱素/ansy】长崎素世数不过来了 #1",
+  "date": "2025-08-14",
+  "url": "https://www.bilibili.com/video/BV19DbrzhEJH/",
+  "tags": [
+   "原作改编",
+   "系列视频"
+  ],
+  "desc": "改编自 LOFTER 颂歌原作《长崎素世数不过来了》：六个超喜欢 Soyorin 的千早爱音，会发生什么新故事？"
+ },
+ {
+  "id": "v2",
+  "title": "【mygo/爱素/小甜饼】恋爱加急",
+  "date": "2025-06-26",
+  "url": "https://www.bilibili.com/video/BV1oKKdz7EGu/",
+  "tags": [
+   "小甜饼",
+   "原作改编"
+  ],
+  "desc": "原作：屋脊大师《恋爱加急》。小两口互相试探、拉拉扯扯的恋爱加急小甜饼。"
+ },
+ {
+  "id": "v3",
+  "title": "【mygo/爱素】只是前任",
+  "date": "2025-03-09",
+  "url": "https://www.bilibili.com/video/BV1ZCR8Y4ELw/",
+  "tags": [
+   "WebGAL",
+   "轻剧情"
+  ],
+  "desc": "“她们，注定是做不了前任的哦。”使用 WebGAL 制作的 MyGO 爱素剧情二创。"
+ },
+ {
+  "id": "v4",
+  "title": "『爱素』愚人节小故事一篇",
+  "date": "2025-04-02",
+  "url": "https://www.bilibili.com/video/BV124fFYhE3u/",
+  "tags": [
+   "愚人节",
+   "短篇"
+  ],
+  "desc": "改编自 LOFTER E·M·T 老师的愚人节情侣小故事，新人 UP 的二创视频化。"
+ },
+ {
+  "id": "v5",
+  "title": "【爱素】在soyo家中长期素食的anon酱【AI 配音】",
+  "date": "2024-09-14",
+  "url": "https://www.bilibili.com/video/BV1oCtPeTEC9/",
+  "tags": [
+   "AI配音",
+   "玩梗"
+  ],
+  "desc": "AI 配音二创，标题玩“长期素食 / soyo”的谐音梗，适合下饭。"
+ },
+ {
+  "id": "v6",
+  "title": "【爱素TV】soyo爱堕了",
+  "date": "2024-11-24",
+  "url": "https://www.bilibili.com/video/BV1AMB2YBEzY/",
+  "tags": [
+   "MMD",
+   "二创"
+  ],
+  "desc": "B站爱素标签下的 MMD 向二创，配曲《What Makes You Beautiful》，甜度超标。"
+ }
+];
+const ANSY_LINES = [
+ "Soyorin～今天也一起回家吧。",
+ "“顺路”的话，其实可以每天都顺路。",
+ "红茶要加糖，吉他断了要换弦，素世不开心的时候，要有人留下。",
+ "我们都在迷路，但至少可以并排走。",
+ "爱音是嘴上说“交给我”其实比谁都紧张的人；素世是唯一会替她收好拨片的人。",
+ "你负责把心事藏好，我负责找到它。",
+ "不是每一场雨都要一起淋，但一把透明伞里可以挤下两个人。",
+ "“我不是什么都知道，但我知道，素世笑起来的时候，眼睛会稍微弯一点。”"
+];
+
+/* ===== 爱素 CP 文区（千早爱音 × 长崎素世） ===== */
+let ansySub = "orig", ansyReadId = null, ansyFavOnly = false, ansySearch = "", ansyPlat = "all", ansyReadSize = 1;
+try{ const _asf = localStorage.getItem("xzAnsyFont"); if (_asf !== null){ const _n = +_asf; if (_n === 0 || _n === 1 || _n === 2) ansyReadSize = _n; } }catch(e){}
+let ANSY_FAV = new Set();
+try{ const _af = JSON.parse(localStorage.getItem("xzAnsyFav") || "[]"); if (Array.isArray(_af)) ANSY_FAV = new Set(_af.filter(x => typeof x === "string")); }catch(e){}
+let ANSY_READ = new Set();
+try{ const _ar = JSON.parse(localStorage.getItem("xzAnsyRead") || "[]"); if (Array.isArray(_ar)) ANSY_READ = new Set(_ar.filter(x => typeof x === "string")); }catch(e){}
+function ansySaveSet(key, set){ try{ localStorage.setItem(key, JSON.stringify([...set])); }catch(e){} }
+function ansyFavLabel(k){
+  if (k.indexOf("orig:") === 0){ const o = ANSY_ORIGINALS.filter(x => "orig:" + x.id === k)[0]; return o ? o.title : k; }
+  if (k.indexOf("work:") === 0){ const w = ANSY_WORKS.filter(x => "work:" + x.id === k)[0]; return w ? w.title : k; }
+  if (k.indexOf("video:") === 0){ const v = ANSY_VIDEOS.filter(x => "video:" + x.id === k)[0]; return v ? v.title : k; }
+  return k;
+}
+function ansyFavToggle(k, ev){
+  if (ev) ev.stopPropagation();
+  const on = !ANSY_FAV.has(k);
+  if (on) ANSY_FAV.add(k); else ANSY_FAV.delete(k);
+  ansySaveSet("xzAnsyFav", ANSY_FAV);
+  toast(on ? "已收藏「" + ansyFavLabel(k) + "」♡" : "已取消收藏");
+  document.querySelectorAll("[data-ansyfav]").forEach(b => {
+    if (b.dataset.ansyfav === k){ b.classList.toggle("on", on); b.textContent = on ? "♥ 已收藏" : "♡ 收藏"; }
+  });
+  const n = document.getElementById("ansyFavN"); if (n) n.textContent = ANSY_FAV.size;
+  const n2 = document.getElementById("ansyWorkFavChip"); if (n2) n2.textContent = "♥ 收藏 " + ANSY_FAV.size;
+  if (ansyFavOnly && !on && !(ansySub === "orig" && ansyReadId)) drawAnsyBody();
+}
+function ansyBindFavs(root){
+  if (!root) return;
+  root.querySelectorAll("[data-ansyfav]").forEach(b => { b.onclick = ev => ansyFavToggle(b.dataset.ansyfav, ev); });
+}
+function ansyUpdateProg(){
+  const bar = document.getElementById("ansyProg");
+  if (!bar) return;
+  const art = document.querySelector(".ansy-article");
+  if (!art) return;
+  const r = art.getBoundingClientRect();
+  const vh = window.innerHeight || 800;
+  const total = Math.max(1, r.height - vh * 0.45);
+  let p = (vh * 0.62 - r.top) / total;
+  p = Math.max(0, Math.min(1, p));
+  bar.style.width = Math.round(p * 100) + "%";
+}
+if (typeof window !== "undefined" && !window.__ansyProgBound){
+  window.__ansyProgBound = true;
+  window.addEventListener("scroll", ansyUpdateProg, { passive: true, capture: true });
+  window.addEventListener("resize", ansyUpdateProg);
+}
+
+function renderAnsy(){
+  const host = document.getElementById("main");
+  if (!host) return;
+  host.innerHTML = `<div class="ansy-wrap">
+    <div class="ansy-hero">
+      <div class="ansy-hero-top"><span>ANON ♡ SOYO</span><span>CP FANFIC ZONE</span></div>
+      <h2>爱音 <em>×</em> 素世 · CP 文区</h2>
+      <p class="ansy-sub">千早爱音 × 长崎素世 · 粉毛小狗与温柔大小姐的同人自留地：站内原创短篇、全网精选文单、CP 档案与二创视频，都在这里。</p>
+      <div class="ansy-hero-tags"><span>♡ Soyorin～</span><span>♡ 爱素 / AnSy</span><span>♡ 假笑与假面</span><span>♡ 迷路也要并排走</span></div>
+      <div class="ansy-stats">
+        <div><b>${ANSY_ORIGINALS.length}</b><span>站内原创</span></div>
+        <div><b>${ANSY_WORKS.length}</b><span>精选文单</span></div>
+        <div><b>${ANSY_VIDEOS.length}</b><span>二创视频</span></div>
+        <div><b id="ansyFavN">${ANSY_FAV.size}</b><span>我的收藏</span></div>
+      </div>
+    </div>
+    <div class="ansy-tabs">
+      ${[["orig","📚 原创短篇"],["works","✨ 精选文单"],["profile","♡ CP 档案"],["videos","🎬 二创视频"]].map(([k,t]) => `<button class="ansy-tab ${ansySub === k ? "on" : ""}" data-ansy-sub="${k}">${t}</button>`).join("")}
+    </div>
+    <div id="ansyBody"></div>
+  </div>`;
+  host.querySelectorAll("[data-ansy-sub]").forEach(b => b.onclick = () => {
+    ansySub = b.dataset.ansySub; ansyReadId = null; ansyFavOnly = false;
+    host.querySelectorAll("[data-ansy-sub]").forEach(x => x.classList.toggle("on", x.dataset.ansySub === ansySub));
+    drawAnsyBody();
+    try{ window.scrollTo({ top: 0, behavior: "smooth" }); }catch(e){}
+  });
+  drawAnsyBody();
+}
+function drawAnsyBody(){
+  const host = document.getElementById("ansyBody");
+  if (!host) return;
+  if (ansySub === "orig"){ if (ansyReadId) drawAnsyReader(host); else drawAnsyOrig(host); }
+  else if (ansySub === "works") drawAnsyWorks(host);
+  else if (ansySub === "profile") drawAnsyProfile(host);
+  else if (ansySub === "videos") drawAnsyVideos(host);
+}
+function ansyStoryCard(o){
+  const k = "orig:" + o.id, on = ANSY_FAV.has(k), rd = ANSY_READ.has(o.id);
+  return `<div class="ansy-story" data-ansy-open="${o.id}">
+    <div class="ansy-badges"><span class="ansy-tag">站内原创</span>${o.tags.map(t => `<span class="ansy-tag blue">${esc(t)}</span>`).join("")}${rd ? `<span class="ansy-tag gold">✓ 已读</span>` : ""}<button class="ansy-fav ${on ? "on" : ""}" data-ansyfav="${k}">${on ? "♥ 已收藏" : "♡ 收藏"}</button></div>
+    <h3>${esc(o.title)}</h3>
+    <p class="ansy-sum">${esc(o.summary)}</p>
+    <div class="ansy-meta"><span>${o.chars} 字 · 约 ${o.mins} 分钟</span><span class="go">开始阅读 →</span></div>
+  </div>`;
+}
+function drawAnsyOrig(host){
+  const list = ANSY_ORIGINALS.filter(o => !ansyFavOnly || ANSY_FAV.has("orig:" + o.id));
+  const readN = ANSY_ORIGINALS.filter(o => ANSY_READ.has(o.id)).length;
+  host.innerHTML = `
+    <div class="ansy-note">✍️ 站内原创 · 小站编辑部写给你的五篇爱素小短篇，点开就能读；全年龄甜饼，无虐心刀。收藏与已读记录保存在本机。</div>
+    <div class="ansy-subhd"><b>📚 站内原创短篇</b><span>${ANSY_ORIGINALS.length} 篇 · 已读 ${readN} 篇</span></div>
+    <div class="ansy-chips"><button class="ansy-chip ${!ansyFavOnly ? "on" : ""}" data-origfav="all">全部 ${ANSY_ORIGINALS.length}</button><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" data-origfav="fav">♥ 我的收藏</button></div>
+    <div id="ansyOrigList">${list.length ? list.map(ansyStoryCard).join("") : `<div class="ansy-empty">还没有收藏原创短篇～<br>点开任意一篇，点右上角「♡ 收藏」就会出现在这里。</div>`}</div>`;
+  host.querySelectorAll("[data-origfav]").forEach(b => b.onclick = () => { ansyFavOnly = b.dataset.origfav === "fav"; drawAnsyOrig(host); });
+  ansyBindFavs(host);
+  host.querySelectorAll("[data-ansy-open]").forEach(c => c.onclick = () => {
+    ansyReadId = c.dataset.ansyOpen;
+    drawAnsyReader(host);
+    try{ window.scrollTo({ top: 0, behavior: "smooth" }); }catch(e){}
+  });
+}
+function ansyApplySize(host){
+  const art = host && host.querySelector(".ansy-article");
+  if (!art) return;
+  art.classList.remove("sz-0", "sz-1", "sz-2");
+  art.classList.add("sz-" + ansyReadSize);
+  const d = host.querySelector("#ansyFsD"), u = host.querySelector("#ansyFsU");
+  if (d) d.disabled = ansyReadSize <= 0;
+  if (u) u.disabled = ansyReadSize >= 2;
+}
+function drawAnsyReader(host){
+  const o = ANSY_ORIGINALS.filter(x => x.id === ansyReadId)[0];
+  if (!o){ ansyReadId = null; return drawAnsyOrig(host); }
+  const idx = ANSY_ORIGINALS.indexOf(o), prev = ANSY_ORIGINALS[idx - 1], next = ANSY_ORIGINALS[idx + 1];
+  const k = "orig:" + o.id, on = ANSY_FAV.has(k), done = ANSY_READ.has(o.id);
+  host.innerHTML = `
+    <div class="ansy-reader-top"><button class="ansy-btn" id="ansyBack">← 返回文区</button><span style="flex:1"></span><button class="ansy-btn" id="ansyFsD" title="缩小字号">A−</button><button class="ansy-btn" id="ansyFsU" title="放大字号">A＋</button></div>
+    <div class="ansy-reader-prog-row"><span>阅读进度</span><span class="ansy-prog"><i id="ansyProg"></i></span></div>
+    <article class="ansy-article sz-${ansyReadSize}">
+      <div class="ansy-badges"><span class="ansy-tag">站内原创</span>${o.tags.map(t => `<span class="ansy-tag blue">${esc(t)}</span>`).join("")}<button class="ansy-fav ${on ? "on" : ""}" data-ansyfav="${k}">${on ? "♥ 已收藏" : "♡ 收藏"}</button></div>
+      <h3>${esc(o.title)}</h3>
+      <div class="ansy-art-meta">小站编辑部 · ${o.chars} 字 · 约 ${o.mins} 分钟 · ${esc(o.tags.join(" / "))}</div>
+      ${o.paras.map(p => `<p>${esc(p)}</p>`).join("")}
+      <div class="ansy-quote">“${esc(o.quote)}”</div>
+      <div class="ansy-end">— 完 —</div>
+      <button class="ansy-done ${done ? "on" : ""}" id="ansyDone">${done ? "✓ 已读完这篇" : "读完了 ✓"}</button>
+    </article>
+    <div class="ansy-reader-nav">${prev ? `<button class="ansy-btn" data-ansyprev="${prev.id}">← 上一篇：${esc(prev.title)}</button>` : `<button class="ansy-btn" disabled>← 已经是第一篇</button>`}${next ? `<button class="ansy-btn" data-ansynext="${next.id}">下一篇：${esc(next.title)} →</button>` : `<button class="ansy-btn" disabled>已经是最后一篇 →</button>`}</div>`;
+  host.querySelector("#ansyBack").onclick = () => { ansyReadId = null; ansyFavOnly = false; drawAnsyOrig(host); };
+  const d = host.querySelector("#ansyFsD"), u = host.querySelector("#ansyFsU");
+  if (d) d.onclick = () => { if (ansyReadSize > 0){ ansyReadSize--; try{ localStorage.setItem("xzAnsyFont", String(ansyReadSize)); }catch(e){} ansyApplySize(host); } };
+  if (u) u.onclick = () => { if (ansyReadSize < 2){ ansyReadSize++; try{ localStorage.setItem("xzAnsyFont", String(ansyReadSize)); }catch(e){} ansyApplySize(host); } };
+  host.querySelector("#ansyDone").onclick = () => {
+    if (ANSY_READ.has(o.id)) ANSY_READ.delete(o.id); else { ANSY_READ.add(o.id); toast("读完《" + o.title + "》！已记入已读 ♡"); }
+    ansySaveSet("xzAnsyRead", ANSY_READ);
+    const y0 = window.scrollY; drawAnsyReader(host); window.scrollTo(0, y0);
+  };
+  ansyBindFavs(host);
+  host.querySelectorAll("[data-ansyprev],[data-ansynext]").forEach(b => b.onclick = () => {
+    ansyReadId = b.dataset.ansyprev || b.dataset.ansynext;
+    drawAnsyReader(host);
+    try{ window.scrollTo({ top: 0, behavior: "smooth" }); }catch(e){}
+  });
+  ansyApplySize(host);
+  setTimeout(ansyUpdateProg, 60);
+}
+function ansyWorkCard(w){
+  const k = "work:" + w.id, on = ANSY_FAV.has(k);
+  return `<div class="ansy-work">
+    <div class="ansy-work-top"><span class="ansy-plat p-${esc(w.plat)}">${esc(w.platName)}</span>${w.status ? `<span class="ansy-tag gold">${esc(w.status)}</span>` : ""}<button class="ansy-fav ${on ? "on" : ""}" data-ansyfav="${k}">${on ? "♥ 已收藏" : "♡ 收藏"}</button></div>
+    <h3>${esc(w.title)}</h3>
+    <div class="ansy-author">作者：${esc(w.author)}${w.date ? " · " + esc(w.date) : ""}</div>
+    <p class="ansy-sum">${esc(w.desc)}</p>
+    <div class="ansy-work-bot">${w.tags.map(t => `<span class="ansy-tag">${esc(t)}</span>`).join("")}<a class="ansy-go" href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">去原文 →</a></div>
+  </div>`;
+}
+function drawAnsyWorks(host){
+  const plats = [["all", "全部平台"]];
+  ANSY_WORKS.forEach(w => { if (!plats.some(p => p[0] === w.plat)) plats.push([w.plat, w.platName]); });
+  host.innerHTML = `
+    <div class="ansy-note">✨ 精选文单 · 链接均来自公开同人社区（NGA / LOFTER / 晋江 / 番茄 / B站等），版权归原作者所有；小站只做推荐索引，点「去原文」跳转阅读。喜欢的话记得给原作者点赞评论支持～</div>
+    <div class="ansy-tools"><input class="ansy-search" id="ansyQ" placeholder="搜标题 / 作者 / 标签，如：甜、NGA、猫化…" value="${esc(ansySearch)}"><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" id="ansyWorkFavChip">♥ 收藏 ${ANSY_FAV.size}</button></div>
+    <div class="ansy-chips" id="ansyPlats">${plats.map(([k, t]) => { const n = k === "all" ? ANSY_WORKS.length : ANSY_WORKS.filter(w => w.plat === k).length; return `<button class="ansy-chip ${ansyPlat === k ? "on" : ""}" data-ansyplat="${k}">${esc(t)} ${n}</button>`; }).join("")}</div>
+    <div class="ansy-subhd"><b>📖 精选文单</b><span id="ansyWorkCount"></span></div>
+    <div id="ansyWorksList"></div>`;
+  const inp = host.querySelector("#ansyQ");
+  inp.oninput = () => { ansySearch = inp.value; drawAnsyWorksList(); };
+  host.querySelectorAll("[data-ansyplat]").forEach(b => b.onclick = () => { ansyPlat = b.dataset.ansyplat; drawAnsyWorks(host); });
+  const fc = host.querySelector("#ansyWorkFavChip");
+  if (fc) fc.onclick = () => { ansyFavOnly = !ansyFavOnly; drawAnsyWorks(host); };
+  drawAnsyWorksList();
+}
+function drawAnsyWorksList(){
+  const box = document.getElementById("ansyWorksList");
+  if (!box) return;
+  const q = ansySearch.trim().toLowerCase();
+  const list = ANSY_WORKS.filter(w => (ansyPlat === "all" || w.plat === ansyPlat) && (!ansyFavOnly || ANSY_FAV.has("work:" + w.id)) && (!q || [w.title, w.author, w.desc, w.tags.join(" "), w.platName].join(" ").toLowerCase().indexOf(q) >= 0));
+  const cnt = document.getElementById("ansyWorkCount");
+  if (cnt) cnt.textContent = `共 ${list.length} 篇 · 已收藏 ${ANSY_FAV.size}`;
+  box.innerHTML = list.length ? list.map(ansyWorkCard).join("") : `<div class="ansy-empty">没有找到匹配的作品～<br>换个关键词，或点「全部平台」看看。</div>`;
+  ansyBindFavs(box);
+}
+function ansyVideoCard(v){
+  const k = "video:" + v.id, on = ANSY_FAV.has(k);
+  return `<div class="ansy-video">
+    <div class="ansy-play">▶</div>
+    <div class="ansy-video-main">
+      <div class="ansy-badges" style="margin-bottom:4px"><span class="ansy-plat p-bili">B站</span>${v.tags.map(t => `<span class="ansy-tag blue">${esc(t)}</span>`).join("")}<button class="ansy-fav ${on ? "on" : ""}" data-ansyfav="${k}">${on ? "♥ 已收藏" : "♡ 收藏"}</button></div>
+      <h3>${esc(v.title)}</h3>
+      <p class="ansy-sum">${esc(v.desc)}</p>
+      <div class="ansy-video-meta"><span>${esc(v.date)}</span><span>·</span><span>B站二创视频</span><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" style="margin-left:auto">去 B 站观看 →</a></div>
+    </div>
+  </div>`;
+}
+function drawAnsyVideos(host){
+  const list = ANSY_VIDEOS.filter(v => !ansyFavOnly || ANSY_FAV.has("video:" + v.id));
+  host.innerHTML = `
+    <div class="ansy-note">🎬 二创视频 · 收集自 Bilibili 公开投稿的爱素二创（手书、剧情、MMD、AI 配音等），点卡片右下角跳转 B 站观看，记得给 UP 主三连支持～</div>
+    <div class="ansy-subhd"><b>🎬 爱素二创视频</b><span>${ANSY_VIDEOS.length} 个视频</span></div>
+    <div class="ansy-chips"><button class="ansy-chip ${!ansyFavOnly ? "on" : ""}" data-vidfav="all">全部 ${ANSY_VIDEOS.length}</button><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" data-vidfav="fav">♥ 我的收藏</button></div>
+    <div>${list.length ? list.map(ansyVideoCard).join("") : `<div class="ansy-empty">还没有收藏视频～<br>点视频卡片上的「♡ 收藏」就会出现在这里。</div>`}</div>`;
+  host.querySelectorAll("[data-vidfav]").forEach(b => b.onclick = () => { ansyFavOnly = b.dataset.vidfav === "fav"; drawAnsyVideos(host); });
+  ansyBindFavs(host);
+}
+function drawAnsyProfile(host){
+  const line = ANSY_LINES[Math.floor(Math.random() * ANSY_LINES.length)];
+  host.innerHTML = `
+    <div class="ansy-line"><b>今日爱素签 · 点一下换一句</b><p id="ansyLineTxt">「${esc(line)}」</p><button id="ansyLineBtn">换一句 ♡</button></div>
+    <div class="ansy-subhd"><b>👥 角色档案</b><span>MyGO!!!!! · 千早爱音 × 长崎素世</span></div>
+    <div class="ansy-prof-card">
+      <div class="ansy-prof-head"><div class="ansy-ava a">爱</div><div><b>千早爱音</b><i>CHIHAYA ANON · 节奏吉他 / 和声</i></div></div>
+      <p>粉色头发的 V 字刘海少女，爱漂亮、爱面子、超在意别人的评价。嘴上总说“交给我吧”，其实比谁都怕被讨厌；但每一次乐队快要散掉时，她都是第一个把手伸出去的人。</p>
+      <div class="ansy-prof-tags"><span class="ansy-tag">粉毛狗狗</span><span class="ansy-tag">渴望被认可</span><span class="ansy-tag blue">行动派</span><span class="ansy-tag blue">嘴硬心软</span></div>
+    </div>
+    <div class="ansy-prof-card">
+      <div class="ansy-prof-head"><div class="ansy-ava s">素</div><div><b>长崎素世</b><i>NAGASAKI SOYO · 贝斯</i></div></div>
+      <p>月之森的大小姐，永远温柔、礼貌、无懈可击。可那层完美外壳下，是一个害怕失去“容身之处”的女孩。她用谎言和计划藏起不舍，直到有人看穿她的假笑，却仍然愿意留在她身边。</p>
+      <div class="ansy-prof-tags"><span class="ansy-tag">温柔大小姐</span><span class="ansy-tag">假笑与假面</span><span class="ansy-tag gold">红茶</span><span class="ansy-tag gold">口是心非</span></div>
+    </div>
+    <div class="ansy-subhd"><b>💞 关系线 · 轻度剧透</b><span>从各怀心事到互相接住</span></div>
+    <div class="ansy-tl">
+      <div class="ansy-tl-item"><b>最初 · 同一条船<span>组乐队</span></b><p>为了证明自己而加入的爱音，和为了找回旧日影子而组乐队的素世，在同一支新乐队里各怀心事；两人的关系从一开始就带着“利用”与“被需要”。</p></div>
+      <div class="ansy-tl-item"><b>《春日影》· 裂痕<span>名场面</span></b><p>旧乐队的旋律在舞台上响起，素世的伪装被撕开，乐队一度分崩离析。爱音第一次看见那个不再温柔得体的素世。</p></div>
+      <div class="ansy-tl-item"><b>第 10 话 · 诗超绊<span>追回</span></b><p>爱音和灯一起去追素世，爱音拉住她、替她理好头发，把她带回舞台。两个人重新站到了同一侧——《诗超绊》因此有了不一样的分量。</p></div>
+      <div class="ansy-tl-item"><b>之后 · 重新认识<span>破后而立</span></b><p>素世承认自己的留恋与虚伪，爱音选择理解。她们成了 MyGO 里最爱互相拆台、也最懂彼此伪装的一对——会一起喝茶，也会一起迷路。</p></div>
+    </div>
+    <div class="ansy-subhd"><b>♡ 爱素关键词</b><span>CP 入坑暗号</span></div>
+    <div class="ansy-prof-card">
+      <div class="ansy-prof-tags" style="margin-top:0"><span class="ansy-tag">AnSy / 爱素</span><span class="ansy-tag">Soyorin</span><span class="ansy-tag">粉毛小狗 × 大小姐</span><span class="ansy-tag blue">假笑与假面</span><span class="ansy-tag blue">互怼日常</span><span class="ansy-tag gold">红茶与甜点</span><span class="ansy-tag gold">迷路的孩子互相牵住</span></div>
+      <p>🔗 延伸阅读：<a href="https://anon-soyo.love/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700">素年锦音 · 爱素同人爱好者网站</a>（民间考据站，非官方）</p>
+    </div>
+    <div class="ansy-subhd"><b>🎬 入坑指南</b><span>轻度剧透 · 补番顺序</span></div>
+    <div class="ansy-prof-card">
+      <p style="margin-top:0">先看《BanG Dream! It's MyGO!!!!!》TV 动画第 1 季：重点留意爱音与素世的初遇、第 7 话《春日影》的舞台变局、第 9 话乐队动荡，以及第 10 话《诗超绊》前后的追回与和解。看完再回来看文单，会更容易懂那些“没说出口”的糖和刀。动画可在站内「资源导航」的 B 站入口观看。</p>
+    </div>`;
+  const btn = host.querySelector("#ansyLineBtn"), txt = host.querySelector("#ansyLineTxt");
+  if (btn) btn.onclick = () => {
+    let n = Math.floor(Math.random() * ANSY_LINES.length);
+    if (ANSY_LINES.length > 1 && ("「" + ANSY_LINES[n] + "」") === txt.textContent) n = (n + 1) % ANSY_LINES.length;
+    txt.textContent = "「" + ANSY_LINES[n] + "」";
+  };
+}
 
 /* 小测验键盘快捷键：1–4 / A–D 选答案，Enter / 空格 下一题 */
 document.addEventListener("keydown", function(e){
