@@ -1741,6 +1741,43 @@ html[data-theme="dark"] .en-pw-btn.on[data-st="fog"]{color:#f0c069}
 .en-rd-fan{font-size:12px;line-height:1.65;padding:7px 0;border-top:1px solid rgba(128,128,128,.15)}
 .en-rd-fan:first-of-type{border-top:0}
 .en-rd-fan i{display:block;font-style:normal;font-size:11px;opacity:.7;margin-top:2px}
+
+/* ===== 阅读区：三作品专属配色（物语紫 / MyGO 粉 / 辉夜蓝） ===== */
+.gw-monogatari{--gw:#7a5cc4;--gws:rgba(122,92,196,.08);--gwb:rgba(122,92,196,.4)}
+.gw-mygo{--gw:#d2587a;--gws:rgba(210,88,122,.08);--gwb:rgba(210,88,122,.42)}
+.gw-kaguya{--gw:#3d7fc4;--gws:rgba(61,127,196,.08);--gwb:rgba(61,127,196,.42)}
+html[data-theme="dark"] .gw-monogatari{--gw:#c0a8ff;--gws:rgba(192,168,255,.1);--gwb:rgba(192,168,255,.4)}
+html[data-theme="dark"] .gw-mygo{--gw:#f293a8;--gws:rgba(242,147,168,.1);--gwb:rgba(242,147,168,.4)}
+html[data-theme="dark"] .gw-kaguya{--gw:#7db8f2;--gws:rgba(125,184,242,.1);--gwb:rgba(125,184,242,.4)}
+.en-tabs button.gw-monogatari.on{background:#7a5cc4;border-color:#7a5cc4;color:#fff}
+.en-tabs button.gw-mygo.on{background:#d2587a;border-color:#d2587a;color:#fff}
+.en-tabs button.gw-kaguya.on{background:#3d7fc4;border-color:#3d7fc4;color:#fff}
+.chip.gw-monogatari.on{background:#7a5cc4;border-color:#7a5cc4;color:#fff}
+.chip.gw-mygo.on{background:#d2587a;border-color:#d2587a;color:#fff}
+.chip.gw-kaguya.on{background:#3d7fc4;border-color:#3d7fc4;color:#fff}
+html[data-theme="dark"] .chip.gw-monogatari.on,html[data-theme="dark"] .en-tabs button.gw-monogatari.on{background:#6b4fb8;border-color:#6b4fb8}
+html[data-theme="dark"] .chip.gw-mygo.on,html[data-theme="dark"] .en-tabs button.gw-mygo.on{background:#b8486a;border-color:#b8486a}
+html[data-theme="dark"] .chip.gw-kaguya.on,html[data-theme="dark"] .en-tabs button.gw-kaguya.on{background:#2f6fa8;border-color:#2f6fa8}
+.en-m-intro.gw-hero-mono{background:linear-gradient(150deg,#241d3e 0%,#3d2e66 52%,#1e1a32 100%)}
+.en-m-intro.gw-hero-mygo{background:linear-gradient(150deg,#3a1c2d 0%,#6d2f4c 52%,#241a2b 100%)}
+.en-m-intro.gw-hero-mygo .en-m-badge{color:#ffd3de;border-color:rgba(255,211,222,.45)}
+.en-m-intro.gw-hero-kaguya{background:linear-gradient(150deg,#12304b 0%,#1f5b86 48%,#2a2d5e 100%)}
+.en-m-intro.gw-hero-kaguya .en-m-badge{color:#c6e9ff;border-color:rgba(198,233,255,.45)}
+.en-gw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px 0 0;vertical-align:0}
+.en-gw-dot.d-mono{background:#9a7ee0}.en-gw-dot.d-mygo{background:#ef7f9c}.en-gw-dot.d-kaguya{background:#5aa0e0}
+.en-rd-group{border-radius:18px;padding:10px 10px 11px;margin:0 0 12px;background:var(--gws);border:1px solid var(--gwb)}
+.en-gw-head{display:flex;align-items:center;gap:10px;padding:2px 2px 9px}
+.en-gw-crest{flex:none;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--gw);color:#fff;font-size:15px;font-weight:700;box-shadow:0 3px 10px var(--gwb);font-family:"Noto Serif SC","Songti SC",serif}
+.en-gw-t{flex:1;min-width:0;line-height:1.35}
+.en-gw-t b{display:block;font-size:14px;color:var(--gw)}
+.en-gw-t i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.9px;opacity:.6;text-transform:uppercase}
+.en-gw-t span{display:block;font-size:10.5px;opacity:.72;margin-top:1px}
+.en-gw-go{flex:none;border:1px solid transparent;background:var(--gw);color:#fff;border-radius:99px;padding:5px 10px;font-size:10.5px;cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap}
+.en-rd-group .en-rd-card{border-left:3px solid var(--gw)}
+.en-rd-article.gw-art{border-top:3px solid var(--gw)}
+.en-rd-article.gw-art .en-rd-zt{color:var(--gw);opacity:.9}
+.en-rd-article.gw-art .en-rd-eval{border-left-color:var(--gw)}
+.en-rd-article.gw-art .en-rd-eval b{color:var(--gw)}
 </style>
 </head>
 <body>
@@ -8093,7 +8130,7 @@ function renderEnglish(){
       <button class="en-zone${enZone === "study" ? " on" : ""}" data-ezone="study"><b>背单词</b><span>词书 · 每日打卡 · 短语</span></button>
       <button class="en-zone${enZone === "read" ? " on" : ""}" data-ezone="read"><b>阅读区</b><span>三作品专区 · 角色阅读 · 小测验</span></button>
     </div>
-    ${enZone === "read" ? `<div class="en-tabs en-subtabs">${[["mono", "物语专区"], ["mygo", "MyGO 专区"], ["kaguya", "辉夜专区"], ["reading", "阅读区"], ["quiz", "小测验"]].map(([k, t]) => `<button data-er ="${k}" class="${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
+    ${enZone === "read" ? `<div class="en-tabs en-subtabs">${[["mono", "物语专区", "gw-monogatari"], ["mygo", "MyGO 专区", "gw-mygo"], ["kaguya", "辉夜专区", "gw-kaguya"], ["reading", "阅读区", ""], ["quiz", "小测验", ""]].map(([k, t, c]) => `<button data-er ="${k}" class="${c} ${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
     <div id="enBody"></div>`;
   main.querySelectorAll("[data-ezone]").forEach(b => b.onclick = () => {
     if (enZone === b.dataset.ezone) return;
@@ -8252,15 +8289,16 @@ function drawEnArticle(host, a){
   const m = EN_WORK_META[a.work] || EN_WORK_META.other;
   const rd = enRdDoneSet();
   const done = !!rd[a.id];
+  const gwArt = a.work === "monogatari" ? "gw-monogatari" : a.work === "mygo" ? "gw-mygo" : a.work === "kaguya" ? "gw-kaguya" : "";
   const voc = (a.words || []).map(k => EN_CET6.filter(x => x.w === k)[0]).filter(Boolean);
   host.innerHTML = `
     <div class="en-rd-head">
-      <button class="en-btn" id="enRdBack">← 全部文章</button>
+      <button class="en-btn" id="enRdBack">← 返回列表</button>
       <span class="en-rd-sp"></span>
       <button class="en-btn" id="enRdZh">译文：${enRdZh ? "开" : "关"}</button>
       <button class="en-btn" id="enRdSay">🔊 读全文</button>
     </div>
-    <div class="en-rd-article">
+    <div class="en-rd-article gw-art ${gwArt}">
       <div class="en-rd-badges"><span class="en-wb ${m[1]}">${m[0]}</span><span class="en-tag">${esc(a.level)}</span><span class="en-tag">${a.mins} 分钟</span></div>
       <h3>${esc(a.title)}</h3>
       <div class="en-rd-zt">${esc(a.zt)}</div>
@@ -8296,7 +8334,7 @@ function drawEnMygo(host){
   const M = EN_MYGO;
   const arts = EN_READING.filter(a => a.work === "mygo");
   host.innerHTML = `
-    <div class="en-m-intro">
+    <div class="en-m-intro gw-hero-mygo">
       <span class="en-m-badge">BanG Dream! It's MyGO!!!!!</span>
       <h3 class="serif">MyGO!!!!! · 作品专区</h3>
       <p>官方英文资料：简介逐句拆解 · 官方标语 · 13 集英文标题 · 五名成员 · 故事梗概 · 粉丝英文表达 · 乐队词汇 · 官方原文精读</p>
@@ -11041,8 +11079,9 @@ function drawEnGuide(host, work){
   const G = EN_GUIDES[work];
   if (!G) return;
   const arts = EN_READING.filter(a => a.work === work);
+  const gshort = work === "monogatari" ? "mono" : work;
   host.innerHTML = `
-    <div class="en-m-intro">
+    <div class="en-m-intro gw-hero-${gshort}">
       <span class="en-m-badge">${esc(G.badge)}</span>
       <h3 class="serif">${esc(G.title)} · 作品专区</h3>
       <p>${esc(G.sub)}</p>
@@ -11076,19 +11115,44 @@ function drawEnReading(host){
   if (!host) return;
   const a = enRdId ? EN_READING.filter(x => x.id === enRdId)[0] : null;
   if (a) return drawEnArticle(host, a);
+  const GROUPS = [
+    { k:"monogatari", gw:"gw-monogatari", crest:"物", title:"物语系列", en:"MONOGATARI SERIES", sub:"怪异 × 少女心事 · 西尾维新 × SHAFT", tab:"mono" },
+    { k:"mygo", gw:"gw-mygo", crest:"♪", title:"MyGO!!!!!", en:"BANG DREAM! IT'S MYGO!!!!!", sub:"迷路也没关系，继续往前走 · 乐队 × 青春", tab:"mygo" },
+    { k:"kaguya", gw:"gw-kaguya", crest:"月", title:"超时空辉夜姬", en:"COSMIC PRINCESS KAGUYA!", sub:"竹取物语 × 虚拟主播 × 音乐 · Netflix", tab:"kaguya" }
+  ];
   const items = EN_READING.filter(x => enRdWork === "all" || x.work === enRdWork);
   const rd = enRdDoneSet();
+  const show = enRdWork === "all" ? GROUPS : GROUPS.filter(g => g.k === enRdWork);
   host.innerHTML = `
     <div class="en-rd-banner">
-      <b>阅读区 · 角色介绍 / 评价 / 粉丝看法</b>
-      <p>三部作品的官方档案与官方英文资料，放在「物语专区 / MyGO 专区 / 辉夜专区」里；这里是全部角色精读：每个角色的介绍、一句话评价、粉丝怎么看。点高亮词 → 查词卡。</p>
+      <b>阅读区 · 三个作品分开读</b>
+      <p><i class="en-gw-dot d-mono"></i>物语系列（紫）· <i class="en-gw-dot d-mygo"></i>MyGO!!!!!（粉）· <i class="en-gw-dot d-kaguya"></i>超时空辉夜姬（蓝）各自一个分区：角色介绍、一句话评价、粉丝看法。点分区右上角「专区 →」看该作品的官方资料。</p>
     </div>
-    <div class="en-cats">${[["all","全部"],["monogatari","物语系列"],["mygo","MyGO!!!!!"],["kaguya","超时空辉夜姬"]].map(([k, t]) => `<button class="chip ${enRdWork === k ? "on" : ""}" data-rw="${k}">${t}</button>`).join("")}</div>
+    <div class="en-cats">${[["all","全部"],["monogatari","物语系列"],["mygo","MyGO!!!!!"],["kaguya","超时空辉夜姬"]].map(([k, t]) => {
+      const g = GROUPS.filter(x => x.k === k)[0];
+      return `<button class="chip ${g ? g.gw : ""} ${enRdWork === k ? "on" : ""}" data-rw="${k}">${g ? g.crest + " " : ""}${t}</button>`;
+    }).join("")}</div>
     <div class="en-count">共 ${items.length} 篇 · 已读完 ${Object.keys(rd).filter(k => rd[k]).length} 篇</div>
-    <div class="en-rd-list">${items.map(enRdCardHtml).join("")}</div>`;
+    ${show.map(g => {
+      const list = EN_READING.filter(x => x.work === g.k);
+      return `<div class="en-rd-group ${g.gw}">
+        <div class="en-gw-head">
+          <div class="en-gw-crest">${g.crest}</div>
+          <div class="en-gw-t"><b>${g.title}</b><i>${g.en}</i><span>${g.sub} · ${list.length} 篇</span></div>
+          <button class="en-gw-go" data-gwgo="${g.tab}">专区 →</button>
+        </div>
+        <div class="en-rd-list">${list.map(enRdCardHtml).join("")}</div>
+      </div>`;
+    }).join("")}`;
   host.querySelectorAll("[data-rw]").forEach(b => b.onclick = () => {
     enRdWork = b.dataset.rw;
     drawEnReading(host);
+  });
+  host.querySelectorAll("[data-gwgo]").forEach(b => b.onclick = () => {
+    enReadSub = b.dataset.gwgo; enRdId = null; enRdWork = "all"; enQuiz = null;
+    document.querySelectorAll("[data-er]").forEach(x => x.classList.toggle("on", x.dataset.er === enReadSub));
+    drawEnBody();
+    try{ document.getElementById("enBody").scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
   });
   host.querySelectorAll("[data-rd]").forEach(c => c.onclick = () => {
     enRdId = c.dataset.rd;
@@ -11096,6 +11160,7 @@ function drawEnReading(host){
     try{ host.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
   });
 }
+
 
 const EN_CET6_MAP = (function(){
   const m = {};
