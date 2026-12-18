@@ -1670,6 +1670,42 @@ html[data-theme="dark"] .en-pw-btn.on[data-st="fog"]{color:#f0c069}
 .en-st-acts3{grid-template-columns:1fr 1fr 1fr;gap:8px}
 .en-st-btn small{display:block;font-size:9px;font-weight:500;opacity:.75;margin-top:2px;letter-spacing:.2px}
 .en-st-btn.again{color:#c0506a;border-color:rgba(226,96,123,.4)}
+
+/* ---- 背单词卡片 · 优化版 ---- */
+.en-st-book{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:2px 0 10px;letter-spacing:.2px}
+.en-st-book .sep{color:var(--faint)}
+.en-st-book .ok{color:#2f8f62;font-weight:700}
+.en-st-book .no{color:var(--accent);font-weight:700}
+.en-st-book .en-st-kind{margin-right:2px}
+.en-st-card{cursor:pointer;animation:enStIn .22s ease-out;transition:transform .18s ease,opacity .18s ease}
+.en-st-card.show{cursor:default}
+@keyframes enStIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.en-st-card.out-ok{transform:translateX(46px) rotate(2deg);opacity:0}
+.en-st-card.out-no{transform:translateX(-46px) rotate(-2deg);opacity:0}
+.en-st-tags{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:4px;position:relative;z-index:1}
+.en-st-new{font-size:9px;letter-spacing:1px;color:var(--accent);font-weight:700;border:1px solid rgba(226,96,123,.4);border-radius:99px;padding:1px 8px}
+.en-st-dots{display:inline-flex;gap:3px;align-items:center}
+.en-st-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);display:block}
+.en-st-dots i.on{background:linear-gradient(135deg,#e2607b,#e8895c)}
+.en-st-lv{font-size:9px;color:var(--faint)}
+.en-st-w{position:relative;z-index:1;margin-top:4px}
+.en-st-def{animation:enStDef .2s ease-out}
+@keyframes enStDef{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.en-st-hw{font-style:normal;font-weight:700;color:var(--accent);background:rgba(226,96,123,.12);border-radius:4px;padding:0 2px}
+.en-st-en{position:relative;padding-right:30px}
+.en-st-quote{color:var(--accent);font-style:normal;font-weight:700}
+.en-st-esay{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:none}
+.en-st-reveal{margin-top:20px;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:10px 22px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;position:relative;z-index:1}
+.en-st-card:hover .en-st-reveal{color:var(--accent);border-color:rgba(226,96,123,.55)}
+.en-st-keys{text-align:center;font-size:9.5px;color:var(--faint);margin-top:10px;letter-spacing:.3px}
+.en-st-keys kbd{display:inline-block;font-family:inherit;font-size:9px;border:1px solid var(--line);border-radius:5px;padding:0 5px;margin:0 2px;background:var(--card);color:var(--muted)}
+.en-st-acts{animation:enStDef .16s ease-out}
+.en-st-bookprog{margin:10px auto 16px;max-width:300px;text-align:left}
+.en-st-bookprog span{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.en-st-bookprog .en-bk-bar{margin-top:0}
+@media (prefers-color-scheme:dark){
+.en-st-hw{background:rgba(226,96,123,.22)}
+}
 </style>
 </head>
 <body>
@@ -9407,12 +9443,12 @@ function drawEnStudyHome(host){
         <div class="en-ck-streak"><b>${streak}</b><span>连续打卡（天）</span></div>
       </div>
       <div class="en-tr">
-        <span class="en-tr-k">🆕 新学</span>
+        <span class="en-tr-k">＋ 新学</span>
         <div class="en-tr-bar"><i style="width:${pctN}%"></i></div>
         <b>${st.newDone} / ${EN_NEW_GOAL}</b>
       </div>
       <div class="en-tr">
-        <span class="en-tr-k">🔁 复习</span>
+        <span class="en-tr-k">↻ 复习</span>
         <div class="en-tr-bar r"><i style="width:${pctR}%"></i></div>
         <b>${st.revDone} / ${EN_REV_GOAL}</b>
       </div>
@@ -9538,7 +9574,7 @@ function enStartTodaySession(){
     more.forEach(it => queue.push({ it, kind: "new" }));
     extra = true;
   }
-  enStudy = { bk: bk, queue: queue, i: 0, ok: 0, fog: 0, again: 0, show: false, done: false, extra: extra };
+  enStudy = { bk: bk, queue: queue, i: 0, ok: 0, fog: 0, again: 0, show: false, done: false, extra: extra, busy: false };
   drawEnStudy(document.getElementById("enBody"));
   if (queue[0]) enSpeak(queue[0].it.w);
   try{ document.getElementById("enBody").scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
@@ -9546,6 +9582,7 @@ function enStartTodaySession(){
 
 function enStudyNext(){
   const S = enStudy; if (!S) return;
+  if (!document.getElementById("enBody")) return;
   S.i++; S.show = false;
   const host = document.getElementById("enBody");
   if (S.i >= S.queue.length){ S.done = true; drawEnStudy(host); return; }
@@ -9575,13 +9612,27 @@ function enAnswerStudy(it, kind, ans){
   }
 }
 
+function enHiWord(text, w){
+  const s = esc(text);
+  try{
+    const re = new RegExp("(" + String(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z]*)", "ig");
+    return s.replace(re, '<b class="en-st-hw">$1</b>');
+  }catch(e){ return s; }
+}
+
+function enStageDots(s){
+  let out = "";
+  for (let i = 1; i <= 6; i++) out += `<i class="${s >= i ? "on" : ""}"></i>`;
+  return `<span class="en-st-dots" title="记忆阶段">${out}</span>`;
+}
+
 function drawEnStudy(host){
   host = host || document.getElementById("enBody");
   if (!host || !enStudy) return;
   const dc = document.getElementById("enDaily"); if (dc) dc.style.display = "none";
   const S = enStudy, book = EN_BOOKS[S.bk] || EN_BOOKS.cet6;
   if (S.done){
-    const n = S.queue.length;
+    const n = S.queue.filter(q => !q.re).length;
     const st = enTodayStats();
     let justDone = false;
     if (!st.rec.done){
@@ -9596,14 +9647,15 @@ function drawEnStudy(host){
     const sn = document.getElementById("enStreakN"); if (sn) sn.textContent = enStreak();
     const needMore = !st2.complete && (st2.revRemain > 0 || st2.newRemain > 0);
     const moreNew = Math.min(20, st2.newLeft);
+    const pctBook = book.list.length ? Math.round(enBookLearned(S.bk) / book.list.length * 100) : 0;
     host.innerHTML = `
       <div class="en-st">
         <div class="en-st-done">
           <div class="en-st-ico">${(justDone || st2.rec.done) ? "🏆" : "🎉"}</div>
           <b class="serif">${justDone ? "今日任务完成，打卡成功！" : (st2.rec.done ? "这一组学完了 · 今日已打卡" : "这一组学完了")}</b>
           <p>本次 ${n} 词 · 认识 ${S.ok} · 模糊 ${S.fog} · 忘记 ${S.again}<br>
-          今日新学 ${st2.newDone}/${EN_NEW_GOAL} · 复习 ${st2.revDone}/${EN_REV_GOAL} · 连续打卡 ${enStreak()} 天<br>
-          《${esc(book.name)}》进度：已学 ${enBookLearned(S.bk)} / ${book.list.length} 词</p>
+          今日新学 ${st2.newDone}/${EN_NEW_GOAL} · 复习 ${st2.revDone}/${EN_REV_GOAL} · 连续打卡 ${enStreak()} 天</p>
+          <div class="en-st-bookprog"><span>《${esc(book.name)}》进度 ${enBookLearned(S.bk)} / ${book.list.length} 词</span><div class="en-bk-bar"><i style="width:${pctBook}%"></i></div></div>
           <div class="en-st-done-btns">
             ${needMore ? `<button class="en-btn primary" id="enStMore">继续今日任务</button>`
               : (moreNew ? `<button class="en-btn primary" id="enStMore">自由加练 ${moreNew} 词</button>` : "")}
@@ -9619,12 +9671,12 @@ function drawEnStudy(host){
   const cur = S.queue[S.i], it = cur.it, kind = cur.kind;
   const total = S.queue.length;
   const pct = Math.round(S.i / total * 100);
-  const kk = enWordKey(it, S.bk);
   const srcLine = it.frm || it.src || "";
   const basic = S.bk === "basic";
   const old = enSrs[it.w] || null;
   const prevS = old ? old.s : 0;
   const nextDays = EN_IV_DAYS[Math.min(6, prevS + 1)];
+  const stNow = enTodayStats();
   host.innerHTML = `
     <div class="en-st">
       <div class="en-st-top">
@@ -9632,46 +9684,85 @@ function drawEnStudy(host){
         <div class="en-st-prog"><i style="width:${pct}%"></i></div>
         <span class="en-st-n">${S.i + 1} / ${total}</span>
       </div>
-      <div class="en-st-book"><span class="en-st-kind${kind === "review" ? " rev" : ""}">${kind === "review" ? "🔁 复习" : "🆕 新学"}</span>《${esc(book.name)}》 · 认识 ${S.ok} · 模糊 ${S.fog} · 忘记 ${S.again}</div>
-      <div class="en-st-card${S.show ? " show" : ""}">
+      <div class="en-st-book">
+        <span class="en-st-kind${kind === "review" ? " rev" : ""}">${kind === "review" ? "↻ 复习" : "＋ 新学"}${cur.re ? " · 再来一遍" : ""}</span>
+        <span>新学 ${stNow.newDone}/${EN_NEW_GOAL}</span><span class="sep">·</span><span>复习 ${stNow.revDone}/${EN_REV_GOAL}</span>
+        <span class="sep">·</span><span class="ok">✓ ${S.ok}</span><span class="no">✗ ${S.again + S.fog}</span>
+      </div>
+      <div class="en-st-card${S.show ? " show" : ""}" id="enStCard">
+        <div class="en-st-tags">
+          ${it.work && EN_WORK_META[it.work] ? enWorkBadge(it) : ""}
+          ${basic && it.tag ? `<span class="en-tag${enTagCls(it.tag)}">${esc(it.tag)}</span>` : ""}
+          ${kind === "review" ? `${enStageDots(Math.min(6, prevS))}<span class="en-st-lv">已掌握 ${Math.min(6, prevS)}/6</span>` : `<span class="en-st-new">NEW · ${esc(book.name)}</span>`}
+        </div>
         <div class="en-st-w serif">${esc(it.w)}</div>
-        <div class="en-st-ipa">${esc(it.ipa || "")}<button class="en-say" data-say="${esc(it.w)}" title="朗读">🔊</button></div>
-        ${it.work && EN_WORK_META[it.work] ? `<div class="en-st-badge">${enWorkBadge(it)}</div>` : ""}
-        ${basic && it.tag ? `<div class="en-st-badge"><span class="en-tag${enTagCls(it.tag)}">${esc(it.tag)}</span></div>` : ""}
-        ${old && kind === "review" ? `<div class="en-st-meta">已学 ${old.n} 次 · 记忆阶段 ${Math.min(6, prevS)} / 6</div>` : ""}
+        <div class="en-st-ipa">${esc(it.ipa || "")}<button class="en-say" data-say="${esc(it.w)}" title="朗读单词">🔊</button></div>
         ${S.show ? `
           <div class="en-st-def">
             <div class="en-st-cn">${it.pos ? `<i>${esc(it.pos)}</i>` : ""}${esc(it.cn)}<span class="en-c6-freq${(it.book !== "cet4" && it.book !== "kaoyan" && it.freq !== "高频") ? " mid" : ""}">${basic ? "入门" : enStudyTag(it)}</span></div>
-            <div class="en-st-en">“${esc(it.en)}”</div>
+            <div class="en-st-en"><span class="en-st-quote">“</span>${enHiWord(it.en, it.w)}<span class="en-st-quote">”</span><button class="en-st-esay" data-saylong="${esc(it.en)}" title="朗读例句">🔊</button></div>
             <div class="en-st-zh">${esc(it.zh)}</div>
             <div class="en-st-src">—— ${esc(srcLine)}${it.who ? " · " + esc(it.who) : ""}</div>
             ${it.note ? `<div class="en-c6-note"><b>考点</b>${esc(it.note)}</div>` : ""}
-          </div>` : `<button class="en-st-reveal" id="enStReveal">点击显示释义</button>`}
+          </div>` : `<div class="en-st-reveal" id="enStReveal"><span>点击卡片任意处 显示释义</span></div>`}
       </div>
       ${S.show ? `<div class="en-st-acts en-st-acts3">
           <button class="en-st-btn again" id="enStAgain">忘记<small>5 分钟后再来</small></button>
           <button class="en-st-btn fog" id="enStFog">模糊<small>15 分钟后</small></button>
           <button class="en-st-btn ok" id="enStOk">认识 ✓<small>${nextDays} 天后复习</small></button>
-        </div>` : `<div class="en-st-tip">先在脑海里回想它的意思，再点「点击显示释义」</div>`}
+        </div>
+        <div class="en-st-keys"><kbd>1</kbd> 忘记 · <kbd>2</kbd> 模糊 · <kbd>3</kbd> 认识</div>`
+        : `<div class="en-st-keys"><kbd>空格</kbd> 显示释义 · 先回想再看看</div>`}
     </div>`;
-  host.querySelectorAll(".en-st [data-say]").forEach(b => b.onclick = () => enSpeak(b.dataset.say));
+  const sayW = host.querySelector(".en-st-ipa [data-say]");
+  if (sayW) sayW.onclick = e => { e.stopPropagation(); enSpeak(sayW.dataset.say); };
+  const sayS = host.querySelector(".en-st-esay");
+  if (sayS) sayS.onclick = e => { e.stopPropagation(); enSpeak(sayS.dataset.saylong); };
   host.querySelector("#enStQuit").onclick = () => { enStudy = null; drawEnStudyHome(host); };
-  const rv = host.querySelector("#enStReveal");
-  if (rv) rv.onclick = () => { S.show = true; drawEnStudy(host); };
+  const cardEl = host.querySelector("#enStCard"), rv = host.querySelector("#enStReveal");
+  const flip = () => { if (!S.show){ S.show = true; drawEnStudy(host); } };
+  if (rv) rv.onclick = flip;
+  if (cardEl && !S.show) cardEl.onclick = flip;
   const bindAns = (id, ans, field) => {
     const b = host.querySelector(id);
     if (!b) return;
     b.onclick = () => {
+      if (S.busy) return;
+      S.busy = true;
       const cur2 = S.queue[S.i];
       enAnswerStudy(cur2.it, cur2.kind, ans);
       S[field]++;
-      enStudyNext();
+      if (ans !== "ok" && !cur2.re) S.queue.push({ it: cur2.it, kind: cur2.kind, re: true });
+      const ce = host.querySelector("#enStCard");
+      if (ce) ce.classList.add(ans === "ok" ? "out-ok" : "out-no");
+      const act = host.querySelector(".en-st-acts");
+      if (act) act.style.pointerEvents = "none";
+      setTimeout(() => { S.busy = false; enStudyNext(); }, 190);
     };
   };
   bindAns("#enStOk", "ok", "ok");
   bindAns("#enStFog", "fog", "fog");
   bindAns("#enStAgain", "again", "again");
 }
+
+/* 背单词卡片键盘快捷键 */
+document.addEventListener("keydown", function(e){
+  if (!enStudy || enZone !== "study") return;
+  const host = document.getElementById("enBody");
+  if (!host || !host.querySelector(".en-st-card")) return;
+  const tg = (e.target && e.target.tagName || "").toLowerCase();
+  if (tg === "input" || tg === "textarea") return;
+  const S = enStudy;
+  if (S.done || S.busy) return;
+  if (e.code === "Space" || e.key === " " || e.key === "Enter"){
+    if (!S.show){ e.preventDefault(); S.show = true; drawEnStudy(host); }
+    return;
+  }
+  if (!S.show) return;
+  if (e.key === "1" || e.key === "j" || e.key === "J"){ const b = host.querySelector("#enStAgain"); if (b){ e.preventDefault(); b.click(); } }
+  else if (e.key === "2" || e.key === "k" || e.key === "K"){ const b = host.querySelector("#enStFog"); if (b){ e.preventDefault(); b.click(); } }
+  else if (e.key === "3" || e.key === "l" || e.key === "L"){ const b = host.querySelector("#enStOk"); if (b){ e.preventDefault(); b.click(); } }
+});
 
 boot();
 </script>
