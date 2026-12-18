@@ -1580,6 +1580,49 @@ html[data-theme="dark"] .en-pw-btn.on[data-st="fog"]{color:#f0c069}
 .en-rd-done.on{background:rgba(47,158,111,.13);border-color:rgba(47,158,111,.45);color:var(--ok);font-weight:700}
 
 
+#enBody{scroll-margin-top:64px}
+/* ===== 英语区 v16：阅读交互增强（查词弹窗 / 字号 / 进度条 / 体裁筛选 / 错题回顾） ===== */
+.en-rd-tools{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:10px;color:var(--faint)}
+.en-rd-prog{flex:1;height:4px;border-radius:99px;background:var(--line);overflow:hidden}
+.en-rd-prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7a5cc4,#d2587a,#3d7fc4);transition:width .15s}
+.en-rd-fs{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:3px 8px;font-size:11px;font-family:inherit;cursor:pointer;line-height:1.2}
+.en-rd-fs:disabled{opacity:.35}
+.en-rd-article.sz-0 .en-rd-en{font-size:12px;line-height:1.85}
+.en-rd-article.sz-1 .en-rd-en{font-size:13px;line-height:1.95}
+.en-rd-article.sz-2 .en-rd-en{font-size:14.5px;line-height:2.05}
+.en-rd-article.sz-2 h3{font-size:19.5px}
+.en-rd-kind{font-weight:700}
+.en-tag.k-itv{background:rgba(226,96,123,.12);color:#c44568;border-color:rgba(226,96,123,.4)}
+.en-tag.k-ess{background:rgba(61,127,196,.12);color:#3268a3;border-color:rgba(61,127,196,.4)}
+.en-tag.k-rd{opacity:.8}
+html[data-theme="dark"] .en-tag.k-itv{color:#f293a8}
+html[data-theme="dark"] .en-tag.k-ess{color:#8fb8ee}
+.en-rd-card .en-rd-kind{font-size:9px;padding:1px 6px}
+.en-rd-kinds{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 8px}
+.en-rd-kinds .chip{font-size:10px;padding:4px 9px}
+.en-rd-pb{display:block;height:3px;border-radius:99px;background:rgba(120,120,140,.18);overflow:hidden;margin-top:4px}
+.en-rd-pb i{display:block;height:100%;border-radius:99px;background:var(--gw)}
+.en-wordpop{position:fixed;left:0;right:0;top:0;bottom:0;z-index:99999;background:rgba(15,18,28,.42);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.en-wp-in{width:100%;max-width:440px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;box-shadow:0 -10px 32px rgba(0,0,0,.28);animation:enWpUp .18s ease}
+@keyframes enWpUp{from{transform:translateY(18px);opacity:.3}to{transform:none;opacity:1}}
+.en-wp-top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.en-wp-top b{font-family:"Noto Serif SC",serif;font-size:21px;letter-spacing:.2px}
+.en-wp-top span{font-size:11.5px;color:var(--muted)}
+.en-wp-top i{font-style:normal;font-size:10.5px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 5px}
+.en-wp-x{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;padding:2px 4px;font-family:inherit}
+.en-wp-cn{font-size:14px;margin-top:6px;line-height:1.6;font-weight:600}
+.en-wp-ex{font-size:11.5px;line-height:1.65;color:var(--ink);margin-top:7px;border-left:3px solid var(--accent);padding:1px 0 1px 8px}
+.en-wp-ex i{display:block;font-style:normal;color:var(--muted);font-size:10.5px;margin-top:2px}
+.en-wp-btns{display:flex;gap:8px;margin-top:11px}
+.en-wp-btns button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:11px;padding:9px 6px;font-size:12px;font-family:inherit;cursor:pointer}
+.en-wp-btns button.on{color:#e09a2b;border-color:rgba(224,154,43,.55);background:rgba(224,154,43,.12);font-weight:700}
+.en-q-kb{font-size:9.5px;color:var(--faint);text-align:center;margin-top:8px}
+.en-q-wrongs{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px;display:flex;flex-direction:column;gap:5px;text-align:left}
+.en-q-wrongs>b{font-size:11px;color:var(--muted)}
+.en-q-ww{display:flex;align-items:baseline;gap:8px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);padding:7px 9px;font-family:inherit;cursor:pointer;text-align:left;font-size:11.5px}
+.en-q-ww b{font-family:"Noto Serif SC",serif}
+.en-q-ww i{font-style:normal;color:var(--muted);font-size:10.5px;flex:1}
+
 /* ---- 英语角 · 词书选择 ---- */
 .en-bk-hd{margin:2px 0 10px}
 .en-bk-tt{display:flex;align-items:baseline;gap:7px;margin-bottom:8px;flex-wrap:wrap}
@@ -8487,7 +8530,65 @@ function enDoneDays(){ return Object.keys(enCheck).filter(k => enCheck[k] && enC
 const EN_CK_GOAL = 10;
 
 /* ---- 英语角 · 文章阅读 ---- */
-let enRdWork = "all", enRdId = null, enRdZh = true;
+let enRdWork = "all", enRdId = null, enRdZh = true, enRdKind = "all", enRdSize = 1;
+try{ const _rdraw = localStorage.getItem("xzEngRdSize"); if (_rdraw !== null){ const _rds = +_rdraw; if (_rds === 0 || _rds === 1 || _rds === 2) enRdSize = _rds; } }catch(e){}
+function enRdKindOf(x){ return (x && x.kind) || "精读"; }
+function enRdKindCls(k){ return k === "采访" ? "k-itv" : k === "杂谈" ? "k-ess" : "k-rd"; }
+function enRdUpdateProg(){
+  const bar = document.getElementById("enRdProg");
+  if (!bar) return;
+  const art = document.querySelector(".en-rd-article");
+  if (!art) return;
+  const r = art.getBoundingClientRect();
+  const vh = window.innerHeight || 800;
+  const total = Math.max(1, r.height - vh * 0.45);
+  let p = (vh * 0.62 - r.top) / total;
+  p = Math.max(0, Math.min(1, p));
+  bar.style.width = Math.round(p * 100) + "%";
+}
+if (typeof window !== "undefined" && !window.__enRdProgBound){
+  window.__enRdProgBound = true;
+  window.addEventListener("scroll", enRdUpdateProg, { passive: true, capture: true });
+  window.addEventListener("resize", enRdUpdateProg);
+}
+function enRdApplySize(host){
+  const art = host && host.querySelector(".en-rd-article");
+  if (!art) return;
+  art.classList.remove("sz-0", "sz-1", "sz-2");
+  art.classList.add("sz-" + enRdSize);
+  const d = host.querySelector("#enRdFsDown"), u = host.querySelector("#enRdFsUp");
+  if (d) d.disabled = enRdSize <= 0;
+  if (u) u.disabled = enRdSize >= 2;
+}
+function enWordPopClose(){ const p = document.getElementById("enWordPop"); if (p) p.remove(); }
+function enWordPop(w){
+  if (!w) return;
+  enWordPopClose();
+  const it = enFindWord(w) || { w: w, cn: "（词库暂未收录）", pos: "", ipa: "", en: "", zh: "" };
+  const fav = typeof enFav !== "undefined" && enFav.has(it.w);
+  const el = document.createElement("div");
+  el.id = "enWordPop"; el.className = "en-wordpop";
+  el.innerHTML = `<div class="en-wp-in">
+    <div class="en-wp-top"><b>${esc(it.w)}</b>${it.ipa ? `<span>${esc(it.ipa)}</span>` : ""}${it.pos ? `<i>${esc(it.pos)}</i>` : ""}<button class="en-wp-x" id="enWpX" title="关闭">✕</button></div>
+    <div class="en-wp-cn">${esc(it.cn || "")}</div>
+    ${it.en ? `<div class="en-wp-ex">“${esc(it.en)}”<i>${esc(it.zh || "")}</i></div>` : ""}
+    <div class="en-wp-btns"><button id="enWpSay">🔊 朗读单词</button><button id="enWpFav" class="${fav ? "on" : ""}">${fav ? "★ 已收藏" : "☆ 收藏生词"}</button></div>
+  </div>`;
+  document.body.appendChild(el);
+  el.querySelector("#enWpX").onclick = e => { e.stopPropagation(); el.remove(); };
+  el.querySelector("#enWpSay").onclick = e => { e.stopPropagation(); enSpeak(it.w); };
+  el.querySelector("#enWpFav").onclick = e => {
+    e.stopPropagation();
+    if (typeof enFavToggle !== "function") return;
+    enFavToggle(it.w);
+    const on = enFav.has(it.w);
+    const b = e.currentTarget;
+    b.classList.toggle("on", on);
+    b.textContent = on ? "★ 已收藏" : "☆ 收藏生词";
+    toast(on ? "已收藏「" + it.w + "」到生词本 ★" : "已取消收藏「" + it.w + "」");
+  };
+  el.addEventListener("click", ev => { if (ev.target === el) el.remove(); });
+}
 function enRdDoneSet(){ const r = enCk(); if (!r.read) r.read = {}; return r.read; }
 function enRdPlain(t){ return String(t).replace(/\{([^{}|]+)\|[^{}|]+\}/g, "$1"); }
 function enRdMark(text){
@@ -8536,6 +8637,7 @@ function drawEnArticle(host, a){
   const m = EN_WORK_META[a.work] || EN_WORK_META.other;
   const rd = enRdDoneSet();
   const done = !!rd[a.id];
+  const kind = enRdKindOf(a);
   const gwArt = a.work === "monogatari" ? "gw-monogatari" : a.work === "mygo" ? "gw-mygo" : a.work === "kaguya" ? "gw-kaguya" : "";
   const voc = (a.words || []).map(k => EN_CET6.filter(x => x.w === k)[0]).filter(Boolean);
   host.innerHTML = `
@@ -8545,8 +8647,14 @@ function drawEnArticle(host, a){
       <button class="en-btn" id="enRdZh">译文：${enRdZh ? "开" : "关"}</button>
       <button class="en-btn" id="enRdSay">🔊 读全文</button>
     </div>
-    <div class="en-rd-article gw-art ${gwArt}">
-      <div class="en-rd-badges"><span class="en-wb ${m[1]}">${m[0]}</span><span class="en-tag">${esc(a.level)}</span><span class="en-tag">${a.mins} 分钟</span></div>
+    <div class="en-rd-tools">
+      <span>阅读进度</span>
+      <span class="en-rd-prog"><i id="enRdProg"></i></span>
+      <button class="en-rd-fs" id="enRdFsDown" title="缩小字号">A−</button>
+      <button class="en-rd-fs" id="enRdFsUp" title="放大字号">A＋</button>
+    </div>
+    <div class="en-rd-article gw-art ${gwArt} sz-${enRdSize}">
+      <div class="en-rd-badges"><span class="en-wb ${m[1]}">${m[0]}</span><span class="en-tag en-rd-kind ${enRdKindCls(kind)}">${esc(kind)}</span><span class="en-tag">${esc(a.level)}</span><span class="en-tag">${a.mins} 分钟</span>${done ? `<span class="en-tag o">✓ 已读完</span>` : ""}</div>
       <h3>${esc(a.title)}</h3>
       <div class="en-rd-zt">${esc(a.zt)}</div>
       ${a.eval ? `<div class="en-rd-eval"><span>一句话评价</span><p><b>“${esc(a.eval.en)}”</b><i>${esc(a.eval.zh)}</i></p></div>` : ""}
@@ -8555,26 +8663,26 @@ function drawEnArticle(host, a){
       <div class="en-rd-src">依据：${esc(a.frm)}</div>
       <button class="en-rd-done${done ? " on" : ""}" id="enRdDone">${done ? "✓ 已读完这篇" : "读完了 ✓"}</button>
     </div>
-    <div class="en-rd-voc-hd"><b>本文生词</b><span>${voc.length} 词 · 点高亮跳到词卡 · 点 🔊 听发音</span></div>
+    <div class="en-rd-voc-hd"><b>本文生词</b><span>${voc.length} 词 · 点文中高亮查词 · 点 🔊 听发音</span></div>
     <div id="enRdVoc">${voc.map(enC6Card).join("")}</div>`;
   host.querySelector("#enRdBack").onclick = () => { enRdId = null; drawEnReading(host); };
-  host.querySelector("#enRdZh").onclick = () => { enRdZh = !enRdZh; drawEnArticle(host, a); };
+  host.querySelector("#enRdZh").onclick = () => { enRdZh = !enRdZh; const y0 = window.scrollY; drawEnArticle(host, a); window.scrollTo(0, y0); };
   host.querySelector("#enRdSay").onclick = () => enSpeak(a.paras.map(p => enRdPlain(p.en)).join(" "));
+  const fsD = host.querySelector("#enRdFsDown"), fsU = host.querySelector("#enRdFsUp");
+  if (fsD) fsD.onclick = () => { if (enRdSize > 0){ enRdSize--; try{ localStorage.setItem("xzEngRdSize", String(enRdSize)); }catch(e){} enRdApplySize(host); } };
+  if (fsU) fsU.onclick = () => { if (enRdSize < 2){ enRdSize++; try{ localStorage.setItem("xzEngRdSize", String(enRdSize)); }catch(e){} enRdApplySize(host); } };
   host.querySelector("#enRdDone").onclick = () => {
     const r = enRdDoneSet();
     if (r[a.id]) delete r[a.id]; else { r[a.id] = 1; toast("读完一篇！已记入今日阅读"); }
     enSaveCheck();
+    const y0 = window.scrollY;
     drawEnArticle(host, a);
+    window.scrollTo(0, y0);
   };
   enBindSayLearn(host);
-  host.querySelectorAll(".en-hl").forEach(b => b.onclick = () => {
-    const w = b.dataset.hw;
-    const card = host.querySelector('.en-card[data-cw="' + w + '"]');
-    if (card){
-      card.scrollIntoView({ behavior:"smooth", block:"center" });
-      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
-    }
-  });
+  host.querySelectorAll(".en-hl").forEach(b => b.onclick = () => enWordPop(b.dataset.hw));
+  enRdApplySize(host);
+  setTimeout(enRdUpdateProg, 60);
 }
 
 function drawEnMygo(host){
@@ -8647,7 +8755,7 @@ function drawEnMygo(host){
 
     <div class="en-m-note">${esc(M.wordnote)}</div>`;
   host.querySelectorAll("[data-mygo]").forEach(b => b.onclick = () => enSpeak(b.dataset.mygo));
-  host.querySelectorAll(".en-hl").forEach(b => b.onclick = () => enGoStudyWord(b.dataset.hw));
+  host.querySelectorAll(".en-hl").forEach(b => b.onclick = () => enWordPop(b.dataset.hw));
   host.querySelectorAll("[data-rd]").forEach(c => c.onclick = () => enOpenArticle(c.dataset.rd, "mygo"));
 }
 
@@ -8779,9 +8887,11 @@ function drawEnQuiz(host){
         <b>答对 ${sc} / ${n} 题</b>
         <p>${sc === n ? "全对！小站英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
         <p class="en-q-tip">${isNew ? "🎊 刷新历史最佳！" : (isListen ? "🎧 听力最佳：" : "🏅 历史最佳：") + best + " / " + n}${(enQuiz.wrong || []).length ? " · 本轮错题已收录 📕" : " · 本轮全对"}${wn ? " · 错题本共 " + wn + " 词" : ""}</p>
+        ${(() => { const wl = [...new Set(enQuiz.wrong || [])].map(enFindWord).filter(Boolean); return wl.length ? `<div class="en-q-wrongs"><b>本轮错题 · 点单词再听一遍</b>${wl.map(w => `<button class="en-q-ww" data-qplay="${esc(w.w)}"><b>${esc(w.w)}</b><i>${esc(w.cn)}</i>🔊</button>`).join("")}</div>` : ""; })()}
         <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button>${wn ? `<button class="en-btn" id="enQuizWrong2">📕 错题重练</button>` : ""}<button class="en-btn" id="enQuizBack">回背单词</button></div>
       </div>`;
     host.querySelector("#enQuizAgain").onclick = () => enQuizStart(enQuiz.mode);
+    host.querySelectorAll("[data-qplay]").forEach(b => b.onclick = () => enSpeak(b.dataset.qplay));
     const w2 = host.querySelector("#enQuizWrong2"); if (w2) w2.onclick = () => enQuizStart("wrong");
     host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enZone = "study"; enQ = ""; renderEnglish(); };
     return;
@@ -8797,6 +8907,7 @@ function drawEnQuiz(host){
       if (picked !== null){ if (o === cur.ans) cls = " right"; else if (j === picked) cls = " wrong"; }
       return `<button class="en-opt${cls}" data-idx="${j}"${picked !== null ? " disabled" : ""}>${esc(o)}</button>`;
     }).join("")}</div>
+    <div class="en-q-kb">⌨️ 键盘：1–4 或 A–D 选答案 · Enter 下一题</div>
     ${picked !== null ? `<div class="en-q-fb ${cur.opts[picked] === cur.ans ? "ok" : "no"}">
       <b>${cur.opts[picked] === cur.ans ? "✓ 回答正确" : "✗ 正确答案：" + esc(cur.ans)}</b>
       <div class="en-q-ex">“${esc(cur.en)}”</div>
@@ -8833,9 +8944,11 @@ function drawEnSpell(host){
         <b>拼写正确 ${sc} / ${n} 题</b>
         <p>${sc === n ? "全拼对了！听音拼写满分" : sc >= n * 0.6 ? "不错，错的词已经收进错题本，回头再拼一遍" : "听不清没关系，点 🔊 多听几遍再来"}</p>
         <p class="en-q-tip">${isNew ? "🎊 刷新拼写最佳！" : "🏅 拼写最佳：" + best + " / " + n}${(enQuiz.wrong || []).length ? " · 错词已存入错题本 📕" : " · 本轮全对"}${wn ? " · 错题本共 " + wn + " 词" : ""}</p>
+        ${(() => { const wl = [...new Set(enQuiz.wrong || [])].map(enFindWord).filter(Boolean); return wl.length ? `<div class="en-q-wrongs"><b>本轮错题 · 点单词再听一遍</b>${wl.map(w => `<button class="en-q-ww" data-qplay="${esc(w.w)}"><b>${esc(w.w)}</b><i>${esc(w.cn)}</i>🔊</button>`).join("")}</div>` : ""; })()}
         <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再拼一组</button>${wn ? `<button class="en-btn" id="enQuizWrong2">📕 错题重练</button>` : ""}<button class="en-btn" id="enQuizBack">回背单词</button></div>
       </div>`;
     host.querySelector("#enQuizAgain").onclick = () => enSpellStart(enQuiz.bkMode);
+    host.querySelectorAll("[data-qplay]").forEach(b => b.onclick = () => enSpeak(b.dataset.qplay));
     const w2 = host.querySelector("#enQuizWrong2"); if (w2) w2.onclick = () => enQuizStart("wrong");
     host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enZone = "study"; enQ = ""; renderEnglish(); };
     return;
@@ -20179,6 +20292,606 @@ EN_READING.push.apply(EN_READING, [
   ]
  }
 ]);
+/* ===== 英语区 v16：采访与杂谈（小站编辑部 · 同人访谈与作品杂谈，围绕三部作品多元展开） ===== */
+EN_READING.push.apply(EN_READING, [
+ {
+  "id": "mygo-itv-1",
+  "kind": "采访",
+  "work": "mygo",
+  "level": "CET-6 · 同人访谈",
+  "mins": 4,
+  "title": "Fan Interview: Translating “Mayoi” — The Word at the Heart of MyGO!!!!!",
+  "zt": "同人访谈：把「迷路」翻译成英文——MyGO 的核心词",
+  "desc": "和一位同人译者聊：为什么 MyGO 的台词难翻，却又让人想一读再读",
+  "frm": "小站编辑部策划的同人访谈；受访者为化名「阿蓝」，观点整理自公开粉丝讨论，不代表官方。",
+  "words": [
+   "narrative",
+   "authentic",
+   "misunderstanding",
+   "tension",
+   "fragile",
+   "compassion",
+   "sarcasm",
+   "dedicate",
+   "resolve",
+   "audience"
+  ],
+  "paras": [
+   {
+    "en": "Q: Welcome, A-Lan! You translate fan discussions about MyGO!!!!! into English. What makes this series so hard to put into another language?",
+    "zh": "问：欢迎阿蓝！你一直在把 MyGO!!!!! 的粉丝讨论翻译成英文。这部作品为什么这么难转换成另一种语言？"
+   },
+   {
+    "en": "A: Thank you. The first problem is its {narrative|narrative}. MyGO is not a story about a hero who wins; it is a story about five girls who keep failing to say what they mean. The English words may be simple, but the silences between them are full of {tension|tension}. If you translate only the words, you lose half of the scene.",
+    "zh": "答：谢谢。第一个难题是它的叙事方式。MyGO 不是英雄获胜的故事，而是五个女孩总也说不清心里话的故事。英文单词也许很简单，但词与词之间的沉默充满张力。只翻字面，就丢掉了半场戏。"
+   },
+   {
+    "en": "Q: Which word is the hardest?",
+    "zh": "问：哪个词最难翻？"
+   },
+   {
+    "en": "A: “Mayoi,” of course. It can mean being lost in a city, but also being lost in life. In English we have “stray,” “lost” and “wander,” yet none of them sounds as gentle as mayoi. In the end I wrote “the beautiful ache of not knowing where to go.” A translator has to be a little {dedicate|dedicate}d to the feeling, not just the dictionary.",
+    "zh": "答：当然是「迷子（mayoi）」。它可以指在城市里迷路，也可以指人生找不到方向。英文里有 stray、lost、wander，但都没有 mayoi 那种温柔。最后我写成“不知道往哪走时那种漂亮的疼”。译者得对那种感觉投入一点，不能只查词典。"
+   },
+   {
+    "en": "Q: Some fans say the characters are too {sarcasm|sarcasm}-heavy or too cold. Do you agree?",
+    "zh": "问：有粉丝觉得角色说话太爱讽刺、太冷淡了。你同意吗？"
+   },
+   {
+    "en": "A: I understand why they feel that way, but I call it a {fragile|fragile} kind of honesty. Soyo speaks politely while hiding a plan; Taki sounds sharp because she cares too much; Tomori says almost nothing because she is afraid of being a burden. Their {sarcasm|sarcasm} is armor. Under it, the story asks for {compassion|compassion} rather than judgment.",
+    "zh": "答：我理解他们为什么这么感觉，但我更愿意把它叫作一种脆弱的诚实。爽世说话客气，却藏着计划；立希语气尖锐，是因为太在乎；灯几乎不说话，是怕成为负担。她们的讽刺是盔甲。盔甲之下，故事需要的是理解，而不是评判。"
+   },
+   {
+    "en": "Q: What do you hope a new {audience|audience} takes away from MyGO?",
+    "zh": "问：你希望新观众从 MyGO 带走什么？"
+   },
+   {
+    "en": "A: I hope they learn that a {misunderstanding|misunderstanding} does not have to be the end of a relationship. The characters {resolve|resolve} their conflicts slowly, badly, and then a little better. That is not a weakness of the writing. That is the most {authentic|authentic} part of it.",
+    "zh": "答：我希望他们明白，误会不一定是一段关系的终点。角色们解决矛盾的方式很慢、很笨拙，然后才一点点变好。这不是剧本的缺点，恰恰是它最真实的部分。"
+   },
+   {
+    "en": "Q: Thank you for your time. One last question: which line stays with you?",
+    "zh": "问：谢谢你接受采访。最后一个问题：哪一句台词一直留在你心里？"
+   },
+   {
+    "en": "A: “We are all lost, so let's get lost together.” It is not a grand promise. It is just two hands reaching for each other in the dark — and for MyGO, that is enough.",
+    "zh": "答：“我们都在迷路，那就一起迷路吧。”这不是什么宏大的承诺，只是黑暗里两只伸向彼此的手——对 MyGO 来说，这就够了。"
+   }
+  ]
+ },
+ {
+  "id": "mygo-ess-1",
+  "kind": "杂谈",
+  "work": "mygo",
+  "level": "CET-6 · 杂谈",
+  "mins": 4,
+  "title": "Five Things MyGO!!!!! Never Says Out Loud",
+  "zt": "MyGO 杂谈：五个“没说出口”的瞬间",
+  "desc": "从灯的笔记本到爽世的计划：误会和沉默怎样推动整部作品",
+  "frm": "小站编辑部《二次元杂谈》栏目，依据 TV 动画《BanG Dream! It's MyGO!!!!!》剧情整理，含主观解读。",
+  "words": [
+   "misunderstanding",
+   "tension",
+   "anxiety",
+   "fragile",
+   "genuine",
+   "compassion",
+   "integrity",
+   "vulnerable",
+   "sarcasm",
+   "relief"
+  ],
+  "paras": [
+   {
+    "en": "MyGO!!!!! is a band anime, but it is also a masterclass in what people do not say. The plot moves forward not because someone gives a great speech, but because five girls keep choosing silence, politeness, or a sharp joke instead of the truth. Here are five moments where the unsaid line is louder than any dialogue.",
+    "zh": "《MyGO!!!!!》是一部乐队番，也是一堂关于“不说出口”的大师课。推动剧情的不是谁发表了精彩演说，而是五个女孩一次次选择沉默、客套或一句尖锐的玩笑，来代替真心话。下面五个瞬间里，没说出口的台词比任何对白都响。"
+   },
+   {
+    "en": "1. Tomori's notebook. Tomori writes down feelings she cannot speak. Her lyrics are almost an apology for existing, yet they are also the most {genuine|genuine} words in the whole show. When she hands her notebook to others, she is taking a huge risk: she is letting people see how {vulnerable|vulnerable} she feels.",
+    "zh": "一、灯的笔记本。灯把说不出口的感受写下来。她的歌词几乎是在为自己的存在道歉，却也是整部作品里最真诚的话。当她把手账递给别人，是在冒巨大的险：她让别人看见了自己有多脆弱。"
+   },
+   {
+    "en": "2. Anon's easy smile. Anon acts confident and jokes that she is only in it for attention. Fans laugh at her, but her smile is a shield. Underneath is the {anxiety|anxiety} of a girl who has been an outsider before and does not want to be left out again. Her friendliness looks light — a {fragile|fragile} cover for real weight.",
+    "zh": "二、爱音的轻松笑容。爱音表现得自信满满，还开玩笑说自己只是为了出风头。粉丝常笑她，但她的笑容是一面盾。盾后是一个曾经当过局外人、不想再被落下的女孩的焦虑。她的友好看起来轻飘飘，其实很有分量。"
+   },
+   {
+    "en": "3. Taki's harsh tone. Taki is often read as cold or bossy. Yet she practices hardest, remembers details nobody else notices, and lashes out mainly when she is afraid that the band will fall apart again. Her {sarcasm|sarcasm} is not evil; it is panic wearing a sharp jacket. With a little {compassion|compassion}, we can hear the fear behind it.",
+    "zh": "三、立希的尖锐语气。立希常被读成冷淡或强势，但她练得最狠，记得别人都没注意的细节，而她的爆发多半是因为害怕乐队再次散掉。她的讽刺不是恶意，是惊慌穿上了锋利的外套。多一点体谅，就能听见背后的害怕。"
+   },
+   {
+    "en": "4. Soyo's perfect manners. Soyo is polite to everyone. That is exactly why her hidden plan hurts so much. She treats relationships like a careful script, hoping to restore something that is already gone. The {misunderstanding|misunderstanding} between her and the others is not about lying; it is about two different ideas of what “together” means.",
+    "zh": "四、爽世无可挑剔的礼貌。她对每个人都客客气气，正因如此，她藏起来的计划才格外伤人。她把关系当成一份小心写好的剧本，想挽回早已消逝的东西。她和其他人的误会不在于撒谎，而在于对“在一起”的理解不同。"
+   },
+   {
+    "en": "5. Mutsumi's silence. Mutsumi knows more than she says. Her quiet lines often land like small stones in still water. She reminds us that {integrity|integrity} is not always loud: sometimes it is simply refusing to pretend that everything is fine.",
+    "zh": "五、睦的沉默。睦知道的比她说出来的多。她轻声的几句话，常像投进静水的小石子。她提醒我们，正直不总是大声的：有时它只是拒绝假装一切都好。"
+   },
+   {
+    "en": "In the end, MyGO's story is full of {tension|tension}, but it is not a story that hates its characters. It is a story that listens to them. The {relief|relief} comes when someone finally finishes a sentence that was left hanging for years.",
+    "zh": "最后，MyGO 的故事充满紧张感，但它并不憎恨自己的角色，而是在认真听她们说话。当有人终于把悬了好几年的后半句话说出口，那份释然才真正到来。"
+   }
+  ]
+ },
+ {
+  "id": "mygo-ess-2",
+  "kind": "杂谈",
+  "work": "mygo",
+  "level": "CET-6 · 杂谈",
+  "mins": 3,
+  "title": "From CRYCHIC to MyGO!!!!!: A Band That Learns to Say Goodbye",
+  "zt": "从 CRYCHIC 到 MyGO：一支乐队如何学会告别",
+  "desc": "旧乐队的影子、创可贴式的关系，以及音乐里的重新开始",
+  "frm": "小站编辑部《二次元杂谈》栏目，依据 TV 动画剧情整理；涉及剧中歌曲《春日影》与 MyGO!!!!! 原创曲目，含主观解读。",
+  "words": [
+   "grief",
+   "reconcile",
+   "reluctant",
+   "melody",
+   "chorus",
+   "commitment",
+   "sacrifice",
+   "reunion",
+   "genuine",
+   "inspire"
+  ],
+  "paras": [
+   {
+    "en": "CRYCHIC was not just a band in MyGO!!!!!. It is a wound that every main character carries. When the old band breaks up, each member deals with the {grief|grief} in a different way: some pretend it never mattered, some try to bring it back, and some are simply {reluctant|reluctant} to talk about it at all.",
+    "zh": "在《MyGO!!!!!》里，CRYCHIC 不只是一支过去的乐队，而是每个主角心上的一道伤口。旧乐队解散后，每个人面对悲伤的方式都不同：有人假装它从没重要过，有人拼命想把它复活，还有人干脆不愿提起。"
+   },
+   {
+    "en": "Soyo wants a {reunion|reunion}, but what she really wants is to go back in time. Her plan is built on the {melody|melody} of “Haruhikage,” a song that belongs to a place that no longer exists. When MyGO performs it on stage, the {chorus|chorus} becomes more than music: it is a door kicked open, forcing everyone to face the past.",
+    "zh": "爽世想要重聚，但她真正想要的是回到过去。她的计划建立在《春日影》的旋律上——那首歌属于一个早已不存在的地方。当 MyGO 在舞台上奏响它，副歌不再只是音乐，而是一扇被一脚踹开的门，逼着所有人直面过去。"
+   },
+   {
+    "en": "What makes the story painful is that nobody is clearly wrong. Soyo's love for the old band is real. Taki's anger is real. Tomori's need to sing is real. They all try to protect something precious, but they end up hurting each other because they cannot {reconcile|reconcile} love for the old with love for the new.",
+    "zh": "故事之所以让人难受，是因为没有谁是明显“错”的。爽世对旧乐队的爱是真的，立希的愤怒是真的，灯想要唱歌的渴望也是真的。她们都想守护珍贵的东西，却因为无法调和“对旧的爱”和“对新的爱”而彼此伤害。"
+   },
+   {
+    "en": "The new band is not a replacement. MyGO learns to exist alongside the ghost of CRYCHIC rather than erase it. Each live performance is a small practice of {commitment|commitment}: showing up, even when you are not sure the band will last. That is a kind of {genuine|genuine} courage.",
+    "zh": "新乐队不是替代品。MyGO 学会的不是抹去 CRYCHIC 的影子，而是带着它继续存在。每一场演出都是对“承诺”的小小练习：即便不确定乐队能否长久，也还是站上舞台。这本身就是一种真诚的勇气。"
+   },
+   {
+    "en": "Near the end, the story refuses to give us a perfect happy ending. Instead it offers a {commitment|commitment} to keep walking. Tomori writes the lyrics for “Mayoiuta,” a song about being lost together. The band is built on a {sacrifice|sacrifice} of certainty: they give up the safe version of the past to {inspire|inspire} a future that is still {fragile|fragile} and uncertain.",
+    "zh": "临近结尾，故事没有给出完美的大团圆，而是递上一份“继续往前走”的约定。灯写下《迷星叫》的歌词，唱的是“一起迷路”。这支乐队建立在一种对确定性的放弃上：她们放下安全的旧日版本，去鼓舞一个依然脆弱的、不确定的未来。"
+   },
+   {
+    "en": "So when people say MyGO!!!!! is “about music,” they are only half right. It is about what a group of imperfect people can build with music: a place where saying goodbye does not erase what came before.",
+    "zh": "所以当人们说 MyGO!!!!! “关于音乐”，只说对了一半。它讲的是几个不完美的人能用音乐搭出什么：一个即使说了再见，也不会抹去过去的地方。"
+   }
+  ]
+ },
+ {
+  "id": "mygo-ess-3",
+  "kind": "杂谈",
+  "work": "mygo",
+  "level": "CET-6 · 杂谈",
+  "mins": 3,
+  "title": "Music as a Second Language: Listening to MyGO!!!!! with English Ears",
+  "zt": "用英语耳朵听 MyGO：歌词里的节奏与情绪",
+  "desc": "副歌、和声、呼吸与停顿：从音乐编排的角度再听一遍",
+  "frm": "小站编辑部《二次元杂谈》栏目，结合动画中的 LIVE 演出与乐队歌曲编排整理，含主观解读。",
+  "words": [
+   "rhythm",
+   "melody",
+   "harmony",
+   "vocal",
+   "performance",
+   "rehearsal",
+   "passion",
+   "talent",
+   "sorrow",
+   "audience"
+  ],
+  "paras": [
+   {
+    "en": "If you listen to MyGO!!!!! only for the words, you miss half the story. Their songs are built like conversations. The guitar starts nervous, the drums hold everyone together, and the {vocal|vocal} line often sounds like someone trying to speak before she has found the right words.",
+    "zh": "如果你只听 MyGO!!!!! 的歌词，就会错过一半的故事。她们的歌像一场场对话：吉他一开头就透着紧张，鼓把所有人勉强撑在一起，而人声听起来，常常像一个人还没想好措辞，就先把话说了出来。"
+   },
+   {
+    "en": "Take “Mayoiuta.” Its {rhythm|rhythm} pushes forward even when the singer seems to hesitate. That gap between the steady beat and the shaking {melody|melody} is the sound of doubt itself. In English class we would call it contrast; in music we just call it MyGO.",
+    "zh": "以《迷星叫》为例：即使主唱听起来还在犹豫，节奏仍不断向前推。稳定的拍子和发颤的旋律之间的落差，就是“怀疑”本身的声音。英语写作里我们会叫它“对比”，在音乐里我们直接叫它 MyGO。"
+   },
+   {
+    "en": "Then there is {harmony|harmony}. The band is not one perfect voice. It is several imperfect ones layered on top of each other. Some voices are bright, some are guarded, some are almost hidden in the mix. The {performance|performance} works precisely because it does not smooth every edge away; its {talent|talent} lies in that roughness.",
+    "zh": "然后是“和声”。这支乐队不是一把完美的声音，而是好几把不完美嗓音叠在一起：有的明亮，有的戒备，有的几乎被埋进混音里。演出之所以成立，恰恰因为它不试图磨平每一个棱角。"
+   },
+   {
+    "en": "Every {rehearsal|rehearsal} matters in the story, because practice is how these girls learn to trust each other. A band needs {commitment|commitment} before it has confidence. On stage, the smallest nod between two members can feel louder than a whole {chorus|chorus}.",
+    "zh": "故事里每一次排练都算数，因为练习正是这些女孩学会信任彼此的方式。乐队先有了投入，才慢慢有了底气。舞台上，成员之间最轻的一次点头，可能比整段副歌都更响亮。"
+   },
+   {
+    "en": "There is {sorrow|sorrow} in MyGO's music, but there is also {passion|passion}. You can hear it when the tempo lifts and the voices stop apologizing for taking up space. For a new {audience|audience}, the best way to enter the band might be simple: close your eyes, tap the beat, and let the song finish before you decide how it ends.",
+    "zh": "MyGO 的音乐里有悲伤，也有热情。速度提起来、声音不再为“占地方”而道歉的那一刻，你能清楚听见它。对新听众来说，最好的入坑方式也许很简单：闭上眼睛，跟着拍子点头，让整首歌放完，再决定你怎么理解它的结局。"
+   },
+   {
+    "en": "And if you really want to practice English, listen again with the lyrics in front of you. Notice where the words are short, where the lines break, and where the singer takes a breath. That pause is not empty — it is the place where the next feeling begins.",
+    "zh": "如果还想顺便练英语，就对着歌词再听一遍。注意哪些词很短、哪里断句、主唱在哪里吸气。那个停顿不是空白，而是下一种情绪开始的地方。"
+   }
+  ]
+ },
+ {
+  "id": "mono-itv-1",
+  "kind": "采访",
+  "work": "monogatari",
+  "level": "CET-6 · 同人访谈",
+  "mins": 4,
+  "title": "Fan Interview: How Do You Read Monogatari in 2026?",
+  "zt": "同人访谈：2026 年了，物语系列该怎么读？",
+  "desc": "和轻小说研究社社长聊阅读顺序、23 个篇章与动画入坑路线",
+  "frm": "小站编辑部策划的同人访谈；受访者为化名「小忍」，观点整理自公开读书会讨论，不代表官方。",
+  "words": [
+   "narrative",
+   "installment",
+   "eccentric",
+   "literary",
+   "perception",
+   "intuition",
+   "compassion",
+   "irony",
+   "adapt",
+   "volume",
+   "routine",
+   "commitment"
+  ],
+  "paras": [
+   {
+    "en": "Q: For a new reader in 2026, where should Monogatari start? There are more than twenty {installment|installment}s and several different reading orders.",
+    "zh": "问：对 2026 年的新读者来说，物语系列该从哪儿开始？它有二十多个篇章，还有好几种阅读顺序。"
+   },
+   {
+    "en": "A: Start with Bakemonogatari, in publication order. It is where the {narrative|narrative} teaches you its rules: one girl, one strange creature, one {routine|routine} problem that turns out to be a feeling. After that, follow the order of the novels. Publication order is not the only way, but it is the least confusing way to meet Koyomi and the girls.",
+    "zh": "答：从《化物语》开始，按出版顺序读。它就在教你这套叙事的规则：一个少女、一只怪异、一个看似日常的麻烦，最后发现其实是一种心事。之后按小说出版顺序走就行。出版顺序不是唯一的读法，但它是认识历和少女们最不容易绕晕的方式。"
+   },
+   {
+    "en": "Q: What about the anime? Some people watch until Kizumonogatari, and others jump straight into chronological order.",
+    "zh": "问：动画呢？有人一路看到《伤物语》，也有人直接按时间线看。"
+   },
+   {
+    "en": "A: The film trilogy Kizumonogatari works wonderfully as a {adapt|adapt}ation, but it is dark and {eccentric|eccentric}. If you want the “why” behind Koyomi's vampire body, watch it after Bakemonogatari. If you want the emotional punch of a flashback, it also works later. Honestly, a little confusion is part of the {routine|routine} of Monogatari: the series loves to make you catch up.",
+    "zh": "答：《伤物语》剧场版三部曲是非常出色的改编，但它又暗黑又古怪。如果你想知道历的吸血鬼身体“为什么”会这样，就在《化物语》之后看；如果你想要回忆杀的情绪冲击，放晚一点也行。老实说，一点迷糊本来就是物语的日常：它很喜欢让你自己追上思路。"
+   },
+   {
+    "en": "Q: What makes the series so {literary|literary} compared with other light novels?",
+    "zh": "问：和其他轻小说相比，它为什么这么有“文学味”？"
+   },
+   {
+    "en": "A: Nisio Isin treats every page like a stage for wordplay. Titles are compounds, sentences loop back on themselves, and the narrator's {perception|perception} is far from reliable. You cannot read it only with your eyes; you need a little {intuition|intuition} about what characters refuse to say. That is also why the anime feels so unique: SHAFT turns the text into images, colors, and fast cuts.",
+    "zh": "答：西尾维新把每一页都当成文字游戏的舞台。标题是合成词，句子绕回自己，叙述者的感知也远谈不上可靠。你不能只用眼睛读，还得靠一点直觉去听角色不肯说的部分。这也是动画如此独特的原因：SHAFT 把文字变成了画面、色彩和快切。"
+   },
+   {
+    "en": "Q: Any advice for readers who feel the series is too long?",
+    "zh": "问：对那些觉得系列太长的读者，有什么建议？"
+   },
+   {
+    "en": "A: Do not think of it as homework. Read one {volume|volume}, then stop and ask yourself which feeling stayed with you. The series is not only about {irony|irony} and clever jokes; it is about {compassion|compassion} for people who cannot forgive themselves. If you give each {installment|installment} a little {commitment|commitment} and read with an open heart, the length stops being a wall. It becomes a house you can walk around in.",
+    "zh": "答：别把它当成作业。读完一本就停下来，问问自己哪种感觉留在了心里。这个系列不只有反讽和机灵话，它更是在体谅那些无法原谅自己的人。如果你愿意给每个篇章一点投入，带着开放的心态去读，篇幅就不再是一堵墙，而变成了一栋可以四处走走的房子。"
+   },
+   {
+    "en": "Q: One final question: which {installment|installment} would you give to a friend who is going through a hard time?",
+    "zh": "问：最后一个问题：如果朋友正处在低谷，你会把哪个篇章递给他？"
+   },
+   {
+    "en": "A: Nekomonogatari (White). It is about Hanekawa, a girl everyone calls perfect, who has to learn that anger and jealousy do not make her a monster, they make her human. That might sound like an {eccentric|eccentric} gift, but I think it is the kindest one in the whole series.",
+    "zh": "答：《猫物语（白）》。它讲的是羽川——一个人人都说完美的女孩——她得学会：愤怒和嫉妒不会让她变成怪物，反而让她成为人。听起来像一份古怪的礼物，但我觉得这是整个系列里最温柔的一份。"
+   }
+  ]
+ },
+ {
+  "id": "mono-ess-1",
+  "kind": "杂谈",
+  "work": "monogatari",
+  "level": "CET-6 · 杂谈",
+  "mins": 4,
+  "title": "Why Monogatari Feels Like One Long Conversation",
+  "zt": "物语杂谈：为什么它像一场永远聊不完的对白",
+  "desc": "西尾维新的文字游戏 × SHAFT 的视觉拼贴：话多也是一种风格",
+  "frm": "小站编辑部《二次元杂谈》栏目，结合西尾维新原著与 SHAFT 动画演出风格整理，含主观解读。",
+  "words": [
+   "narrative",
+   "prose",
+   "commentary",
+   "irony",
+   "sarcasm",
+   "perception",
+   "literary",
+   "audience",
+   "adapt",
+   "version",
+   "eccentric",
+   "routine"
+  ],
+  "paras": [
+   {
+    "en": "Open any volume of Monogatari and you will find two people talking. Then they talk some more. Then a black screen flashes a sentence in the middle of the conversation. For readers used to fast action, the series can feel {eccentric|eccentric}: why spend ten pages on a {routine|routine} walk to school?",
+    "zh": "翻开任何一本物语，你都会看到两个人在说话。然后继续聊。然后黑屏在对话中间闪出一句话。习惯快节奏动作的读者可能会觉得它古怪：为什么要在一次普通的上学路上花十页篇幅？"
+   },
+   {
+    "en": "The answer is that talking is the action. In Nisio Isin's {prose|prose}, dialogue replaces fight scenes. A joke about a chair can turn into a {commentary|commentary} on loneliness. A word game can reveal exactly what a character is hiding. The {narrative|narrative} is built on voices, not events, and the events matter because of how people describe them.",
+    "zh": "答案是：说话就是动作。在西尾维新的文字里，对话替代了打斗。一个关于椅子的玩笑，可以变成关于孤独的评论；一场文字游戏，可以精确暴露角色藏着的心事。它的叙事靠的是声音，不是事件；而事件之所以重要，是因为人们怎么讲述它。"
+   },
+   {
+    "en": "The anime {adapt|adapt}ation by SHAFT makes this style visible. Head tilts, giant red text, empty streets, quick cuts: every image keeps the {audience|audience} slightly off balance. The visual style is not decoration. It is a {version|version} of the narrator's {perception|perception} — distracted, playful, and never fully reliable.",
+    "zh": "SHAFT 的动画改编让这种风格被看见。歪头、巨大的红字、空无一人的街道、快速剪辑：每一帧画面都让观众略微失去平衡。视觉风格不是装饰，而是叙述者感知的另一种版本——心不在焉、爱开玩笑，而且从来不完全可靠。"
+   },
+   {
+    "en": "There is also a lot of {irony|irony} and {sarcasm|sarcasm} in the series. Koyomi complains about being dragged into other people's problems, yet he cannot stop helping. Hitagi speaks in sharp, cold lines, but her harshness is a strange kind of loyalty. The humor does not cancel the sadness; it makes the sadness bearable enough to look at.",
+    "zh": "系列里还有大量反讽与讽刺。历一边抱怨自己被拖进别人的麻烦，一边又停不下来地去帮忙。战场原说话锋利冷淡，但她的刻薄是一种奇怪的忠诚。幽默没有抵消悲伤，反而让悲伤变得足够可承受，可以直视。"
+   },
+   {
+    "en": "So if you want to enjoy Monogatari, try reading one chapter like a conversation with a friend who loves {literary|literary} games. Do not rush to the next plot point. Sit with the digression. Often the digression is the point — and the monster is simply the shape of what nobody wanted to say.",
+    "zh": "所以如果你想好好享受物语，不妨把一章看作和一位爱玩文字游戏的朋友聊天。别急着奔向下一个情节，先在跑题里坐一会儿。很多时候，跑题才是重点——而怪异，不过是那些谁都不愿说出口的东西的形状。"
+   }
+  ]
+ },
+ {
+  "id": "mono-ess-2",
+  "kind": "杂谈",
+  "work": "monogatari",
+  "level": "CET-6 · 杂谈",
+  "mins": 4,
+  "title": "Growing Up in Twenty-Plus Arcs: What Araragi Learns",
+  "zt": "物语杂谈：二十多个篇章里，阿良良木历到底学会了什么",
+  "desc": "从《化物语》到《死物语》：一个总在帮别人的少年，如何面对自己的软弱",
+  "frm": "小站编辑部《二次元杂谈》栏目，综合《物语系列》各篇章（化物语、伤物语、伪物语、猫物语、倾物语、囮物语、鬼物语、恋物语、花物语、凭物语、终物语、续·终物语、愚物语、业物语、抚物语、结物语、忍物语、宵物语、余物语、扇物语、死物语等）主题整理，含主观解读。",
+  "words": [
+   "ambition",
+   "compassion",
+   "integrity",
+   "trauma",
+   "illusion",
+   "recovery",
+   "resolve",
+   "dedicate",
+   "vulnerable",
+   "sacrifice",
+   "fate",
+   "recognition",
+   "obstacle",
+   "optimism"
+  ],
+  "paras": [
+   {
+    "en": "At first, Koyomi Araragi looks like a standard nice guy: a high school boy who helps girls with strange problems. But the further we go through the {installment|installment}s, the harder it becomes to call him simple. He is kind, yes, but his kindness is tangled with a fear of being useless and a strange willingness to {sacrifice|sacrifice} himself.",
+    "zh": "一开始，阿良良木历看起来就是个标准老好人：一个帮少女解决怪异麻烦的高中男生。可越往后读，就越难说他单纯。他确实善良，但他的善良缠着“害怕自己没用”的恐惧，以及一种奇怪的自我牺牲倾向。"
+   },
+   {
+    "en": "Bakemonogatari already plants the theme: every girl's monster is tied to a {trauma|trauma} or a lie she tells herself. Hitagi denies her weight; Mayoi refuses to move on; Kanbaru hides her feelings behind energy and jokes; Nadeko smiles while choking on things she cannot say. Koyomi's job is not to defeat them. His job is to listen with {compassion|compassion}.",
+    "zh": "《化物语》已经埋下主题：每个少女的怪异都连着一段创伤，或一个她对自己说的谎。战场原否认自己的重量；八九寺不肯往前走；神原把心事藏在元气和玩笑后面；千石一边微笑，一边把说不出口的话咽下去。历的任务不是打败她们，而是带着体谅去倾听。"
+   },
+   {
+    "en": "Then Kizumonogatari shows us why he is so eager to help. He was saved by a vampire, and he carries a deep guilt about what happened. The boy who always rescues others is also trying to rescue his own sense of worth. That is a painful {illusion|illusion}: if I help enough people, maybe I will not have to look at my own weakness.",
+    "zh": "接着《伤物语》告诉我们他为什么这么急于帮人。他被吸血鬼救过，也对发生的事怀着深深的愧疚。这个总在拯救别人的少年，同时也在拯救自己的价值感。这是一种痛苦的幻觉：只要我帮足够多的人，也许就不用看自己的软弱了。"
+   },
+   {
+    "en": "The middle arcs challenge his {ambition|ambition} to fix everything. Hanekawa's story shows that you cannot save someone who keeps smiling and says she is fine. Nadeko's arc shows that a nice girl can also be full of {rage|rage} and that pretending to be a doll is a way of avoiding choice. Koyomi has to learn that helping is not the same as controlling, and {resolving|resolve} a problem may mean letting someone hate you for a while.",
+    "zh": "中段各篇章不断挑战他“把一切修好”的野心。羽川的故事说明，你救不了一个一直微笑、说自己没事的人。千石篇说明，乖女孩也可以满是愤怒，而假装自己是人偶，是一种逃避选择的方式。历必须学会：帮忙不等于控制；解决问题，有时意味着允许别人先恨你一阵子。"
+   },
+   {
+    "en": "He also becomes more {vulnerable|vulnerable} as a character. He is deeply {dedicate|dedicate}d to helping, yet he makes mistakes, lets people down, and sometimes fails to notice the person right in front of him. The series gives him no perfect {recovery|recovery} and no grand {recognition|recognition}. It offers something more believable: small changes, repeated over many {installment|installment}s. He stops treating every girl as a problem to solve and starts treating them as people who can choose for themselves.",
+    "zh": "作为角色，他也变得更愿意暴露脆弱。他会犯错、让人失望，有时注意不到就在眼前的人。系列没有给他一个完美的康复结局，而是给了更可信的东西：在许多篇章里反复发生的小改变。他不再把每个少女当成待解决的难题，而是把她们当成能为自己作选择的人。"
+   },
+   {
+    "en": "That is why the later stories feel like a graduation album. The girls grow up, move away, become writers, doctors, or people we barely recognize. Koyomi is still making jokes, still stumbling over words, but his kindness has more {integrity|integrity} now: it no longer requires him to disappear. Growing up, the series suggests, is accepting that you cannot carry everyone, and that life still goes on after the {fate|fate} you once feared.",
+    "zh": "所以后期的故事像一本毕业纪念册。少女们长大、搬走，成为作家、医生，或我们几乎认不出的人。历还爱开玩笑，还会说错话，但他的善良多了几分正直：它不再要求他把自己抹掉。系列似乎在说，长大就是接受你没法背起所有人，而你曾害怕的命运过去之后，生活依然继续。"
+   },
+   {
+    "en": "After more than twenty arcs, Araragi's real {obstacle|obstacle} was never a monster. It was the belief that he had to be the only one who saves. The {optimism|optimism} of Monogatari is that even a boy who gave away too much can slowly learn to live, and to let others care for him in return.",
+    "zh": "二十多个篇章之后，历真正的障碍从来不是怪异，而是“必须由我来救”的执念。物语的乐观在于：就算是一个曾经把自己给出去太多的男孩，也能慢慢学会生活，并让别人来关心他。"
+   }
+  ]
+ },
+ {
+  "id": "mono-ess-3",
+  "kind": "杂谈",
+  "work": "monogatari",
+  "level": "CET-6 · 杂谈",
+  "mins": 4,
+  "title": "Monsters Are Feelings: The Girls, the Oddities, and the Self",
+  "zt": "怪异是心事的形状：物语里的少女与自我和解",
+  "desc": "蟹、蜗、猿、蛇、猫、吸血鬼：每个怪异背后，都站着一位少女",
+  "frm": "小站编辑部《二次元杂谈》栏目，结合《物语系列》各篇章中的女性角色与怪异的象征意义整理，含主观解读。",
+  "words": [
+   "apparition",
+   "supernatural",
+   "illusion",
+   "trauma",
+   "anxiety",
+   "compassion",
+   "dignity",
+   "sacrifice",
+   "recovery",
+   "sympathy",
+   "vulnerable",
+   "genuine",
+   "refuge"
+  ],
+  "paras": [
+   {
+    "en": "Monogatari calls its creatures {apparition|apparition}s, but they are rarely evil. They appear when a girl's heart is under too much pressure, and they take the shape of a {trauma|trauma} she cannot admit. In that sense, the {supernatural|supernatural} is a mirror: the monster is not “out there,” it is a feeling wearing a costume.",
+    "zh": "物语把这些生物称为怪异，但它们很少是邪恶的。当少女的心承受太多压力时，它们就会出现，并长成她最不愿承认的东西的模样。从这个意义上说，超自然是一面镜子：怪异不在“外面”，而是一种披着外衣的情绪。"
+   },
+   {
+    "en": "Hitagi's crab takes away her weight. On the surface it is a curse; underneath, it is her way of disappearing from a world that treated her badly. The crab is not just a monster to be defeated. It is her attempt to become light, untouchable, and free from memory. Her {recovery|recovery} begins only when she chooses to bear the weight of her own story again.",
+    "zh": "战场原的蟹夺走了她的体重。表面上是诅咒，底下却是她让自己从恶意世界里消失的方式。蟹不只是待打败的怪物，更是她试图变轻、变得不可触碰、远离记忆的尝试。直到她愿意重新承担自己故事的重量，康复才真正开始。"
+   },
+   {
+    "en": "Mayoi, the lost snail, is a small girl who cannot arrive home. Her {apparition|apparition} is built around being lost and being forgotten, and also around the {anxiety|anxiety} of growing up. She is cheerful, sharp-tongued, and hides how much she needs a home. When she finally says goodbye in Onimonogatari, the story gives her {dignity|dignity} instead of treating her as a child to be pitied.",
+    "zh": "迷路的蜗牛八九寺，是一个回不了家的小女孩。她的怪异围绕着“迷路”与“被遗忘”，也围绕着成长中的焦虑。她开朗、嘴毒，却藏着自己有多需要一个家。当她在《鬼物语》里终于说出告别，故事给她的不是被怜悯，而是尊严。"
+   },
+   {
+    "en": "Nadeko and Hanekawa are two sides of the same coin. Nadeko smiles so hard that her anger turns into snakes; Hanekawa is so afraid of being a burden that her stress takes the shape of a cat. Both are taught to be “good girls,” and both need to learn that {genuine|genuine} kindness includes being angry sometimes. Their stories demand {sympathy|sympathy}, not judgment.",
+    "zh": "千石与羽川是同一枚硬币的两面。千石笑得越用力，愤怒越变成蛇；羽川越怕成为负担，压力越化成猫。她们都被教成“好女孩”，也都需要学会：真正的善良有时也包括允许自己生气。她们的故事需要的是共情，而不是审判。"
+   },
+   {
+    "en": "Shinobu's vampire story goes even deeper: she is an ancient being who has seen too many goodbyes. Behind her power is an {illusion|illusion} that she must remain alone. Her bond with Koyomi is not a fairytale; it is messy, full of mistakes, and built on a {sacrifice|sacrifice} neither of them fully understands at first. Yet it becomes a {refuge|refuge} for both.",
+    "zh": "忍的吸血鬼故事挖得更深：她是一个见过太多告别的古老存在。强大背后，是她“必须独自一人”的幻觉。她与历的羁绊不是童话，它混乱、充满错误，建立在两人起初都没完全明白的牺牲之上；可后来，它成了彼此的避难所。"
+   },
+   {
+    "en": "To love a character in Monogatari is not to wish away her flaws. It is to see the feeling behind the monster and to offer {compassion|compassion} without trying to fix her. The series understands something quietly powerful: a person becomes {vulnerable|vulnerable} not when she shows her wounds, but when she finally stops pretending the wounds are not there.",
+    "zh": "在物语里喜欢一个角色，不是希望她的缺点消失，而是看见怪异背后的情绪，并给出体谅，而不急着“修好”她。这个系列懂得一件安静而有力的事：一个人变得脆弱，不是在她露出伤口的时候，而是在她终于不再假装伤口不存在的时候。"
+   }
+  ]
+ },
+ {
+  "id": "kaguya-itv-1",
+  "kind": "采访",
+  "work": "kaguya",
+  "level": "CET-6 · 同人访谈",
+  "mins": 4,
+  "title": "Fan Interview: Three Voices on Cosmic Princess Kaguya!",
+  "zt": "同人访谈：三个人聊《超时空辉夜姬》——虚拟主播、月亮与音乐",
+  "desc": "一位 V 圈观众、一位音乐剧爱好者、一位《竹取物语》读者，各聊自己被打动的地方",
+  "frm": "小站编辑部策划的同人圆桌访谈（化名为「小泠」「阿澈」「小竹」，观点整理自公开粉丝讨论，非官方；剧情依据 Netflix 官方简介）。",
+  "words": [
+   "streamer",
+   "virtual",
+   "lunar",
+   "myth",
+   "legend",
+   "melody",
+   "vocal",
+   "performance",
+   "community",
+   "inspire",
+   "genuine",
+   "ambition"
+  ],
+  "paras": [
+   {
+    "en": "Q: Thank you all for joining. Let's start with first impressions. Xiaoling, you follow virtual {streamer|streamer}s. What made you click play?",
+    "zh": "问：谢谢三位参加。先从第一印象聊起。小泠，你是混虚拟主播圈的，是什么让你点开这部作品的？"
+   },
+   {
+    "en": "小泠: The setting! The story takes place in part in Tsukuyomi, a {virtual|virtual} space where Iroha watches Yachiyo Runami and plays battle games. It feels like the internet I know, but turned into a modern {myth|myth}. Kaguya starts as a tiny baby who grows up too fast, then asks to start streaming. Her {ambition|ambition} is funny and a little heartbreaking.",
+    "zh": "小泠：设定！故事有一部分发生在“月读”——一个虚拟空间，彩叶在那里看月见八千代直播、打对战游戏赚钱。那感觉就像我熟悉的互联网，却变成了现代神话。辉夜一开始是从电线杆里出来的小婴儿，长得飞快，然后吵着要直播。她的冲劲又好笑，又让人有点心疼。"
+   },
+   {
+    "en": "Q: Ahe, you love musicals. What about the music here?",
+    "zh": "问：阿澈，你很喜欢音乐剧。这部作品的音乐哪里打动你？"
+   },
+   {
+    "en": "阿澈: What I love is the division of labor. Iroha is the producer and songwriter, and Kaguya is the singer and {vocal|vocal} star. So every song they make is a conversation between them: one writes what she cannot say, the other sings it out loud. The {melody|melody} is not just background; it is how the two of them learn to trust each other. The final {performance|performance} should be amazing on a big screen.",
+    "zh": "阿澈：我最喜欢的是两人的分工。彩叶是制作人和词曲作者，辉夜是歌手和主唱。所以她们做的每首歌都是两个人之间的对话：一个写下说不出口的话，另一个把它大声唱出来。旋律不只是背景，而是两人学会信任彼此的方式。最后那场演出在大银幕上一定很震撼。"
+   },
+   {
+    "en": "Q: Xiaozhu, you have read The Tale of the Bamboo Cutter. Is the film faithful to the old {legend|legend}?",
+    "zh": "问：小竹，你读过《竹取物语》。电影对古老传说的改编忠实吗？"
+   },
+   {
+    "en": "小竹: It is not a museum copy, and that is good. In the old tale, a bamboo cutter finds Kaguya in bamboo; here Iroha finds her in a glowing telephone pole. Old Kaguya sets impossible tasks for suitors; new Kaguya runs away from the Moon and wants to live on her own terms. The {lunar|lunar} princess still brings a sense of farewell, but the story gives her something new: a {community|community} of her own and a chance to change the ending.",
+    "zh": "小竹：它不是博物馆里的复制品，这很好。古老故事里，砍竹人在竹子里发现辉夜；这里彩叶在发光电线杆里找到她。老辉夜给求婚者出不可能完成的任务；新辉夜从月球逃出来，想按自己的方式活。月亮公主仍然带着离别感，但故事给了她新东西：属于自己的社群，以及改写结局的机会。"
+   },
+   {
+    "en": "Q: What do you think the three of you have in common?",
+    "zh": "问：你们觉得自己三个人有什么共同点？"
+   },
+   {
+    "en": "小泠: We all fell for the same thing, I think. Under the neon, the songs, and the Moon, it is a very {genuine|genuine} story about a girl who is told where she belongs and decides to {inspire|inspire} a different answer. Cosmic Princess Kaguya! is not asking us to choose between the old story and the new one. It lets them sing together.",
+    "zh": "小泠：我觉得我们都爱上了同一样东西。霓虹、歌曲和月球之下，它是一个很真诚的故事：一个被规定“该属于哪里”的女孩，决定给出不一样的回答。《超时空辉夜姬！》不是要我们在旧故事和新故事之间二选一，而是让它们一起唱歌。"
+   }
+  ]
+ },
+ {
+  "id": "kaguya-ess-1",
+  "kind": "杂谈",
+  "work": "kaguya",
+  "level": "CET-6 · 杂谈",
+  "mins": 4,
+  "title": "From Bamboo Cutter to Streamer: How Cosmic Princess Kaguya! Retells a Thousand-Year-Old Tale",
+  "zt": "竹取物语如何变成虚拟直播：超时空辉夜姬的改编密码",
+  "desc": "从竹竿到电线杆，从求婚难题到直播舞台：古老母题的新写法",
+  "frm": "小站编辑部《二次元杂谈》栏目，结合 Netflix 官方剧情简介与《竹取物语》传统情节整理，含主观解读。",
+  "words": [
+   "myth",
+   "legend",
+   "adapt",
+   "version",
+   "fate",
+   "exile",
+   "lunar",
+   "streamer",
+   "virtual",
+   "community",
+   "origin",
+   "fracture",
+   "reunion",
+   "spiral"
+  ],
+  "paras": [
+   {
+    "en": "Every few years, Japan returns to the story of Princess Kaguya. It is one of the oldest {myth|myth}s in the country: a tiny girl is found in bamboo, grows into a beauty, rejects every suitor, and finally returns to the Moon. Cosmic Princess Kaguya! keeps the outline but changes the stage from an ancient capital to a Tokyo of glowing screens and {virtual|virtual} space.",
+    "zh": "每隔几年，日本就会重新讲一次辉夜姬的故事。这是该国最古老的传说之一：一个小女孩在竹子里被发现，长成美人，拒绝所有求婚者，最后回到月球。《超时空辉夜姬！》保留了轮廓，却把舞台从古代都城换成了霓虹屏幕与虚拟空间交织的东京。"
+   },
+   {
+    "en": "The first change is the {origin|origin} of the heroine. In the old {legend|legend}, the bamboo cutter finds her in a bamboo stalk. In the film, 17-year-old Iroha Sakayori finds a shining telephone pole and watches a baby emerge from it. The bamboo has become a piece of city infrastructure — a clever way to say that wonder can still appear in a modern, busy life.",
+    "zh": "第一个改动是女主角的来历。在古老传说里，砍竹人在竹竿中发现她；在电影里，17 岁的酒寄彩叶看到一根闪光的电线杆，一个婴儿从里面钻出来。竹子变成了城市基础设施的一部分——这很巧妙地说：在忙碌的现代生活里，奇迹仍然可能出现。"
+   },
+   {
+    "en": "The second change is the {adapt|adapt}ation of the Moon. The {lunar|lunar} kingdom is no longer only a beautiful place of farewell; it is also a threat, an {exile|exile} that wants Kaguya back. Kaguya runs away from it, which turns the old sad ending into a story of resistance. She is not simply waiting for {fate|fate}; she is trying to write a different {version|version} of it.",
+    "zh": "第二个改动是对月球的改编。月宫不再只是带着离别意味的美丽之地，也成了一种威胁，一股想把辉夜带回去的放逐力量。辉夜从那里逃出来，把古老故事的悲伤结局变成了抵抗的故事。她不是被动等待命运，而是在试着写下另一种版本。"
+   },
+   {
+    "en": "The third change is the addition of the {streamer|streamer} world. Kaguya asks Iroha to help her stream in Tsukuyomi, with Iroha as producer and songwriter and Kaguya as singer. The old story's suitors competed for a princess; here people gather in a {community|community} to watch a {performance|performance}. The {reunion|reunion} of myth and internet culture is what makes the film feel like it belongs to 2026.",
+    "zh": "第三个改动是加入直播世界。辉夜请彩叶帮她在月读直播：彩叶当制作人和词曲作者，辉夜当主播和歌手。古老故事里求婚者争夺公主，这里人们聚在社区里看一场演出。神话与互联网文化的重逢，让这部电影属于 2026 年。"
+   },
+   {
+    "en": "Of course, a retelling does not need to copy every old detail. The {fracture|fracture} between the ancient tale and the new one is the point. The film asks: if Kaguya had a friend, a song, and an audience, could she choose to stay? That question turns a thousand-year-old story into a {spiral|spiral} rather than a closed circle.",
+    "zh": "当然，重述不必照搬每个旧细节。古老故事与新故事之间的断裂正是重点。电影在问：如果辉夜有朋友、有歌、有观众，她能不能选择留下？这个问题让一千年前的故事变成一条螺旋，而不是一个封闭的圆。"
+   }
+  ]
+ },
+ {
+  "id": "kaguya-ess-2",
+  "kind": "杂谈",
+  "work": "kaguya",
+  "level": "CET-6 · 杂谈",
+  "mins": 3,
+  "title": "When a Song Crosses the Screen: Music as the Language of Cosmic Princess Kaguya!",
+  "zt": "当歌声穿过屏幕：超时空辉夜姬的音乐语言",
+  "desc": "制作人彩叶 × 主唱辉夜：从词曲到舞台，音乐如何推动两人的关系",
+  "frm": "小站编辑部《二次元杂谈》栏目，结合 Netflix 官方简介（彩叶任制作人兼词曲作者、辉夜任主播兼歌手）整理，含主观解读。",
+  "words": [
+   "melody",
+   "rhythm",
+   "harmony",
+   "vocal",
+   "composer",
+   "songwriter",
+   "producer",
+   "rehearsal",
+   "applause",
+   "audience",
+   "fracture",
+   "reunion",
+   "genuine",
+   "passion"
+  ],
+  "paras": [
+   {
+    "en": "Cosmic Princess Kaguya! could have told its story with battles alone. Instead, it gives music a central role. Iroha is a busy high school student who produces and writes songs; Kaguya is a runaway from the Moon who becomes a {streamer|streamer} and singer. Together, they discover that a song can do something a punch cannot: it can carry a feeling across a screen.",
+    "zh": "《超时空辉夜姬！》本可以只靠战斗讲故事，但它把音乐放在了中心。彩叶是个忙碌的高中生，当制作人、写歌；辉夜是从月球逃出来的少女，成了主播和歌手。两人一起发现，歌能做到拳头做不到的事：把一种感受送过屏幕。"
+   },
+   {
+    "en": "The roles fit their personalities like a key in a lock. Iroha is careful and hard-working, so she becomes the {songwriter|songwriter} and {producer|producer}: she plans, shapes, and worries about every detail. Kaguya is bold and a little self-indulgent, so she becomes the {vocal|vocal} star: she takes the stage and turns a private draft into public energy. Neither role is more important. The {harmony|harmony} comes from the exchange.",
+    "zh": "两人的分工像钥匙和锁一样贴合性格。彩叶细心又努力，所以成了词曲作者和制作人：她规划、打磨、为每个细节操心。辉夜大胆又有点任性，所以成了主唱：她站上舞台，把私人的草稿变成公共的能量。两个角色不分高低，和声正来自这种交换。"
+   },
+   {
+    "en": "A song needs {rhythm|rhythm}, and so does a friendship. First come small {rehearsal|rehearsal}s, small mistakes, small jokes. Then a {melody|melody} appears that neither of them could have written alone. The music is a record of their relationship: when they are nervous it stumbles; when they trust each other it opens up and flies.",
+    "zh": "歌需要节奏，友情也需要。先是一次次小排练、小失误、小玩笑，然后出现一段两人谁也写不出来的旋律。音乐就是她们关系的记录：紧张时它磕磕绊绊，彼此信任时它一下子打开、飞了起来。"
+   },
+   {
+    "en": "But the story also knows that music cannot solve everything. There is a {fracture|fracture} between Kaguya's life on Earth and the Moon's claim on her. The closer the two girls grow, the more painful that gap becomes. Their songs do not make the problem disappear; they make the {reunion|reunion} worth fighting for. That is the {genuine|genuine} {passion|passion} behind the stage lights.",
+    "zh": "但故事也明白，音乐不能解决一切。辉夜在地球的生活与月球对她的索求之间存在裂缝。两个女孩越亲近，这道裂缝就越疼。她们的歌没有让问题消失，而是让“重逢”变得值得争取。这才是舞台灯光背后真正的热情。"
+   },
+   {
+    "en": "At the climax, what matters is not perfect technique. It is the {audience|audience}: ordinary people, viewers, and friends who listen and answer with their {applause|applause}. A {composer|composer} writes in silence, but a song only becomes complete when someone else hears it. Cosmic Princess Kaguya! understands that truth deeply — and that is why its final song feels like the whole film taking one long breath.",
+    "zh": "到高潮处，重要的不是完美技巧，而是观众：普通人、直播间里的观众、朋友，他们听见了，并用掌声回应。作曲家在安静中写作，但一首歌要等别人听见才算完整。《超时空辉夜姬！》深深懂得这一点——所以它的最后一首歌，听起来像整部电影长长地吸了一口气。"
+   }
+  ]
+ }
+]);
+
 const EN_GUIDES = {
  "monogatari": {
   "badge": "MONOGATARI SERIES",
@@ -20503,8 +21216,9 @@ function enRdCardHtml(x){
   const m = EN_WORK_META[x.work] || EN_WORK_META.other;
   const rd = enRdDoneSet();
   const done = !!rd[x.id];
+  const kind = enRdKindOf(x);
   return `<div class="en-rd-card" data-rd="${x.id}">
-      <div class="en-rd-badges"><span class="en-wb ${m[1]}">${m[0]}</span><span class="en-tag">${esc(x.level)}</span><span class="en-tag">${x.mins} 分钟</span>${x.eval ? `<span class="en-tag">角色评价</span>` : ""}${done ? `<span class="en-tag o">✓ 已读完</span>` : ""}</div>
+      <div class="en-rd-badges"><span class="en-wb ${m[1]}">${m[0]}</span><span class="en-tag en-rd-kind ${enRdKindCls(kind)}">${esc(kind)}</span><span class="en-tag">${esc(x.level)}</span><span class="en-tag">${x.mins} 分钟</span>${x.eval ? `<span class="en-tag">角色评价</span>` : ""}${done ? `<span class="en-tag o">✓ 已读完</span>` : ""}</div>
       <h4>${esc(x.title)}</h4>
       <div class="en-rd-zt">${esc(x.zt)}</div>
       <div class="en-rd-meta"><span>${esc(x.desc)}</span><span style="flex:none">阅读 →</span></div>
@@ -20552,6 +21266,7 @@ function drawEnGuide(host, work){
   host.querySelectorAll("[data-gsay]").forEach(b => b.onclick = () => enSpeak(b.dataset.gsay));
   host.querySelectorAll("[data-gchar]").forEach(b => b.onclick = () => { if (b.dataset.gchar) enOpenArticle(b.dataset.gchar, work); });
   host.querySelectorAll("[data-grd]").forEach(c => c.onclick = () => enOpenArticle(c.dataset.grd, work));
+  host.querySelectorAll("[data-rd]").forEach(c => c.onclick = () => { enRdId = c.dataset.rd; enRdWork = "all"; drawEnReading(host); try{ host.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){} });
 }
 
 function drawEnReading(host){
@@ -20563,36 +21278,50 @@ function drawEnReading(host){
     { k:"mygo", gw:"gw-mygo", crest:"♪", title:"MyGO!!!!!", en:"BANG DREAM! IT'S MYGO!!!!!", sub:"迷路也没关系，继续往前走 · 乐队 × 青春", tab:"mygo" },
     { k:"kaguya", gw:"gw-kaguya", crest:"月", title:"超时空辉夜姬", en:"COSMIC PRINCESS KAGUYA!", sub:"竹取物语 × 虚拟主播 × 音乐 · Netflix", tab:"kaguya" }
   ];
-  const items = EN_READING.filter(x => enRdWork === "all" || x.work === enRdWork);
+  const KINDS = [["all", "全部体裁"], ["精读", "精读"], ["采访", "🎙 采访"], ["杂谈", "💭 杂谈"]];
   const rd = enRdDoneSet();
+  const readN = arr => arr.filter(x => rd[x.id]).length;
+  const workItems = EN_READING.filter(x => enRdWork === "all" || x.work === enRdWork);
+  const items = workItems.filter(x => enRdKind === "all" || enRdKindOf(x) === enRdKind);
   const show = enRdWork === "all" ? GROUPS : GROUPS.filter(g => g.k === enRdWork);
+  const groupsHtml = show.map(g => {
+    const list = EN_READING.filter(x => x.work === g.k && (enRdKind === "all" || enRdKindOf(x) === enRdKind));
+    if (!list.length) return "";
+    const dn = readN(list), pct = Math.round(dn / list.length * 100);
+    return `<div class="en-rd-group ${g.gw}">
+        <div class="en-gw-head">
+          <div class="en-gw-crest">${g.crest}</div>
+          <div class="en-gw-t"><b>${g.title}</b><i>${g.en}</i><span>${g.sub} · ${list.length} 篇${dn ? ` · 已读 ${dn}/${list.length}` : ""}</span><span class="en-rd-pb"><i style="width:${pct}%"></i></span></div>
+          <button class="en-gw-go" data-gwgo="${g.tab}">专区 →</button>
+        </div>
+        <div class="en-rd-list">${list.map(enRdCardHtml).join("")}</div>
+      </div>`;
+  }).join("");
   host.innerHTML = `
     <div class="en-rd-banner">
       <b>阅读区 · 三个作品分开读</b>
-      <p><i class="en-gw-dot d-mono"></i>物语系列（紫）· <i class="en-gw-dot d-mygo"></i>MyGO!!!!!（粉）· <i class="en-gw-dot d-kaguya"></i>超时空辉夜姬（蓝）各自一个分区：角色介绍、一句话评价、粉丝看法。点分区右上角「专区 →」看该作品的官方资料。</p>
+      <p><i class="en-gw-dot d-mono"></i>物语系列（紫）· <i class="en-gw-dot d-mygo"></i>MyGO!!!!!（粉）· <i class="en-gw-dot d-kaguya"></i>超时空辉夜姬（蓝）各自一个分区：角色介绍、一句话评价、粉丝看法，还有新增的 🎙 同人采访 与 💭 作品杂谈。点分区右上角「专区 →」看该作品的官方资料。</p>
     </div>
     <div class="en-cats">${[["all","全部"],["monogatari","物语系列"],["mygo","MyGO!!!!!"],["kaguya","超时空辉夜姬"]].map(([k, t]) => {
       const g = GROUPS.filter(x => x.k === k)[0];
       return `<button class="chip ${g ? g.gw : ""} ${enRdWork === k ? "on" : ""}" data-rw="${k}">${g ? g.crest + " " : ""}${t}</button>`;
     }).join("")}</div>
-    <div class="en-count">共 ${items.length} 篇 · 已读完 ${Object.keys(rd).filter(k => rd[k]).length} 篇</div>
-    ${show.map(g => {
-      const list = EN_READING.filter(x => x.work === g.k);
-      return `<div class="en-rd-group ${g.gw}">
-        <div class="en-gw-head">
-          <div class="en-gw-crest">${g.crest}</div>
-          <div class="en-gw-t"><b>${g.title}</b><i>${g.en}</i><span>${g.sub} · ${list.length} 篇</span></div>
-          <button class="en-gw-go" data-gwgo="${g.tab}">专区 →</button>
-        </div>
-        <div class="en-rd-list">${list.map(enRdCardHtml).join("")}</div>
-      </div>`;
-    }).join("")}`;
+    <div class="en-rd-kinds">${KINDS.map(([k, t]) => {
+      const n = k === "all" ? workItems.length : workItems.filter(x => enRdKindOf(x) === k).length;
+      return `<button class="chip ${enRdKind === k ? "on" : ""}" data-rk="${k}">${t} ${n}</button>`;
+    }).join("")}</div>
+    <div class="en-count">共 ${items.length} 篇 · 已读完 ${readN(items)} 篇${enRdKind !== "all" ? ` · 当前只看「${enRdKind}」` : ""}</div>
+    ${groupsHtml || `<div class="en-count">这类文章暂时还没有，换个体裁或作品看看吧～</div>`}`;
   host.querySelectorAll("[data-rw]").forEach(b => b.onclick = () => {
     enRdWork = b.dataset.rw;
     drawEnReading(host);
   });
+  host.querySelectorAll("[data-rk]").forEach(b => b.onclick = () => {
+    enRdKind = b.dataset.rk;
+    drawEnReading(host);
+  });
   host.querySelectorAll("[data-gwgo]").forEach(b => b.onclick = () => {
-    enReadSub = b.dataset.gwgo; enRdId = null; enRdWork = "all"; enQuiz = null;
+    enReadSub = b.dataset.gwgo; enRdId = null; enRdWork = "all"; enRdKind = "all"; enQuiz = null;
     document.querySelectorAll("[data-er]").forEach(x => x.classList.toggle("on", x.dataset.er === enReadSub));
     drawEnBody();
     try{ document.getElementById("enBody").scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
@@ -21155,6 +21884,27 @@ document.addEventListener("keydown", function(e){
   else if (e.key === "e" || e.key === "E"){ const b = host.querySelector("#enStEasy"); if (b){ e.preventDefault(); b.click(); } }
 });
 
+
+/* 小测验键盘快捷键：1–4 / A–D 选答案，Enter / 空格 下一题 */
+document.addEventListener("keydown", function(e){
+  if (!enQuiz || enZone !== "read") return;
+  const host = document.getElementById("enBody");
+  if (!host || !host.querySelector(".en-quiz") || enQuiz.mode === "spell" || enQuiz.done) return;
+  const tg = (e.target && e.target.tagName || "").toLowerCase();
+  if (tg === "input" || tg === "textarea") return;
+  const opts = host.querySelectorAll(".en-opt");
+  if (enQuiz.picked === null){
+    const k = String(e.key || "").toLowerCase();
+    let idx = -1;
+    if (/^[1-4]$/.test(k)) idx = +k - 1;
+    else if (k.length === 1 && "abcd".indexOf(k) >= 0) idx = "abcd".indexOf(k);
+    if (idx >= 0 && idx < opts.length){ e.preventDefault(); opts[idx].click(); }
+  } else if (e.key === "Enter" || e.code === "Space" || e.key === " "){
+    e.preventDefault();
+    const nx = host.querySelector("#enQuizNext");
+    if (nx) nx.click();
+  }
+});
 boot();
 </script>
 </body>
