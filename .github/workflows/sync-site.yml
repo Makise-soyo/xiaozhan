@@ -1,0 +1,31 @@
+name: Sync site from staging
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download staged index
+        run: |
+          curl -fL --retry 4 --retry-delay 3 -o index.html "https://aka.doubaocdn.com/s/2AK4RtNdfp"
+          test $(wc -c < index.html) -gt 3500000
+          grep -q "画风精选" index.html
+      - name: Commit and push
+        run: |
+          git config user.name "Makise-soyo"
+          git config user.email "2327749196@qq.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "v19: 爱素漫画画风精选（龙龙/伯爵茶与方糖/喜雨等10部）"
+          git push origin HEAD:main
