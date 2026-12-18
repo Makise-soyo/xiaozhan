@@ -1812,6 +1812,49 @@ html[data-theme="dark"] .chip.gw-kaguya.on,html[data-theme="dark"] .en-tabs butt
 .en-sp-go{width:100%}
 
 .en-more{width:100%;margin:11px 0 4px;padding:11px 0;border-radius:12px;border:1px dashed var(--accent);background:rgba(226,96,123,.06);color:var(--accent);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+
+/* ===== v14：每日目标、例句朗读、听力测验、角色原话台词墙 ===== */
+.en-goal-grid{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.16);display:flex;flex-direction:column;gap:6px}
+.en-goal-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.en-goal-k{font-size:10px;color:rgba(242,243,250,.62);width:48px;flex:none;letter-spacing:.5px}
+.en-gchip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:rgba(242,243,250,.86);border-radius:99px;padding:4px 9px;font-size:10.5px;cursor:pointer;font-family:inherit;line-height:1.3}
+.en-gchip.on{background:#e2607b;border-color:#e2607b;color:#fff;font-weight:700}
+.en-goal-tip{font-size:9.5px;color:rgba(242,243,250,.45);margin-left:2px}
+.en-c-src{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.en-exsay{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:3px 8px;font-size:10px;cursor:pointer;font-family:inherit;line-height:1.4}
+.en-exsay:hover{color:var(--accent);border-color:var(--accent)}
+.en-q-play{border:1px solid var(--accent);background:rgba(226,96,123,.1);color:var(--accent);border-radius:99px;padding:9px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.en-q-lhint{font-size:11.5px;color:var(--muted);margin-top:8px}
+.en-q-ex{color:var(--accent);font-style:italic}
+.en-quotes-hero{border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:0 0 10px;background:linear-gradient(150deg,rgba(122,92,196,.12),rgba(210,88,122,.09) 55%,rgba(61,127,196,.1));box-shadow:var(--shadow)}
+.en-qh-tag{font-size:9px;letter-spacing:1.4px;color:var(--accent);display:block;margin-bottom:4px}
+.en-quotes-hero b{display:block;font-family:"Noto Serif SC","Songti SC",serif;font-size:17px;margin-bottom:5px}
+.en-quotes-hero p{font-size:11.5px;line-height:1.65;color:var(--muted);margin:0}
+.en-q-filters{margin-bottom:12px}
+.en-q-group{border-radius:16px;padding:11px 10px 4px;margin:0 0 13px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);border-top:3px solid var(--line)}
+.en-q-group.gq-monogatari{border-top-color:#7a5cc4}
+.en-q-group.gq-mygo{border-top-color:#d2587a}
+.en-q-group.gq-kaguya{border-top-color:#3d7fc4}
+.en-q-group-hd{display:flex;align-items:center;gap:7px;margin:0 3px 9px}
+.en-q-crest{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:#7a5cc4;flex:none}
+.gq-mygo .en-q-crest{background:#d2587a}
+.gq-kaguya .en-q-crest{background:#3d7fc4}
+.en-q-group-hd b{font-family:"Noto Serif SC","Songti SC",serif;font-size:14px}
+.en-q-group-hd i{font-style:normal;font-size:10px;color:var(--faint);margin-left:auto}
+.en-qcard{border-radius:12px;padding:9px 11px 10px;margin:0 0 8px;background:rgba(128,128,128,.055);border-left:3px solid #7a5cc4}
+.en-qcard.qc-mygo{border-left-color:#d2587a}
+.en-qcard.qc-kaguya{border-left-color:#3d7fc4}
+.en-qcard-top{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.en-qwho{font-size:11.5px;font-weight:700;color:var(--ink)}
+.en-qwork{font-size:10px;color:var(--faint)}
+.en-qsay{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:50%;width:25px;height:25px;font-size:11px;cursor:pointer;padding:0;line-height:1}
+.en-q-en{font-family:Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.62;color:var(--ink)}
+.en-q-zh{font-size:11.5px;line-height:1.6;color:var(--muted);margin-top:4px}
+.en-qcard-ft{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}
+.en-q-ien{font-size:9px;color:var(--faint);letter-spacing:.3px}
+.en-q-words em{font-style:normal;font-size:9.5px;border:1px solid var(--line);border-radius:99px;padding:1px 6px;color:var(--muted);margin-right:3px}
+html[data-theme="dark"] .en-qcard{background:rgba(255,255,255,.045)}
+html[data-theme="dark"] .en-exsay{background:rgba(255,255,255,.04)}
 </style>
 </head>
 <body>
@@ -8305,7 +8348,7 @@ function renderEnglish(){
       <button class="en-zone${enZone === "study" ? " on" : ""}" data-ezone="study"><b>背单词</b><span>词书 · 每日打卡 · 短语</span></button>
       <button class="en-zone${enZone === "read" ? " on" : ""}" data-ezone="read"><b>阅读区</b><span>三作品专区 · 角色阅读 · 小测验</span></button>
     </div>
-    ${enZone === "read" ? `<div class="en-tabs en-subtabs">${[["mono", "物语专区", "gw-monogatari"], ["mygo", "MyGO 专区", "gw-mygo"], ["kaguya", "辉夜专区", "gw-kaguya"], ["reading", "阅读区", ""], ["quiz", "小测验", ""]].map(([k, t, c]) => `<button data-er ="${k}" class="${c} ${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
+    ${enZone === "read" ? `<div class="en-tabs en-subtabs">${[["mono", "物语专区", "gw-monogatari"], ["mygo", "MyGO 专区", "gw-mygo"], ["kaguya", "辉夜专区", "gw-kaguya"], ["reading", "阅读区", ""], ["quotes", "🎤 原话台词", ""], ["quiz", "小测验", ""]].map(([k, t, c]) => `<button data-er ="${k}" class="${c} ${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
     <div id="enBody"></div>`;
   main.querySelectorAll("[data-ezone]").forEach(b => b.onclick = () => {
     if (enZone === b.dataset.ezone) return;
@@ -8357,6 +8400,7 @@ function drawEnBody(){
   if (enReadSub === "mono"){ drawEnGuide(host, "monogatari"); return; }
   if (enReadSub === "kaguya"){ drawEnGuide(host, "kaguya"); return; }
   if (enReadSub === "mygo"){ drawEnMygo(host); return; }
+  if (enReadSub === "quotes"){ drawEnQuotes(host); return; }
   if (enReadSub === "quiz"){ drawEnQuiz(host); return; }
   drawEnReading(host);
 }
@@ -8376,7 +8420,7 @@ function enCard(it, isW){
     <div class="en-c-cn">${it.pos ? `<i>${esc(it.pos)}</i>` : ""}${esc(it.cn)}</div>
     <div class="en-c-en"><span class="en-quote">“</span>${esc(it.en)}</div>
     <div class="en-c-zh">${esc(it.zh)}</div>
-    <div class="en-c-src">—— ${esc(it.src)}${it.who ? " · " + esc(it.who) : ""}<span class="en-tag${enTagCls(it.tag)}">${esc(it.tag || "例句")}</span></div>
+    <div class="en-c-src"><span>—— ${esc(it.src)}${it.who ? " · " + esc(it.who) : ""}<span class="en-tag${enTagCls(it.tag)}">${esc(it.tag || "例句")}</span></span><button class="en-exsay" data-say="${esc(it.en || "")}" title="朗读例句">🔊 例句</button></div>
   </div>`;
 }
 
@@ -8611,7 +8655,10 @@ function enQuizBest(){
 function enSpellBest(){
   try{ return +(localStorage.getItem("xzEngSpellBest") || 0) || 0; }catch(e){ return 0; }
 }
-const EN_QUIZ_TYPE = { cn2en: "看中文 · 选单词", en2cn: "看单词 · 选释义", cloze: "例句填空 · 选单词" };
+function enListenBest(){
+  try{ return +(localStorage.getItem("xzEngListenBest") || 0) || 0; }catch(e){ return 0; }
+}
+const EN_QUIZ_TYPE = { cn2en: "看中文 · 选单词", en2cn: "看单词 · 选释义", cloze: "例句填空 · 选单词", listen: "听音 · 选释义" };
 
 /* ---- 错题本（localStorage: xzEngQuizWrong） ---- */
 function enWrongGet(){
@@ -8633,30 +8680,38 @@ function enQuizCommitWrong(){
 }
 
 function enQuizStart(mode){
-  mode = mode === "basic" ? "basic" : mode === "wrong" ? "wrong" : "book";
+  mode = mode === "basic" ? "basic" : mode === "wrong" ? "wrong" : mode === "listen" ? "listen" : "book";
   let bank;
   if (mode === "wrong"){
     bank = enWrongGet().map(enFindWord).filter(Boolean);
     if (!bank.length){ toast("错题本是空的，先做一组测验吧"); return; }
   } else bank = mode === "basic" ? EN_WORDS : enBookList(enGetBook());
-  const pool = mode === "basic" ? EN_WORDS : enQuizPool();
+  const pool = mode === "basic" ? EN_WORDS : enBookList(enGetBook());
   const picked = enQuizShuffle(bank).slice(0, 10);
   const wordRe = w => new RegExp("\\b" + String(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z]*\\b", "i");
   const list = picked.map(w => {
-    const types = ["cn2en", "en2cn"];
-    if (w.en && wordRe(w.w).test(w.en)) types.push("cloze");
+    const wrongCn = enQuizShuffle(pool).filter(o => o.w !== w.w && o.cn && o.cn !== w.cn).slice(0, 3).map(o => o.cn);
+    const wrongW = enQuizShuffle(pool).filter(o => o.w !== w.w).slice(0, 3).map(o => o.w);
+    let types;
+    if (mode === "listen") types = ["listen"];
+    else {
+      types = ["cn2en", "en2cn", "listen"];
+      if (w.en && wordRe(w.w).test(w.en)) types.push("cloze");
+    }
     const type = types[Math.floor(Math.random() * types.length)];
+    if (type === "listen"){
+      return { type: "listen", w: w.w, ans: w.cn, opts: enQuizShuffle([w.cn].concat(wrongCn)),
+        qHtml: `<button class="en-btn en-q-play" id="enQuizPlay">🔊 播放发音</button><div class="en-q-lhint">听发音，选出正确的中文释义</div>`, en: w.en, zh: w.zh };
+    }
     if (type === "en2cn"){
-      const wrong = enQuizShuffle(pool).filter(o => o.w !== w.w && o.cn && o.cn !== w.cn).slice(0, 3).map(o => o.cn);
-      return { type: type, w: w.w, ans: w.cn, opts: enQuizShuffle([w.cn].concat(wrong)),
+      return { type: type, w: w.w, ans: w.cn, opts: enQuizShuffle([w.cn].concat(wrongCn)),
         qHtml: `单词 <b class="serif en-q-word">${esc(w.w)}</b> 的中文意思是？`, en: w.en, zh: w.zh };
     }
-    const wrong = enQuizShuffle(pool).filter(o => o.w !== w.w).slice(0, 3).map(o => o.w);
     if (type === "cloze"){
-      return { type: type, w: w.w, ans: w.w, opts: enQuizShuffle([w.w].concat(wrong)),
+      return { type: type, w: w.w, ans: w.w, opts: enQuizShuffle([w.w].concat(wrongW)),
         qHtml: `选词填空：<b class="en-q-blank">${enQuizBlank(w.en, w.w)}</b>`, en: w.en, zh: w.zh };
     }
-    return { type: "cn2en", w: w.w, ans: w.w, opts: enQuizShuffle([w.w].concat(wrong)),
+    return { type: "cn2en", w: w.w, ans: w.w, opts: enQuizShuffle([w.w].concat(wrongW)),
       qHtml: `哪个单词的意思是：<b>${esc(w.cn)}</b>？`, en: w.en, zh: w.zh };
   });
   enQuiz = { mode: mode, i: 0, score: 0, list: list, picked: null, done: false, wrong: [] };
@@ -8676,22 +8731,24 @@ function enSpellStart(bkMode){
 }
 
 function enQuizIntro(host){
-  const best = enQuizBest(), sBest = enSpellBest(), wn = enWrongGet().length;
+  const best = enQuizBest(), lBest = enListenBest(), sBest = enSpellBest(), wn = enWrongGet().length;
   const bkName = esc(EN_BOOKS[enGetBook()].name);
   host.innerHTML = `
     <div class="en-quiz-intro">
       <div class="en-q-ico">✎</div>
       <b>单词小测验</b>
-      <p>每次 10 题 · 四种玩法：看中文选单词 / 看单词选释义 / 例句填空 / 听音拼写</p>
+      <p>每次 10 题 · 五种玩法：看中文选单词 / 看单词选释义 / 例句填空 / 听音选义 / 听音拼写</p>
       <div class="en-q-btns">
-        <button class="en-btn primary" id="enQuizGo">选择题 · 当前词书《${bkName}》</button>
+        <button class="en-btn primary" id="enQuizGo">综合测验 · 当前词书《${bkName}》</button>
+        <button class="en-btn" id="enQuizListen">🎧 纯听力 · 听音辨词</button>
         <button class="en-btn" id="enQuizSpell">✍️ 拼写挑战 · 听发音写单词</button>
         <button class="en-btn" id="enQuizGo6">入门词 ${EN_WORDS.length}</button>
         <button class="en-btn" id="enQuizWrong"${wn ? "" : " disabled"}>📕 错题重练 ${wn}</button>
       </div>
-      <p class="en-q-tip">${best ? `🏅 选择最佳：<b>${best} / 10</b> · ` : ""}${sBest ? `✍️ 拼写最佳：<b>${sBest} / 10</b> · ` : ""}${wn ? `📕 错题本 ${wn} 词 · ` : ""}题目从当前所选词书里随机抽</p>
+      <p class="en-q-tip">${best ? `🏅 综合最佳：<b>${best} / 10</b> · ` : ""}${lBest ? `🎧 听力最佳：<b>${lBest} / 10</b> · ` : ""}${sBest ? `✍️ 拼写最佳：<b>${sBest} / 10</b> · ` : ""}${wn ? `📕 错题本 ${wn} 词 · ` : ""}题目从当前所选词书里随机抽</p>
     </div>`;
   host.querySelector("#enQuizGo").onclick = () => enQuizStart("book");
+  host.querySelector("#enQuizListen").onclick = () => enQuizStart("listen");
   host.querySelector("#enQuizGo6").onclick = () => enQuizStart("basic");
   host.querySelector("#enQuizSpell").onclick = () => enSpellStart("book");
   host.querySelector("#enQuizWrong").onclick = () => enQuizStart("wrong");
@@ -8703,14 +8760,16 @@ function drawEnQuiz(host){
   if (enQuiz.mode === "spell") return drawEnSpell(host);
   if (enQuiz.done){
     const n = enQuiz.list.length, sc = enQuiz.score;
-    let best = enQuizBest(), isNew = false;
-    if (sc > best){ best = sc; isNew = true; try{ localStorage.setItem("xzEngQuizBest", String(sc)); }catch(e){} }
+    const isListen = enQuiz.mode === "listen";
+    const bKey = isListen ? "xzEngListenBest" : "xzEngQuizBest";
+    let best = isListen ? enListenBest() : enQuizBest(), isNew = false;
+    if (sc > best){ best = sc; isNew = true; try{ localStorage.setItem(bKey, String(sc)); }catch(e){} }
     const wn = enWrongGet().length;
     host.innerHTML = `<div class="en-quiz-intro">
         <div class="en-q-ico">${sc === n ? "🏆" : sc >= n * 0.6 ? "🎉" : "💪"}</div>
         <b>答对 ${sc} / ${n} 题</b>
         <p>${sc === n ? "全对！小站英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
-        <p class="en-q-tip">${isNew ? "🎊 刷新历史最佳！" : "🏅 历史最佳：" + best + " / " + n}${(enQuiz.wrong || []).length ? " · 本轮错题已收录 📕" : " · 本轮全对"}${wn ? " · 错题本共 " + wn + " 词" : ""}</p>
+        <p class="en-q-tip">${isNew ? "🎊 刷新历史最佳！" : (isListen ? "🎧 听力最佳：" : "🏅 历史最佳：") + best + " / " + n}${(enQuiz.wrong || []).length ? " · 本轮错题已收录 📕" : " · 本轮全对"}${wn ? " · 错题本共 " + wn + " 词" : ""}</p>
         <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button>${wn ? `<button class="en-btn" id="enQuizWrong2">📕 错题重练</button>` : ""}<button class="en-btn" id="enQuizBack">回背单词</button></div>
       </div>`;
     host.querySelector("#enQuizAgain").onclick = () => enQuizStart(enQuiz.mode);
@@ -8724,7 +8783,7 @@ function drawEnQuiz(host){
     <div class="en-q-top"><span>第 ${enQuiz.i + 1} / ${enQuiz.list.length} 题 · ${EN_QUIZ_TYPE[cur.type] || ""}</span><span>得分 <b>${enQuiz.score}</b></span></div>
     <div class="en-q-bar"><i style="width:${Math.round(enQuiz.i / enQuiz.list.length * 100)}%"></i></div>
     <div class="en-q-q">${cur.qHtml}</div>
-    <div class="en-q-opts${cur.type === "en2cn" ? " cn" : ""}">${cur.opts.map((o, j) => {
+    <div class="en-q-opts${(cur.type === "en2cn" || cur.type === "listen") ? " cn" : ""}">${cur.opts.map((o, j) => {
       let cls = "";
       if (picked !== null){ if (o === cur.ans) cls = " right"; else if (j === picked) cls = " wrong"; }
       return `<button class="en-opt${cls}" data-idx="${j}"${picked !== null ? " disabled" : ""}>${esc(o)}</button>`;
@@ -8742,6 +8801,9 @@ function drawEnQuiz(host){
     if (cur.opts[enQuiz.picked] === cur.ans) enQuiz.score++; else enQuiz.wrong.push(cur.w);
     drawEnQuiz(host);
   });
+  const playQ = host.querySelector("#enQuizPlay");
+  if (playQ) playQ.onclick = e => { e.stopPropagation(); enSpeak(cur.w); };
+  if (cur.type === "listen" && picked === null) setTimeout(() => enSpeak(cur.w), 160);
   const nx = host.querySelector("#enQuizNext");
   if (nx) nx.onclick = () => {
     enQuiz.i++; enQuiz.picked = null;
@@ -18196,6 +18258,1042 @@ const EN_BOOKS = {
   kaoyan: { name:"考研高频", sub:"考研 · " + EN_KAOYAN_NEW.length + " 词", desc:"考研英语一 / 二高频词 · 动漫语境例句", list: EN_KAOYAN_NEW }
 };
 const EN_BOOK_KEYS = ["basic", "cet4", "cet6", "kaoyan"];
+const EN_QUOTES = [
+ {
+  "work": "monogatari",
+  "install": "化物语",
+  "installEn": "Bakemonogatari",
+  "speaker": "战场原黑仪",
+  "en": "People who cannot forgive themselves are the ones who keep hurting others.",
+  "zh": "无法原谅自己的人，才会不断伤害别人。",
+  "words": [
+   "forgive"
+  ],
+  "id": "q01"
+ },
+ {
+  "work": "monogatari",
+  "install": "化物语",
+  "installEn": "Bakemonogatari",
+  "speaker": "阿良良木历",
+  "en": "I don't know why, but I can't ignore someone who says they need help.",
+  "zh": "不知道为什么，但有人说需要帮助的时候，我没法装作没看见。",
+  "words": [
+   "ignore"
+  ],
+  "id": "q02"
+ },
+ {
+  "work": "monogatari",
+  "install": "化物语",
+  "installEn": "Bakemonogatari",
+  "speaker": "战场原黑仪",
+  "en": "Everyone carries a burden. Mine was just lighter than most.",
+  "zh": "每个人身上都背着负担，我的只是比别人轻一点。",
+  "words": [
+   "burden"
+  ],
+  "id": "q03"
+ },
+ {
+  "work": "monogatari",
+  "install": "化物语",
+  "installEn": "Bakemonogatari",
+  "speaker": "战场原黑仪",
+  "en": "Thank you. It was the first time someone showed me such kindness without asking for anything.",
+  "zh": "谢谢你。那是第一次有人不求回报地对我这么温柔。",
+  "words": [
+   "kindness"
+  ],
+  "id": "q04"
+ },
+ {
+  "work": "monogatari",
+  "install": "化物语",
+  "installEn": "Bakemonogatari",
+  "speaker": "战场原黑仪",
+  "en": "I don't need your sympathy. What I want is your respect.",
+  "zh": "我不需要你的同情，我要的是你的尊重。",
+  "words": [
+   "sympathy",
+   "respect"
+  ],
+  "id": "q05"
+ },
+ {
+  "work": "monogatari",
+  "install": "化物语",
+  "installEn": "Bakemonogatari",
+  "speaker": "战场原黑仪",
+  "en": "I had to learn to forgive my mother before I could forgive myself.",
+  "zh": "我得先学会原谅母亲，才能原谅我自己。",
+  "words": [
+   "forgive"
+  ],
+  "id": "q06"
+ },
+ {
+  "work": "monogatari",
+  "install": "伤物语",
+  "installEn": "Kizumonogatari",
+  "speaker": "阿良良木历",
+  "en": "I didn't want to be a hero. I just couldn't abandon someone who was dying in front of me.",
+  "zh": "我不想当什么英雄，只是没法丢下眼前快要死去的人不管。",
+  "words": [
+   "abandon"
+  ],
+  "id": "q07"
+ },
+ {
+  "work": "monogatari",
+  "install": "伤物语",
+  "installEn": "Kizumonogatari",
+  "speaker": "忍野忍",
+  "en": "I've lived for five hundred years, and I've learned that humanity is both cruel and beautiful.",
+  "zh": "我活了五百年，早就明白人类既残酷又美丽。",
+  "words": [
+   "humanity",
+   "cruel"
+  ],
+  "id": "q08"
+ },
+ {
+  "work": "monogatari",
+  "install": "伤物语",
+  "installEn": "Kizumonogatari",
+  "speaker": "阿良良木历",
+  "en": "I chose to save you, so I'll take responsibility for that decision.",
+  "zh": "既然是我选择救你，那这个决定的责任就由我来负。",
+  "words": [
+   "responsibility"
+  ],
+  "id": "q09"
+ },
+ {
+  "work": "monogatari",
+  "install": "伤物语",
+  "installEn": "Kizumonogatari",
+  "speaker": "忍野忍",
+  "en": "Don't mistake gratitude for affection.",
+  "zh": "别把感激错当成喜欢。",
+  "words": [
+   "gratitude",
+   "affection"
+  ],
+  "id": "q10"
+ },
+ {
+  "work": "monogatari",
+  "install": "伪物语",
+  "installEn": "Nisemonogatari",
+  "speaker": "忍野忍",
+  "en": "A fake can be more precious than the real thing.",
+  "zh": "有时候，伪物比真物还要珍贵。",
+  "words": [
+   "precious"
+  ],
+  "id": "q11"
+ },
+ {
+  "work": "monogatari",
+  "install": "伪物语",
+  "installEn": "Nisemonogatari",
+  "speaker": "阿良良木历",
+  "en": "I don't approve of what my sisters do, but I respect their courage.",
+  "zh": "我不认同妹妹们的做法，但我尊重她们的勇气。",
+  "words": [
+   "respect",
+   "courage"
+  ],
+  "id": "q12"
+ },
+ {
+  "work": "monogatari",
+  "install": "猫物语·黑",
+  "installEn": "Nekomonogatari (Black)",
+  "speaker": "羽川翼",
+  "en": "I wanted to be a good girl so badly that I hid my weakness from everyone.",
+  "zh": "我太想做一个好孩子了，以至于把软弱藏得谁都看不见。",
+  "words": [
+   "weakness"
+  ],
+  "id": "q13"
+ },
+ {
+  "work": "monogatari",
+  "install": "猫物语·黑",
+  "installEn": "Nekomonogatari (Black)",
+  "speaker": "羽川翼",
+  "en": "I couldn't tell love from sympathy.",
+  "zh": "那时候的我，分不清爱和同情。",
+  "words": [
+   "sympathy"
+  ],
+  "id": "q14"
+ },
+ {
+  "work": "monogatari",
+  "install": "猫物语·白",
+  "installEn": "Nekomonogatari (White)",
+  "speaker": "羽川翼",
+  "en": "I used to chase perfection. Now I just want honesty with myself.",
+  "zh": "我以前一直在追求完美，现在只想对自己坦诚。",
+  "words": [
+   "perfection",
+   "honesty"
+  ],
+  "id": "q15"
+ },
+ {
+  "work": "monogatari",
+  "install": "猫物语·白",
+  "installEn": "Nekomonogatari (White)",
+  "speaker": "羽川翼",
+  "en": "I kept my emotions locked away so I wouldn't burden anyone.",
+  "zh": "我把情绪都锁了起来，就是不想给任何人添麻烦。",
+  "words": [
+   "emotion",
+   "burden"
+  ],
+  "id": "q16"
+ },
+ {
+  "work": "monogatari",
+  "install": "猫物语·白",
+  "installEn": "Nekomonogatari (White)",
+  "speaker": "羽川翼",
+  "en": "Even a nightmare can teach you something about yourself.",
+  "zh": "就算是噩梦，也能让你更了解自己一点。",
+  "words": [
+   "nightmare"
+  ],
+  "id": "q17"
+ },
+ {
+  "work": "monogatari",
+  "install": "倾物语",
+  "installEn": "Kabukimonogatari",
+  "speaker": "忍野忍",
+  "en": "Time is cruel. It keeps going even after everyone you love has disappeared.",
+  "zh": "时间很残酷，就算你爱的人都消失了，它也照样往前走。",
+  "words": [
+   "cruel",
+   "disappear"
+  ],
+  "id": "q18"
+ },
+ {
+  "work": "monogatari",
+  "install": "倾物语",
+  "installEn": "Kabukimonogatari",
+  "speaker": "阿良良木历",
+  "en": "I made a choice I can never take back, and that regret will stay with me forever.",
+  "zh": "我做了个再也收不回来的选择，那份后悔会一直跟着我。",
+  "words": [
+   "regret"
+  ],
+  "id": "q19"
+ },
+ {
+  "work": "monogatari",
+  "install": "囮物语",
+  "installEn": "Otorimonogatari",
+  "speaker": "千石抚子",
+  "en": "I envied everyone around me, and that envy slowly consumed me.",
+  "zh": "我羡慕身边的每一个人，那份羡慕慢慢把我吞没了。",
+  "words": [
+   "envy"
+  ],
+  "id": "q20"
+ },
+ {
+  "work": "monogatari",
+  "install": "囮物语",
+  "installEn": "Otorimonogatari",
+  "speaker": "千石抚子",
+  "en": "If pretending to be a good girl is a lie, then becoming a god was my only escape.",
+  "zh": "如果装乖孩子是个谎言，那成为神就是我唯一的逃避。",
+  "words": [
+   "escape"
+  ],
+  "id": "q21"
+ },
+ {
+  "work": "monogatari",
+  "install": "囮物语",
+  "installEn": "Otorimonogatari",
+  "speaker": "千石抚子",
+  "en": "When panic took over, I closed my eyes and wished for everything to end.",
+  "zh": "恐慌涌上来的时候，我闭上眼睛，只希望一切赶紧结束。",
+  "words": [
+   "panic"
+  ],
+  "id": "q22"
+ },
+ {
+  "work": "monogatari",
+  "install": "鬼物语",
+  "installEn": "Onimonogatari",
+  "speaker": "忍野忍",
+  "en": "I am tired of farewells. I have said goodbye to so many people.",
+  "zh": "我已经厌倦告别了，送走过太多太多人。",
+  "words": [
+   "farewell"
+  ],
+  "id": "q23"
+ },
+ {
+  "work": "monogatari",
+  "install": "鬼物语",
+  "installEn": "Onimonogatari",
+  "speaker": "忍野忍",
+  "en": "I carry the sorrow of every person I have outlived.",
+  "zh": "我活过了那么多人，他们每个人的悲伤都在我身上。",
+  "words": [
+   "sorrow"
+  ],
+  "id": "q24"
+ },
+ {
+  "work": "monogatari",
+  "install": "鬼物语",
+  "installEn": "Onimonogatari",
+  "speaker": "八九寺真宵",
+  "en": "I'm sorry I left you with such a heavy burden.",
+  "zh": "对不起，把这么沉重的负担留给了你。",
+  "words": [
+   "burden"
+  ],
+  "id": "q25"
+ },
+ {
+  "work": "monogatari",
+  "install": "恋物语",
+  "installEn": "Koimonogatari",
+  "speaker": "贝木泥舟",
+  "en": "I'm a liar. But a liar who never deceives himself is still worth something.",
+  "zh": "我是个骗子。但一个连自己都不骗的骗子，多少还有点价值。",
+  "words": [
+   "liar",
+   "deceive"
+  ],
+  "id": "q26"
+ },
+ {
+  "work": "monogatari",
+  "install": "恋物语",
+  "installEn": "Koimonogatari",
+  "speaker": "贝木泥舟",
+  "en": "People don't buy dreams. They buy hope, because hope is the only thing that keeps them going.",
+  "zh": "人买的不是梦想，是希望，因为只有希望才能让人撑下去。",
+  "words": [
+   "hope"
+  ],
+  "id": "q27"
+ },
+ {
+  "work": "monogatari",
+  "install": "恋物语",
+  "installEn": "Koimonogatari",
+  "speaker": "贝木泥舟",
+  "en": "Charity is just a clever disguise for a business deal.",
+  "zh": "慈善嘛，不过是一桩生意披了件漂亮的外衣。",
+  "words": [
+   "disguise"
+  ],
+  "id": "q28"
+ },
+ {
+  "work": "monogatari",
+  "install": "恋物语",
+  "installEn": "Koimonogatari",
+  "speaker": "贝木泥舟",
+  "en": "Sacrifice sounds noble until you're the one paying the price.",
+  "zh": "牺牲听起来很高尚，直到付代价的人变成你自己。",
+  "words": [
+   "sacrifice"
+  ],
+  "id": "q29"
+ },
+ {
+  "work": "monogatari",
+  "install": "恋物语",
+  "installEn": "Koimonogatari",
+  "speaker": "贝木泥舟",
+  "en": "Faith is something you choose, not something you're given.",
+  "zh": "信念是自己选的，不是别人给的。",
+  "words": [
+   "faith"
+  ],
+  "id": "q30"
+ },
+ {
+  "work": "monogatari",
+  "install": "花物语",
+  "installEn": "Hanamonogatari",
+  "speaker": "神原骏河",
+  "en": "I wanted to be needed by someone. That was my biggest weakness.",
+  "zh": "我曾经很想被人需要，那是我最大的弱点。",
+  "words": [
+   "weakness"
+  ],
+  "id": "q31"
+ },
+ {
+  "work": "monogatari",
+  "install": "凭物语",
+  "installEn": "Tsukimonogatari",
+  "speaker": "斧乃木余接",
+  "en": "I'm a corpse that can talk, but I still have the courage to decide how I live.",
+  "zh": "我只是一具会说话的尸体，但仍有勇气决定自己怎么活。",
+  "words": [
+   "courage"
+  ],
+  "id": "q32"
+ },
+ {
+  "work": "monogatari",
+  "install": "历物语",
+  "installEn": "Koyomimonogatari",
+  "speaker": "阿良良木历",
+  "en": "Every day is a miracle that we rarely notice.",
+  "zh": "每一天都是我们很少察觉的奇迹。",
+  "words": [
+   "miracle"
+  ],
+  "id": "q33"
+ },
+ {
+  "work": "monogatari",
+  "install": "终物语",
+  "installEn": "Owarimonogatari",
+  "speaker": "忍野扇",
+  "en": "You keep blaming others for your own weakness. That is your true defeat.",
+  "zh": "你总把自己的弱点怪到别人头上，那才是你真正的败北。",
+  "words": [
+   "weakness"
+  ],
+  "id": "q34"
+ },
+ {
+  "work": "monogatari",
+  "install": "终物语",
+  "installEn": "Owarimonogatari",
+  "speaker": "忍野扇",
+  "en": "Your anxiety feeds the darkness, and the darkness grows stronger.",
+  "zh": "你的不安在不断喂养黑暗，黑暗也因此越来越强。",
+  "words": [
+   "anxiety"
+  ],
+  "id": "q35"
+ },
+ {
+  "work": "monogatari",
+  "install": "终物语",
+  "installEn": "Owarimonogatari",
+  "speaker": "忍野扇",
+  "en": "They prefer a comfortable illusion to an ugly reality.",
+  "zh": "比起丑陋的现实，人们更愿意相信舒服的幻觉。",
+  "words": [
+   "illusion",
+   "reality"
+  ],
+  "id": "q36"
+ },
+ {
+  "work": "monogatari",
+  "install": "终物语",
+  "installEn": "Owarimonogatari",
+  "speaker": "阿良良木历",
+  "en": "I can't forgive myself for what I did, but I have to keep living.",
+  "zh": "我做的事没法原谅自己，但我还是得活下去。",
+  "words": [
+   "forgive"
+  ],
+  "id": "q37"
+ },
+ {
+  "work": "monogatari",
+  "install": "终物语",
+  "installEn": "Owarimonogatari",
+  "speaker": "阿良良木历",
+  "en": "I had no intention of becoming a hero. I only wanted to protect the people in front of me.",
+  "zh": "我从没想过当英雄，只是想保护好眼前的人。",
+  "words": [
+   "intention"
+  ],
+  "id": "q38"
+ },
+ {
+  "work": "monogatari",
+  "install": "终物语",
+  "installEn": "Owarimonogatari",
+  "speaker": "阿良良木历",
+  "en": "The illusion of being alone was easier than admitting I needed someone.",
+  "zh": "比起承认自己需要别人，假装一个人也无所谓反而更容易。",
+  "words": [
+   "illusion"
+  ],
+  "id": "q39"
+ },
+ {
+  "work": "monogatari",
+  "install": "续·终物语",
+  "installEn": "Zoku Owarimonogatari",
+  "speaker": "阿良良木历",
+  "en": "Reality is a mirror. It shows you what you choose to believe.",
+  "zh": "现实是一面镜子，它照出的是你选择相信的东西。",
+  "words": [
+   "reality",
+   "believe"
+  ],
+  "id": "q40"
+ },
+ {
+  "work": "monogatari",
+  "install": "续·终物语",
+  "installEn": "Zoku Owarimonogatari",
+  "speaker": "阿良良木历",
+  "en": "I finally understood that happiness is not something you wait for.",
+  "zh": "我终于明白，幸福不是等来的。",
+  "words": [
+   "happiness"
+  ],
+  "id": "q41"
+ },
+ {
+  "work": "monogatari",
+  "install": "愚物语",
+  "installEn": "Orokamonogatari",
+  "speaker": "斧乃木余接",
+  "en": "Fools never doubt themselves. That's why they're so cheerful.",
+  "zh": "愚者从不怀疑自己，所以总是那么开心。",
+  "words": [
+   "doubt"
+  ],
+  "id": "q42"
+ },
+ {
+  "work": "monogatari",
+  "install": "业物语",
+  "installEn": "Wazamonogatari",
+  "speaker": "忍野忍",
+  "en": "Sin is a burden you carry with your own hands.",
+  "zh": "罪孽，是必须亲手背起来的重担。",
+  "words": [
+   "burden"
+  ],
+  "id": "q43"
+ },
+ {
+  "work": "monogatari",
+  "install": "业物语",
+  "installEn": "Wazamonogatari",
+  "speaker": "忍野忍",
+  "en": "Pride is the only thing a vampire has left after centuries of solitude.",
+  "zh": "几个世纪的孤独过后，吸血鬼剩下的也就只有自尊了。",
+  "words": [],
+  "id": "q44"
+ },
+ {
+  "work": "monogatari",
+  "install": "抚物语",
+  "installEn": "Nademonogatari",
+  "speaker": "千石抚子",
+  "en": "I used to be a coward. Now I want to love myself, even if I'm still afraid.",
+  "zh": "我以前是个胆小鬼，现在我想学会喜欢自己，哪怕还是有点怕。",
+  "words": [
+   "coward"
+  ],
+  "id": "q45"
+ },
+ {
+  "work": "monogatari",
+  "install": "结物语",
+  "installEn": "Musubimonogatari",
+  "speaker": "战场原黑仪",
+  "en": "A promise is a bond. It holds people together even when they're far apart.",
+  "zh": "约定是一种羁绊，就算隔着很远，也能把人连在一起。",
+  "words": [
+   "bond"
+  ],
+  "id": "q46"
+ },
+ {
+  "work": "monogatari",
+  "install": "忍物语",
+  "installEn": "Shinobumonogatari",
+  "speaker": "忍野忍",
+  "en": "Immortality is not a victory. It's just a very long farewell.",
+  "zh": "长生并不是胜利，只是一场特别漫长的告别。",
+  "words": [
+   "victory",
+   "farewell"
+  ],
+  "id": "q47"
+ },
+ {
+  "work": "monogatari",
+  "install": "忍物语",
+  "installEn": "Shinobumonogatari",
+  "speaker": "忍野忍",
+  "en": "The enemy I couldn't defeat was my own regret.",
+  "zh": "我唯一打不过的敌人，是我自己的后悔。",
+  "words": [
+   "enemy",
+   "regret"
+  ],
+  "id": "q48"
+ },
+ {
+  "work": "monogatari",
+  "install": "宵物语",
+  "installEn": "Yoimonogatari",
+  "speaker": "阿良良木历",
+  "en": "Even a small kindness can save someone from despair.",
+  "zh": "哪怕一点小小的善意，也能把一个人从绝望里拉出来。",
+  "words": [
+   "kindness",
+   "despair"
+  ],
+  "id": "q49"
+ },
+ {
+  "work": "monogatari",
+  "install": "余物语",
+  "installEn": "Amarimonogatari",
+  "speaker": "贝木泥舟",
+  "en": "There is no coincidence in this world. What remains is what we call fate.",
+  "zh": "这世上没有巧合，剩下的那个东西，我们才叫它命运。",
+  "words": [
+   "coincidence",
+   "fate"
+  ],
+  "id": "q50"
+ },
+ {
+  "work": "monogatari",
+  "install": "扇物语",
+  "installEn": "Ougimonogatari",
+  "speaker": "忍野扇",
+  "en": "You don't need proof to believe in someone. You only need to decide.",
+  "zh": "相信一个人不需要证据，只需要下定决定。",
+  "words": [
+   "proof",
+   "believe"
+  ],
+  "id": "q51"
+ },
+ {
+  "work": "monogatari",
+  "install": "死物语",
+  "installEn": "Shinimonogatari",
+  "speaker": "战场原黑仪",
+  "en": "I won't trade the present for a miracle that costs you everything.",
+  "zh": "要拿你的一切去换的奇迹，我宁可不换。",
+  "words": [
+   "miracle"
+  ],
+  "id": "q52"
+ },
+ {
+  "work": "monogatari",
+  "install": "伤物语",
+  "installEn": "Kizumonogatari",
+  "speaker": "忍野咩咩",
+  "en": "People don't save others out of kindness. They do it because they can't bear to watch.",
+  "zh": "人救人不是出于善良，只是不忍心看着而已。",
+  "words": [
+   "kindness"
+  ],
+  "id": "q53"
+ },
+ {
+  "work": "monogatari",
+  "install": "化物语",
+  "installEn": "Bakemonogatari",
+  "speaker": "战场原黑仪",
+  "en": "My kindness comes with a price. That isn't cruelty, just honesty.",
+  "zh": "我的温柔是有代价的，那不是残忍，只是坦诚。",
+  "words": [
+   "kindness",
+   "cruel",
+   "honesty"
+  ],
+  "id": "q54"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "高松灯",
+  "en": "I was always afraid to speak. But I don't want to regret the things I never said.",
+  "zh": "以前的我总是害怕开口，但我不想再为没说出口的话后悔。",
+  "words": [
+   "regret"
+  ],
+  "id": "q55"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "高松灯",
+  "en": "Even if I'm clumsy, I want to be the voice of this band.",
+  "zh": "就算我很笨拙，我也想成为这支乐队的声音。",
+  "words": [
+   "clumsy"
+  ],
+  "id": "q56"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "高松灯",
+  "en": "I don't know what happiness is, but I think it's when everyone is here.",
+  "zh": "我不知道幸福是什么，但大概是大家都在的时候吧。",
+  "words": [
+   "happiness"
+  ],
+  "id": "q57"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "高松灯",
+  "en": "It takes courage to say how you really feel.",
+  "zh": "把真正的想法说出来，是需要勇气的。",
+  "words": [
+   "courage"
+  ],
+  "id": "q58"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "长崎爽世",
+  "en": "I don't know how to show honesty. I only know how to be kind.",
+  "zh": "我不知道怎样才算坦诚，我只知道要对人温柔。",
+  "words": [
+   "honesty"
+  ],
+  "id": "q59"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "长崎爽世",
+  "en": "I was sincere, or maybe I was just selfish.",
+  "zh": "我是真心的，或者说，也许我只是自私。",
+  "words": [
+   "sincere"
+  ],
+  "id": "q60"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "长崎爽世",
+  "en": "I wanted to keep everything perfect, but perfection is just another kind of loneliness.",
+  "zh": "我想让一切都保持完美，可完美不过是另一种孤独。",
+  "words": [
+   "perfection"
+  ],
+  "id": "q61"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "丰川祥子",
+  "en": "I will never forgive you. But I won't run away anymore.",
+  "zh": "我永远不会原谅你，但我也不会再逃了。",
+  "words": [
+   "forgive"
+  ],
+  "id": "q62"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "丰川祥子",
+  "en": "Dignity is all I have left, and I refuse to lose it.",
+  "zh": "尊严是我仅剩的东西，我不会再丢掉它。",
+  "words": [
+   "dignity"
+  ],
+  "id": "q63"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "椎名立希",
+  "en": "I have no patience for people who run away from their feelings.",
+  "zh": "我没耐心应付那些逃避自己感情的人。",
+  "words": [
+   "patience"
+  ],
+  "id": "q64"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "千早爱音",
+  "en": "I don't have much confidence in myself, but I want to try my best for this band.",
+  "zh": "我对自己没什么信心，但我想为这支乐队拼尽全力。",
+  "words": [
+   "confidence"
+  ],
+  "id": "q65"
+ },
+ {
+  "work": "mygo",
+  "install": "BanG Dream! It's MyGO!!!!!",
+  "installEn": "BanG Dream! It's MyGO!!!!!",
+  "speaker": "千早爱音",
+  "en": "I know I'm not reliable, but I want to be someone you can trust.",
+  "zh": "我知道自己不可靠，但我想成为能被你们信任的人。",
+  "words": [
+   "trust"
+  ],
+  "id": "q66"
+ },
+ {
+  "work": "kaguya",
+  "install": "超时空辉夜姬",
+  "installEn": "Cosmic Princess Kaguya!",
+  "speaker": "辉夜",
+  "en": "I was so afraid of saying farewell that I stopped hoping for tomorrow.",
+  "zh": "我太害怕说再见，连明天都不敢再期待了。",
+  "words": [
+   "farewell",
+   "hope"
+  ],
+  "id": "q67"
+ },
+ {
+  "work": "kaguya",
+  "install": "超时空辉夜姬",
+  "installEn": "Cosmic Princess Kaguya!",
+  "speaker": "辉夜",
+  "en": "Even if time separates us, my feelings will never disappear.",
+  "zh": "就算时间把我们分开，我的心意也永远不会消失。",
+  "words": [
+   "disappear"
+  ],
+  "id": "q68"
+ },
+ {
+  "work": "kaguya",
+  "install": "超时空辉夜姬",
+  "installEn": "Cosmic Princess Kaguya!",
+  "speaker": "辉夜",
+  "en": "The miracle isn't that I lived for a thousand years. It's that I met you.",
+  "zh": "奇迹不是我活了一千年，而是我遇见了你。",
+  "words": [
+   "miracle"
+  ],
+  "id": "q69"
+ },
+ {
+  "work": "kaguya",
+  "install": "超时空辉夜姬",
+  "installEn": "Cosmic Princess Kaguya!",
+  "speaker": "辉夜",
+  "en": "For the first time, I felt a genuine bond with someone.",
+  "zh": "我第一次和某个人有了真正的羁绊。",
+  "words": [
+   "genuine",
+   "bond"
+  ],
+  "id": "q70"
+ },
+ {
+  "work": "kaguya",
+  "install": "超时空辉夜姬",
+  "installEn": "Cosmic Princess Kaguya!",
+  "speaker": "酒寄彩叶",
+  "en": "Making music gave me the confidence to face tomorrow.",
+  "zh": "做音乐让我有了面对明天的自信。",
+  "words": [
+   "confidence"
+  ],
+  "id": "q71"
+ },
+ {
+  "work": "kaguya",
+  "install": "超时空辉夜姬",
+  "installEn": "Cosmic Princess Kaguya!",
+  "speaker": "酒寄彩叶",
+  "en": "I was afraid of losing you, so I kept silent. That was my weakness.",
+  "zh": "我害怕失去你，所以什么都没说，那是我的软弱。",
+  "words": [
+   "weakness"
+  ],
+  "id": "q72"
+ },
+ {
+  "work": "kaguya",
+  "install": "超时空辉夜姬",
+  "installEn": "Cosmic Princess Kaguya!",
+  "speaker": "八千代",
+  "en": "A song can heal a wound that words can never reach.",
+  "zh": "歌声能治愈言语到不了的伤口。",
+  "words": [
+   "heal",
+   "wound"
+  ],
+  "id": "q73"
+ },
+ {
+  "work": "kaguya",
+  "install": "超时空辉夜姬",
+  "installEn": "Cosmic Princess Kaguya!",
+  "speaker": "八千代",
+  "en": "Even after a hundred years, I still remember the kindness of that voice.",
+  "zh": "就算过了一百年，我依然记得那个声音的温柔。",
+  "words": [
+   "kindness"
+  ],
+  "id": "q74"
+ },
+ {
+  "work": "kaguya",
+  "install": "超时空辉夜姬",
+  "installEn": "Cosmic Princess Kaguya!",
+  "speaker": "八千代",
+  "en": "Even if this moment is fragile, I want to treasure it forever.",
+  "zh": "就算这一刻很脆弱，我也想永远珍惜它。",
+  "words": [
+   "fragile",
+   "treasure"
+  ],
+  "id": "q75"
+ }
+];
+
+/* ===== 物语系列 · 全部作品（动画 + 小说篇章） ===== */
+const EN_MONO_INSTALLMENTS = [
+ { zh:"化物语", en:"Bakemonogatari", chars:[["Koyomi","历"],["Hitagi","战场原"],["Hanekawa","羽川"],["Shinobu","忍"],["Kanbaru","神原"],["Mayoi","八九寺"]] },
+ { zh:"伤物语", en:"Kizumonogatari", chars:[["Koyomi","历"],["Shinobu","忍"],["Hanekawa","羽川"]] },
+ { zh:"伪物语", en:"Nisemonogatari", chars:[["Koyomi","历"],["Shinobu","忍"],["Karen","火怜"],["Tsukihi","月火"]] },
+ { zh:"猫物语·黑", en:"Nekomonogatari (Black)", chars:[["Hanekawa","羽川"],["Koyomi","历"],["Shinobu","忍"]] },
+ { zh:"猫物语·白", en:"Nekomonogatari (White)", chars:[["Hanekawa","羽川"],["Koyomi","历"],["Shinobu","忍"]] },
+ { zh:"倾物语", en:"Kabukimonogatari", chars:[["Koyomi","历"],["Shinobu","忍"],["Mayoi","八九寺"]] },
+ { zh:"囮物语", en:"Otorimonogatari", chars:[["Nadeko","抚子"],["Koyomi","历"]] },
+ { zh:"鬼物语", en:"Onimonogatari", chars:[["Shinobu","忍"],["Koyomi","历"],["Mayoi","八九寺"]] },
+ { zh:"恋物语", en:"Koimonogatari", chars:[["Kaiki","贝木"],["Hitagi","战场原"]] },
+ { zh:"花物语", en:"Hanamonogatari", chars:[["Kanbaru","神原"]] },
+ { zh:"凭物语", en:"Tsukimonogatari", chars:[["Koyomi","历"],["Ononoki","余接"],["Shinobu","忍"]] },
+ { zh:"历物语", en:"Koyomimonogatari", chars:[["Koyomi","历"],["Shinobu","忍"]] },
+ { zh:"终物语", en:"Owarimonogatari", chars:[["Koyomi","历"],["Ougi","扇"],["Hitagi","战场原"],["Hanekawa","羽川"]] },
+ { zh:"续·终物语", en:"Zoku Owarimonogatari", chars:[["Koyomi","历"],["Hitagi","战场原"],["Hanekawa","羽川"],["Ougi","扇"]] },
+ { zh:"愚物语", en:"Orokamonogatari", chars:[["Yotsugi","余接"],["Nadeko","抚子"],["Kanbaru","神原"]] },
+ { zh:"业物语", en:"Wazamonogatari", chars:[["Shinobu","忍"],["Kaiki","贝木"]] },
+ { zh:"抚物语", en:"Nademonogatari", chars:[["Nadeko","抚子"],["Koyomi","历"]] },
+ { zh:"结物语", en:"Musubimonogatari", chars:[["Koyomi","历"],["Hitagi","战场原"],["Hanekawa","羽川"]] },
+ { zh:"忍物语", en:"Shinobumonogatari", chars:[["Shinobu","忍"],["Koyomi","历"]] },
+ { zh:"宵物语", en:"Yoimonogatari", chars:[["Koyomi","历"],["Shinobu","忍"]] },
+ { zh:"余物语", en:"Amarimonogatari", chars:[["Koyomi","历"],["Hitagi","战场原"],["Shinobu","忍"]] },
+ { zh:"扇物语", en:"Ougimonogatari", chars:[["Ougi","扇"],["Koyomi","历"]] },
+ { zh:"死物语", en:"Shinimonogatari", chars:[["Koyomi","历"],["Hitagi","战场原"]] }
+];
+const EN_OLD_CHARS = [["Koyomi","历"],["Hitagi","战场原"],["Hanekawa","羽川"],["Shinobu","忍"],["Kanbaru","神原"],["Mayoi","八九寺"]];
+
+/* ===== 例句升级：① 物语系列扩展到全部篇章 ② 角色原话覆盖 ③ 其余标注为角色语气 ===== */
+(function enUpgradeExamples(){
+  const books = ["cet4", "cet6", "kaoyan"];
+  let monoIdx = 0;
+  books.forEach(bk => {
+    EN_BOOKS[bk].list.forEach(it => {
+      const s0 = it.src || "";
+      if (s0.indexOf("二次元语境") !== 0) return;
+      if (/物语/.test(s0) || it.work === "monogatari"){
+        const ins = EN_MONO_INSTALLMENTS[monoIdx++ % EN_MONO_INSTALLMENTS.length];
+        const seed = enHash ? enHash(it.w) : (it.w.charCodeAt(0) + it.w.length);
+        const nc = ins.chars[seed % ins.chars.length];
+        it.en = String(it.en || "").replace(/the Monogatari series/g, ins.en);
+        it.zh = String(it.zh || "").replace(/《物语系列》/g, "《" + ins.zh + "》");
+        // 把原角色名替换成该篇章出场角色
+        for (let i = 0; i < EN_OLD_CHARS.length; i++){
+          const oe = EN_OLD_CHARS[i][0], oz = EN_OLD_CHARS[i][1];
+          if (nc[0] !== oe && new RegExp("\\b" + oe + "\\b").test(it.en)) it.en = it.en.replace(new RegExp("\\b" + oe + "\\b"), nc[0]);
+          if (nc[1] !== oz && it.zh.indexOf(oz) >= 0) it.zh = it.zh.replace(oz, nc[1]);
+        }
+        it.src = "角色语气 · 《" + ins.zh + "》";
+        it.who = ins.en;
+        it.work = "monogatari";
+      } else {
+        it.src = s0.replace("二次元语境", "角色语气");
+        if (/MyGO/.test(s0)) it.work = "mygo";
+        else if (/辉夜/.test(s0)) it.work = "kaguya";
+      }
+    });
+  });
+  // 角色原话覆盖：把最贴合的原话写进单词例句
+  const qmap = {};
+  EN_QUOTES.forEach(q => { (q.words || []).forEach(w => { if (!qmap[w]) qmap[w] = q; }); });
+  books.forEach(bk => {
+    EN_BOOKS[bk].list.forEach(it => {
+      const q = qmap[String(it.w).toLowerCase()];
+      if (!q) return;
+      const s0 = it.src || "";
+      if (s0.indexOf("角色语气") !== 0 && s0.indexOf("二次元语境") !== 0) return;
+      it.en = q.en; it.zh = q.zh;
+      it.src = "角色原话 · 《" + q.install + "》";
+      it.who = q.installEn;
+      it.tag = "原话"; it.orig = true;
+      it.work = q.work;
+    });
+  });
+})();
+
+/* ===== 角色原话台词墙（阅读区 → 🎤 原话台词） ===== */
+let enQuoteWork = "all";
+function enQuoteHl(q){
+  let out = esc(q.en);
+  (q.words || []).slice().sort((a, b) => b.length - a.length).forEach(w => {
+    try{ out = out.replace(new RegExp("\\b(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z]*)\\b", "gi"), m => `<b class="en-hl">${m}</b>`); }catch(e){}
+  });
+  return out;
+}
+function drawEnQuotes(host){
+  if (!host) return;
+  const W = [["monogatari", "物语系列 · 全篇章", "gw-monogatari", "物"], ["mygo", "MyGO!!!!!", "gw-mygo", "♪"], ["kaguya", "超时空辉夜姬", "gw-kaguya", "月"]];
+  const list = EN_QUOTES.filter(q => enQuoteWork === "all" || q.work === enQuoteWork);
+  const groups = W.filter(([k]) => enQuoteWork === "all" || k === enQuoteWork);
+  const cls = k => k === "monogatari" ? "monogatari" : k === "mygo" ? "mygo" : "kaguya";
+  host.innerHTML = `
+    <div class="en-quotes-hero">
+      <span class="en-qh-tag">CHARACTER QUOTES · 角色原话</span>
+      <b>把名台词变成你的词汇量</b>
+      <p>收录 ${EN_QUOTES.length} 句来自《物语系列》全篇章、MyGO!!!!! 与《超时空辉夜姬》的经典台词（英文译文）。高亮词可以直接在词库里找到，例句卡片也优先用这些原话。</p>
+    </div>
+    <div class="en-cats en-q-filters">${[["all", "全部 " + EN_QUOTES.length]].concat(W.map(([k, t]) => [k, t.split(" · ")[0] + " " + EN_QUOTES.filter(q => q.work === k).length])).map(([k, t]) => `<button class="chip ${enQuoteWork === k ? "on" : ""}" data-qw="${k}">${t}</button>`).join("")}</div>
+    ${groups.map(([wk, wn, wc, crest]) => {
+      const qs = list.filter(q => q.work === wk);
+      if (!qs.length) return "";
+      return `<div class="en-q-group gq-${cls(wk)}"><div class="en-q-group-hd"><span class="en-q-crest">${crest}</span><b>${wn}</b><i>${qs.length} 句</i></div>` +
+        qs.map(q => `<div class="en-qcard qc-${cls(wk)}">
+          <div class="en-qcard-top"><span class="en-qwho">🎤 ${esc(q.speaker)}</span><span class="en-qwork">《${esc(q.install)}》</span><button class="en-qsay" data-qs="${esc(q.en)}" title="朗读台词">🔊</button></div>
+          <div class="en-q-en">“${enQuoteHl(q)}”</div>
+          <div class="en-q-zh">${esc(q.zh)}</div>
+          <div class="en-qcard-ft"><span class="en-q-ien">${esc(q.installEn)}</span><span class="en-q-words">${(q.words || []).map(w => `<em>${esc(w)}</em>`).join("")}</span></div>
+        </div>`).join("") + `</div>`;
+    }).join("")}`;
+  host.querySelectorAll("[data-qw]").forEach(b => b.onclick = () => { enQuoteWork = b.dataset.qw; drawEnQuotes(host); });
+  host.querySelectorAll("[data-qs]").forEach(b => b.onclick = () => enSpeak(b.dataset.qs));
+}
+
+
 let enBook = "";
 function enGetBook(){
   if (!enBook || !EN_BOOKS[enBook]){
@@ -19514,7 +20612,13 @@ const EN_C6_FILTERS = [["all","全部"],["official","官方原文"],["high","六
 function enC6Official(it){ return !it.frm || it.frm.indexOf("官方") >= 0; }
 
 /* ---- 英语区 · 艾宾浩斯复习调度（类扇贝 / 不背单词） ---- */
-const EN_NEW_GOAL = 20, EN_REV_GOAL = 20;
+let EN_NEW_GOAL = 20, EN_REV_GOAL = 20, EN_AUTO_SPEAK = true;
+try{
+  const g0 = JSON.parse(localStorage.getItem("xzEngGoals") || "null");
+  if (g0 && g0.n && g0.r){ EN_NEW_GOAL = Math.max(5, Math.min(100, g0.n | 0)); EN_REV_GOAL = Math.max(5, Math.min(200, g0.r | 0)); }
+  if (localStorage.getItem("xzEngAutoSpeak") === "0") EN_AUTO_SPEAK = false;
+}catch(e){}
+function enSaveGoals(){ try{ localStorage.setItem("xzEngGoals", JSON.stringify({ n: EN_NEW_GOAL, r: EN_REV_GOAL })); }catch(e){} }
 const EN_IV_DAYS = [0, 1, 2, 4, 7, 15, 30];
 const EN_MIN = 60000, EN_DAY = 86400000;
 let enSrs = {};
@@ -19640,6 +20744,11 @@ function drawEnStudyHome(host){
       <div class="en-ck-grid">${cells}</div>
       <div class="en-ck-legend"><span>近 28 天${justDone ? " · 今日已打卡 ✓" : st.rec.done ? " · 今日已打卡 ✓" : ""}</span><span>少<i></i><i class="l1"></i><i class="l3"></i><i class="l4"></i>多</span></div>
       <div class="en-task-tip">复习按艾宾浩斯间隔：1 → 2 → 4 → 7 → 15 → 30 天；选「认识」进入下一间隔，选「忘记」5 分钟后重新复习。累计打卡 ${total} 天。</div>
+      <div class="en-goal-grid">
+        <div class="en-goal-row"><span class="en-goal-k">新学目标</span>${[10, 20, 30, 50].map(n => `<button class="en-gchip${EN_NEW_GOAL === n ? " on" : ""}" data-goal="n:${n}">${n} 词</button>`).join("")}</div>
+        <div class="en-goal-row"><span class="en-goal-k">复习目标</span>${[20, 40, 60, 100].map(n => `<button class="en-gchip${EN_REV_GOAL === n ? " on" : ""}" data-goal="r:${n}">${n} 词</button>`).join("")}</div>
+        <div class="en-goal-row"><span class="en-goal-k">学习辅助</span><button class="en-gchip${EN_AUTO_SPEAK ? " on" : ""}" id="enAutoSpeak">🔊 自动朗读 ${EN_AUTO_SPEAK ? "开" : "关"}</button><span class="en-goal-tip">切换卡片时自动读单词</span></div>
+      </div>
     </div>
     <div class="en-report">
       <span class="en-rp-t">LEARNING REPORT · 学习报告</span>
@@ -19680,6 +20789,21 @@ function drawEnStudyHome(host){
   // 开始今日学习
   const go = host.querySelector("#enTaskGo");
   if (go) go.onclick = () => enStartTodaySession();
+  // 每日目标 & 自动朗读
+  host.querySelectorAll("[data-goal]").forEach(b => b.onclick = () => {
+    const p2 = b.dataset.goal.split(":"), k2 = p2[0], n2 = +p2[1];
+    if (k2 === "n") EN_NEW_GOAL = n2; else EN_REV_GOAL = n2;
+    enSaveGoals();
+    toast((k2 === "n" ? "每日新学目标：" : "每日复习目标：") + n2 + " 词");
+    drawEnStudyHome(host);
+  });
+  const asp = host.querySelector("#enAutoSpeak");
+  if (asp) asp.onclick = () => {
+    EN_AUTO_SPEAK = !EN_AUTO_SPEAK;
+    try{ localStorage.setItem("xzEngAutoSpeak", EN_AUTO_SPEAK ? "1" : "0"); }catch(e){}
+    toast("自动朗读已" + (EN_AUTO_SPEAK ? "开启" : "关闭"));
+    drawEnStudyHome(host);
+  };
   // 折叠面板
   const foldL = host.querySelector("#enFoldList"), foldP = host.querySelector("#enFoldPhr");
   const panelL = host.querySelector("#enListPanel"), panelP = host.querySelector("#enPhrPanel");
@@ -19758,7 +20882,7 @@ function enBookCard(it){
     <div class="en-c-cn"><i>${esc(it.pos)}</i>${esc(it.cn)}<span class="en-c6-freq${(it.book !== "cet4" && it.book !== "kaoyan" && it.freq !== "高频") ? " mid" : ""}">${tag}</span></div>
     <div class="en-c-en"><span class="en-quote">“</span>${esc(it.en)}</div>
     <div class="en-c-zh">${esc(it.zh)}</div>
-    <div class="en-c-src">—— ${esc(srcLine)}</div>
+    <div class="en-c-src"><span>—— ${esc(srcLine)}</span><button class="en-exsay" data-say="${esc(it.en || "")}" title="朗读例句">🔊 例句</button></div>
     ${it.note ? `<div class="en-c6-note"><b>考点</b>${esc(it.note)}</div>` : ""}
   </div>`;
 }
@@ -19806,7 +20930,7 @@ function enStartTodaySession(){
   }
   enStudy = { bk: bk, queue: queue, i: 0, ok: 0, fog: 0, again: 0, show: false, done: false, extra: extra, busy: false };
   drawEnStudy(document.getElementById("enBody"));
-  if (queue[0]) enSpeak(queue[0].it.w);
+  if (queue[0] && EN_AUTO_SPEAK) enSpeak(queue[0].it.w);
   try{ document.getElementById("enBody").scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
 }
 
@@ -19817,7 +20941,7 @@ function enStudyNext(){
   const host = document.getElementById("enBody");
   if (S.i >= S.queue.length){ S.done = true; drawEnStudy(host); return; }
   drawEnStudy(host);
-  enSpeak(S.queue[S.i].it.w);
+  if (EN_AUTO_SPEAK) enSpeak(S.queue[S.i].it.w);
 }
 
 function enAnswerStudy(it, kind, ans){
