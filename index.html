@@ -2153,6 +2153,99 @@ html[data-theme="dark"] .en-exsay{background:rgba(255,255,255,.04)}
 .en-st-chosen span:last-child{font-size:9.5px;color:var(--faint)}
 .en-st-btn.easy{color:#a9741a;border-color:rgba(224,154,43,.55);background:rgba(224,154,43,.09)}
 html[data-theme="dark"] .en-st-btn.easy{color:#f0bd5a}
+
+/* ===== 英语区 v21：学习大厅 / 导航重整 / 成就徽章 ===== */
+.en-flow{display:flex;flex-direction:column}
+.en-flow #enDaily{order:1}
+.en-flow #enBody{order:2}
+.en-flow.daily-after #enDaily{order:3}
+.en-flow.daily-after #enBody{order:1}
+.en-rankbar{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:9px}
+.en-rank-tag{font-size:10px;font-weight:700;color:#ffe3b3;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px 8px;line-height:1.5}
+.en-rank-next{font-size:9.5px;color:#c9c2de;line-height:1.5}
+.en-rank-prog{flex:1 1 100%;height:4px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.en-rank-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f5c06e,#f08aa8);transition:width .3s}
+.en-zones.three{grid-template-columns:repeat(3,1fr);gap:7px}
+.en-zones.three .en-zone{padding:9px 8px;min-height:62px;border-radius:13px;gap:3px}
+.en-zones.three .en-zone b{font-size:13.5px;letter-spacing:.2px;line-height:1.35;white-space:nowrap}
+.en-zones.three .en-zone span{font-size:8.5px;line-height:1.45}
+@media (max-width:360px){.en-zones.three .en-zone b{font-size:12.5px}.en-zones.three .en-zone span{font-size:8px}}
+.en-navgroups{display:flex;flex-direction:column;gap:5px;margin:0 0 10px}
+.en-navgroup{display:flex;align-items:center;gap:7px;min-width:0}
+.en-navgroup>span{flex:none;width:48px;font-size:9px;letter-spacing:.4px;color:var(--faint);font-weight:700;line-height:1.4}
+.en-navgroup .en-tabs{flex:1;min-width:0;margin:0;padding:1px 0 3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.en-navgroup .en-tabs::-webkit-scrollbar{display:none}
+.en-navgroup .en-tabs button{flex:none;padding:5px 10px;font-size:10.5px;line-height:1.4}
+.en-hub{display:flex;flex-direction:column;gap:10px}
+.en-hub-card{border:1px solid var(--line);border-radius:17px;background:var(--card);padding:12px 12px 11px;box-shadow:var(--shadow)}
+.en-hub-plan{background:linear-gradient(155deg,rgba(226,96,123,.11),rgba(122,92,196,.07) 52%,var(--card) 100%);border-color:rgba(226,96,123,.24)}
+html[data-theme="dark"] .en-hub-plan{background:linear-gradient(155deg,rgba(226,96,123,.18),rgba(122,92,196,.12) 52%,var(--card) 100%);border-color:rgba(242,130,154,.24)}
+.en-hub-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.en-hub-k{font-size:9px;letter-spacing:1.1px;color:var(--accent);font-weight:700}
+.en-hub-date{font-size:9.5px;color:var(--faint);white-space:nowrap}
+.en-hub-title{font-size:18px;line-height:1.4;margin:5px 0 3px;letter-spacing:.2px}
+.en-hub-sub{font-size:10.5px;line-height:1.65;color:var(--muted);margin:0}
+.en-hub-bars{display:flex;flex-direction:column;gap:6px;margin-top:11px}
+.en-hub-bar{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--muted)}
+.en-hub-bar>span:first-child{flex:none;width:44px}
+.en-hub-bar .bar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.en-hub-bar .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7fd0a4,#a8e6b8);transition:width .3s}
+.en-hub-bar .bar.r i{background:linear-gradient(90deg,#e2607b,#e8895c)}
+.en-hub-bar b{flex:none;width:52px;text-align:right;font-size:10px;color:var(--ink);font-variant-numeric:tabular-nums}
+.en-hub-cta{display:flex;gap:7px;margin-top:12px}
+.en-hub-cta .primary{flex:1;min-width:0;border:0;border-radius:13px;padding:12px 8px;font-family:inherit;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,#e2607b,#e8895c);box-shadow:0 6px 16px rgba(226,96,123,.28);cursor:pointer;line-height:1.35}
+.en-hub-cta .ghost{flex:none;border:1px solid var(--line);border-radius:13px;padding:12px 10px;font-family:inherit;font-size:11px;background:var(--card);color:var(--ink);cursor:pointer;line-height:1.35}
+.en-hub-books{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.en-hub-bk{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 7px;font-family:inherit;font-size:9px;color:var(--faint);cursor:pointer;line-height:1.4;min-width:0}
+.en-hub-bk b{font-size:10.5px;color:var(--ink);font-weight:600;white-space:nowrap}
+.en-hub-bk i{font-style:normal;font-size:8.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.en-hub-bk.on{border-color:rgba(226,96,123,.55);background:var(--accent-soft)}
+.en-hub-bk.on b,.en-hub-bk.on i{color:var(--accent)}
+.en-hub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.en-hub-tile{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px solid var(--line);border-radius:15px;background:var(--card);padding:10px 10px 9px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:var(--shadow);position:relative;overflow:hidden;min-width:0}
+.en-hub-tile:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--tc,#e2607b);opacity:.85}
+.en-hub-tile .ico{font-size:17px;line-height:1.25}
+.en-hub-tile b{font-family:"Noto Serif SC",serif;font-size:13.5px;line-height:1.4;letter-spacing:.2px}
+.en-hub-tile p{font-size:9.5px;line-height:1.55;color:var(--muted);margin:2px 0 0}
+.en-hub-tile .meta{display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%;margin-top:6px;font-size:8.5px;color:var(--faint);line-height:1.4}
+.en-hub-tile .meta em{font-style:normal;color:var(--tc,var(--accent));font-weight:700;white-space:nowrap}
+.en-hub-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.en-hub-hd b{font-family:"Noto Serif SC",serif;font-size:14px}
+.en-hub-hd span{font-size:9.5px;color:var(--faint)}
+.en-hub-rec{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.en-hub-rec-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--line);border-left:3px solid var(--rc,var(--accent));border-radius:13px;background:rgba(128,128,128,.055);padding:9px 9px 8px;font-family:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.en-hub-rec-card .en-hub-rec-k{font-size:8.5px;color:var(--rc,var(--accent));font-weight:700;letter-spacing:.2px;line-height:1.45}
+.en-hub-rec-card b{font-family:"Noto Serif SC",serif;font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.en-hub-rec-card i{font-style:normal;font-size:9px;color:var(--muted);line-height:1.5}
+.en-hub-rec-card em{font-style:normal;font-size:9.5px;color:var(--rc,var(--accent));font-weight:700;margin-top:3px}
+.en-hub-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.en-hub-stats div{padding:8px 4px 7px;border-radius:11px;background:rgba(128,128,128,.07);border:1px solid rgba(128,128,128,.12);text-align:center;min-width:0}
+.en-hub-stats b{display:block;font-family:"Noto Serif SC",serif;font-size:17px;line-height:1.25;color:var(--accent);font-variant-numeric:tabular-nums}
+.en-hub-stats span{display:block;font-size:8.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.en-hub-badges-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 7px}
+.en-hub-badges-hd b{font-size:12.5px}
+.en-hub-badges-hd span{font-size:9.5px;color:var(--faint)}
+.en-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.en-badge{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:8px 3px 7px;border:1px solid var(--line);border-radius:11px;background:rgba(128,128,128,.05);opacity:.52;filter:grayscale(.5);min-width:0}
+.en-badge.on{opacity:1;filter:none;border-color:rgba(226,96,123,.34);background:linear-gradient(160deg,rgba(226,96,123,.13),rgba(255,255,255,0))}
+html[data-theme="dark"] .en-badge.on{background:linear-gradient(160deg,rgba(242,130,154,.16),rgba(255,255,255,.02))}
+.en-badge .bi{font-size:17px;line-height:1.25}
+.en-badge b{font-size:8.5px;line-height:1.35;font-weight:600}
+.en-badge i{font-style:normal;font-size:7.5px;line-height:1.4;color:var(--faint)}
+.en-study-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.en-mini-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 10px;font-size:10.5px;font-family:inherit;cursor:pointer;line-height:1.4}
+.en-mini-note{font-size:9.5px;color:var(--faint);line-height:1.5}
+.en-bk-cur{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 11px;margin:0 0 9px;box-shadow:var(--shadow)}
+.en-bk-cur-main{flex:1;min-width:0}
+.en-bk-cur-main b{display:block;font-family:"Noto Serif SC",serif;font-size:13.5px;line-height:1.4}
+.en-bk-cur-main span{display:block;font-size:9.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.en-bk-cur-main .en-bk-bar{margin-top:5px}
+.en-bk-cur>button{flex:none;border:1px solid rgba(226,96,123,.4);background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:6px 10px;font-size:10.5px;font-family:inherit;cursor:pointer;font-weight:700;line-height:1.3;white-space:nowrap}
+.en-bk-hd#enBkPanel{margin-top:2px;padding:10px;border:1px dashed var(--line);border-radius:14px;background:rgba(128,128,128,.04)}
+html[data-theme="dark"] .en-hub-card,html[data-theme="dark"] .en-hub-tile,html[data-theme="dark"] .en-bk-cur{box-shadow:none}
+html[data-theme="dark"] .en-hub-tile:before{opacity:.75}
+@media (max-width:350px){.en-hub-rec{grid-template-columns:1fr}.en-badges{grid-template-columns:repeat(4,1fr)}.en-hub-tile p{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -8502,7 +8595,7 @@ const EN_MYGO = {
 
 let enSub = "checkin", enCat = "all", enQ = "", enLearned = new Set(), enQuiz = null;
 let enW6 = "all";
-let enZone = "study", enReadSub = "reading", enShowList = false, enShowPhr = false, enShowFav = false;
+let enZone = "home", enReadSub = "reading", enShowList = false, enShowPhr = false, enShowFav = false, enShowBooks = false;
 /* ---- 每日一句 · 动漫口语 ---- */
 const EN_DAILY_SAY = [
  {
@@ -8625,38 +8718,89 @@ function enDaily(){
 
 function enTagCls(t){ return t === "官方" ? " o" : t === "名句" ? " m" : ""; }
 
+/* ---- 英语区 v21：学习大厅 · 等级 / 成就 / 阅读进度 ---- */
+function enHubWordN(){ return Math.max(enSrsCount(), enLearned.size); }
+function enHubLevel(){
+  const n = enHubWordN();
+  const L = [
+    { min: 0, t: "围观路人" },
+    { min: 10, t: "番剧萌新" },
+    { min: 60, t: "台词学徒" },
+    { min: 200, t: "生肉勇者" },
+    { min: 450, t: "台词猎人" },
+    { min: 900, t: "字幕组候补" },
+    { min: 2000, t: "二次元英语大师" }
+  ];
+  let i = 0; for (let j = 0; j < L.length; j++) if (n >= L[j].min) i = j;
+  const cur = L[i], next = L[i + 1];
+  const pct = next ? Math.min(100, Math.max(0, Math.round((n - cur.min) / (next.min - cur.min) * 100))) : 100;
+  return { n: n, idx: i, cur: cur, next: next, pct: pct, remain: next ? Math.max(0, next.min - n) : 0 };
+}
+function enHubReadN(){ const rd = enRdDoneSet(); return EN_READING.filter(x => rd[x.id]).length; }
+function enHubCultureN(){ const rd = enRdDoneSet(); return EN_CULTURE.filter(x => rd[x.id]).length; }
+function enHubBadges(){
+  const srsN = enSrsCount(), streak = enStreak(), doneDays = enDoneDays();
+  const readN = enHubReadN(), cultN = enHubCultureN();
+  const best = Math.max(enQuizBest(), enListenBest(), enSpellBest());
+  return [
+    { i: "🌱", t: "第一次打卡", d: "完成 1 天学习", ok: doneDays >= 1 },
+    { i: "🔥", t: "连续 3 天", d: "连续打卡 3 天", ok: streak >= 3 },
+    { i: "📚", t: "连续 7 天", d: "连续打卡 7 天", ok: streak >= 7 },
+    { i: "💯", t: "百词斩", d: "学会 100 词", ok: srsN >= 100 },
+    { i: "🏆", t: "五百词", d: "学会 500 词", ok: srsN >= 500 },
+    { i: "📖", t: "阅读新星", d: "读完 5 篇文章", ok: readN >= 5 },
+    { i: "📺", t: "番剧考古", d: "读完 3 篇季度档案", ok: cultN >= 3 },
+    { i: "🎯", t: "小测达人", d: "任意测验答对 8 题", ok: best >= 8 }
+  ];
+}
+
 function renderEnglish(){
   const main = document.getElementById("main");
   if (!main) return;
   const now = new Date();
+  const lv = enHubLevel();
+  const subGroups = [
+    ["作品专区", [["mono", "物语专区", "gw-monogatari"], ["mygo", "MyGO 专区", "gw-mygo"], ["kaguya", "辉夜专区", "gw-kaguya"]]],
+    ["文化阅读", [["culture", "📺 番剧文化", ""], ["reading", "阅读区", ""]]],
+    ["练习", [["quotes", "🎤 原话台词", ""], ["quiz", "小测验", ""]]]
+  ];
   main.innerHTML = `
     <div class="en-hero">
       <div class="en-glow"></div>
       <div class="en-hero-top"><span class="hh-crest">ANIME ENGLISH</span><span class="en-date">${now.getMonth() + 1}月${now.getDate()}日 · 追番学英语</span></div>
       <h2 class="serif">二次元英语角</h2>
-      <p>选一本词书 · 每天新学 20 词 + 复习 20 词 · 阅读学更多</p>
+      <p>选一本词书 · 每天新学 20 词 + 复习 20 词 · 读文章、看番剧文化、学地道台词</p>
+      <div class="en-rankbar">
+        <span class="en-rank-tag">Lv.${lv.idx + 1} · ${lv.cur.t}</span>
+        <span class="en-rank-next">${lv.next ? `下一级「${lv.next.t}」还差 ${lv.remain} 词` : "已满级 · 英语区大师"}</span>
+        <span class="en-rank-prog"><i style="width:${lv.pct}%"></i></span>
+      </div>
       <div class="en-stats">
         <div><b>${enTotalWords()}</b><span>词库总量</span></div>
-        <div><b>${EN_BOOK_KEYS.length}</b><span>可选词书</span></div>
+        <div><b>${EN_CULTURE.length}</b><span>番剧档案</span></div>
         <div><b>${EN_READING.length}</b><span>精读文章</span></div>
         <div><b id="enStreakN">${enStreak()}</b><span>连续打卡</span></div>
         <div><b id="enLearnedN">${enLearned.size}</b><span>已学会</span></div>
       </div>
     </div>
-    <div id="enDaily"></div>
-    <div class="en-zones">
-      <button class="en-zone${enZone === "study" ? " on" : ""}" data-ezone="study"><b>背单词</b><span>词书 · 每日打卡 · 短语</span></button>
-      <button class="en-zone${enZone === "read" ? " on" : ""}" data-ezone="read"><b>阅读区</b><span>三作品专区 · 番剧文化 · 小测验</span></button>
+    <div class="en-zones three">
+      <button class="en-zone${enZone === "home" ? " on" : ""}" data-ezone="home"><b>学习大厅</b><span>今日任务 · 进度总览</span></button>
+      <button class="en-zone${enZone === "study" ? " on" : ""}" data-ezone="study"><b>背单词</b><span>词书 · 复习 · 短语</span></button>
+      <button class="en-zone${enZone === "read" ? " on" : ""}" data-ezone="read"><b>阅读拓展</b><span>作品 · 文化 · 测验</span></button>
     </div>
-    ${enZone === "read" ? `<div class="en-tabs en-subtabs">${[["mono", "物语专区", "gw-monogatari"], ["mygo", "MyGO 专区", "gw-mygo"], ["kaguya", "辉夜专区", "gw-kaguya"], ["culture", "📺 番剧文化", ""], ["reading", "阅读区", ""], ["quotes", "🎤 原话台词", ""], ["quiz", "小测验", ""]].map(([k, t, c]) => `<button data-er ="${k}" class="${c} ${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
-    <div id="enBody"></div>`;
+    ${enZone === "read" ? `<div class="en-navgroups">${subGroups.map(([label, arr]) => `<div class="en-navgroup"><span>${label}</span><div class="en-tabs en-subtabs">${arr.map(([k, t, c]) => `<button data-er="${k}" class="${c} ${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div></div>`).join("")}</div>` : ""}
+    <div class="en-flow${enZone === "home" ? " daily-after" : ""}">
+      <div id="enDaily"></div>
+      <div id="enBody"></div>
+    </div>`;
   main.querySelectorAll("[data-ezone]").forEach(b => b.onclick = () => {
     if (enZone === b.dataset.ezone) return;
-    enZone = b.dataset.ezone; enQuiz = null; enQ = ""; enRdId = null; enCultureId = null; enStudy = null;
+    enZone = b.dataset.ezone; enQuiz = null; enQ = ""; enRdId = null; enCultId = null; enStudy = null; enRdWork = "all"; enRdKind = "all";
+    if (enZone !== "study"){ enShowList = false; enShowPhr = false; enShowFav = false; }
     renderEnglish();
   });
   main.querySelectorAll("[data-er]").forEach(b => b.onclick = () => {
-    enReadSub = b.dataset.er; enQuiz = null; enRdId = null; enCultureId = null;
+    enReadSub = b.dataset.er; enQuiz = null; enRdId = null; enCultId = null;
     main.querySelectorAll("[data-er]").forEach(x => x.classList.toggle("on", x === b));
     drawEnBody();
   });
@@ -8691,6 +8835,11 @@ function drawEnBody(){
   const host = document.getElementById("enBody");
   if (!host) return;
   const dcard = document.getElementById("enDaily");
+  if (enZone === "home"){
+    if (dcard) dcard.style.display = "";
+    drawEnHub(host);
+    return;
+  }
   if (enZone === "study"){
     if (dcard) dcard.style.display = "none";
     if (enStudy) drawEnStudy(host); else drawEnStudyHome(host);
@@ -8838,7 +8987,13 @@ function enWordPop(w){
   };
   el.addEventListener("click", ev => { if (ev.target === el) el.remove(); });
 }
-function enRdDoneSet(){ const r = enCk(); if (!r.read) r.read = {}; return r.read; }
+let enReadDone = {};
+try{
+  enReadDone = JSON.parse(localStorage.getItem("xzEngReadDone") || "{}") || {};
+  Object.keys(enCheck).forEach(k => { const rr = enCheck[k]; if (rr && rr.read) Object.keys(rr.read).forEach(id => { if (!enReadDone[id]) enReadDone[id] = 1; }); });
+}catch(e){ enReadDone = {}; }
+function enRdSaveDone(){ try{ localStorage.setItem("xzEngReadDone", JSON.stringify(enReadDone)); }catch(e){} }
+function enRdDoneSet(){ return enReadDone; }
 function enRdPlain(t){ return String(t).replace(/\{([^{}|]+)\|[^{}|]+\}/g, "$1"); }
 function enRdMark(text){
   return esc(text).replace(/\{([^{}|]+)\|([^{}|]+)\}/g, (m, s, k) => `<b class="en-hl" data-hw="${k}">${s}</b>`);
@@ -8921,9 +9076,10 @@ function drawEnArticle(host, a){
   if (fsD) fsD.onclick = () => { if (enRdSize > 0){ enRdSize--; try{ localStorage.setItem("xzEngRdSize", String(enRdSize)); }catch(e){} enRdApplySize(host); } };
   if (fsU) fsU.onclick = () => { if (enRdSize < 2){ enRdSize++; try{ localStorage.setItem("xzEngRdSize", String(enRdSize)); }catch(e){} enRdApplySize(host); } };
   host.querySelector("#enRdDone").onclick = () => {
-    const r = enRdDoneSet();
-    if (r[a.id]) delete r[a.id]; else { r[a.id] = 1; toast("读完一篇！已记入今日阅读"); }
-    enSaveCheck();
+    const r = enRdDoneSet(), t = enCk();
+    if (r[a.id]){ delete r[a.id]; if (t.read) delete t.read[a.id]; }
+    else { r[a.id] = 1; t.read[a.id] = 1; toast("读完一篇！已记入今日阅读"); }
+    enRdSaveDone(); enSaveCheck();
     const y0 = window.scrollY;
     drawEnArticle(host, a);
     window.scrollTo(0, y0);
@@ -9137,12 +9293,12 @@ function drawEnQuiz(host){
         <p>${sc === n ? "全对！小站英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
         <p class="en-q-tip">${isNew ? "🎊 刷新历史最佳！" : (isListen ? "🎧 听力最佳：" : "🏅 历史最佳：") + best + " / " + n}${(enQuiz.wrong || []).length ? " · 本轮错题已收录 📕" : " · 本轮全对"}${wn ? " · 错题本共 " + wn + " 词" : ""}</p>
         ${(() => { const wl = [...new Set(enQuiz.wrong || [])].map(enFindWord).filter(Boolean); return wl.length ? `<div class="en-q-wrongs"><b>本轮错题 · 点单词再听一遍</b>${wl.map(w => `<button class="en-q-ww" data-qplay="${esc(w.w)}"><b>${esc(w.w)}</b><i>${esc(w.cn)}</i>🔊</button>`).join("")}</div>` : ""; })()}
-        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button>${wn ? `<button class="en-btn" id="enQuizWrong2">📕 错题重练</button>` : ""}<button class="en-btn" id="enQuizBack">回背单词</button></div>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button>${wn ? `<button class="en-btn" id="enQuizWrong2">📕 错题重练</button>` : ""}<button class="en-btn" id="enQuizBack">回学习大厅</button></div>
       </div>`;
     host.querySelector("#enQuizAgain").onclick = () => enQuizStart(enQuiz.mode);
     host.querySelectorAll("[data-qplay]").forEach(b => b.onclick = () => enSpeak(b.dataset.qplay));
     const w2 = host.querySelector("#enQuizWrong2"); if (w2) w2.onclick = () => enQuizStart("wrong");
-    host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enZone = "study"; enQ = ""; renderEnglish(); };
+    host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enZone = "home"; enQ = ""; enReadSub = "quiz"; renderEnglish(); };
     return;
   }
   const cur = enQuiz.list[enQuiz.i];
@@ -9194,12 +9350,12 @@ function drawEnSpell(host){
         <p>${sc === n ? "全拼对了！听音拼写满分" : sc >= n * 0.6 ? "不错，错的词已经收进错题本，回头再拼一遍" : "听不清没关系，点 🔊 多听几遍再来"}</p>
         <p class="en-q-tip">${isNew ? "🎊 刷新拼写最佳！" : "🏅 拼写最佳：" + best + " / " + n}${(enQuiz.wrong || []).length ? " · 错词已存入错题本 📕" : " · 本轮全对"}${wn ? " · 错题本共 " + wn + " 词" : ""}</p>
         ${(() => { const wl = [...new Set(enQuiz.wrong || [])].map(enFindWord).filter(Boolean); return wl.length ? `<div class="en-q-wrongs"><b>本轮错题 · 点单词再听一遍</b>${wl.map(w => `<button class="en-q-ww" data-qplay="${esc(w.w)}"><b>${esc(w.w)}</b><i>${esc(w.cn)}</i>🔊</button>`).join("")}</div>` : ""; })()}
-        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再拼一组</button>${wn ? `<button class="en-btn" id="enQuizWrong2">📕 错题重练</button>` : ""}<button class="en-btn" id="enQuizBack">回背单词</button></div>
+        <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再拼一组</button>${wn ? `<button class="en-btn" id="enQuizWrong2">📕 错题重练</button>` : ""}<button class="en-btn" id="enQuizBack">回学习大厅</button></div>
       </div>`;
     host.querySelector("#enQuizAgain").onclick = () => enSpellStart(enQuiz.bkMode);
     host.querySelectorAll("[data-qplay]").forEach(b => b.onclick = () => enSpeak(b.dataset.qplay));
     const w2 = host.querySelector("#enQuizWrong2"); if (w2) w2.onclick = () => enQuizStart("wrong");
-    host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enZone = "study"; enQ = ""; renderEnglish(); };
+    host.querySelector("#enQuizBack").onclick = () => { enQuiz = null; enZone = "home"; enQ = ""; enReadSub = "quiz"; renderEnglish(); };
     return;
   }
   const cur = enQuiz.list[enQuiz.i], total = enQuiz.list.length;
@@ -21658,6 +21814,113 @@ function enStudyTag(it){
   return it.book === "cet4" ? "四级核心" : it.book === "kaoyan" ? "考研高频" : it.freq === "高频" ? "六级高频" : it.freq === "核心" ? "六级核心" : "六级拓展";
 }
 
+function drawEnHub(host){
+  if (!host) return;
+  const bk = enGetBook(), book = EN_BOOKS[bk];
+  let st = enTodayStats(), rec = st.rec, justDone = false;
+  if (!rec.done && st.noNew && st.noRev && (st.newDone + st.revDone) > 0){
+    rec.done = true; rec.ts = Date.now(); enSaveCheck(); justDone = true;
+    toast("今日任务完成，打卡成功！已连续打卡 " + enStreak() + " 天");
+  }
+  if (justDone){ st = enTodayStats(); rec = st.rec; }
+  const now = new Date();
+  const streak = enStreak(), totalDays = enDoneDays();
+  const pctN = Math.min(100, Math.round(st.newDone / EN_NEW_GOAL * 100));
+  const pctR = Math.min(100, Math.round(st.revDone / EN_REV_GOAL * 100));
+  const srsN = enSrsCount();
+  const mastered = Object.values(enSrs).filter(r => r && r.s >= 4).length;
+  const readN = enHubReadN(), cultN = enHubCultureN(), wrongN = enWrongGet().length;
+  const lv = enHubLevel(), badges = enHubBadges();
+  const rd = enRdDoneSet();
+  const nextC = EN_CULTURE.filter(x => !rd[x.id])[0] || EN_CULTURE[0];
+  const nextR = EN_READING.filter(x => !rd[x.id])[0] || EN_READING[0];
+  const todayReadN = Object.keys(rec.read || {}).length;
+  const parts = [];
+  if (st.revRemain > 0) parts.push("复习 " + st.revRemain);
+  if (st.newRemain > 0) parts.push("新学 " + st.newRemain);
+  const ctaText = st.complete ? (st.newLeft ? "✓ 今日已打卡 · 自由加练" : "✓ 今日已打卡 · 新词学完")
+    : (parts.length ? "开始今日学习 · " + parts.join(" + ") : "开始今日学习");
+  const bkShort = { basic: "入门", cet4: "四级", cet6: "六级", kaoyan: "考研" };
+  const workName = w => (EN_WORK_META[w] || EN_WORK_META.other)[0];
+  host.innerHTML = `<div class="en-hub">
+    <div class="en-hub-card en-hub-plan">
+      <div class="en-hub-top"><span class="en-hub-k">TODAY · 今日学习台</span><span class="en-hub-date">${now.getMonth() + 1}月${now.getDate()}日${st.rec.done ? " · 已打卡 ✓" : ""}</span></div>
+      <div class="en-hub-title serif">${st.rec.done ? "今天的学习已经打卡啦" : "今天，从 " + EN_NEW_GOAL + " 新词 + " + EN_REV_GOAL + " 复习开始"}</div>
+      <p class="en-hub-sub">当前词书《${esc(book.name)}》· 已学 ${enBookLearned(bk)} / ${book.list.length} 词 · 连续打卡 ${streak} 天 · 今日已读 ${todayReadN} 篇</p>
+      <div class="en-hub-bars">
+        <div class="en-hub-bar"><span>＋ 新学</span><span class="bar"><i style="width:${pctN}%"></i></span><b>${st.newDone} / ${EN_NEW_GOAL}</b></div>
+        <div class="en-hub-bar"><span>↻ 复习</span><span class="bar r"><i style="width:${pctR}%"></i></span><b>${st.revDone} / ${EN_REV_GOAL}</b></div>
+      </div>
+      <div class="en-hub-cta">
+        <button class="primary" id="enHubGo">${ctaText} →</button>
+        <button class="ghost" id="enHubStudy">背单词页 →</button>
+      </div>
+      <div class="en-hub-books">${EN_BOOK_KEYS.map(k => `<button class="en-hub-bk${k === bk ? " on" : ""}" data-hub-bk="${k}"><b>${bkShort[k] || esc(EN_BOOKS[k].name)}</b><i>已学 ${enBookLearned(k)}</i></button>`).join("")}</div>
+    </div>
+    <div class="en-hub-grid">
+      <button class="en-hub-tile" data-hub-go="study" style="--tc:#e2607b"><span class="ico">🔤</span><b>背单词</b><p>词书 · 艾宾浩斯复习 · 今日打卡</p><div class="meta"><span>已学 ${srsN} 词</span><em>进入 →</em></div></button>
+      <button class="en-hub-tile" data-hub-go="reading" style="--tc:#7a5cc4"><span class="ico">📖</span><b>作品专区</b><p>物语 / MyGO / 辉夜 · 角色与粉丝看法</p><div class="meta"><span>${EN_READING.length} 篇 · 已读 ${readN}</span><em>进入 →</em></div></button>
+      <button class="en-hub-tile" data-hub-go="culture" style="--tc:#b65f9a"><span class="ico">📺</span><b>番剧文化</b><p>季度爆款档案 · 当时引起了什么</p><div class="meta"><span>${EN_CULTURE.length} 份 · 已读 ${cultN}</span><em>进入 →</em></div></button>
+      <button class="en-hub-tile" data-hub-go="quotes" style="--tc:#3d7fc4"><span class="ico">🎤</span><b>原话台词</b><p>三部作品角色台词 · 点 🔊 听</p><div class="meta"><span>${EN_QUOTES.length} 句台词</span><em>进入 →</em></div></button>
+      <button class="en-hub-tile" data-hub-go="quiz" style="--tc:#c58a34"><span class="ico">✎</span><b>小测验</b><p>综合 / 听力 / 拼写 · 错题重练</p><div class="meta"><span>错题本 ${wrongN} 词</span><em>进入 →</em></div></button>
+      <button class="en-hub-tile" data-hub-go="phrases" style="--tc:#4f93b5"><span class="ico">💬</span><b>短语 · 收藏</b><p>常用口语短语和生词本</p><div class="meta"><span>${EN_PHRASES.length} 短语 · 收藏 ${enFav.size}</span><em>进入 →</em></div></button>
+    </div>
+    <div class="en-hub-card">
+      <div class="en-hub-hd"><b>今天读点什么</b><span>优先推荐还没读完的</span></div>
+      <div class="en-hub-rec">
+        ${nextC ? `<button class="en-hub-rec-card" data-hub-cult="${nextC.id}" style="--rc:${nextC.color}">
+          <span class="en-hub-rec-k">${nextC.year} ${esc(nextC.season)} · 番剧文化${rd[nextC.id] ? " · 已读" : ""}</span>
+          <b>${esc(nextC.title)}</b>
+          <i>${esc(nextC.tag)} · 约 ${enCultMins(nextC)} 分钟</i>
+          <em>打开档案 →</em>
+        </button>` : ""}
+        ${nextR ? `<button class="en-hub-rec-card" data-hub-read="${nextR.id}" style="--rc:#4f93b5">
+          <span class="en-hub-rec-k">${esc(workName(nextR.work))} · ${esc(enRdKindOf(nextR))}${rd[nextR.id] ? " · 已读" : ""}</span>
+          <b>${esc(nextR.title)}</b>
+          <i>${esc(nextR.level)} · 约 ${nextR.mins} 分钟</i>
+          <em>开始阅读 →</em>
+        </button>` : ""}
+      </div>
+    </div>
+    <div class="en-hub-card">
+      <div class="en-hub-hd"><b>学习档案</b><span>进度保存在当前浏览器</span></div>
+      <div class="en-hub-stats">
+        <div><b>${lv.n}</b><span>已学单词</span></div>
+        <div><b>${mastered}</b><span>已掌握</span></div>
+        <div><b>${st.due}</b><span>待复习</span></div>
+        <div><b>${totalDays}</b><span>累计打卡</span></div>
+        <div><b>${readN}/${EN_READING.length}</b><span>读完文章</span></div>
+        <div><b>${cultN}/${EN_CULTURE.length}</b><span>番剧档案</span></div>
+      </div>
+      <div class="en-hub-badges-hd"><b>成就徽章</b><span>已解锁 ${badges.filter(x => x.ok).length} / ${badges.length}</span></div>
+      <div class="en-badges">${badges.map(b => `<div class="en-badge${b.ok ? " on" : ""}" title="${esc(b.d)}"><span class="bi">${b.i}</span><b>${esc(b.t)}</b><i>${esc(b.d)}</i></div>`).join("")}</div>
+    </div>
+  </div>`;
+  const go = host.querySelector("#enHubGo"); if (go) go.onclick = () => { enZone = "study"; enStudy = null; renderEnglish(); enStartTodaySession(); };
+  const stBtn = host.querySelector("#enHubStudy"); if (stBtn) stBtn.onclick = () => { enZone = "study"; enStudy = null; renderEnglish(); };
+  host.querySelectorAll("[data-hub-bk]").forEach(b => b.onclick = () => {
+    const nb = b.dataset.hubBk; if (nb === bk) return;
+    enSetBook(nb); toast("已切换到《" + EN_BOOKS[nb].name + "》"); drawEnBody();
+  });
+  host.querySelectorAll("[data-hub-go]").forEach(b => b.onclick = () => {
+    const go2 = b.dataset.hubGo;
+    if (go2 === "study"){ enZone = "study"; enStudy = null; renderEnglish(); }
+    else if (go2 === "phrases"){ enZone = "study"; enStudy = null; enShowPhr = true; enShowList = false; enShowFav = false; renderEnglish(); }
+    else { enZone = "read"; enReadSub = go2; enQuiz = null; enRdId = null; enCultId = null; enRdWork = "all"; enRdKind = "all"; renderEnglish(); }
+    try{ document.getElementById("enBody").scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
+  });
+  host.querySelectorAll("[data-hub-cult]").forEach(b => b.onclick = () => {
+    enZone = "read"; enReadSub = "culture"; enCultId = b.dataset.hubCult; enQuiz = null; enRdId = null;
+    renderEnglish();
+    try{ document.getElementById("enBody").scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
+  });
+  host.querySelectorAll("[data-hub-read]").forEach(b => b.onclick = () => {
+    enZone = "read"; enReadSub = "reading"; enRdId = b.dataset.hubRead; enRdWork = "all"; enRdKind = "all"; enQuiz = null;
+    renderEnglish();
+    try{ document.getElementById("enBody").scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
+  });
+}
+
 function drawEnStudyHome(host){
   if (!host) return;
   const bk = enGetBook(), book = EN_BOOKS[bk];
@@ -21698,17 +21961,9 @@ function drawEnStudyHome(host){
     btn = `<button class="en-task-btn" id="enTaskGo">开始今日学习 →</button>`;
   }
   host.innerHTML = `
-    <div class="en-bk-hd">
-      <div class="en-bk-tt"><b>选择词书</b><span>四选一 · 选好后今日任务和复习都按这本词书来</span></div>
-      <div class="en-bks">${EN_BOOK_KEYS.map(k => {
-        const b = EN_BOOKS[k], n = b.list.length, d = enBookLearned(k);
-        return `<button class="en-bk${k === bk ? " on" : ""}" data-bk="${k}">
-          <span class="en-bk-n">${esc(b.name)}</span>
-          <span class="en-bk-s">${esc(b.sub)}</span>
-          <span class="en-bk-bar"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></span>
-          <span class="en-bk-p">已学 ${d} / ${n}</span>
-        </button>`;
-      }).join("")}</div>
+    <div class="en-study-top">
+      <button class="en-mini-btn" id="enStudyHomeBack">← 学习大厅</button>
+      <span class="en-mini-note">每日任务 · 词书 · 词表 · 短语 · 收藏</span>
     </div>
     <div class="en-task">
       <div class="en-task-glow"></div>
@@ -21737,6 +21992,26 @@ function drawEnStudyHome(host){
         <div class="en-goal-row"><span class="en-goal-k">学习辅助</span><button class="en-gchip${EN_AUTO_SPEAK ? " on" : ""}" id="enAutoSpeak">🔊 自动朗读 ${EN_AUTO_SPEAK ? "开" : "关"}</button><span class="en-goal-tip">切换卡片时自动读单词</span></div>
       </div>
     </div>
+    <div class="en-bk-cur">
+      <div class="en-bk-cur-main">
+        <b>当前词书 · ${esc(book.name)}</b>
+        <span>${esc(book.desc)}</span>
+        <span class="en-bk-bar"><i style="width:${book.list.length ? Math.round(enBookLearned(bk) / book.list.length * 100) : 0}%"></i></span>
+      </div>
+      <button id="enBkToggle">${enShowBooks ? "收起词书" : "切换词书"}</button>
+    </div>
+    <div class="en-bk-hd" id="enBkPanel" style="display:${enShowBooks ? "block" : "none"}">
+      <div class="en-bk-tt"><b>选择词书</b><span>四选一 · 选好后今日任务和复习都按这本词书来</span></div>
+      <div class="en-bks">${EN_BOOK_KEYS.map(k => {
+        const b = EN_BOOKS[k], n = b.list.length, d = enBookLearned(k);
+        return `<button class="en-bk${k === bk ? " on" : ""}" data-bk="${k}">
+          <span class="en-bk-n">${esc(b.name)}</span>
+          <span class="en-bk-s">${esc(b.sub)}</span>
+          <span class="en-bk-bar"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></span>
+          <span class="en-bk-p">已学 ${d} / ${n}</span>
+        </button>`;
+      }).join("")}</div>
+    </div>
     <div class="en-report">
       <span class="en-rp-t">LEARNING REPORT · 学习报告</span>
       <div class="en-rp-g">
@@ -21764,11 +22039,19 @@ function drawEnStudyHome(host){
     <div id="enFavPanel" style="display:${enShowFav ? "block" : "none"}">
       <div id="enFavList"></div>
     </div>`;
+  const homeBack = host.querySelector("#enStudyHomeBack");
+  if (homeBack) homeBack.onclick = () => { enZone = "home"; enStudy = null; renderEnglish(); };
+  const bkToggle = host.querySelector("#enBkToggle"), bkPanel = host.querySelector("#enBkPanel");
+  if (bkToggle && bkPanel) bkToggle.onclick = () => {
+    enShowBooks = !enShowBooks;
+    bkPanel.style.display = enShowBooks ? "block" : "none";
+    bkToggle.textContent = enShowBooks ? "收起词书" : "切换词书";
+  };
   // 词书切换
   host.querySelectorAll("[data-bk]").forEach(b => b.onclick = () => {
     const nb = b.dataset.bk;
     if (nb === bk) return;
-    enSetBook(nb); enQ6 = ""; enF6 = "all"; enW6 = "all"; enListCap = 80;
+    enSetBook(nb); enQ6 = ""; enF6 = "all"; enW6 = "all"; enListCap = 80; enShowBooks = false;
     toast("已切换到《" + EN_BOOKS[nb].name + "》");
     drawEnStudyHome(host);
     try{ host.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){}
@@ -21791,9 +22074,9 @@ function drawEnStudyHome(host){
     toast("自动朗读已" + (EN_AUTO_SPEAK ? "开启" : "关闭"));
     drawEnStudyHome(host);
   };
-  // 折叠面板
-  const foldL = host.querySelector("#enFoldList"), foldP = host.querySelector("#enFoldPhr");
-  const panelL = host.querySelector("#enListPanel"), panelP = host.querySelector("#enPhrPanel");
+  // 折叠面板（互斥：一次只展开一个）
+  const foldL = host.querySelector("#enFoldList"), foldP = host.querySelector("#enFoldPhr"), foldF = host.querySelector("#enFoldFav");
+  const panelL = host.querySelector("#enListPanel"), panelP = host.querySelector("#enPhrPanel"), panelF = host.querySelector("#enFavPanel");
   const qi = host.querySelector("#enQ6");
   if (qi) qi.oninput = e => { enQ6 = e.target.value; enListCap = 80; drawEnC6List(); };
   const drawPhr = () => {
@@ -21813,7 +22096,6 @@ function drawEnStudyHome(host){
     host.querySelectorAll("[data-w6]").forEach(x => x.classList.toggle("on", x === b));
     drawEnC6List();
   });
-  const foldF = host.querySelector("#enFoldFav"), panelF = host.querySelector("#enFavPanel");
   const drawFav = () => {
     const pw = host.querySelector("#enFavList");
     if (!pw) return;
@@ -21831,27 +22113,21 @@ function drawEnStudyHome(host){
       drawFav();
     });
   };
-  if (enShowList) drawEnC6List();
-  if (enShowPhr) drawPhr();
-  if (enShowFav) drawFav();
-  if (foldL) foldL.onclick = () => {
-    enShowList = !enShowList;
-    panelL.style.display = enShowList ? "block" : "none";
-    foldL.classList.toggle("on", enShowList);
+  const syncFolds = () => {
+    if (panelL) panelL.style.display = enShowList ? "block" : "none";
+    if (panelP) panelP.style.display = enShowPhr ? "block" : "none";
+    if (panelF) panelF.style.display = enShowFav ? "block" : "none";
+    if (foldL) foldL.classList.toggle("on", enShowList);
+    if (foldP) foldP.classList.toggle("on", enShowPhr);
+    if (foldF) foldF.classList.toggle("on", enShowFav);
     if (enShowList) drawEnC6List();
-  };
-  if (foldP) foldP.onclick = () => {
-    enShowPhr = !enShowPhr;
-    panelP.style.display = enShowPhr ? "block" : "none";
-    foldP.classList.toggle("on", enShowPhr);
     if (enShowPhr) drawPhr();
-  };
-  if (foldF) foldF.onclick = () => {
-    enShowFav = !enShowFav;
-    panelF.style.display = enShowFav ? "block" : "none";
-    foldF.classList.toggle("on", enShowFav);
     if (enShowFav) drawFav();
   };
+  if (foldL) foldL.onclick = () => { enShowList = !enShowList; if (enShowList){ enShowPhr = false; enShowFav = false; } syncFolds(); };
+  if (foldP) foldP.onclick = () => { enShowPhr = !enShowPhr; if (enShowPhr){ enShowList = false; enShowFav = false; } syncFolds(); };
+  if (foldF) foldF.onclick = () => { enShowFav = !enShowFav; if (enShowFav){ enShowList = false; enShowPhr = false; } syncFolds(); };
+  syncFolds();
 }
 
 function enBookCard(it){
@@ -23827,10 +24103,10 @@ function drawEnCultureArticle(host, c){
   host.querySelectorAll("[data-vsay]").forEach(b => b.onclick = () => enSpeak(b.dataset.vsay));
   const doneBtn = host.querySelector("#encDone");
   if (doneBtn) doneBtn.onclick = () => {
-    const r = enRdDoneSet();
+    const r = enRdDoneSet(), t = enCk();
     if (r[c.id]){ toast("这篇已经读过啦 ✓"); return; }
-    r[c.id] = true;
-    enSaveCheck();
+    r[c.id] = true; t.read[c.id] = 1;
+    enRdSaveDone(); enSaveCheck();
     doneBtn.classList.add("on"); doneBtn.textContent = "✓ 已读完";
     toast("已读完《" + c.title + "》 ✓ 英语文化档案 +1");
   };
