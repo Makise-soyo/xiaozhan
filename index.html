@@ -1738,6 +1738,95 @@ html[data-theme="dark"] .ansy-art-card{box-shadow:0 8px 20px rgba(0,0,0,.45)}
 .ansy-art-info span.ansy-art-author{display:block;font-size:8.5px;opacity:.82;margin-top:3px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ansy-tag.art{color:#b0568f;border-color:rgba(226,96,123,.32);background:rgba(226,96,123,.09)}
 
+/* ===== 英语区 v20：番剧文化（季度热门番档案） ===== */
+.enc-wrap,.enc-art-wrap{display:flex;flex-direction:column}
+.enc-hero{position:relative;overflow:hidden;border-radius:18px;padding:15px 15px 13px;margin:2px 0 10px;color:#f7f2ee;background:linear-gradient(140deg,#241d3a 0%,#4a2c52 48%,#253a58 100%);box-shadow:0 10px 26px rgba(35,25,55,.24)}
+.enc-hero:after{content:"TV";position:absolute;right:-6px;bottom:-24px;font-family:"Noto Serif SC",serif;font-size:96px;font-weight:900;letter-spacing:-4px;color:rgba(255,255,255,.07);pointer-events:none}
+.enc-hero-deco{position:absolute;left:14px;bottom:8px;font-family:"Noto Serif SC",serif;font-size:42px;font-weight:900;letter-spacing:4px;color:rgba(255,255,255,.035);pointer-events:none;white-space:nowrap}
+.enc-kicker{display:inline-block;position:relative;z-index:1;font-size:9px;letter-spacing:1.6px;color:#e9c8ff;border:1px solid rgba(233,200,255,.35);border-radius:99px;padding:2px 8px}
+.enc-hero h3{position:relative;z-index:1;font-family:"Noto Serif SC",serif;font-size:19px;margin:8px 0 5px;line-height:1.4}
+.enc-hero p{position:relative;z-index:1;margin:0;font-size:10.5px;line-height:1.72;color:#d4c9e2}
+.enc-hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.enc-hero-stats div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:7px 4px 6px;text-align:center}
+.enc-hero-stats b{display:block;font-family:"Noto Serif SC",serif;font-size:17px;line-height:1.2;color:#fff}
+.enc-hero-stats span{display:block;font-size:8.5px;color:#cfc6de;margin-top:2px}
+.enc-tip{font-size:10.5px;line-height:1.72;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:9px 11px;margin:0 0 10px;background:var(--card)}
+.enc-tip b{color:var(--accent);margin-right:6px}
+.enc-tools{display:flex;gap:6px;margin-bottom:8px}
+.enc-search{flex:1;min-width:0;box-sizing:border-box;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:9px 12px;font-size:12px;color:var(--ink);font-family:inherit;outline:none}
+.enc-search:focus{border-color:rgba(226,96,123,.5)}
+.enc-yearbar{display:flex;gap:5px;overflow-x:auto;padding:1px 0 9px;scrollbar-width:none}
+.enc-yearbar::-webkit-scrollbar{display:none}
+.enc-year{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:5px 12px;font-size:11px;cursor:pointer;font-family:inherit}
+.enc-year.on{background:var(--ink);color:var(--card);border-color:transparent;font-weight:700}
+.enc-count{font-size:10px;color:var(--faint);margin:0 0 8px}
+.enc-group{margin:0 0 13px}
+.enc-ghd{display:flex;align-items:baseline;gap:7px;margin:3px 0 7px}
+.enc-ghd b{font-family:"Noto Serif SC",serif;font-size:16px;color:var(--ink);letter-spacing:.5px}
+.enc-ghd span{font-size:9.5px;color:var(--faint)}
+.enc-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:11px 12px 10px 15px;margin:0 0 8px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,border-color .15s}
+.enc-card:hover{transform:translateY(-1px);border-color:rgba(226,96,123,.35)}
+.enc-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ec,#e2607b)}
+.enc-card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.enc-season{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.4px;color:#fff;background:var(--ec,#e2607b);border-radius:99px;padding:2px 8px;line-height:1.5}
+.enc-tag{display:inline-block;font-size:8.5px;color:var(--ec,#d2587a);border:1px solid var(--ec,#d2587a);border-radius:99px;padding:1px 6px;line-height:1.5;opacity:.92}
+.enc-card h4{font-family:"Noto Serif SC",serif;font-size:15.5px;margin:6px 0 1px;line-height:1.4;color:var(--ink)}
+.enc-en{font-size:9.5px;color:var(--faint);font-style:italic;line-height:1.45}
+.enc-hook{font-size:11px;line-height:1.68;color:var(--muted);margin:5px 0 7px}
+.enc-causes{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.enc-cause-chip{font-size:8.5px;color:var(--muted);background:var(--accent-soft);border:1px solid rgba(226,96,123,.16);border-radius:8px;padding:2px 6px;line-height:1.5}
+.enc-card-bot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9.5px;color:var(--faint)}
+.enc-card-bot b{flex:none;color:var(--ec,#d2587a);font-weight:700}
+.enc-empty{text-align:center;font-size:11.5px;color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:22px 12px}
+.enc-note{font-size:9.5px;line-height:1.65;color:var(--faint);border-top:1px dashed var(--line);padding-top:9px;margin-top:4px}
+
+.enc-art-wrap .en-rd-tools{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.enc-art-wrap .en-rd-tools .en-rd-sp{flex:1}
+.enc-art-wrap .en-rd-tools .en-btn{padding:7px 10px;font-size:11.5px;border-radius:10px;white-space:nowrap;flex:none;width:auto;height:auto;line-height:1.4;display:inline-flex;align-items:center}
+.enc-art-wrap .en-rd-tools .en-btn.enc-primary{background:var(--ink);color:var(--card);border-color:transparent;font-weight:600}
+.enc-art{padding:0!important;overflow:hidden}
+.enc-art .en-rd-p{padding-left:13px;padding-right:13px}
+.enc-art .en-rd-src{margin-left:13px;margin-right:13px}
+.enc-art .en-rd-done{width:calc(100% - 26px);margin:12px 13px 13px;width:auto;display:block}
+.enc-art-hero{position:relative;overflow:hidden;padding:14px 14px 13px;color:#fff;background:linear-gradient(135deg,var(--ec,#7d4b9e) 0%,#231d31 100%)}
+.enc-art-hero:after{content:"★";position:absolute;right:-6px;top:-20px;font-size:96px;line-height:1;color:rgba(255,255,255,.08);pointer-events:none}
+.enc-art-hero h3{position:relative;z-index:1;font-family:"Noto Serif SC",serif;font-size:19px;margin:8px 0 2px;line-height:1.4;color:#fff}
+.enc-art-en{position:relative;z-index:1;font-size:10.5px;font-style:italic;color:rgba(255,255,255,.78);line-height:1.45}
+.enc-art-meta{position:relative;z-index:1;font-size:9.5px;color:rgba(255,255,255,.64);margin-top:4px}
+.enc-art-hook{position:relative;z-index:1;margin:8px 0 0;font-size:11px;line-height:1.72;color:#f0ebf5}
+.enc-art-hero .enc-season{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.28)}
+.enc-art-hero .enc-tag{color:#fff;border-color:rgba(255,255,255,.45)}
+.enc-why{margin:11px 13px 0;padding:9px 11px;border-radius:11px;background:var(--accent-soft);font-size:10.5px;line-height:1.68;color:var(--ink)}
+.enc-why b{display:block;font-size:9.5px;letter-spacing:.5px;color:var(--accent);margin-bottom:2px}
+.enc-facts-hd,.enc-voc-hd{display:flex;align-items:baseline;gap:7px;margin:14px 0 7px}
+.enc-facts-hd b,.enc-voc-hd b{font-size:12.5px;color:var(--ink)}
+.enc-facts-hd span,.enc-voc-hd span{font-size:9.5px;color:var(--faint)}
+.enc-facts{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.enc-fact{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px}
+.enc-fact i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-style:normal;font-weight:700;font-size:9.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.enc-fact p{margin:0;font-size:10.5px;line-height:1.68;color:var(--muted)}
+.enc-art .enc-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:0 13px;margin:10px 0 0}
+.en-wb.w-culture{color:#8a5bb8;border-color:rgba(138,91,184,.45);background:rgba(138,91,184,.09)}
+html[data-theme="dark"] .en-wb.w-culture{color:#d0b4f5;border-color:rgba(208,180,245,.4);background:rgba(208,180,245,.12)}
+.en-cult-hl{color:var(--accent);border-bottom:1px dashed rgba(226,96,123,.55);font-weight:600;cursor:pointer}
+.enc-voc{display:grid;grid-template-columns:1fr;gap:7px}
+.enc-v-item{border:1px solid var(--line);border-radius:13px;background:var(--card);padding:9px 11px;box-shadow:var(--shadow)}
+.enc-v-top{display:flex;align-items:center;gap:7px}
+.enc-v-top b{font-size:14.5px;font-family:"Noto Serif SC",serif;color:var(--ink);line-height:1.3}
+.enc-v-top i{font-style:normal;font-size:9.5px;color:var(--accent);border:1px solid rgba(226,96,123,.35);border-radius:5px;padding:0 4px;line-height:1.5}
+.enc-v-top .en-say{margin-left:auto;width:26px;height:26px;font-size:11.5px}
+.enc-v-cn{font-size:11.5px;color:var(--ink);margin-top:3px}
+.enc-v-ex{font-size:10.5px;line-height:1.6;color:var(--muted);margin-top:4px}
+.enc-v-ex span{display:block;color:var(--faint);font-size:9.5px;margin-top:1px}
+.enc-prompt{margin:13px 0 4px;border:1px solid rgba(226,96,123,.28);border-left:3px solid var(--accent);border-radius:13px;background:var(--card);padding:11px 12px}
+.enc-prompt>b{display:block;font-size:12px;color:var(--ink)}
+.enc-pq{font-size:12px;line-height:1.65;color:var(--ink);margin:6px 0 7px;font-weight:600}
+.enc-prompt details{font-size:10.5px;line-height:1.65;color:var(--muted)}
+.enc-prompt summary{cursor:pointer;color:var(--accent);font-weight:600;outline:none}
+.enc-prompt details p{margin:6px 0 0;padding:8px 10px;background:var(--accent-soft);border-radius:9px;color:var(--ink)}
+html[data-theme="dark"] .enc-card:hover{border-color:rgba(242,130,154,.35)}
+html[data-theme="dark"] .enc-card,html[data-theme="dark"] .enc-v-item{box-shadow:none}
+@media (max-width:380px){.enc-hero-stats{grid-template-columns:repeat(2,1fr)}.enc-art-wrap .en-rd-tools{flex-wrap:wrap}.enc-art-wrap .en-rd-tools .en-rd-sp{display:none}}
 /* ===== 英语区 v16：阅读交互增强（查词弹窗 / 字号 / 进度条 / 体裁筛选 / 错题回顾） ===== */
 .en-rd-tools{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:10px;color:var(--faint)}
 .en-rd-prog{flex:1;height:4px;border-radius:99px;background:var(--line);overflow:hidden}
@@ -8557,17 +8646,17 @@ function renderEnglish(){
     <div id="enDaily"></div>
     <div class="en-zones">
       <button class="en-zone${enZone === "study" ? " on" : ""}" data-ezone="study"><b>背单词</b><span>词书 · 每日打卡 · 短语</span></button>
-      <button class="en-zone${enZone === "read" ? " on" : ""}" data-ezone="read"><b>阅读区</b><span>三作品专区 · 角色阅读 · 小测验</span></button>
+      <button class="en-zone${enZone === "read" ? " on" : ""}" data-ezone="read"><b>阅读区</b><span>三作品专区 · 番剧文化 · 小测验</span></button>
     </div>
-    ${enZone === "read" ? `<div class="en-tabs en-subtabs">${[["mono", "物语专区", "gw-monogatari"], ["mygo", "MyGO 专区", "gw-mygo"], ["kaguya", "辉夜专区", "gw-kaguya"], ["reading", "阅读区", ""], ["quotes", "🎤 原话台词", ""], ["quiz", "小测验", ""]].map(([k, t, c]) => `<button data-er ="${k}" class="${c} ${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
+    ${enZone === "read" ? `<div class="en-tabs en-subtabs">${[["mono", "物语专区", "gw-monogatari"], ["mygo", "MyGO 专区", "gw-mygo"], ["kaguya", "辉夜专区", "gw-kaguya"], ["culture", "📺 番剧文化", ""], ["reading", "阅读区", ""], ["quotes", "🎤 原话台词", ""], ["quiz", "小测验", ""]].map(([k, t, c]) => `<button data-er ="${k}" class="${c} ${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
     <div id="enBody"></div>`;
   main.querySelectorAll("[data-ezone]").forEach(b => b.onclick = () => {
     if (enZone === b.dataset.ezone) return;
-    enZone = b.dataset.ezone; enQuiz = null; enQ = ""; enRdId = null; enStudy = null;
+    enZone = b.dataset.ezone; enQuiz = null; enQ = ""; enRdId = null; enCultureId = null; enStudy = null;
     renderEnglish();
   });
   main.querySelectorAll("[data-er]").forEach(b => b.onclick = () => {
-    enReadSub = b.dataset.er; enQuiz = null; enRdId = null;
+    enReadSub = b.dataset.er; enQuiz = null; enRdId = null; enCultureId = null;
     main.querySelectorAll("[data-er]").forEach(x => x.classList.toggle("on", x === b));
     drawEnBody();
   });
@@ -8607,12 +8696,13 @@ function drawEnBody(){
     if (enStudy) drawEnStudy(host); else drawEnStudyHome(host);
     return;
   }
-  if (dcard) dcard.style.display = enReadSub === "reading" ? "none" : "";
+  if (dcard) dcard.style.display = (enReadSub === "reading" || enReadSub === "culture") ? "none" : "";
   if (enReadSub === "mono"){ drawEnGuide(host, "monogatari"); return; }
   if (enReadSub === "kaguya"){ drawEnGuide(host, "kaguya"); return; }
   if (enReadSub === "mygo"){ drawEnMygo(host); return; }
   if (enReadSub === "quotes"){ drawEnQuotes(host); return; }
   if (enReadSub === "quiz"){ drawEnQuiz(host); return; }
+  if (enReadSub === "culture"){ drawEnCulture(host); return; }
   drawEnReading(host);
 }
 
@@ -23198,6 +23288,553 @@ document.addEventListener("keydown", function(e){
     if (nx) nx.click();
   }
 });
+/* ===== 英语区 v20：番剧文化（季度热门番 × 二次元记忆） ===== */
+const EN_CULTURE = [
+  {
+    id:"culture-2025-avemujica", year:2025, season:"冬", color:"#7d4b9e", tag:"高开争议",
+    tags:["MyGO 续作","两极分化","二创狂欢"],
+    title:"BanG Dream! Ave Mujica", en:"BanG Dream! Ave Mujica", studio:"SANZIGEN · 13 话 · 邦邦企划",
+    hook:"顶着《MyGO》续作与“史上最狂乐队”的期待开播，最后成了 2025 年冬天最大的争议现场。",
+    cause:[
+      "开播前东京地铁大屏与“史上最狂乐队动画”的宣传把期待拉满，首播当天登上日本推特热搜，B站二创与逐集猜剧情铺天盖地。",
+      "中后期围绕乐队解散、双重人格与第 7 话和解 Live 的展开引发巨大争议，评分一路走低，中文社区评价明显两极分化。",
+      "尽管口碑折戟，话题播放量与二创梗图仍长期霸榜，“母鸡卡”“包寿司”等吐槽成了 2025 年社区的集体记忆，官方也在完结后宣布新作。"
+    ],
+    paras:[
+      {en:"BanG Dream! Ave Mujica premiered in January 2025 as the sequel to MyGO!!!!!, one of the most popular band anime in China. Huge posters in Tokyo promised “the craziest band anime ever”, and fans waited for every episode like a {weekly|weekly} puzzle.", zh:"《BanG Dream! Ave Mujica》于 2025 年 1 月开播，是中文圈人气乐队番《MyGO!!!!!》的续作。东京街头的大幅海报打出“史上最狂乐队动画”的口号，观众像等每周一期的谜题一样等更新。"},
+      {en:"The first episodes focused on Sakiko and her new gothic band, Ave Mujica. The dark stage costumes, heavy music, and hidden family secrets made it feel like a thriller rather than a school club story.", zh:"开篇几集聚焦祥子与她的哥特风新乐队 Ave Mujica。暗色舞台服、重型音乐与隐藏的家族秘密，让它更像悬疑剧，而不是校园社团故事。"},
+      {en:"Then episode 7 arrived, and the Chinese fan base split apart. A surprise reunion concert with the old band CRYCHIC felt to some viewers like an emotional payoff; to others, it felt rushed and {betrayed|betray} the characters they had followed for weeks. Arguments spread across Bilibili, NGA, and Douban.", zh:"第 7 话播出后，中文粉丝圈彻底分裂。与旧乐队 CRYCHIC 的突然和解 Live，有人觉得情绪终于落地，也有人觉得仓促、{辜负|betray}了追了几周的人物。争论席卷 B站、NGA 和豆瓣。"},
+      {en:"By the finale, Ave Mujica was less a “good or bad” show than a shared event. Memes, parody edits, and “what if” theories kept it alive even after its score dropped, and the studio announced a new project soon after. It is a clear {case study|case-study} of how fan {expectations|expectation} can shape a season.", zh:"到完结时，《Ave Mujica》已经不只是“好看或不好看”的作品，而是一场共同事件。即使评分下滑，梗图、恶搞剪辑和“如果当时……”的脑洞仍让它保持热度，官方也很快宣布新作。它是粉丝{期待|expectation}如何塑造一季风评的典型{案例|case-study}。"}
+    ],
+    why:"看懂它，就懂 2025 年初中文动漫圈为什么一边骂一边追——这也是“期待管理”的绝佳案例。",
+    vocab:[
+      {w:"weekly", pos:"adj.", cn:"每周的；一周一次的", en:"Fans waited for every episode like a weekly puzzle.", zh:"粉丝像等每周一期的谜题一样等每一集。"},
+      {w:"betray", pos:"v.", cn:"背叛；辜负", en:"It felt rushed and betrayed the characters.", zh:"这显得仓促，辜负了角色。"},
+      {w:"case study", pos:"n.", cn:"案例研究；典型案例", en:"It is a clear case study of fan expectations.", zh:"它是粉丝期待影响作品风评的典型研究案例。"},
+      {w:"expectation", pos:"n.", cn:"期待；预期", en:"High expectations can make a show harder to enjoy.", zh:"过高的期待会让一部作品更难被享受。"},
+      {w:"polarized", pos:"adj.", cn:"两极分化的", en:"The ending left viewers polarized.", zh:"结局让观众评价两极分化。"}
+    ],
+    prompt:{q:"Why can a sequel be judged more harshly than an original anime? Use “expectation” in your answer.", a:"A sequel already has a fan base with strong expectations. When the story takes risks, viewers compare it with the original instead of judging it on its own, so disappointment feels bigger."}
+  },
+  {
+    id:"culture-2024-makeine", year:2024, season:"夏", color:"#d06b7f", tag:"恋爱黑马",
+    tags:["败犬女主","LOVE 2000","校园青春"],
+    title:"败犬女主太多了！", en:"Makeine: Too Many Losing Heroines!", studio:"A-1 Pictures · 12 话 · 轻改",
+    hook:"“恋爱败犬”也能当主角？失恋少女们的遗憾，被拍成了这个夏天最甜的青春喜剧。",
+    cause:[
+      "把“败犬”（失恋女二）扶正的设定让人眼前一亮，八奈见杏菜、烧盐柠檬、小鞠知花各有各的遗憾，被观众称为“败犬文学”。",
+      "ED 翻唱《LOVE 2000》在短视频平台翻红，校园泳池、文艺部等场景与角色歌曲带动大量二创。",
+      "在“异世界/战斗”扎堆的季番里，用细腻的青春对话与喜剧节奏杀出重围，原作销量也随之回暖。"
+    ],
+    paras:[
+      {en:"Makeine: Too Many Losing Heroines! sounds like a joke title, but it became one of the most talked-about rom-coms of summer 2024. Its hero, Kazuhiko, is an ordinary high school boy who keeps meeting girls right after they are rejected.", zh:"《败犬女主太多了！》听起来像个玩笑标题，却成了 2024 年夏天最受关注的恋爱喜剧之一。男主温水和彦是个普通高中生，总在女生刚刚失恋的时候遇见她们。"},
+      {en:"Instead of chasing the popular girls, the story gives the “losing heroines” their own {spotlight|spotlight}. Anna, Lemon, and Chika are funny, messy, and hurt in different ways, and the show treats their small {heartbreaks|heartbreak} with surprising care.", zh:"故事没有去追那些人气女主，而是把{聚光灯|spotlight}留给了“败犬女主”们。八奈见、柠檬、小鞠各有各的好笑、混乱与受伤，作品却异常认真地对待她们的每一次{心碎|heartbreak}。"},
+      {en:"The ending theme, a cover of “LOVE 2000”, went viral on short-video platforms, bringing the anime to viewers who had not watched a rom-com in years. Fans also loved the show's warm summer colors and its {awkward|awkward} but honest conversations.", zh:"翻唱自《LOVE 2000》的片尾曲在短视频平台走红，把这部番带给了多年不看恋爱喜剧的观众。大家也喜欢它温暖的夏日色调，以及那些{笨拙|awkward}却真诚的对话。"},
+      {en:"In a season full of fantasy battles, Makeine won by making ordinary feelings feel big. It showed that a story about losing can still {charm|charm} an audience if the characters are allowed to be imperfect.", zh:"在充满奇幻战斗的一季里，《败犬女主》靠把普通情绪拍得很大而胜出。它证明了：只要允许角色不完美，关于“失恋”的故事依然能{打动|charm}观众。"}
+    ],
+    why:"“败犬”这个词在中日二次元语境里很常用，这部番是理解它的最佳入口。",
+    vocab:[
+      {w:"spotlight", pos:"n.", cn:"聚光灯；公众关注的中心", en:"The story gives the losing heroines their own spotlight.", zh:"故事把聚光灯留给了败犬女主们。"},
+      {w:"heartbreak", pos:"n.", cn:"心碎；失恋的痛苦", en:"The show treats their small heartbreaks with care.", zh:"作品认真对待她们的小小失恋。"},
+      {w:"awkward", pos:"adj.", cn:"尴尬的；笨拙的", en:"Their conversations are awkward but honest.", zh:"她们的对话笨拙却真诚。"},
+      {w:"charm", pos:"v.", cn:"打动；迷住", en:"A story about losing can still charm an audience.", zh:"关于失恋的故事依然能打动观众。"},
+      {w:"rom-com", pos:"n.", cn:"浪漫喜剧；恋爱喜剧", en:"It became the season's most talked-about rom-com.", zh:"它成了当季讨论度最高的恋爱喜剧。"}
+    ],
+    prompt:{q:"What makes a “losing heroine” more interesting than a perfect main character? Answer in two or three sentences.", a:"A losing heroine has a clear flaw or regret, so she feels more real. Her failure gives the story room for humor and growth, and readers can easily see themselves in her."}
+  },
+  {
+    id:"culture-2024-gbc", year:2024, season:"春", color:"#c94f5e", tag:"原创黑马",
+    tags:["3D 乐队","摇滚","东映原创"],
+    title:"哭泣少女乐队", en:"Girls Band Cry", studio:"东映动画 · 13 话 · 原创",
+    hook:"“我不想认输！”东映用 3D 摇滚现场，把一个退学少女的怒气唱成了夏天。",
+    cause:[
+      "井芹仁菜的暴躁与坚持、桃香等成员的真实挫败，被观众称为“乐队番里难得的粗粝感”。",
+      "东映 3D 的画面表现、Live 演出与《空之箱》等歌曲刷屏，常被拿来和 MyGO 比较，带起“乐队番复兴”的讨论。",
+      "“竖中指”“爆粗”“不和解”等反套路桥段在社区出圈，证明原创乐队番不靠贴贴也能靠情绪打动人。"
+    ],
+    paras:[
+      {en:"Girls Band Cry was an original anime from Toei Animation that aired in spring 2024. Its hero, Nina Iseri, drops out of school and ends up in Tokyo with her guitar and a very short {temper|temper}.", zh:"《哭泣少女乐队》是东映动画 2024 年春季播出的原创番。主角井芹仁菜退学后带着吉他来到东京，脾气一点就着。"},
+      {en:"She joins a band with Momoka, a former star who has given up on her dream, and two other girls who are still figuring out their lives. Their music is loud, angry, and honest, and the 3D concert scenes make the band feel {physically|physical} present.", zh:"她与放弃梦想的前偶像桃香，以及另外两个还在摸索人生的女孩组成乐队。她们的音乐响亮、愤怒、诚实，3D Live 让人感觉乐队就站在眼前。"},
+      {en:"Many viewers compared it with MyGO, since both are girls' band stories with messy emotions. But Girls Band Cry is {rougher|rough}: the characters curse, fail, and refuse to smile for the camera, which made their small victories feel earned.", zh:"很多观众拿它和 MyGO 比较，因为两者都是情绪一团乱的少女乐队故事。但《哭泣少女乐队》更{粗粝|rough}：角色会骂人、会失败、也不肯对着镜头假笑，所以每一次小胜利都显得来之不易。"},
+      {en:"Songs such as “Sora no Hako” and the band's fierce live performances became fan favorites. The show proved that an original anime without an existing fan base can still {break out|break-out} by giving its characters real anger and real heart.", zh:"《空之箱》等歌曲和乐队凶猛的现场演出成为粉丝心头好。它证明了：没有既有粉丝基础的原创番，只要角色有真实的愤怒与真心，依然可以{破圈|break-out}。"}
+    ],
+    why:"如果你喜欢 MyGO 的乐队关系，这部更“野生”的原创番正好可以和它对照着看。",
+    vocab:[
+      {w:"temper", pos:"n.", cn:"脾气；暴躁", en:"Nina has a very short temper.", zh:"仁菜脾气一点就着。"},
+      {w:"physically", pos:"adv.", cn:"身体上； physically present 有真实存在感", en:"The 3D concert scenes make the band feel physically present.", zh:"3D 演出让乐队有真实的存在感。"},
+      {w:"rough", pos:"adj.", cn:"粗粝的；粗糙的", en:"Girls Band Cry feels rougher than MyGO.", zh:"《哭泣少女乐队》比 MyGO 更粗粝。"},
+      {w:"break out", pos:"phr.", cn:"破圈；突破重围", en:"An original anime can still break out.", zh:"原创动画依然能够破圈。"},
+      {w:"original", pos:"adj.", cn:"原创的；非改编的", en:"It is an original anime, not based on a manga.", zh:"它是原创动画，并非漫改。"}
+    ],
+    prompt:{q:"Do you prefer a “polished” band story or a “rough” one? Explain your choice with one example.", a:"I prefer a rough one because the mistakes feel real. When characters fail and get angry, their final performance feels like something they earned instead of a perfect show."}
+  },
+  {
+    id:"culture-2023-frieren", year:2023, season:"秋", color:"#4f8b82", tag:"口碑神作",
+    tags:["时间与告别","治愈","全球好评"],
+    title:"葬送的芙莉莲", en:"Frieren: Beyond Journey's End", studio:"MADHOUSE · 28 话 · 漫改",
+    hook:"勇者讨伐魔王之后的故事——用五十年后的一场重聚，教会我们认真告别。",
+    cause:[
+      "“打败魔王之后”的反套路开场与时间流逝的设定打动观众，被评价为“安静却后劲很大”。",
+      "“Aura，自尽吧”（阿乌拉自裁）名场面与芙莉莲的淡定颜艺成为二创热梗，严肃奇幻与冷幽默并存。",
+      "在欧美与国内评分平台口碑极高，带动漫画销量增长，也让“精灵/寿命差”成为奇幻作品的新热点。"
+    ],
+    paras:[
+      {en:"Frieren: Beyond Journey's End starts after the adventure is over. The hero party has already defeated the Demon King, and the elf mage Frieren returns to a quiet life that will last for centuries.", zh:"《葬送的芙莉莲》从冒险结束之后讲起。勇者小队已经打倒魔王，精灵魔法使芙莉莲回到平静的生活——而这样的日子还会持续几百年。"},
+      {en:"When her human friends grow old and die, Frieren realizes she never took the time to understand them. She sets out on a new journey with two young companions, trying to {catch up|catch-up} with the feelings she missed.", zh:"当人类朋友渐渐老去、离世，芙莉莲才意识到自己从未认真理解过他们。她带着两个年轻同伴重新踏上旅途，去{追赶|catch-up}那些错过的情感。"},
+      {en:"The series moves slowly on purpose. It is full of small {gestures|gesture}—a gift, a meal, a promise—that become meaningful years later. Its famous scene where Frieren tells a demon to kill herself with a calm face became an unexpected meme among fans.", zh:"作品的慢是刻意的。它布满细小的{举动|gesture}——一份礼物、一顿饭、一个约定——多年后才发现都算数。芙莉莲面无表情地让恶魔“自尽”的名场面，则意外成了粉丝热梗。"},
+      {en:"Frieren won praise around the world for its gentle writing and beautiful animation. It also gave fantasy fans a new way to think about long life: not as a gift, but as a chance to remember the people who changed you.", zh:"芙莉莲凭温柔的剧本与精美的制作赢得全球好评。它也让奇幻观众重新理解长寿：那不是单纯的恩赐，而是有机会记住那些改变过你的人。"}
+    ],
+    why:"想学“安静但高级”的英文叙述，这部番的节奏感很值得对照原文体会。",
+    vocab:[
+      {w:"gesture", pos:"n.", cn:"举动；姿态", en:"Small gestures become meaningful years later.", zh:"细小的举动多年后变得有意义。"},
+      {w:"catch up", pos:"phr.", cn:"赶上；补上", en:"Frieren tries to catch up with the feelings she missed.", zh:"芙莉莲试图补上错过的情感。"},
+      {w:"farewell", pos:"n.", cn:"告别；辞别", en:"The story is really about learning to say farewell.", zh:"这个故事其实讲的是学会告别。"},
+      {w:"lifespan", pos:"n.", cn:"寿命；寿命长度", en:"Elf lifespan makes human years feel short.", zh:"精灵的寿命让人类的岁月显得短暂。"},
+      {w:"gentle", pos:"adj.", cn:"温柔的；柔和的", en:"Its gentle writing won praise worldwide.", zh:"它温柔的笔触赢得了全球赞誉。"}
+    ],
+    prompt:{q:"If you could live for a thousand years, would you want to? Give one advantage and one problem.", a:"I would want to because I could learn many skills and see how the world changes. The problem is that I would have to say goodbye to many people I love."}
+  },
+  {
+    id:"culture-2023-mygo", year:2023, season:"夏", color:"#b84a7a", tag:"社区顶流",
+    tags:["重力","春日影","一辈子"],
+    title:"BanG Dream! It's MyGO!!!!!", en:"BanG Dream! It's MyGO!!!!!", studio:"SANZIGEN · 13 话 · 邦邦企划",
+    hook:"“为什么要演奏春日影！”一部乐队番，靠别扭的人际关系和 3D Live 成了中文社区的年更梗源。",
+    cause:[
+      "第 7 话《春日影》名场面让“为什么要演奏春日影”“重力”“一辈子”等台词变成通用梗，B站二创与逐集解析爆发。",
+      "爱音、素世、灯、立希、乐奈五人各有缺陷，关系又别扭又真实，“迷路也没关系”击中大量观众。",
+      "3D Live 与剧中曲《诗超绊》《春日影》等成为翻唱热点，也让续作 Ave Mujica 未播先热。"
+    ],
+    paras:[
+      {en:"BanG Dream! It's MyGO!!!!! aired in summer 2023 as part of a long-running band franchise. To many viewers, it looked like a side project—until the story became one of the most talked-about anime of the season in China.", zh:"《BanG Dream! It's MyGO!!!!!》于 2023 年夏天作为长寿乐队企划的一部分播出。很多人起初以为它只是外传，直到它成了当季中文圈讨论度最高的动画之一。"},
+      {en:"The show follows five girls with very different {flaws|flaw}: Anon, a transfer student who wants to be liked; Tomori, who struggles to speak her feelings; Soyo, who hides behind a polite smile; Taki, who clashes with everyone; and Raana, a drifting guitar genius.", zh:"故事跟着五个各有{缺陷|flaw}的女孩：想被喜欢的转学生爱音；难以把感情说出口的灯；躲在礼貌微笑后面的素世；和所有人起冲突的立希；以及神出鬼没的吉他天才乐奈。"},
+      {en:"Instead of a smooth friendship story, MyGO shows bands as fragile and messy. The famous “Haruhikage” scene in episode 7 turns a live performance into a disaster, and fans turned its lines into endless memes about “gravity” and “lifelong promises”.", zh:"MyGO 没有写顺滑的友情，而是把乐队拍得脆弱又混乱。第 7 话著名的《春日影》场景把一场 Live 变成灾难，粉丝则把台词变成关于“重力”和“一辈子”的无穷梗。"},
+      {en:"Its 3D concert scenes and songs such as “Hitoshizuku” and “Haruhikage” won over viewers who rarely watch music anime. More than a hit, MyGO created a new way for Chinese fans to fall in love with a band project—and made its sequel Ave Mujica a {highly anticipated|anticipate} event.", zh:"3D 演出与《诗超绊》《春日影》等歌曲征服了平时不看音乐番的观众。MyGO 不只是一部热门动画，它让中文粉丝重新爱上了乐队企划，也让续作 Ave Mujica 成为{备受期待|anticipate}的事件。"}
+    ],
+    why:"如果只选一部来理解“中文二次元社区梗文化”，MyGO 几乎是必修课。",
+    vocab:[
+      {w:"flaw", pos:"n.", cn:"缺陷；瑕疵", en:"Each member has a very different flaw.", zh:"每个成员都有非常不同的缺陷。"},
+      {w:"anticipated", pos:"adj.", cn:"备受期待的", en:"The sequel became a highly anticipated event.", zh:"续作成了备受期待的事件。"},
+      {w:"fragile", pos:"adj.", cn:"脆弱的；易碎的", en:"MyGO shows bands as fragile and messy.", zh:"MyGO 把乐队拍得脆弱又混乱。"},
+      {w:"meme", pos:"n.", cn:"梗；模因", en:"Fans turned the lines into endless memes.", zh:"粉丝把这些台词变成了无穷的梗。"},
+      {w:"franchise", pos:"n.", cn:"系列企划；IP 系列", en:"It is part of a long-running band franchise.", zh:"它属于一个长期运行的乐队系列企划。"}
+    ],
+    prompt:{q:"Why do “messy” characters often become more popular than perfect ones? Use “flaw” in your answer.", a:"Messy characters have visible flaws, so their choices feel human. Viewers can argue about them, root for them, and see their own weaknesses in the story."}
+  },
+  {
+    id:"culture-2023-oshi", year:2023, season:"春", color:"#c9749d", tag:"全球爆款",
+    tags:["YOASOBI","偶像产业","90 分钟首集"],
+    title:"【我推的孩子】", en:"Oshi no Ko", studio:"动画工房 · 11 话 · 漫改",
+    hook:"首集 90 分钟 + YOASOBI《アイドル》——它把偶像产业的糖衣和黑幕一起拍了出来。",
+    cause:[
+      "YOASOBI 演唱的 OP《アイドル（Idol）》在 YouTube 与短视频平台全球爆红，成为第一首霸榜全球榜的日文动画歌之一。",
+      "90 分钟首集与“转生为偶像之子”的设定制造巨大话题，星野爱、阿库亚、露比的人物关系引发大量讨论。",
+      "对偶像产业、网络暴力与娱乐资本的描写引发争议与反思，“演艺圈黑暗面”成为当季最热的文化议题之一。"
+    ],
+    paras:[
+      {en:"Oshi no Ko began in spring 2023 with a 90-minute first episode, a rare event for TV anime. The story starts with a doctor who is reborn as the child of a famous {idol|idol}, Ai Hoshino.", zh:"《【我推的孩子】》于 2023 年春季开播，首集长达 90 分钟，这在 TV 动画里相当罕见。故事从一位医生转生为当红{偶像|idol}星野爱的孩子开始。"},
+      {en:"The opening song “Idol” by YOASOBI became a worldwide hit, with its fast dance and sharp lyrics spreading on short-video platforms. Even listeners who did not know the story were singing the line about the perfect idol.", zh:"YOASOBI 演唱的 OP《Idol》成为全球热门，利落的舞蹈与尖锐的歌词在短视频平台扩散。即使不知道剧情的人，也会哼那句关于“完美偶像”的歌词。"},
+      {en:"The show looks bright on the surface, but it is really about the dark side of the entertainment business: fan pressure, online {harassment|harassment}, and adults who use young performers. These themes started heated {debates|debate} about how idols are treated in real life.", zh:"作品表面光鲜，真正写的却是娱乐业的暗面：粉丝压力、网络{暴力|harassment}，以及利用年轻表演者的大人。这些主题引发了关于现实中偶像待遇的激烈{讨论|debate}。"},
+      {en:"Some viewers worried that the series was too {cynical|cynical} about the industry, while others praised it for saying things fans rarely hear. Either way, Oshi no Ko made “the cost of being liked” a major cultural conversation.", zh:"有观众觉得作品对行业太{犬儒|cynical}，也有人称赞它说出了粉丝平时听不到的话。无论如何，《我推的孩子》让“被喜欢的代价”成为一场重要的文化讨论。"}
+    ],
+    why:"“推し（oshi）”已经进入中文二次元日常用语，这部番能帮你理解“推”文化的甜与痛。",
+    vocab:[
+      {w:"idol", pos:"n.", cn:"偶像；爱豆", en:"She is reborn as the child of a famous idol.", zh:"她转生为一位著名偶像的孩子。"},
+      {w:"harassment", pos:"n.", cn:"骚扰；网络暴力", en:"The story shows the harm of online harassment.", zh:"故事展现了网络暴力的伤害。"},
+      {w:"debate", pos:"n./v.", cn:"辩论；讨论", en:"The themes started heated debates about idols.", zh:"这些主题引发了关于偶像的激烈讨论。"},
+      {w:"cynical", pos:"adj.", cn:"犬儒的；愤世嫉俗的", en:"Some viewers thought the series was too cynical.", zh:"有些观众觉得作品太愤世嫉俗。"},
+      {w:"reborn", pos:"adj.", cn:"转生的；重生的", en:"The doctor is reborn as an idol's child.", zh:"医生转生成了偶像的孩子。"}
+    ],
+    prompt:{q:"Is it fair that idols must look perfect all the time? Why or why not?", a:"No, it is not fair. Fans enjoy a perfect image, but idols are still people who get tired and make mistakes. The pressure can become harmful when it never stops."}
+  },
+  {
+    id:"culture-2022-bocchi", year:2022, season:"秋", color:"#e07a5f", tag:"年度黑马",
+    tags:["社恐共鸣","乐队热","二创狂潮"],
+    title:"孤独摇滚！", en:"Bocchi the Rock!", studio:"CloverWorks · 12 话 · 漫改",
+    hook:"“社恐少女想当好吉他手”——一部四格漫改，让整个秋天都在刷结束乐队。",
+    cause:[
+      "波奇酱的社恐独白与崩溃颜艺被做成海量表情包，很多人说“这演的不是她，是我”。",
+      "“结束乐队”的演奏与翻唱在 B站/短视频疯传，带动吉他销量与“学乐器”讨论，出现“因为波奇去学吉他”的说法。",
+      "OP《青春情结》与剧中歌成为年度循环曲，原作漫画和“下北泽”背景也被更多人打卡。"
+    ],
+    paras:[
+      {en:"Bocchi the Rock! aired in autumn 2022 and quickly became the season's biggest surprise. Its hero, Hitori “Bocchi” Gotoh, is a shy girl who plays guitar alone in her closet but dreams of joining a real band.", zh:"《孤独摇滚！》于 2022 年秋季播出，很快成了当季最大黑马。主角后藤一里（波奇酱）是个害羞的女孩，只敢在壁橱里独自弹吉他，却梦想加入真正的乐队。"},
+      {en:"The show turns Bocchi's social {anxiety|anxiety} into {inventive|invent} visual comedy: her face collapses into scribbles, her body turns into a puddle, and the background melts into strange colors. Fans called it “too real” and shared her reactions as memes.", zh:"作品把波奇的社交{焦虑|anxiety}拍成富有{创意|invent}的视觉喜剧：脸垮成涂鸦、身体融成一滩、背景变成怪异颜色。粉丝大呼“太真实了”，并把她的反应做成表情包。"},
+      {en:"Musically, the anime was just as ambitious. The band Kessoku Band performs full songs, and the ending animations and cover songs made its {soundtrack|soundtrack} a hit. Many viewers said they bought a guitar after watching, or returned to an instrument they had {quit|quit}.", zh:"音乐上它同样野心十足。结束乐队会完整演奏歌曲，ED 动画与翻唱让{原声带|soundtrack}大卖。许多观众说看完就去买了吉他，或重新捡起了曾经{放弃|quit}的乐器。"},
+      {en:"Bocchi the Rock! also reminded the industry that a low-key slice-of-life story can be a global talking point. Its mix of {awkward|awkward} humor and sincere love for music made it one of the most beloved anime of the year.", zh:"《孤独摇滚！》也提醒业界：低调的日常故事同样可以成为全球话题。它把{尴尬|awkward}的幽默与对音乐真诚的爱混在一起，成了当年最受喜爱的动画之一。"}
+    ],
+    why:"“社恐共鸣 + 乐队”是近年最能被普通观众接住的二次元情绪，这部番是起点。",
+    vocab:[
+      {w:"anxiety", pos:"n.", cn:"焦虑；社交恐惧", en:"The show turns Bocchi's social anxiety into visual comedy.", zh:"作品把波奇的社交焦虑拍成视觉喜剧。"},
+      {w:"inventive", pos:"adj.", cn:"有创意的；善于发明的", en:"The visual jokes are inventive and surprising.", zh:"视觉笑点既有创意又出人意料。"},
+      {w:"soundtrack", pos:"n.", cn:"原声带；配乐", en:"Its soundtrack became a hit.", zh:"它的原声带大受欢迎。"},
+      {w:"quit", pos:"v.", cn:"放弃；退出", en:"Some viewers returned to an instrument they had quit.", zh:"一些观众重新捡起曾经放弃的乐器。"},
+      {w:"slice-of-life", pos:"adj./n.", cn:"日常系的；生活切片", en:"It is a low-key slice-of-life story.", zh:"这是一个低调的日常系故事。"}
+    ],
+    prompt:{q:"Have you ever wanted to learn an instrument after watching a music anime? What stops people from starting?", a:"Yes, music anime makes practice look exciting. People often stop because they are afraid of being bad at first or because they do not have time to practice every day."}
+  },
+  {
+    id:"culture-2022-lycoris", year:2022, season:"夏", color:"#3f8fbf", tag:"原创黑马",
+    tags:["千束×泷奈","原创番","结局争议"],
+    title:"莉可丽丝", en:"Lycoris Recoil", studio:"A-1 Pictures · 13 话 · 原创",
+    hook:"少女特工 × 咖啡店 × 直球双女主，夏日原创番硬生生杀成顶流。",
+    cause:[
+      "千束与泷奈的互动被大量二创与 CP 剪辑推成现象，“千束色”与“sakana（鱼）”等梗在社区扩散。",
+      "原创动画没有原作剧透，每周逐集猜剧情、看打戏和日常反差，让讨论热度长期居高。",
+      "结局走向引发不小争议：有人觉得收束太软、主线没展开，也有人认为日常与角色魅力已经值回票价。"
+    ],
+    paras:[
+      {en:"Lycoris Recoil was an original anime that aired in summer 2022. It imagines a Japan where young girls called Lycoris secretly keep the peace with guns and their own {strict|strict} rules.", zh:"《莉可丽丝》是 2022 年夏季播出的原创动画。它设想了一个由少女特工“Lycoris”持枪、按{严格|strict}规则秘密维持治安的日本。"},
+      {en:"Chisato, a cheerful girl who refuses to kill, and Takina, a serious and cool sniper, are paired to work at a small café. Their opposite personalities produced endless fan art, clip edits, and “shipping” posts.", zh:"拒绝杀人的开朗少女千束，与认真冷静的狙击手泷奈被配到一家小咖啡店工作。两人相反的性格催生了无数二创、剪辑和“嗑 CP”帖。"},
+      {en:"Because the story was original, nobody knew what would happen next. Every week fans {theorized|theorize} about the villains' plans and the meaning of the title, while the show's mix of cute café scenes and sudden gunfights kept viewers {hooked|hook}.", zh:"因为是原创动画，没人知道下一集会发生什么。每周粉丝都在{推演|theorize}反派的计划与标题的含义，而可爱咖啡店日常与突然枪战的混搭让观众一直{上头|hook}。"},
+      {en:"The ending divided the {fandom|fandom}: some felt the main plot ended too easily, while others were satisfied by Chisato and Takina's growth. Either way, LycoReco proved that an original summer anime could become a {social-media|social-media} event.", zh:"结局让{粉丝圈|fandom}分化：有人觉得主线收得太轻，也有人对千束与泷奈的成长感到满足。无论如何，《莉可丽丝》证明了夏季原创动画也能成为{社交媒体|social-media}事件。"}
+    ],
+    why:"想理解“原创番为什么更容易嗑 CP、也更容易因结局翻车”，这部是典型样本。",
+    vocab:[
+      {w:"strict", pos:"adj.", cn:"严格的；严厉的", en:"The Lycoris follow strict rules.", zh:"Lycoris 遵守严格的规则。"},
+      {w:"theorize", pos:"v.", cn:"推测；建立理论", en:"Fans theorized about the villains' plans every week.", zh:"粉丝每周都在推测反派的计划。"},
+      {w:"hook", pos:"v.", cn:"吸引住；迷住", en:"The mix of café scenes and gunfights kept viewers hooked.", zh:"咖啡店日常与枪战的混搭让观众一直上头。"},
+      {w:"fandom", pos:"n.", cn:"粉丝圈；同人圈", en:"The ending divided the fandom.", zh:"结局让粉丝圈分化。"},
+      {w:"plot", pos:"n.", cn:"剧情；情节", en:"Some viewers felt the main plot ended too easily.", zh:"有些观众觉得主线收得太轻。"}
+    ],
+    prompt:{q:"Do original anime have an advantage over adaptations? Explain one advantage and one risk.", a:"Original anime have an advantage because nobody knows spoilers, so weekly discussion is exciting. The risk is that the ending can feel unprepared, which makes fans angrier."}
+  },
+  {
+    id:"culture-2020-jujutsu", year:2020, season:"秋", color:"#5a63b8", tag:"后鬼灭爆款",
+    tags:["领域展开","OP 洗脑","五条悟"],
+    title:"咒术回战", en:"Jujutsu Kaisen", studio:"MAPPA · 24 话 · 漫改",
+    hook:"“领域展开”一响，全班都在比手势——它是鬼灭之后最成功的少年漫改。",
+    cause:[
+      "“领域展开”“无量空处”等招式名和手势成为短视频模仿模板，五条悟摘眼罩一度刷屏。",
+      "OP《廻廻奇譚》与 ED《LOST IN PARADISE》MV 病毒式传播，带动动画音乐与“涩谷事变”篇的讨论。",
+      "在《鬼灭》之后证明少年漫改仍能制造全民级热度，也让 MAPPA 成为话题制作公司；后续“涩谷事变”篇因制作过劳也引发行业讨论。"
+    ],
+    paras:[
+      {en:"Jujutsu Kaisen arrived in October 2020, just as Demon Slayer was ending its reign. It follows Itadori, a student who swallows a cursed finger and shares his body with a dangerous {curse|curse} named Sukuna.", zh:"《咒术回战》于 2020 年 10 月开播，正值《鬼灭之刃》热潮尾声。故事跟着虎杖悠仁展开：他吞下特级咒物手指，身体里住进了危险的{诅咒|curse}两面宿傩。"},
+      {en:"The anime's action scenes were fast and {stylish|stylish}, and its opening song “Kaikai Kitan” became a hit on music charts. Viewers filled TikTok and Bilibili with jokes about “domain expansion” and copied the hand signs of popular characters.", zh:"动画打戏又快又{时髦|stylish}，OP《廻廻奇譚》也登上音乐榜。观众在 TikTok 和 B站刷满“领域展开”的玩笑，并模仿人气角色的结印手势。"},
+      {en:"Gojo Satoru, the white-haired teacher, became a {viral|viral} icon. Clips of him removing his blindfold were shared everywhere, and his catchphrase-like lines were quoted by fans who had never read the manga.", zh:"白发老师五条悟成了{病毒式传播|viral}的偶像。他摘下眼罩的片段到处流传，连没看过漫画的粉丝也在引用他的名台词。"},
+      {en:"The series proved that a new shonen adaptation could still dominate the conversation after Demon Slayer. At the same time, the later Shibuya Incident season sparked debate about animator {workload|workload}, showing how huge popularity can also bring pressure on studios.", zh:"它证明在《鬼灭》之后，新的少年漫改依然能统治话题。同时，后续“涩谷事变”篇也引发了对动画师{工作负荷|workload}的讨论——超高人气同样会给制作公司带来压力。"}
+    ],
+    why:"“领域展开”已经成了跨圈层手势梗，理解它就能接住很多中文社区的玩笑。",
+    vocab:[
+      {w:"curse", pos:"n.", cn:"诅咒；咒术", en:"Itadori shares his body with a dangerous curse.", zh:"虎杖体内住着一个危险的诅咒。"},
+      {w:"stylish", pos:"adj.", cn:"时髦的；帅气的", en:"The action scenes are fast and stylish.", zh:"打戏又快又帅。"},
+      {w:"viral", pos:"adj.", cn:"病毒式传播的；爆火的", en:"Gojo became a viral icon.", zh:"五条悟成了爆火偶像。"},
+      {w:"workload", pos:"n.", cn:"工作负荷；工作量", en:"The season sparked debate about animator workload.", zh:"这一季引发了对动画师工作负荷的讨论。"},
+      {w:"adapt", pos:"v.", cn:"改编；适应", en:"The manga was adapted into a hit anime.", zh:"这部漫画被改编成了热门动画。"}
+    ],
+    prompt:{q:"Why do hand signs and short catchphrases spread so easily online?", a:"They are easy to copy and easy to recognize. A short gesture works without language, so people can join the joke even if they have not watched the show."}
+  },
+  {
+    id:"culture-2019-kimetsu", year:2019, season:"春", color:"#3e7fa8", tag:"国民现象",
+    tags:["第 19 话","社会现象","票房纪录"],
+    title:"鬼灭之刃", en:"Demon Slayer: Kimetsu no Yaiba", studio:"ufotable · 26 话 · 漫改",
+    hook:"一集“火之神神乐”把全日本拉进电影院，也把 TV 动画变成国民话题。",
+    cause:[
+      "第 19 话炭治郎与祢豆子的战斗作画封神，配合《灶门炭治郎之歌》在社交平台刷屏，“神回”成为出圈关键词。",
+      "电视动画热度延续到剧场版《无限列车篇》，刷新日本影史票房纪录，让 TV 动画的国民影响力达到新高度。",
+      "“呼吸法”“全集中”成为模仿梗，带动漫画销量暴涨与“鬼灭现象”，甚至进入日本年度流行语讨论。"
+    ],
+    paras:[
+      {en:"Demon Slayer: Kimetsu no Yaiba began in April 2019 as a well-liked action series about a boy who joins a demon-hunting {corps|corps} to save his sister. By the end of the year, it had become a national {phenomenon|phenomenon}.", zh:"《鬼灭之刃》于 2019 年 4 月开播，起初是一部颇受欢迎的动作番：少年为救妹妹加入猎鬼{队|corps}。到年底，它已成了国民级{现象|phenomenon}。"},
+      {en:"The turning point was episode 19. Its {stunning|stun} sword-fighting sequence and the song “Kamado Tanjiro no Uta” spread across social media, and even people who did not usually watch anime began to talk about it.", zh:"转折点是第 19 话。{惊艳|stun}的剑斗作画与《灶门炭治郎之歌》席卷社交媒体，连平时不看动画的人也开始讨论。"},
+      {en:"Then came the film Mugen Train in 2020. It broke Japanese box-office records and made the series a household name. Publishers also enjoyed a “Kimetsu boom”, as new readers rushed to buy the manga.", zh:"随后 2020 年的剧场版《无限列车篇》上映，刷新日本票房纪录，让这个系列家喻户晓。出版社也迎来“鬼灭热潮”，新读者蜂拥购买漫画。"},
+      {en:"Fans copied the “breathing styles” in playgrounds and at school sports days, while the word “zen-shū-chū” (total concentration) entered everyday jokes. Few anime have {blurred|blur} the line between subculture and mainstream so completely.", zh:"粉丝在操场和学校运动会上模仿“呼吸法”，“全集中”也进入日常玩笑。很少有动画能像它这样彻底{模糊|blur}亚文化与主流的边界。"}
+    ],
+    why:"“神回”“全集中”都是中文二次元高频词，这部作品是它们进入大众视野的关键节点。",
+    vocab:[
+      {w:"corps", pos:"n.", cn:"军团；队伍", en:"Tanjiro joins a demon-hunting corps.", zh:"炭治郎加入了猎鬼队。"},
+      {w:"phenomenon", pos:"n.", cn:"现象；奇迹", en:"The series became a national phenomenon.", zh:"这个系列成了国民现象。"},
+      {w:"stun", pos:"v.", cn:"使震惊；使惊艳", en:"The episode stunned viewers with its sword fight.", zh:"这一话用剑斗惊艳了观众。"},
+      {w:"blur", pos:"v.", cn:"模糊；使界限不清", en:"It blurred the line between subculture and mainstream.", zh:"它模糊了亚文化与主流的边界。"},
+      {w:"household", pos:"n./adj.", cn:"家庭；家喻户晓的", en:"The film made the series a household name.", zh:"剧场版让这个系列家喻户晓。"}
+    ],
+    prompt:{q:"What makes a single episode become a “legendary episode”? List two reasons.", a:"It needs a surprising emotional peak and visual scenes that people want to replay. If it also has a memorable song or line, it becomes easy to share online."}
+  },
+  {
+    id:"culture-2018-violet", year:2018, season:"冬", color:"#5b7fc7", tag:"作画话题",
+    tags:["CM 霸权","京都动画","书信单元剧"],
+    title:"紫罗兰永恒花园", en:"Violet Evergarden", studio:"京都动画 · 13 话 · 轻改",
+    hook:"“我想知道，爱是什么意思。”一封封信替少女学会情感。",
+    cause:[
+      "开播前的高规格广告被称作“CM 霸权”，“这 CM 太强了，正片一定很神”的期待与“会不会过誉”的争论同时出现。",
+      "京都动画细腻到近乎奢侈的作画与每集一封信的单元剧，让“催泪”和“画面壁纸”成为讨论关键词。",
+      "Netflix 全球同步发行，让它成为很多海外观众第一次认真追的京都动画，也带动“代笔/书信”题材回暖。"
+    ],
+    paras:[
+      {en:"Before Violet Evergarden aired in January 2018, its commercials were already famous. The beautiful ads were so polished that fans called them “CM {hegemony|hegemony}” and wondered whether the TV series could possibly live up to them.", zh:"2018 年 1 月《紫罗兰永恒花园》开播前，它的广告就已经出名。精美到极致的 CM 让粉丝称之为“CM {霸权|hegemony}”，也让人担心正片能否对得起期待。"},
+      {en:"The story follows Violet, a former child soldier who lost her arms in war. She works as a {ghostwriter|ghostwriter}, writing letters for people who cannot put their feelings into words. Each {episode|episode} is a small story about love, regret, or goodbye.", zh:"故事跟着薇尔莉特展开：她曾是童兵，在战争中失去了双臂。她成为{代笔人|ghostwriter}，替那些无法把感情写出口的人写信。每一{集|episode}都是关于爱、遗憾或告别的小故事。"},
+      {en:"Kyoto Animation's {delicate|delicate} animation—especially Violet's mechanical hands and the detailed European-style scenery—became a talking point of its own. Some viewers found the drama too {sentimental|sentimental}, while others praised its patience and kindness.", zh:"京都动画{细腻|delicate}的作画——尤其是薇尔莉特的机械手与细致的欧式风景——本身就成了话题。有人觉得剧情过于{煽情|sentimental}，也有人称赞它的耐心与温柔。"},
+      {en:"Its global release on Netflix introduced the studio to a wider audience. More importantly, Violet's question—“I want to know what ‘I love you’ means”—turned a war story into a lesson about learning to {express|express} feelings.", zh:"Netflix 的全球发行让更多观众认识了这家工作室。更重要的是，薇尔莉特那句“我想知道‘我爱你’是什么意思”，把战争故事变成了学习{表达|express}情感的一课。"}
+    ],
+    why:"“CM 霸权”是二次元圈形容宣传片太强的常用说法，这部作品就是这个词的来源之一。",
+    vocab:[
+      {w:"hegemony", pos:"n.", cn:"霸权；支配地位", en:"Fans called the ads “CM hegemony”.", zh:"粉丝把这些广告称为“CM 霸权”。"},
+      {w:"ghostwriter", pos:"n.", cn:"代笔人；枪手", en:"Violet works as a ghostwriter.", zh:"薇尔莉特是一名代笔人。"},
+      {w:"episode", pos:"n.", cn:"一集；一段经历", en:"Each episode tells a small story.", zh:"每一集讲一个小故事。"},
+      {w:"delicate", pos:"adj.", cn:"细腻的；精致的", en:"The delicate animation became a talking point.", zh:"细腻的作画本身成了话题。"},
+      {w:"sentimental", pos:"adj.", cn:"感伤的；煽情的", en:"Some viewers found the drama too sentimental.", zh:"有些观众觉得剧情太煽情。"}
+    ],
+    prompt:{q:"If you could ask someone to write a letter for you, what would you want it to say?", a:"I would ask them to thank the people who supported me when I was struggling. It is often easier to say big feelings in a letter than face to face."}
+  },
+  {
+    id:"culture-2016-rezero", year:2016, season:"春", color:"#6a6fb5", tag:"话题爆款",
+    tags:["死亡回归","第 18 话","异世界"],
+    title:"Re:从零开始的异世界生活", en:"Re:Zero − Starting Life in Another World", studio:"White Fox · 25 话 · 轻改",
+    hook:"每次死亡都会读档重来，但只有昴记得痛。",
+    cause:[
+      "“死亡回归”带来的高压轮回让观众和昴一起崩溃，第 18 话雷姆的告白成为当年最出名的名场面。",
+      "它把“异世界”和“心理创伤”绑在一起，证明轻改男主不一定满级开挂，也可以狼狈挣扎。",
+      "雷姆、爱蜜莉雅的人气投票与“从零开始”台词席卷社区，后续轻改纷纷模仿“高压开局”。"
+    ],
+    paras:[
+      {en:"Re:Zero starts like many fantasy stories: a Japanese teenager is suddenly pulled into another world. But its hero, Subaru, has no special power except one: when he dies, time {rewinds|rewind} to a certain point, and only he remembers the pain.", zh:"《Re:从零开始的异世界生活》的开头很像传统奇幻：日本少年突然被拉到异世界。但男主昴没有任何外挂，只有一个能力——死亡后时间会{倒回|rewind}某个节点，而且只有他记得痛苦。"},
+      {en:"That power is closer to a {curse|curse} than a gift. Subaru must watch his friends die again and again, and each failure leaves a deeper mark on his mind. Viewers called the experience “suffering”, and the word became a {meme|meme}.", zh:"这个能力更像{诅咒|curse}而非礼物。昴必须一次次看着朋友死去，每次失败都在他心里留下更深的痕迹。观众把这种体验叫作“受苦”，这个词也成了{梗|meme}。"},
+      {en:"Episode 18 changed the conversation. In a quiet speech, Rem tells Subaru to stop pretending to be a hero and start from zero. The scene turned a supporting character into a fan favorite and made “starting from zero” a famous {quote|quote}.", zh:"第 18 话改变了讨论走向。雷姆在一段安静的告白里让昴别再假装英雄，而是从零开始。这一幕让配角成为人气王，也让“从零开始”成为著名{台词|quote}。"},
+      {en:"Re:Zero showed that an isekai story could focus on trauma and recovery instead of easy power. Its {psychological|psychological} pressure and week-to-week {cliffhangers|cliffhanger} made it one of the defining anime of 2016.", zh:"《Re:Zero》证明异世界故事也可以聚焦创伤与恢复，而不是轻松开挂。它的{心理|psychological}压迫感与每周一集的{悬念结尾|cliffhanger}，让它成为 2016 年的代表作之一。"}
+    ],
+    why:"“从零开始”“雷姆”都是出圈梗；这部也是“异世界”从爽文转向高压叙事的转折点。",
+    vocab:[
+      {w:"rewind", pos:"v.", cn:"倒回；回卷", en:"When Subaru dies, time rewinds.", zh:"昴死亡时，时间会倒回。"},
+      {w:"curse", pos:"n.", cn:"诅咒", en:"His power is closer to a curse than a gift.", zh:"他的能力更像诅咒而不是礼物。"},
+      {w:"meme", pos:"n.", cn:"梗；模因", en:"The word “suffering” became a meme.", zh:"“受苦”这个词成了梗。"},
+      {w:"quote", pos:"n.", cn:"引语；台词", en:"“Starting from zero” became a famous quote.", zh:"“从零开始”成了著名台词。"},
+      {w:"cliffhanger", pos:"n.", cn:"悬念；吊人胃口的结尾", en:"The cliffhangers kept viewers waiting each week.", zh:"悬念结尾让观众每周都等着看。"}
+    ],
+    prompt:{q:"Would you want Subaru's power? Why or why not?", a:"No, I would not. Being able to redo a moment sounds useful, but remembering every failure and losing friends again and again would be too painful."}
+  },
+  {
+    id:"culture-2012-sao", year:2012, season:"夏", color:"#3f7bb8", tag:"类型爆款",
+    tags:["VRMMO","轻改浪潮","死亡游戏"],
+    title:"刀剑神域", en:"Sword Art Online", studio:"A-1 Pictures · 25 话 · 轻改",
+    hook:"“在游戏里死亡，现实也会死”——它把无数观众第一次拉进 VRMMO 世界。",
+    cause:[
+      "“死亡游戏”设定与桐人、亚丝娜的 CP 迅速出圈，成为当时各校动漫社的热门话题。",
+      "带动一大批 VRMMO/异世界轻改动画，之后十年“网游转生”类作品几乎都绕不开它。",
+      "后半段剧情与“后宫”争议也不少，关于“前半神作、后半争议”的讨论持续多年。"
+    ],
+    paras:[
+      {en:"Sword Art Online arrived in summer 2012 with a simple but powerful idea: players are trapped in a virtual reality game, and if they die in the game, they die in real life.", zh:"《刀剑神域》在 2012 年夏天登场，设定简单却有力：玩家被困在虚拟现实游戏里，如果在游戏中死亡，现实中也会死去。"},
+      {en:"The first half follows Kirito, a solo player, and Asuna, a skilled swordswoman, as they try to {clear|clear} the floating castle. Their romance and the {deadly|deadly} stakes made the show a huge hit among younger fans.", zh:"前半段跟着独行玩家桐人与剑士亚丝娜，一起尝试{通关|clear}浮空城。两人的感情线与{致命|deadly}的赌注，让作品在年轻观众中爆红。"},
+      {en:"SAO did not invent the “game world” genre, but it made the idea mainstream. After it aired, publishers and studios rushed to adapt web novels about players trapped in online worlds, creating a long-lasting {boom|boom} in light novel anime.", zh:"SAO 没有发明“游戏世界”类型，却把它推向主流。播出后，出版社与动画公司纷纷改编“玩家被困网游世界”的网文，掀起了持续多年的轻改{热潮|boom}。"},
+      {en:"Critics still {debate|debate} its second half, which moved away from the original story and added new drama. Yet its influence is hard to deny: a generation of fans met anime through SAO, and its theme of escaping into another world still shapes the industry.", zh:"评论界至今仍在{争论|debate}它的后半段——偏离原作并加入新剧情。但它的影响力难以否认：一代观众通过 SAO 认识动画，“逃进另一个世界”的主题也仍在影响业界。"}
+    ],
+    why:"“如果玩游戏死了会怎样”是无数异世界/网游番的起点，SAO 是这条脉络绕不过去的一站。",
+    vocab:[
+      {w:"virtual", pos:"adj.", cn:"虚拟的", en:"Players are trapped in a virtual reality game.", zh:"玩家被困在虚拟现实游戏中。"},
+      {w:"deadly", pos:"adj.", cn:"致命的", en:"The deadly stakes made the show a hit.", zh:"致命的赌注让作品走红。"},
+      {w:"clear", pos:"v.", cn:"通关；清除", en:"Kirito and Asuna try to clear the castle.", zh:"桐人和亚丝娜尝试通关浮空城。"},
+      {w:"boom", pos:"n.", cn:"热潮；激增", en:"The show created a boom in light novel anime.", zh:"这部作品掀起了轻改动画热潮。"},
+      {w:"debate", pos:"v.", cn:"争论；讨论", en:"Critics still debate its second half.", zh:"评论界仍在争论它的后半段。"}
+    ],
+    prompt:{q:"Would you join a VR game if you knew there was a small risk? Why?", a:"I would probably avoid it. A virtual world is fun because it is safe, but if the risk was real, the excitement would turn into fear very quickly."}
+  },
+  {
+    id:"culture-2011-madoka", year:2011, season:"冬", color:"#b25c93", tag:"现象级",
+    tags:["类型颠覆","第 3 话冲击","销量纪录"],
+    title:"魔法少女小圆", en:"Puella Magi Madoka Magica", studio:"Shaft · 12 话 · 原创",
+    hook:"可爱的魔法少女外壳下，是一场无法回头的绝望轮回。",
+    cause:[
+      "第 3 话巴麻美的突然退场成为当季最出圈的冲击画面，“魔法少女”的治愈印象被彻底击碎。",
+      "虚渊玄、苍树梅、新房昭之、梶浦由记的组合，让观众每周逐帧找伏笔、猜轮回结局。",
+      "圆盘销量与奖项双丰收，成为深夜动画“社会现象”的代表作，也让“致郁系”一词广泛传播。"
+    ],
+    paras:[
+      {en:"In early 2011, Puella Magi Madoka Magica looked like a sweet story about girls who make a {contract|contract} with a cute creature. Soon, viewers learned the contract comes at a terrible price: each magical girl must eventually become a witch herself.", zh:"2011 年初，《魔法少女小圆》看起来只是一个可爱故事：少女和可爱生物签订{契约|contract}。很快观众才发现，契约的代价极其残酷——每位魔法少女最终都会变成魔女本身。"},
+      {en:"The show {deconstructs|deconstruct} the magical girl genre by turning hope into despair. Episode 3 shocked audiences so much that a single scene became a nationwide talking point, and viewers began to search every frame for {foreshadowing|foreshadow}.", zh:"它用“希望转为绝望”的方式{解构|deconstruct}了魔法少女类型。第 3 话的一个场景震惊全国观众，成为当季最热话题，大家开始逐帧寻找{伏笔|foreshadow}。"},
+      {en:"Its creative team was unusual: writer Gen Urobuchi was known for dark stories, while character designer Ume Aoki drew soft, cute girls. Director Akiyuki Shinbo and composer Yuki Kajiura tied these opposite tones together with bold {stylized|stylize} images and music.", zh:"制作阵容十分特别：编剧虚渊玄以黑暗故事闻名，角色设计苍树梅却画着柔软可爱的少女。新房昭之与梶浦由记用大胆的{风格化|stylize}画面与音乐，把两种相反的气质拧在一起。"},
+      {en:"Madoka became more than a hit anime. It changed what late-night anime could do, inspired a wave of time-loop stories, and gave fans a new way to talk about painful but beautiful endings: “the price of a {miracle|miracle}”.", zh:"《小圆》不只是一部热门动画。它改变了深夜动画的可能性，带起一轮轮回系作品，也让观众记住了一种痛感美学——“{奇迹|miracle}的代价”。"}
+    ],
+    why:"想理解“魔法少女＝致郁”这个梗为什么流行，从这部开始最快。",
+    vocab:[
+      {w:"contract", pos:"n.", cn:"契约；合同", en:"The girls make a contract with a cute creature.", zh:"少女们和可爱生物签订契约。"},
+      {w:"deconstruct", pos:"v.", cn:"解构；拆解", en:"Madoka deconstructs the magical girl genre.", zh:"《小圆》解构了魔法少女类型。"},
+      {w:"foreshadow", pos:"v.", cn:"预示；埋下伏笔", en:"Viewers searched every frame for foreshadowing.", zh:"观众逐帧寻找伏笔。"},
+      {w:"stylized", pos:"adj.", cn:"风格化的", en:"The show uses bold, stylized images.", zh:"作品使用大胆的风格化画面。"},
+      {w:"miracle", pos:"n.", cn:"奇迹", en:"Fans talk about the price of a miracle.", zh:"粉丝讨论奇迹的代价。"}
+    ],
+    prompt:{q:"Can a cute art style make a dark story more powerful? Why?", a:"Yes. A cute style makes viewers feel safe, so a sudden dark turn is more shocking. The contrast also makes the sad parts feel more beautiful."}
+  }
+];
+
+let enCultYear = "all";
+let enCultQ = "";
+let enCultId = null;
+let enCultZh = true;
+
+function enCultPlain(t){ return String(t || "").replace(/\{([^{}|]+)\|[^{}|]+\}/g, "$1"); }
+function enCultMark(text){
+  return esc(text).replace(/\{([^{}|]+)\|([^{}|]+)\}/g, (m, s, k) => `<b class="en-cult-hl" data-cw="${esc(k)}">${esc(s)}</b>`);
+}
+function enCultMins(c){
+  const words = c.paras.reduce((n, p) => n + enCultPlain(p.en).split(/\s+/).length, 0);
+  return Math.max(2, Math.round(words / 75));
+}
+function enCultWordPop(w, c){
+  const it = (c.vocab || []).filter(v => v.w.toLowerCase() === String(w).toLowerCase())[0];
+  if (!it) return;
+  enWordPopClose();
+  const el = document.createElement("div");
+  el.id = "enWordPop"; el.className = "en-wordpop";
+  el.innerHTML = `<div class="en-wp-in">
+    <div class="en-wp-top"><b>${esc(it.w)}</b>${it.pos ? `<i>${esc(it.pos)}</i>` : ""}<button class="en-wp-x" id="enWpX" title="关闭">✕</button></div>
+    <div class="en-wp-cn">${esc(it.cn || "")}</div>
+    ${it.en ? `<div class="en-wp-ex">“${esc(it.en)}”<i>${esc(it.zh || "")}</i></div>` : ""}
+    <div class="en-wp-btns"><button id="enWpSay">🔊 朗读单词</button></div>
+  </div>`;
+  document.body.appendChild(el);
+  el.querySelector("#enWpX").onclick = e => { e.stopPropagation(); el.remove(); };
+  el.querySelector("#enWpSay").onclick = e => { e.stopPropagation(); enSpeak(it.w); };
+  el.addEventListener("click", ev => { if (ev.target === el) el.remove(); });
+}
+
+function enCultCard(c, done){
+  return `<div class="enc-card" data-encid="${c.id}" style="--ec:${c.color}">
+    <div class="enc-card-top">
+      <span class="enc-season">${c.year} ${c.season}</span>
+      <span class="enc-tag">${esc(c.tag)}</span>
+      ${done ? `<span class="en-tag o">✓ 已读</span>` : ""}
+    </div>
+    <h4>${esc(c.title)}</h4>
+    <div class="enc-en">${esc(c.en)}</div>
+    <p class="enc-hook">${esc(c.hook)}</p>
+    <div class="enc-causes">${(c.tags || []).map(t => `<span class="enc-cause-chip"># ${esc(t)}</span>`).join("")}</div>
+    <div class="enc-card-bot"><span>${esc(c.studio)}</span><b>双语档案 · 读它 →</b></div>
+  </div>`;
+}
+
+function drawEnCultureList(){
+  const box = document.getElementById("encList");
+  if (!box) return;
+  const q = enCultQ.trim().toLowerCase();
+  const rd = enRdDoneSet();
+  const items = EN_CULTURE.filter(c => (enCultYear === "all" || c.year === enCultYear) && (!q || [c.title, c.en, c.hook, c.tag, (c.tags || []).join(" "), c.studio].join(" ").toLowerCase().includes(q)));
+  const cnt = document.getElementById("encCount");
+  if (cnt) cnt.textContent = `当前显示 ${items.length} / ${EN_CULTURE.length} 个季度档案`;
+  if (!items.length){ box.innerHTML = `<div class="enc-empty">没有找到匹配的档案，换个关键词或年份试试。</div>`; return; }
+  const years = Array.from(new Set(items.map(c => c.year))).sort((a, b) => b - a);
+  box.innerHTML = years.map(y => {
+    const list = items.filter(x => x.year === y);
+    return `<div class="enc-group"><div class="enc-ghd"><b>${y} 年</b><span>${list.length} 个季度档案</span></div>${list.map(c => enCultCard(c, !!rd[c.id])).join("")}</div>`;
+  }).join("");
+  box.querySelectorAll(".enc-card").forEach(el => el.onclick = () => {
+    enCultId = el.dataset.encid;
+    drawEnBody();
+    const host = document.getElementById("enBody");
+    if (host) host.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+function drawEnCulture(host){
+  if (enCultId){
+    const c = EN_CULTURE.filter(x => x.id === enCultId)[0];
+    if (c) return drawEnCultureArticle(host, c);
+    enCultId = null;
+  }
+  const years = Array.from(new Set(EN_CULTURE.map(c => c.year))).sort((a, b) => b - a);
+  const rd = enRdDoneSet();
+  const readN = EN_CULTURE.filter(x => rd[x.id]).length;
+  const totalWords = EN_CULTURE.reduce((n, c) => n + c.vocab.length, 0);
+  host.innerHTML = `<div class="enc-wrap">
+    <div class="enc-hero">
+      <div class="enc-hero-deco">ARCHIVE</div>
+      <span class="enc-kicker">ANIME CULTURE ARCHIVE</span>
+      <h3>番剧文化 · 季度热门番档案</h3>
+      <p>不只背单词，也看懂每一季爆款为什么成为话题：它们播出时引发了什么、留下了哪些梗、争议与行业影响。每份档案 = 双语精读 + 当时事件 + 本季热词 + 口语讨论题。</p>
+      <div class="enc-hero-stats">
+        <div><b>${EN_CULTURE.length}</b><span>季度档案</span></div>
+        <div><b>${years.length}</b><span>覆盖年份</span></div>
+        <div><b>${totalWords}</b><span>核心热词</span></div>
+        <div><b>${readN}</b><span>已读档案</span></div>
+      </div>
+    </div>
+    <div class="enc-tip"><b>怎么逛</b>按年份挑一季 → 点开卡片看「当时引起了什么」→ 精读双语段落 → 点高亮词查词，最后用英语回答讨论题。想补番也可以直接收藏档案。</div>
+    <div class="enc-tools">
+      <input class="enc-search" id="encQ" type="search" placeholder="搜索作品 / 英文名 / 关键词，如 MyGO、原创、乐队…" value="${esc(enCultQ)}">
+    </div>
+    <div class="enc-yearbar" id="encYears">
+      <button class="enc-year${enCultYear === "all" ? " on" : ""}" data-eny="all">全部年份 ${EN_CULTURE.length}</button>
+      ${years.map(y => `<button class="enc-year${enCultYear === y ? " on" : ""}" data-eny="${y}">${y}</button>`).join("")}
+    </div>
+    <div class="enc-count" id="encCount"></div>
+    <div id="encList"></div>
+    <div class="enc-note">内容为公开播出信息与中文社区讨论的整理，供英语泛读与文化交流使用；评价与争议部分不代表唯一观点。想补充某部作品，可在评论区留言。</div>
+  </div>`;
+  const inp = host.querySelector("#encQ");
+  if (inp) inp.oninput = () => { enCultQ = inp.value || ""; drawEnCultureList(); };
+  host.querySelectorAll("[data-eny]").forEach(b => b.onclick = () => {
+    const y = b.dataset.eny;
+    enCultYear = y === "all" ? "all" : +y;
+    drawEnCulture(host);
+  });
+  drawEnCultureList();
+}
+
+function drawEnCultureArticle(host, c){
+  const rd = enRdDoneSet(), done = !!rd[c.id];
+  const mins = enCultMins(c);
+  host.innerHTML = `<div class="enc-art-wrap">
+    <div class="en-rd-tools">
+      <button class="en-btn" id="encBack">← 返回季度档案</button>
+      <span class="en-rd-sp"></span>
+      <button class="en-btn" id="encZh">译文：${enCultZh ? "开" : "关"}</button>
+      <button class="en-btn enc-primary" id="encSay">🔊 读全文</button>
+    </div>
+    <div class="en-rd-article enc-art sz-1">
+      <div class="enc-art-hero" style="--ec:${c.color}">
+        <div class="enc-card-top">
+          <span class="enc-season">${c.year} ${c.season}</span>
+          <span class="enc-tag">${esc(c.tag)}</span>
+          ${done ? `<span class="en-tag o">✓ 已读</span>` : ""}
+        </div>
+        <h3>${esc(c.title)}</h3>
+        <div class="enc-art-en">${esc(c.en)}</div>
+        <div class="enc-art-meta">${esc(c.studio)}</div>
+        <p class="enc-art-hook">${esc(c.hook)}</p>
+      </div>
+      <div class="enc-why">
+        <b>为什么值得回看</b>${esc(c.why)}
+      </div>
+      <div class="enc-facts-hd"><b>当时引起了什么</b><span>${c.cause.length} 个出圈点</span></div>
+      <div class="enc-facts">${c.cause.map((t, i) => `<div class="enc-fact"><i>${i + 1}</i><p>${esc(t)}</p></div>`).join("")}</div>
+      <div class="enc-badges"><span class="en-wb w-culture">番剧文化</span><span class="en-tag">双语精读</span><span class="en-tag">约 ${mins} 分钟</span><span class="en-tag">${c.vocab.length} 个热词</span></div>
+      ${c.paras.map(p => `<div class="en-rd-p"><div class="en-rd-en">${enCultMark(p.en)}</div><div class="en-rd-zh"${enCultZh ? "" : ` style="display:none"`}>${esc(enCultPlain(p.zh))}</div></div>`).join("")}
+      <div class="en-rd-src">依据：公开播出信息与中文社区讨论整理；观点部分仅供英语阅读与文化交流参考。</div>
+      <button class="en-rd-done${done ? " on" : ""}" id="encDone">${done ? "✓ 已读完" : "读完了 ✓"}</button>
+    </div>
+    <div class="enc-voc-hd"><b>本季热词</b><span>${c.vocab.length} 词 · 点文中高亮查词 · 点 🔊 听发音</span></div>
+    <div class="enc-voc">${c.vocab.map(v => `<div class="enc-v-item" id="encv-${esc(v.w).replace(/\s+/g, "-")}">
+      <div class="enc-v-top"><b>${esc(v.w)}</b><i>${esc(v.pos || "")}</i><button class="en-say" data-vsay="${esc(v.w)}" title="朗读">🔊</button></div>
+      <div class="enc-v-cn">${esc(v.cn)}</div>
+      <div class="enc-v-ex">“${esc(v.en)}”<span>${esc(v.zh)}</span></div>
+    </div>`).join("")}</div>
+    <div class="enc-prompt">
+      <b>🗣 用英语聊一聊</b>
+      <p class="enc-pq">${esc(c.prompt.q)}</p>
+      <details><summary>看看参考回答</summary><p>${esc(c.prompt.a)}</p></details>
+    </div>
+    <div class="enc-note">想看原作或补番，可以在站内「资源导航」查找正版渠道；档案内容仅作文化背景与英语学习之用。</div>
+  </div>`;
+  const back = host.querySelector("#encBack"); if (back) back.onclick = () => { enCultId = null; drawEnBody(); };
+  const zh = host.querySelector("#encZh");
+  if (zh) zh.onclick = () => {
+    enCultZh = !enCultZh;
+    zh.textContent = "译文：" + (enCultZh ? "开" : "关");
+    host.querySelectorAll(".enc-art .en-rd-zh").forEach(el => { el.style.display = enCultZh ? "" : "none"; });
+  };
+  const say = host.querySelector("#encSay");
+  if (say) say.onclick = () => enSpeak(c.title + ". " + c.paras.map(p => enCultPlain(p.en)).join(" "));
+  host.querySelectorAll(".en-cult-hl").forEach(b => b.onclick = () => enCultWordPop(b.dataset.cw, c));
+  host.querySelectorAll("[data-vsay]").forEach(b => b.onclick = () => enSpeak(b.dataset.vsay));
+  const doneBtn = host.querySelector("#encDone");
+  if (doneBtn) doneBtn.onclick = () => {
+    const r = enRdDoneSet();
+    if (r[c.id]){ toast("这篇已经读过啦 ✓"); return; }
+    r[c.id] = true;
+    enSaveCheck();
+    doneBtn.classList.add("on"); doneBtn.textContent = "✓ 已读完";
+    toast("已读完《" + c.title + "》 ✓ 英语文化档案 +1");
+  };
+}
 boot();
 </script>
 </body>
