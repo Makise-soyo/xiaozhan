@@ -1,0 +1,36 @@
+name: apply-culture
+
+on:
+  push:
+    paths:
+      - '.github/xz-culture.patch.gz.b64'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply v20 culture patch
+        run: |
+          set -e
+          git config --global core.autocrlf false
+          base64 -d .github/xz-culture.patch.gz.b64 | gunzip > /tmp/xz-culture.patch
+          wc -c /tmp/xz-culture.patch
+          git apply --check /tmp/xz-culture.patch
+          git apply /tmp/xz-culture.patch
+          test "$(wc -c < index.html)" -gt 3708494
+          grep -q "const EN_CULTURE" index.html
+          grep -q "season:" index.html
+          grep -q "drawEnCulture" index.html
+          grep -q "季度热门番档案" index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "v20: 英语区新增番剧文化·季度热门番档案"
+          git push
