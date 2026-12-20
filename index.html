@@ -9763,14 +9763,54 @@ try{ enLearned = new Set(JSON.parse(localStorage.getItem("xzEngLearned") || "[]"
 
 function enSaveLearned(){ try{ localStorage.setItem("xzEngLearned", JSON.stringify([...enLearned])); }catch(e){} }
 
-function enSpeak(txt){
+let enSayAudio = null;
+function enSpeakSystem(txt){
   try{
-    if (!window.speechSynthesis) return toast("这个浏览器不支持朗读");
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return toast("这个浏览器不支持朗读");
     const u = new SpeechSynthesisUtterance(txt);
     u.lang = "en-US"; u.rate = 0.9;
+    try{
+      const vs = window.speechSynthesis.getVoices ? (window.speechSynthesis.getVoices() || []) : [];
+      const en = vs.find(v => /^en([-_]|$)/i.test(v.lang || ""));
+      if (en) u.voice = en;
+    }catch(e){}
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
   }catch(e){ toast("朗读失败"); }
+}
+function enSpeakOnline(txt, fallback){
+  try{
+    if (!enSayAudio){
+      enSayAudio = new Audio();
+      enSayAudio.preload = "auto";
+      enSayAudio.onerror = () => {
+        if (enSayAudio && enSayAudio._fb){
+          enSayAudio._fb = false;
+          enSpeakSystem(enSayAudio._txt || "");
+        }
+      };
+    }
+    enSayAudio._txt = txt;
+    enSayAudio._fb = !!fallback;
+    try{ if (window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+    enSayAudio.pause();
+    enSayAudio.src = "https://dict.youdao.com/dictvoice?type=2&audio=" + encodeURIComponent(txt);
+    const pr = enSayAudio.play();
+    if (pr && pr.catch) pr.catch(() => {
+      if (enSayAudio._fb){ enSayAudio._fb = false; if (fallback) enSpeakSystem(txt); }
+    });
+  }catch(e){ if (fallback) enSpeakSystem(txt); }
+}
+function enSpeak(txt){
+  txt = String(txt == null ? "" : txt).trim();
+  if (!txt) return;
+  const plain = txt.replace(/[.!?。！？]+$/g, "");
+  const words = plain.split(/\s+/).filter(Boolean).length;
+  const canOnline = txt.length <= 36 && words <= 6 && !/[.!?。！？]/.test(txt.slice(0, -1));
+  // 单词/短语优先走在线真人发音（夸克等国产浏览器 Web Speech 常常没有英文语音）；长句用系统朗读，失败再回退
+  if (canOnline){ enSpeakOnline(txt, true); return; }
+  if (window.speechSynthesis && window.SpeechSynthesisUtterance){ enSpeakSystem(txt); return; }
+  enSpeakOnline(txt, false);
 }
 
 function enDaily(){
