@@ -3662,6 +3662,7 @@ async function loadMe(){
     total:sRes.data.quiz_total || 0, best:sRes.data.best_streak || 0, streak:0 };
   if (me.status === "banned") return renderBanned();
   if (me.status === "pending") return renderPending();
+  xzInitHistory();
   renderApp();
 }
 
@@ -3712,7 +3713,12 @@ async function submitAuth(){
     btn.disabled = false; btn.textContent = authMode === "in" ? "登 录" : "注 册";
   }
 }
-async function signOut(){ await sb.auth.signOut(); me = null; photos = []; marks = new Map(); renderAuth(); }
+async function signOut(){
+  try{ await sb.auth.signOut(); }catch(e){}
+  me = null; photos = []; marks = new Map(); xzHistReady = false;
+  try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+  renderAuth();
+}
 
 function renderPending(){
   root.innerHTML = `<div class="state"><div class="ico">⏳</div><h2>等待管理员通过</h2>
@@ -3744,10 +3750,10 @@ function renderApp(){
     </div></header>
     <main id="main"></main>`;
   document.querySelectorAll(".nav-btn").forEach(b => {
-    b.onclick = () => { tab = b.dataset.tab; renderApp(); window.scrollTo({ top:0, behavior:"instant" }); };
+    b.onclick = () => { goTab(b.dataset.tab); };
   });
   const chip = document.querySelector(".me-chip");
-  if (chip) chip.onclick = () => { tab = "members"; renderApp(); };
+  if (chip) chip.onclick = () => { goTab("members"); };
   if (tab === "album") renderAlbum();
   else if (tab === "anime") renderAnime();
   else if (tab === "rating") renderRatingPage();
@@ -3810,7 +3816,7 @@ async function renderHome(){
     <div class="home-foot">小站 · 只给这几个人看的地方</div>`;
 
   $("#main").querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
-    tab = el.dataset.go; renderApp(); window.scrollTo({ top:0, behavior:"instant" });
+    goTab(el.dataset.go);
   });
 
   drawHomeSites();
@@ -3864,7 +3870,7 @@ function drawHomePhotos(){
         <span class="hp-m">${esc(((p.profiles && p.profiles.username) || "成员").slice(0, 1))}</span></div>`).join("")}
     </div></div>`;
   const go = document.getElementById("goAlbum");
-  if (go) go.onclick = () => { tab = "album"; renderApp(); };
+  if (go) go.onclick = () => { goTab("album"); };
   host.querySelectorAll("[data-pid]").forEach(el => el.onclick = () => openPhoto(el.dataset.pid));
 }
 
@@ -3883,7 +3889,7 @@ function drawHomeHall(){
       <div class="hm-pill" data-hall="award">🎬 年度评选</div>
       <div class="hm-pill" data-hall="hof">✦ 名人堂</div>
     </div></div>`;
-  const go = () => { tab = "topics"; renderApp(); };
+  const go = () => { goTab("topics"); };
   const gc = document.getElementById("goHall"); if (gc) gc.onclick = go;
   const hc = document.getElementById("hallCard"); if (hc) hc.onclick = go;
   host.querySelectorAll("[data-hall]").forEach(el => el.onclick = go);
@@ -4406,7 +4412,7 @@ function drawRatingBoard(){
   if (sub) sub.textContent = rows.length ? `${rows.length} 部有人评分` : "我们自己打的分";
   if (go){
     go.style.display = rows.length ? "block" : "none";
-    go.onclick = () => { tab = "rating"; renderApp(); window.scrollTo({ top:0 }); };
+    go.onclick = () => { goTab("rating"); };
   }
   if (!rows.length){
     host.innerHTML = `<div class="hint" style="margin:0"><b>还没有人评分。</b>点开任意一部作品，在「我们的评分」里点 1–10 分，这里就会排出大家的口味榜。</div>`;
@@ -5751,7 +5757,7 @@ async function openMember(u){
     </div>` : ""}
     <div style="margin-top:16px"><button class="more-btn" id="memWall">去留言墙找 TA</button></div>`;
   $("#memClose").onclick = () => m.classList.remove("on");
-  $("#memWall").onclick = () => { m.classList.remove("on"); tab = "wall"; renderApp(); };
+  $("#memWall").onclick = () => { m.classList.remove("on"); goTab("wall"); };
   c.querySelectorAll(".mem-grid .ph").forEach(n => n.onclick = () => {
     m.classList.remove("on");
     openPhoto(n.dataset.id);
@@ -6080,12 +6086,12 @@ async function openNotices(){
       const t = b.dataset.nt;
       el.classList.remove("on");
       if (t.startsWith("photo:")){
-        tab = "album"; renderApp();
+        goTab("album");
         setTimeout(() => { openPhoto(t.slice(6)); }, 500);
       } else if (t.startsWith("scene:")){
-        xTab = "scene"; tab = "wall"; renderApp();
+        xTab = "scene"; goTab("wall");
       } else {
-        tab = "wall"; renderApp();
+        goTab("wall");
       }
     };
   });
@@ -6695,7 +6701,7 @@ openMember = async function(u){
     </div>`;
   anchor.insertAdjacentHTML("afterend", html);
   c.querySelectorAll("[data-mprog]").forEach(b => {
-    b.onclick = () => { $("#mem").classList.remove("on"); tab = "anime"; renderApp(); setTimeout(() => openAnimeSheet(+b.dataset.mprog), 400); };
+    b.onclick = () => { $("#mem").classList.remove("on"); goTab("anime"); setTimeout(() => openAnimeSheet(+b.dataset.mprog), 400); };
   });
   const ep = document.getElementById("editProf");
   if (ep) ep.onclick = () => editProfile();
@@ -7000,8 +7006,8 @@ function runSearch(q){
       if (k === "anime") openAnimeSheet(+v);
       else if (k === "photo") openPhoto(v);
       else if (k === "member"){ const p = (people || []).find(x => x.id === v); if (p) openMember(p); }
-      else if (k === "wall"){ tab = "wall"; renderApp(); }
-      else if (k === "res"){ tab = "wall"; renderApp(); if (v) window.open(v, "_blank"); }
+      else if (k === "wall"){ goTab("wall"); }
+      else if (k === "res"){ goTab("wall"); if (v) window.open(v, "_blank"); }
       else if (k === "scene") openAnimeSheet(+v);
     };
   });
@@ -7550,7 +7556,72 @@ function boardOf(tab){
   }
   return null;
 }
-function goTab(k){ tab = k; renderApp(); window.scrollTo({ top:0, behavior:"instant" }); }
+let xzHistReady = false;
+function xzValidTab(k){ return k === "home" || NAV_LIST.some(t => t[0] === k); }
+function xzUrlFor(k){
+  return location.pathname + location.search + (k === "home" ? "" : "#" + k);
+}
+function xzInitHistory(){
+  if (xzHistReady) return;
+  let k = "home";
+  try{
+    const st = history.state;
+    const m = String(location.hash || "").match(/^#\/?([a-z]+)/i);
+    const hk = m ? m[1].toLowerCase() : "";
+    if (st && st.xz && xzValidTab(st.tab)) k = st.tab;
+    else if (hk && xzValidTab(hk)) k = hk;
+  }catch(e){}
+  tab = k;
+  xzHistReady = true;
+  try{ history.replaceState({ xz:true, tab:k, scrollY:0 }, "", xzUrlFor(k)); }catch(e){}
+}
+function xzPushTab(prevTab, k){
+  if (!xzHistReady) return;
+  try{
+    const cur = history.state && history.state.xz ? history.state : { xz:true, tab:prevTab };
+    const prev = xzValidTab(cur.tab) ? cur.tab : prevTab;
+    history.replaceState(Object.assign({}, cur, { xz:true, tab:prev, scrollY: window.scrollY || 0 }), "", xzUrlFor(prev));
+    history.pushState({ xz:true, tab:k, scrollY:0 }, "", xzUrlFor(k));
+  }catch(e){}
+}
+function goTab(k, opts){
+  opts = opts || {};
+  if (!k || !xzValidTab(k)) k = "home";
+  const prev = tab, same = prev === k;
+  if (!opts.fromHistory && !same) xzPushTab(prev, k);
+  tab = k;
+  renderApp();
+  if (!opts.keepScroll) window.scrollTo({ top:0, behavior:"instant" });
+}
+window.addEventListener("popstate", function(e){
+  if (!me) return;
+  const st = e.state || {};
+  let k = (st.xz && xzValidTab(st.tab)) ? st.tab : "";
+  if (!k){
+    const m = String(location.hash || "").match(/^#\/?([a-z]+)/i);
+    const hk = m ? m[1].toLowerCase() : "";
+    k = (hk && xzValidTab(hk)) ? hk : "home";
+  }
+  // 切回上一页前先收起残留弹层
+  try{
+    const lb = document.getElementById("lb");
+    if (lb && lb.classList.contains("on")){ lb.classList.remove("on"); lbItem = null; }
+    const mem = document.getElementById("mem");
+    if (mem && mem.classList.contains("on")) mem.classList.remove("on");
+    if (typeof closeSearch === "function") closeSearch();
+  }catch(err){}
+  goTab(k, { fromHistory:true });
+  const y = (st && typeof st.scrollY === "number") ? st.scrollY : 0;
+  if (y > 0){
+    let tries = 0;
+    const restore = () => {
+      if (tab !== k) return;
+      try{ window.scrollTo(0, y); }catch(err){}
+      if (++tries < 5 && Math.abs((window.scrollY || 0) - y) > 4) setTimeout(restore, 90);
+    };
+    requestAnimationFrame(restore);
+  }
+});
 renderApp = function(){
   if (document.getElementById("adSheet")) closeAnimeSheet();
   const curBoard = boardOf(tab);
@@ -7576,7 +7647,7 @@ renderApp = function(){
   const lh = document.getElementById("logoHome");
   if (lh) lh.onclick = () => goTab("home");
   const chip = document.querySelector(".me-chip");
-  if (chip) chip.onclick = () => { tab = "members"; renderApp(); };
+  if (chip) chip.onclick = () => { goTab("members"); };
   const sbBtn = document.getElementById("searchBtn");
   if (sbBtn) sbBtn.onclick = () => openSearch();
   const thBtn = document.getElementById("themeBtn");
@@ -7810,7 +7881,7 @@ function deepLink(){
     if (!r) return;
     if (!ANIME.some(x => x.r === r)) return;
     if (typeof openAnimeSheet === "function") openAnimeSheet(r);
-    try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    try{ history.replaceState(history.state, "", location.pathname + location.hash); }catch(e){}
   }catch(e){}
 }
 setTimeout(deepLink, 2000);
