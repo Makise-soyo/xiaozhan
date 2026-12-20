@@ -2323,6 +2323,8 @@ html[data-theme="dark"] .mu-detail-ic{background:linear-gradient(135deg,#392b30,
 .mu-live-btn.go{border:none;background:var(--accent);color:#fff;font-weight:600}
 html[data-theme="dark"] .mu-live-btn.go{color:#2a2024}
 
+
+.mu-played{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -8147,6 +8149,8 @@ let muFrom = "queue", muPl = null, muPlI = -1;
 const MU_PL_KIND = "mu_playlist";
 const MU_SRC = { netease:"网易云", tencent:"QQ音乐", kugou:"酷狗", liked:"喜欢" };
 const MU_LIVE_KIND = "mu_live";
+const MU_STAT_KIND = "mu_stat";
+let muPlayed = 0, muStatRowId = 0, muStatLoaded = false, muCurReqId = 0;
 let muAudioRole = "idle"; // lead 主持人 | follow 跟随 | idle
 let muLive = null, muLiveRowId = 0, muLivePollT = null, muLivePollBusy = false, muLiveVisHooked = false;
 let muLiveSid = "", muLiveSong = null, muLiveLastBody = "";
@@ -8218,6 +8222,7 @@ function fmtT(s){ if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s); return Ma
 function muAudioPlay(a, live){
   if (!a || !a.url) return toast("这首没有可播放的地址");
   const follow = !!(live && live.follow);
+  const reqId = (!follow && a._reqId) ? a._reqId : 0;
   const startPaused = !!(follow && live.paused);
   try{ if (muAudio) muAudio.pause(); }catch(e){}
   muCloseStage();
@@ -8275,6 +8280,7 @@ function muAudioPlay(a, live){
   audio.onended = () => {
     if (muLoop){ audio.currentTime = 0; audio.play().catch(() => {}); return; }
     if (follow){ if (sub) sub.textContent = (a.a || "") + " · 一起听 · 等待下一首…"; return; }
+    if (reqId) muFinishRequest(reqId);
     if (muAuto){
       const ok = muNext();
       if (ok === false){
@@ -8386,6 +8392,7 @@ function muAudioPlay(a, live){
 function muPlayItem(it, idx, from){
   if (!it) return;
   muLivePlayBlocked = false;
+  muCurReqId = it._reqId || 0;
   muFrom = from === "pl" ? "pl" : "queue";
   try{ localStorage.setItem("muLast", JSON.stringify({ kind: it.kind, id: it.id, bv: it.bv, t: it.t, a: it.a, art: it.art, url: it.url })); }catch(e){}
   muI = (typeof idx === "number" && idx >= 0) ? idx : muI;
@@ -8398,7 +8405,7 @@ function muPlayItem(it, idx, from){
     muStage(it.t || bv, "B 站 · 完整播放", `<iframe src="${biliEmbed(bv)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen frameborder="0" scrolling="no"></iframe>`, "v16");
   } else if (it.kind === "nc"){
     muLiveNewSession(it);
-    muAudioPlay({ kind: "nc", id: it.id, pi: 0, t: it.t, a: it.a || "网易云", art: it.art || "", url: ncUrl(it.id, 0) });
+    muAudioPlay({ kind: "nc", id: it.id, pi: 0, t: it.t, a: it.a || "网易云", art: it.art || "", url: ncUrl(it.id, 0), _reqId: muCurReqId });
   } else {
     muLiveNewSession(it);
     muAudioPlay(it);
@@ -8487,12 +8494,13 @@ async function muAdd(item, btn){
   if (!item) return;
   if (btn){ btn.disabled = true; btn.textContent = "…"; }
   const payload = { kind: item.kind, id: item.id, t: item.t, a: item.a, art: item.art, url: item.url, by: me && me.username };
-  const { error } = await sb.from("requests").insert({ user_id: me.id, kind: "song", body: JSON.stringify(payload), status: "open" });
+  const { data: ins, error } = await sb.from("requests").insert({ user_id: me.id, kind: "song", body: JSON.stringify(payload), status: "open" }).select("id");
   if (error){
     toast("点歌失败：" + error.message);
     if (btn){ btn.disabled = false; btn.textContent = "点歌"; }
     return;
   }
+  if (ins && ins[0] && ins[0].id) item._reqId = ins[0].id;
   toast("已进点歌台，开始播");
   if (btn) btn.textContent = "✓ 已点";
   muPlayItem(item, -1);
@@ -8529,9 +8537,12 @@ async function muQueue(){
     .eq("kind", "song").order("created_at", { ascending: true }).limit(80);
   if (error){ host.innerHTML = `<div class="mu-hint">读取点歌台失败：${esc(error.message)}</div>`; return; }
   const rows = (data || []).filter(r => r.status !== "done");
-  const parsed = rows.map(r => { let o = {}; try{ o = JSON.parse(r.body || "{}"); }catch(e){}; return o; });
+  const parsed = rows.map(r => { let o = {}; try{ o = JSON.parse(r.body || "{}"); }catch(e){}; o._reqId = r.id; return o; });
   muQ = parsed;
-  if (muI >= muQ.length) muI = -1;
+  if (muCurReqId){
+    const ci = muQ.findIndex(x => x._reqId === muCurReqId);
+    muI = ci >= 0 ? ci : -1;
+  } else if (muI >= muQ.length) muI = -1;
   const cnt = document.getElementById("muCnt");
   if (cnt) cnt.textContent = rows.length ? `${rows.length} 首排队中` : "还没有人点歌";
   if (!rows.length){
@@ -8864,6 +8875,66 @@ function bindMuTabs(m){
   muLiveRenderBanner();
 }
 
+/* ---------- 点歌播完：移出点歌台 + 累计计数 ---------- */
+function muStatRender(){
+  const el = document.getElementById("muPlayed");
+  if (el) el.textContent = String(Math.max(0, Number(muPlayed) || 0));
+}
+async function muStatFetch(force){
+  if (!me) return;
+  if (muStatLoaded && !force) return;
+  try{
+    const r = await sb.from("requests").select("id,body").eq("kind", MU_STAT_KIND).order("created_at", { ascending:false }).limit(1);
+    if (r && !r.error){
+      if (r.data && r.data[0]){
+        muStatRowId = r.data[0].id;
+        let c = 0; try{ c = Number(JSON.parse(r.data[0].body || "{}").count) || 0; }catch(e){}
+        muPlayed = Math.max(0, c);
+      } else { muStatRowId = 0; muPlayed = 0; }
+      muStatLoaded = true;
+    }
+  }catch(e){}
+  muStatRender();
+}
+async function muStatBump(){
+  if (!me) return;
+  await muStatFetch(true);
+  muPlayed = Math.max(0, Number(muPlayed) || 0) + 1;
+  muStatLoaded = true;
+  muStatRender();
+  const body = JSON.stringify({ count: muPlayed });
+  try{
+    if (muStatRowId){
+      const r = await sb.from("requests").update({ body }).eq("id", muStatRowId);
+      if (r && r.error) throw r.error;
+    } else {
+      const ir = await sb.from("requests").insert({ user_id: me.id, kind: MU_STAT_KIND, body, status:"open" }).select("id");
+      if (ir && ir.error) throw ir.error;
+      if (ir && ir.data && ir.data[0]) muStatRowId = ir.data[0].id;
+    }
+  }catch(e){}
+}
+async function muFinishRequest(rid){
+  if (!rid || !me) return;
+  try{
+    const r = await sb.from("requests").update({ status:"done" }).eq("id", rid);
+    if (r && r.error) return;
+  }catch(e){ return; }
+  await muStatBump();
+  if (tab === "music" && muView === "radio") muQueue();
+  else if (document.getElementById("muQ2")) muQueue();
+  muStatRender();
+  if (muAudioRole === "lead" && muLiveSid && muLiveSong && muAudio && !muAudio.paused){
+    muLivePublish("play", muAudio.currentTime || 0);
+  }
+}
+function muRefreshRadioSoon(){
+  if (tab === "music" && muView === "radio" && document.getElementById("muQ2")){
+    muQueue();
+    muStatFetch(true);
+  }
+}
+
 /* ---------- 一起听：点歌区同步播放 ---------- */
 function muLiveNewSession(it){
   muAudioRole = "lead";
@@ -9009,6 +9080,7 @@ async function muLivePoll(){
     muLiveLastBody = bodyKey;
     muLive = best;
     muLiveRenderBanner();
+    muRefreshRadioSoon();
     if (best.state === "stop"){
       muLiveApply(best, false);
       return;
@@ -9262,7 +9334,7 @@ function renderMusic(){
     <div class="mu-search"><input id="muQ" placeholder="搜歌名或歌手：紅蓮華 / LiSA / YOASOBI"><button id="muGo">搜索</button></div>
     <div class="mu3-chips" id="muChips">${chips.map(x => `<button data-q="${x}">${x}</button>`).join("")}</div>
     <div id="muRes" class="mu-res"><div class="mu-hint">不用贴链接了：搜到歌名点「点歌」，<b>直接整首播放</b>，同时进点歌台；点 ♡ 可以收藏进「我的喜欢」。</div></div>
-    <div class="mu-sec"><div class="mu-hd"><b>点歌台</b><span id="muCnt">加载中…</span></div>
+    <div class="mu-sec"><div class="mu-hd"><b>点歌台</b><span><i id="muCnt" style="font-style:normal">加载中…</i> · 累计已播 <span id="muPlayed" class="mu-played">0</span> 首</span></div>
       <div class="mu3-qbar">
         <button id="muPlayAll">▶ 从头连播</button>
         <label class="mu3-ck"><input type="checkbox" id="muAutoCk" ${muAuto ? "checked" : ""}>自动下一首</label>
@@ -9280,6 +9352,7 @@ function renderMusic(){
     </details>`;
   bindMuTabs(m);
   muLastChip();
+  muStatFetch(true);
   document.getElementById("muGo").onclick = () => muSearch(document.getElementById("muQ").value);
   document.getElementById("muQ").onkeydown = e => { if (e.key === "Enter") muSearch(e.target.value); };
   document.getElementById("muChips").querySelectorAll("button").forEach(b => b.onclick = () => {
