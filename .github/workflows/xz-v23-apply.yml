@@ -1,0 +1,39 @@
+name: xz-v23-apply
+on:
+  push:
+    paths:
+      - '.github/xz-v23.patch.gz.b64'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply v23 patch
+        run: |
+          set -e
+          if grep -q "function xzInitHistory" index.html; then
+            echo "already applied"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import base64, gzip
+          raw = open('.github/xz-v23.patch.gz.b64', 'rb').read().strip()
+          open('/tmp/v23.patch', 'wb').write(gzip.decompress(base64.b64decode(raw)))
+          PY
+          git apply --check /tmp/v23.patch
+          git apply /tmp/v23.patch
+          python3 - <<'PY'
+          s = open('index.html', encoding='utf-8').read()
+          for k in ['function xzInitHistory', 'function xzPushTab', 'window.addEventListener("popstate"', 'xzInitHistory();', 'goTab(el.dataset.go);']:
+              assert k in s, k
+          print('ok bytes', len(s.encode('utf-8')))
+          PY
+          git config user.name "xz-bot"
+          git config user.email "xz-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "v23: 接入历史栈，边缘返回手势改为站内返回上一页"
+          git push
