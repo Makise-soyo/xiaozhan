@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#e2607b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="小站 · 动漫资料库">
-<meta property="og:description" content="1218 部动画排行、相册、留言墙、点歌台。">
+<meta property="og:description" content="1218 部动画排行、相册、聊动漫、点歌台。">
 <meta property="og:image" content="icon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
@@ -569,6 +569,7 @@
   .bell.has i{display:block}
   .x-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
   .x-tabs::-webkit-scrollbar{display:none}
+  #xTabs{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
   .x-tab{border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12.5px;padding:7px 14px;
     border-radius:20px;cursor:pointer;white-space:nowrap;transition:.16s}
   .x-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -3735,7 +3736,7 @@ function renderApp(){
         <button class="nav-btn ${tab==="anime"?"on":""}" data-tab="anime">动漫</button>
         <button class="nav-btn ${tab==="rating"?"on":""}" data-tab="rating">榜单</button>
         <button class="nav-btn ${tab==="topics"?"on":""}" data-tab="topics">专题</button>
-        <button class="nav-btn ${tab==="wall"?"on":""}" data-tab="wall">留言</button>
+        <button class="nav-btn ${tab==="wall"?"on":""}" data-tab="wall">聊动漫</button>
         <button class="nav-btn ${tab==="members"?"on":""}" data-tab="members">成员</button>
       </nav>
       <button class="me-chip" data-tab="members"><span class="dot" style="background:${colorOf(me.username)}">${esc(me.username.slice(0,1))}</span><b>${esc(me.username)}</b></button>
@@ -3804,9 +3805,7 @@ async function renderHome(){
     </div>
     <div id="siteSec"></div>
     <div id="ckSec"></div>
-    <div id="doday"></div>
     <div id="photoSec"></div>
-    <div id="watchSec"></div>
     <div id="hallMini"></div>
     <div class="home-foot">小站 · 只给这几个人看的地方</div>`;
 
@@ -3816,9 +3815,7 @@ async function renderHome(){
 
   drawHomeSites();
   drawCheckin();
-  drawDoday();
   drawHomeHall();
-  drawWatch();
 
   const r = await albumPhotos().catch(() => ({ data:null }));
   if (!document.getElementById("photoSec")) return;
@@ -3902,8 +3899,6 @@ async function renderAlbum(){
       <input type="file" id="file" accept="image/*" multiple style="display:none">
     </div>
     <div id="ckSec"></div>
-    <div id="doday"></div>
-    <div id="watchSec"></div>
     <div id="hotSec"></div>
     <div class="album-bar">
       ${[["group","按成员"],["hot","人气"],["mine","我的"]].map(([k,t]) =>
@@ -3923,7 +3918,7 @@ async function renderAlbum(){
   photos = data || [];
   const cntEl = $("#cnt"); if (!cntEl) return;
   cntEl.textContent = photos.length ? `共 ${photos.length} 张 · ${new Set(photos.map(p => p.owner)).size} 位成员` : "";
-  drawRank(); drawCheckin(); drawDoday(); drawWatch();
+  drawRank(); drawCheckin();
   drawAlbum();
   $("#upBtn").onclick = () => $("#file").click();
   $("#file").onchange = handleFiles;
@@ -4927,7 +4922,7 @@ async function loadThread(host, topic, reset){
 /* 留言墙页 */
 async function renderWall(){
   $("#main").innerHTML = `
-    <div class="topbar"><div><h2>留言</h2><p class="cnt" id="wcnt">加载中…</p></div></div>
+    <div class="topbar"><div><h2>聊动漫</h2><p class="cnt" id="wcnt">留言 · 求片 · 幸运番 · 一起看</p></div></div>
     <div id="wallHost">${threadMarkup("wall", "在这里留一句话，所有成员都能看到。比如想看的番、推荐、吐槽…")}</div>
     <input type="file" id="file" accept="image/*" multiple style="display:none">`;
   const host = $("#wallHost");
@@ -6278,12 +6273,12 @@ let xReqOpen = {};
 renderWall = function(){ return renderExchange(); };
 
 async function renderExchange(){
+  const xTabs = [["wall", "留言墙"], ["req", "求片板"], ["scene", "名场面"], ["file", "共享文件"], ["lucky", "🎲 幸运番"], ["watch", "🍿 一起看"]];
   $("#main").innerHTML = `
-    <div class="topbar"><div><h2>交流</h2><p class="cnt" id="xcnt">留言 · 求片 · 名场面 · 文件</p></div>
+    <div class="topbar"><div><h2>聊动漫</h2><p class="cnt" id="xcnt">留言 · 求片 · 名场面 · 文件 · 幸运番 · 一起看</p></div>
       <button class="copy-btn" id="xRefresh">刷新</button></div>
     <div class="x-tabs" id="xTabs">
-      ${[["wall", "留言墙"], ["req", "求片板"], ["scene", "名场面"], ["file", "共享文件"]].map(([k, t]) =>
-        `<button class="x-tab ${xTab === k ? "on" : ""}" data-xtab="${k}">${t}</button>`).join("")}
+      ${xTabs.map(([k, t]) => `<button class="x-tab ${xTab === k ? "on" : ""}" data-xtab="${k}">${t}</button>`).join("")}
     </div>
     <div id="xBody"></div>
     <input type="file" id="xFile" accept="image/*" multiple style="display:none">
@@ -6292,11 +6287,31 @@ async function renderExchange(){
     b.onclick = () => { xTab = b.dataset.xtab; renderExchange(); };
   });
   $("#xRefresh").onclick = async () => { XT.loaded = false; await loadXT(true); renderExchange(); };
+  if (xTab === "lucky"){ drawChatLucky(); return; }
+  if (xTab === "watch"){ await drawChatWatch(); return; }
   await loadXT();
   if (xTab === "wall") drawWallPage();
   else if (xTab === "req") drawReqPage();
   else if (xTab === "scene") drawScenePage();
   else drawFilePage();
+}
+
+function drawChatLucky(){
+  const host = $("#xBody");
+  const c = $("#xcnt");
+  if (c) c.textContent = "幸运番 · 今天抽到哪一部";
+  if (!host) return;
+  host.innerHTML = `<div id="doday"></div>`;
+  drawDoday();
+}
+
+async function drawChatWatch(){
+  const host = $("#xBody");
+  const c = $("#xcnt");
+  if (c) c.textContent = "每周一起看 · 投票选本周要补的番";
+  if (!host) return;
+  host.innerHTML = `<div id="watchSec"></div>`;
+  await drawWatch();
 }
 
 function drawWallPage(){
@@ -7017,7 +7032,7 @@ async function loadFeed(force){
         try{ d = JSON.parse(x.body || "{}"); }catch(err){}
         ev.push({ t:x.created_at, k:"party", uid:x.user_id, body:x.body, id:x.id, status:x.status, rank:d.rank });
       }
-      else ev.push({ t:x.created_at, k:"req", uid:x.user_id, body:x.body });
+      else ev.push({ t:x.created_at, k:"req", rk:x.kind || "req", uid:x.user_id, body:x.body });
     });
     (XT.res || []).forEach(x => ev.push({ t:x.created_at, k:"res", uid:x.user_id, title:x.title }));
     (XT.scenes || []).forEach(x => ev.push({ t:x.created_at, k:"scene", uid:x.user_id, rank:+x.anime_rank, line:x.line }));
@@ -7028,18 +7043,53 @@ async function loadFeed(force){
   return feedData;
 }
 const FEED_ICO = { mark:"🎬", rate:"⭐", wall:"💬", photo:"📷", party:"🍿", req:"📮", res:"🔗", scene:"🎞", file:"📁" };
+function feedBodyText(body){
+  const s = String(body == null ? "" : body).trim();
+  if (!s) return "";
+  if (s[0] === "{" || s[0] === "["){
+    try{
+      const o = JSON.parse(s);
+      if (Array.isArray(o)){
+        return o.map(x => (x && typeof x === "object") ? (x.t || x.title || x.name || x.text || "") : String(x)).filter(Boolean).join(" / ");
+      }
+      if (o && typeof o === "object"){
+        const t = o.t || o.title || o.name || o.text || o.msg || o.content || "";
+        const a = o.a || o.artist || o.author || "";
+        if (t) return String(t) + (a ? " - " + a : "");
+        return Object.keys(o).map(k => o[k]).filter(v => typeof v === "string" && v.trim() && !/^https?:\/\//.test(v.trim())).slice(0, 2).join(" · ");
+      }
+    }catch(err){}
+  }
+  return s;
+}
 function feedLine(e){
   const N = `<b class="hl" data-frank="${e.rank || 0}">${esc(animeName(e.rank))}</b>`;
   if (e.k === "mark") return `看过 ${N}`;
   if (e.k === "rate") return `给 ${N} 打了 <b>${e.score}</b> 分`;
-  if (e.k === "wall") return `留言：${esc((e.body || "").slice(0, 70))}`;
+  if (e.k === "wall"){
+    const text = feedBodyText(e.body);
+    return text ? `留言：${esc(text.slice(0, 70))}` : "在留言墙留了一句话";
+  }
   if (e.k === "photo") return `上传了照片 <span class="hl" data-fphoto="${e.id}">${esc(e.title || "无标题")}</span>`;
   if (e.k === "party"){
     let d = {};
     try{ d = JSON.parse(e.body || "{}"); }catch(err){}
     return `约大家一起看 ${N} ｜ ${esc(d.when || "时间待定")}${d.note ? " · " + esc(d.note) : ""}`;
   }
-  if (e.k === "req") return `在求片板留言：${esc((e.body || "").slice(0, 60))}`;
+  if (e.k === "req"){
+    const raw = String(e.body || "");
+    let o = null;
+    try{ o = JSON.parse(raw); }catch(err){}
+    const isSong = e.rk === "song" || (o && typeof o === "object" && ["nc", "itunes", "bili", "url"].indexOf(o.kind) >= 0);
+    if (isSong){
+      const title = (o && (o.t || o.title || o.name)) || "一首歌";
+      const artist = o && (o.a || o.artist);
+      return `在点歌台点了《${esc(title)}》${artist ? " · " + esc(artist) : ""}`;
+    }
+    const text = feedBodyText(raw);
+    const label = ({ res: "在求片板求资源", rec: "在求片板求推荐", watch: "在求片板约大家一起看" })[e.rk] || "在求片板留言";
+    return text ? `${label}：${esc(text.slice(0, 70))}` : label;
+  }
   if (e.k === "res") return `分享了资源 ${esc(e.title || "")}`;
   if (e.k === "scene") return `收藏了 ${N} 的名场面`;
   if (e.k === "file") return `上传了文件 ${esc(e.name || "")}`;
@@ -7486,7 +7536,7 @@ compress = function(file, maxSide = 1600, quality = .85){
 
 /* --- 顶部栏：社交 / 动漫 / 音乐 / 英语 四大板块 --- */
 const BOARDS = [
-  { id:"social", name:"社交", icon:"✿", tabs:[["album","相册"],["wall","留言"],["feed","动态"],["members","成员"]] },
+  { id:"social", name:"社交", icon:"✿", tabs:[["album","相册"],["wall","聊动漫"],["feed","动态"],["members","成员"]] },
   { id:"anime", name:"动漫", icon:"✦", tabs:[["anime","动漫"],["rating","榜单"],["topics","殿堂"],["ansy","爱素文区"]] },
   { id:"music", name:"音乐", icon:"♪", tabs:[["music","点歌台"]] },
   { id:"english", name:"英语", icon:"✎", tabs:[["english","英语角"]] }
