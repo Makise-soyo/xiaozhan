@@ -1,0 +1,39 @@
+name: xz-v22-apply
+on:
+  push:
+    paths:
+      - '.github/xz-v22.patch.gz.b64'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply v22 patch
+        run: |
+          set -e
+          if grep -q "function drawChatLucky" index.html; then
+            echo "already applied"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import base64, gzip
+          raw = open('.github/xz-v22.patch.gz.b64', 'rb').read().strip()
+          open('/tmp/v22.patch', 'wb').write(gzip.decompress(base64.b64decode(raw)))
+          PY
+          git apply --check /tmp/v22.patch
+          git apply /tmp/v22.patch
+          python3 - <<'PY'
+          s = open('index.html', encoding='utf-8').read()
+          for k in ['function drawChatLucky', 'async function drawChatWatch', '在点歌台点了《', 'data-tab="wall">聊动漫</button>', '#xTabs{flex-wrap:wrap']:
+              assert k in s, k
+          print('ok bytes', len(s.encode('utf-8')))
+          PY
+          git config user.name "xz-bot"
+          git config user.email "xz-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "v22: 社交留言改聊动漫，幸运番/一起看独立分区，动态文案人类化"
+          git push
