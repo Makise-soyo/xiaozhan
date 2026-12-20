@@ -2247,6 +2247,69 @@ html[data-theme="dark"] .en-hub-card,html[data-theme="dark"] .en-hub-tile,html[d
 html[data-theme="dark"] .en-hub-tile:before{opacity:.75}
 @media (max-width:350px){.en-hub-rec{grid-template-columns:1fr}.en-badges{grid-template-columns:repeat(4,1fr)}.en-hub-tile p{font-size:9px}}
 
+
+/* ---- 音乐收藏 / 歌单 ---- */
+.mu-tabs{display:flex;gap:8px;margin:2px 0 12px}
+.mu-tab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;padding:9px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+.mu-tab.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.mu-lib{display:flex;flex-direction:column;gap:12px}
+.mu-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mu-lib-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 9px}
+.mu-lib-hd b{font-size:13px}
+.mu-lib-hd span{font-size:11px;color:var(--muted)}
+.mu-src-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.mu-src-chip{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:99px;padding:5px 11px;font-size:11px;cursor:pointer}
+.mu-src-chip.on{background:var(--accent-soft);color:var(--accent);border-color:rgba(226,96,123,.4);font-weight:600}
+.mu-imp-row{display:flex;gap:7px;margin-bottom:7px}
+.mu-imp-row input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 11px;font-size:12.5px;color:var(--ink);outline:none}
+.mu-imp-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.mu-imp-row button{border:none;background:var(--ink);color:var(--card);border-radius:10px;padding:0 14px;font-size:12.5px;font-weight:600;cursor:pointer;flex:none}
+.mu-imp-row button:disabled{opacity:.55}
+.mu-imp-st{font-size:11px;color:var(--muted);line-height:1.65}
+.mu-imp-st.err{color:var(--danger)}
+.mu-myfav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mu-myfav-play,.mu-playall{border:none;background:var(--ink);color:var(--card);border-radius:10px;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer;flex:none}
+.mu-myfav-play:disabled,.mu-playall:disabled{opacity:.45}
+.mu-btn-link{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:6px 9px;font-size:11px;cursor:pointer}
+.mu-btn-link.danger{color:var(--danger)}
+.mu-plc{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:8px;cursor:pointer}
+.mu-plc:last-child{margin-bottom:0}
+.mu-plc:active{transform:scale(.997)}
+.mu-plc.on{border-color:rgba(226,96,123,.45);background:linear-gradient(100deg,var(--accent-soft),var(--card) 70%)}
+.mu-plc-ic{width:40px;height:40px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f7dfe4,#f4e8d7);color:var(--accent);font-size:18px}
+html[data-theme="dark"] .mu-plc-ic{background:linear-gradient(135deg,#392b30,#302a25)}
+.mu-plc-t{flex:1;min-width:0}
+.mu-plc-t b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-plc-t span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-plc-play{width:32px;height:32px;border-radius:9px;border:none;background:var(--ink);color:var(--card);font-size:12px;cursor:pointer;flex:none}
+.mu-src{font-size:9.5px;border-radius:5px;padding:1px 5px;flex:none;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.mu-src.netease{color:#d24b4b;border-color:rgba(210,75,75,.3);background:rgba(210,75,75,.07)}
+.mu-src.tencent{color:#2f9e6f;border-color:rgba(47,158,111,.3);background:rgba(47,158,111,.07)}
+.mu-src.kugou{color:#3b7bd6;border-color:rgba(59,123,214,.3);background:rgba(59,123,214,.07)}
+.mu-src.liked{color:var(--accent);border-color:rgba(226,96,123,.35);background:var(--accent-soft)}
+.mu-user-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mu-ucard{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;min-width:0}
+.mu-ava{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Noto Serif SC",serif;font-size:12px}
+.mu-uc-t{flex:1;min-width:0}
+.mu-uc-t b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-uc-t span{display:block;font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-ucard i{font-style:normal;color:var(--accent);font-size:11px;flex:none}
+.mu-heart{border:1px solid var(--line);background:var(--card);color:var(--muted);width:30px;height:30px;border-radius:9px;font-size:13px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;padding:0}
+.mu-heart.on{color:var(--accent);border-color:rgba(226,96,123,.4);background:var(--accent-soft)}
+.mu-q .mu-heart{width:28px;height:28px;font-size:12px}
+.mu-detail-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mu-detail-acts{display:flex;gap:6px}
+.mu-back{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:12px;cursor:pointer}
+.mu-detail-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mu-detail-ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#f7dfe4,#f4e8d7);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;color:var(--accent)}
+html[data-theme="dark"] .mu-detail-ic{background:linear-gradient(135deg,#392b30,#302a25)}
+.mu-detail-t{flex:1;min-width:120px}
+.mu-detail-t h3{margin:0;font-size:15px;font-family:"Noto Serif SC",serif;line-height:1.45}
+.mu-detail-t p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.mu-pl-songs{margin-top:12px}
+.mu-plsong{margin-bottom:7px}
+.mu-plsong .mu-t b{font-size:12.5px}
+
 </style>
 </head>
 <body>
@@ -6374,7 +6437,7 @@ function drawReqList(){
     box.innerHTML = '<div class="hint">求片板还没启用：在 Supabase 跑一次建 <b>requests</b> 表的脚本。</div>';
     return;
   }
-  const list = XT.reqs.slice().sort((a, b) => (a.status === "done" ? 1 : 0) - (b.status === "done" ? 1 : 0));
+  const list = XT.reqs.filter(r => r.kind !== "song" && !String(r.kind || "").startsWith("mu_")).slice().sort((a, b) => (a.status === "done" ? 1 : 0) - (b.status === "done" ? 1 : 0));
   if (num) num.textContent = `${list.length} 条 · ${list.filter(r => r.status !== "done").length} 条待解决`;
   if (!list.length){ box.innerHTML = '<div class="hint">还没有人发请求。第一个求资源的人往往收获最多。</div>'; return; }
   box.innerHTML = list.map(r => {
@@ -7033,6 +7096,7 @@ async function loadFeed(force){
     (gb.data || []).forEach(x => ev.push({ t:x.created_at, k:"wall", uid:x.user_id, body:x.body }));
     (ph.data || []).forEach(x => ev.push({ t:x.created_at, k:"photo", uid:x.owner, id:x.id, title:x.title }));
     (rq.data || []).forEach(x => {
+      if (String(x.kind || "").startsWith("mu_")) return;
       if (x.kind === "party"){
         let d = {};
         try{ d = JSON.parse(x.body || "{}"); }catch(err){}
@@ -8061,6 +8125,13 @@ async function drawWeekly(){
 let muAudio = null, muQ = [], muI = -1;
 let muAuto = localStorage.getItem("muAuto") !== "0";
 let muLoop = localStorage.getItem("muLoop") === "1";
+let muView = localStorage.getItem("muView") === "library" ? "library" : "radio";
+let muLib = [], muLibReady = false, muLibLoading = false, muLibBroken = false;
+let muLiked = [], muFavSyncT = null, muFavSyncing = false, muFavPending = false;
+let muOpen = null, muImportSrc = "netease";
+let muFrom = "queue", muPl = null, muPlI = -1;
+const MU_PL_KIND = "mu_playlist";
+const MU_SRC = { netease:"网易云", tencent:"QQ音乐", kugou:"酷狗", liked:"喜欢" };
 let muVol  = Math.min(1, Math.max(0, parseFloat(localStorage.getItem("muVol") || "0.9")));
 let muLastVol = muVol > 0 ? muVol : 0.9;
 
@@ -8214,8 +8285,9 @@ function muAudioPlay(a){
   muMarkPlaying();
 }
 
-function muPlayItem(it, idx){
+function muPlayItem(it, idx, from){
   if (!it) return;
+  muFrom = from === "pl" ? "pl" : "queue";
   try{ localStorage.setItem("muLast", JSON.stringify({ kind: it.kind, id: it.id, bv: it.bv, t: it.t, a: it.a, art: it.art, url: it.url })); }catch(e){}
   muI = (typeof idx === "number" && idx >= 0) ? idx : muI;
   try{ if (muAudio) muAudio.pause(); }catch(e){}
@@ -8236,6 +8308,13 @@ function muMarkPlaying(){
 }
 
 function muNext(){
+  if (muFrom === "pl" && muPl && muPl.length){
+    let n = muPlI + 1;
+    if (n >= muPl.length){ if (!muLoop){ toast("歌单放完了"); return; } n = 0; }
+    muPlI = n;
+    muPlayItem(muPl[n], -1, "pl");
+    return;
+  }
   if (!muQ.length) return toast("点歌台还是空的");
   let n = muI + 1;
   if (n >= muQ.length){ if (!muLoop){ toast("点歌台放完了"); return; } n = 0; }
@@ -8291,11 +8370,13 @@ async function muSearch(q){
     data.map((x, i) => `<div class="mu-row">
         <div class="mu-art">${x.art ? `<img src="${esc(x.art)}" alt="" loading="lazy">` : "♪"}</div>
         <div class="mu-t"><b>${esc(x.t)}</b><span>${esc(x.a)}</span></div>
+        ${muLikeBtn(x)}
         <button class="mu-play" data-i="${i}">▶</button>
         <button class="mu-add" data-i="${i}">点歌</button>
       </div>`).join("");
   box.querySelectorAll(".mu-play").forEach(b => b.onclick = () => muPlayItem(data[+b.dataset.i]));
   box.querySelectorAll(".mu-add").forEach(b => b.onclick = () => muAdd(data[+b.dataset.i], b));
+  muBindLikes(box);
 }
 
 /* ---------- 点歌 ---------- */
@@ -8361,6 +8442,7 @@ async function muQueue(){
       <span class="mu-no">${i + 1}</span>
       <div class="mu-art">${s2.art ? `<img src="${esc(s2.art)}" alt="" loading="lazy">` : "♪"}</div>
       <div class="mu-t"><b>${esc(s2.t || "未知歌曲")}</b><span>${esc(s2.a || "")}${s2.a ? " · " : ""}${esc(s2.by || userName(r.user_id))} 点的</span></div>
+      ${muLikeBtn(s2)}
       ${muKindTag(s2.kind)}
       <button class="mu-qp" data-i="${i}" title="播放">▶</button>
       ${mine ? `<button class="mu-done" data-id="${r.id}" title="标记已播">✓</button>` : ""}
@@ -8372,6 +8454,7 @@ async function muQueue(){
     if (e2) return toast("操作失败：" + e2.message);
     muQueue();
   });
+  muBindLikes(host);
 }
 
 function muLastChip(){
@@ -8384,15 +8467,462 @@ function muLastChip(){
   document.getElementById("muChip").onclick = () => muPlayItem(L, -1);
 }
 
+/* ---------- 音乐收藏：喜欢 / 导入歌单 / 互相查看 ---------- */
+function muIsMe(uid){ return !!me && String(uid) === String(me.id); }
+function muSongKey(s){
+  s = s || {};
+  return [s.kind || "url", s.id || "", s.url || "", s.t || "", s.a || ""].join("|");
+}
+function muSongNorm(s){
+  if (!s) return null;
+  return {
+    kind: s.kind || (s.url ? "url" : "nc"),
+    id: s.id ? String(s.id) : "",
+    t: String(s.t || s.name || "").trim(),
+    a: String(s.a || s.artist || "").trim(),
+    art: s.art || s.pic || "",
+    url: s.url || ""
+  };
+}
+function muLibParse(r){
+  let o = {};
+  try{ o = JSON.parse(r.body || "{}"); }catch(e){}
+  return {
+    rowId: r.id, uid: r.user_id, pid: o.pid || ("row-" + r.id),
+    name: o.name || "未命名歌单", source: o.source || "netease", desc: o.desc || "",
+    songs: (Array.isArray(o.songs) ? o.songs : []).map(muSongNorm).filter(x => x && x.t),
+    updated: o.updated || r.created_at, createdAt: r.created_at || ""
+  };
+}
+async function muLibFetch(force){
+  if (!me) return;
+  if (muLibReady && !force) return;
+  if (muLibLoading) return;
+  muLibLoading = true;
+  try{
+    await ensurePeople().catch(() => {});
+    const r = await sb.from("requests").select("id,user_id,kind,body,status,created_at")
+      .eq("kind", MU_PL_KIND).order("created_at", { ascending:false }).limit(500);
+    if (r.error){ muLibBroken = true; return; }
+    muLibBroken = false;
+    const pending = !!muFavSyncT || muFavSyncing;
+    muLib = (r.data || []).map(muLibParse);
+    const ownFav = muLib.filter(x => muIsMe(x.uid) && x.pid === "fav")[0];
+    if (pending){
+      if (ownFav) ownFav.songs = muLiked.slice();
+      else muLib.unshift({ rowId:0, uid:me.id, pid:"fav", name:"我喜欢的音乐", source:"liked", desc:"", songs:muLiked.slice(), updated:new Date().toISOString(), createdAt:"" });
+    } else {
+      muLiked = ownFav ? ownFav.songs.slice() : [];
+    }
+    muLibReady = true;
+  }catch(e){ muLibBroken = true; }
+  finally{ muLibLoading = false; }
+}
+async function muSyncFavNow(){
+  if (!me) return;
+  if (muFavSyncing){ muFavPending = true; return; }
+  muFavSyncing = true;
+  try{
+    let own = muLib.filter(x => muIsMe(x.uid) && x.pid === "fav")[0];
+    if (!own){
+      own = { rowId:0, uid:me.id, pid:"fav", name:"我喜欢的音乐", source:"liked", desc:"", songs:[], updated:new Date().toISOString(), createdAt:"" };
+      muLib.unshift(own);
+    }
+    own.songs = muLiked.slice();
+    own.updated = new Date().toISOString();
+    const body = JSON.stringify({ pid:"fav", name:"我喜欢的音乐", source:"liked", songs:own.songs, updated:own.updated });
+    if (own.rowId){
+      const r = await sb.from("requests").update({ body }).eq("id", own.rowId).eq("user_id", me.id);
+      if (r.error) throw r.error;
+    } else {
+      const r = await sb.from("requests").insert({ user_id:me.id, kind:MU_PL_KIND, body, status:"open" }).select("id");
+      if (r.error) throw r.error;
+      if (r.data && r.data[0]) own.rowId = r.data[0].id;
+    }
+  }catch(e){ toast("喜欢同步失败：" + (e.message || e)); }
+  finally{
+    muFavSyncing = false;
+    if (muFavPending){ muFavPending = false; muFavSchedule(); }
+  }
+}
+function muFavSchedule(){
+  clearTimeout(muFavSyncT);
+  muFavSyncT = setTimeout(muSyncFavNow, 450);
+}
+function muIsLiked(s){
+  const k = muSongKey(muSongNorm(s));
+  return muLiked.some(x => muSongKey(x) === k);
+}
+function muLikeBtn(s){
+  const n = muSongNorm(s);
+  if (!n) return "";
+  return `<button class="mu-heart ${muIsLiked(n) ? "on" : ""}" data-msong="${esc(encodeURIComponent(JSON.stringify(n)))}" title="喜欢 / 取消喜欢" aria-label="喜欢">${muIsLiked(n) ? "♥" : "♡"}</button>`;
+}
+function muBindLikes(host){
+  if (!host) return;
+  host.querySelectorAll("[data-msong]").forEach(b => {
+    b.onclick = async (e) => {
+      e.stopPropagation();
+      let s = null;
+      try{ s = muSongNorm(JSON.parse(decodeURIComponent(b.dataset.msong))); }catch(err){}
+      if (!s) return;
+      await muLibFetch();
+      const k = muSongKey(s);
+      const i = muLiked.findIndex(x => muSongKey(x) === k);
+      if (i >= 0){ muLiked.splice(i, 1); toast("已取消喜欢"); }
+      else { muLiked.unshift(s); toast("已加入我的喜欢"); }
+      muFavSchedule();
+      document.querySelectorAll("[data-msong]").forEach(x => {
+        try{
+          const ss = muSongNorm(JSON.parse(decodeURIComponent(x.dataset.msong)));
+          const on = muLiked.some(y => muSongKey(y) === muSongKey(ss));
+          x.classList.toggle("on", on); x.textContent = on ? "♥" : "♡";
+        }catch(err){}
+      });
+      if (muView === "library") renderMusic();
+    };
+  });
+}
+async function muSavePlaylist(pl, existing){
+  existing = existing || muLib.filter(x => muIsMe(x.uid) && x.pid === pl.pid)[0];
+  const now = new Date().toISOString();
+  pl.updated = now;
+  const body = JSON.stringify({ pid:pl.pid, name:pl.name, source:pl.source, desc:pl.desc || "", songs:pl.songs, updated:now });
+  if (existing){
+    const r = await sb.from("requests").update({ body }).eq("id", existing.rowId).eq("user_id", me.id);
+    if (r.error) throw r.error;
+    Object.assign(existing, pl, { songs:pl.songs.slice(), updated:now });
+    return existing;
+  }
+  const r = await sb.from("requests").insert({ user_id:me.id, kind:MU_PL_KIND, body, status:"open" }).select("id");
+  if (r.error) throw r.error;
+  const row = Object.assign({ rowId:(r.data && r.data[0] && r.data[0].id) || 0, uid:me.id, createdAt:now }, pl, { songs:pl.songs.slice(), updated:now });
+  muLib.unshift(row);
+  return row;
+}
+function muFavSongsOf(uid){
+  if (muIsMe(uid)) return muLiked;
+  const row = muLib.filter(x => String(x.uid) === String(uid) && x.pid === "fav")[0];
+  return row ? row.songs : [];
+}
+function muFindPl(open){
+  if (!open) return null;
+  const uid = String(open.uid);
+  if (open.pid === "fav"){
+    let row = muLib.filter(x => String(x.uid) === uid && x.pid === "fav")[0];
+    if (row) return row;
+    if (muIsMe(uid)) return { rowId:0, uid:me.id, pid:"fav", name:"我喜欢的音乐", source:"liked", songs:muLiked, updated:"" };
+    return { rowId:0, uid:uid, pid:"fav", name:userName(open.uid) + " 的喜欢", source:"liked", songs:[], updated:"" };
+  }
+  return muLib.filter(x => String(x.uid) === uid && x.pid === open.pid)[0] || null;
+}
+function muPlayList(pl, start){
+  if (!pl || !pl.songs || !pl.songs.length) return toast("歌单里还没有歌");
+  muPl = pl.songs.slice();
+  muPlI = Math.max(0, Math.min(muPl.length - 1, start || 0));
+  muFrom = "pl";
+  muPlayItem(muPl[muPlI], -1, "pl");
+  toast("正在播放：" + pl.name);
+}
+function muDetectPlaylist(raw, fallback){
+  const str = String(raw || "").trim();
+  if (!str) return null;
+  const get = re => { const m = str.match(re); return m ? m[1] : ""; };
+  let source = "", id = "";
+  if (/music\.163\.com|163cn\.tv|163\.com|网易云/i.test(str)){
+    source = "netease";
+    id = get(/[?&#]id=(\d+)/i) || get(/playlist\/(\d+)/i) || get(/discover\/toplist\/(\d+)/i) || get(/toplist\/(\d+)/i);
+  } else if (/y\.qq\.com|i\.y\.qq\.com|qq\.com|QQ音乐/i.test(str)){
+    source = "tencent";
+    id = get(/playlist\/(\d+)/i) || get(/[?&#](?:id|dissid)=(\d+)/i) || get(/taoge\.html\?id=(\d+)/i) || get(/[?&]id=(\d+)/i);
+    if (!id && /(?:fcgi-bin\/u|__=)/i.test(str)) return { source, id:"", short:true };
+  } else if (/kugou\.com|酷狗/i.test(str)){
+    source = "kugou";
+    id = get(/special\/single\/(\d+)/i) || get(/[?&#](?:specialid|listid|list_id|id)=(\d+)/i) || get(/playlist\/(\d+)/i) || get(/plist\/list\/(\d+)/i);
+    if (!id && /(?:t\d?\.kugou\.com|m3ws\.kugou\.com|__=)/i.test(str)) return { source, id:"", short:true };
+  } else if (/^\d{5,}$/.test(str)){
+    source = fallback || muImportSrc || "netease";
+    id = str;
+  } else {
+    if (/网易|netease|163/i.test(str)) source = "netease";
+    else if (/QQ音乐|qq音乐|qq/i.test(str)) source = "tencent";
+    else if (/酷狗|kugou/i.test(str)) source = "kugou";
+    else source = fallback || muImportSrc || "netease";
+    id = get(/(?:playlist|special\/single|specialid|listid|dissid)[=\/](\d{5,})/i);
+    if (!id && /^\d{5,}$/.test(str)) id = str;
+  }
+  return { source, id };
+}
+function muNormMetingSong(x, source){
+  const url = String(x.url || "");
+  const sidm = url.match(/[?&]id=([^&]+)/);
+  const sid = sidm ? decodeURIComponent(sidm[1]) : "";
+  const isNc = source === "netease" && /^\d+$/.test(sid);
+  return { kind:isNc ? "nc" : "url", id:sid, t:String(x.name || "").trim(), a:String(x.artist || "").trim(), art:x.pic || "", url:isNc ? "" : url };
+}
+async function muFetchPlaylist(source, id){
+  const bases = ["https://api.qijieya.cn/meting/", "https://api.injahow.cn/meting/"];
+  const errs = [];
+  for (let i = 0; i < bases.length; i++){
+    if (i > 0 && source === "kugou") continue;
+    try{
+      const u = bases[i] + "?server=" + encodeURIComponent(source) + "&type=playlist&id=" + encodeURIComponent(id);
+      const r = await fetch(u, { cache:"no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      const arr = Array.isArray(d) ? d : [];
+      const songs = arr.filter(x => x && x.name).slice(0, 150).map(x => muNormMetingSong(x, source)).filter(x => x.t && (x.kind === "nc" ? x.id : x.url));
+      if (!songs.length) throw new Error("歌单是空的或平台限制了访问");
+      return songs;
+    }catch(e){ errs.push(e.message || "失败"); }
+  }
+  throw new Error(errs.join("；"));
+}
+async function muDoImport(btn){
+  const inp = document.getElementById("muImportIn"), nm = document.getElementById("muImportName"), st = document.getElementById("muImportSt");
+  const raw = inp ? inp.value.trim() : "";
+  if (!raw){ toast("先粘贴歌单链接或 ID"); return; }
+  const det = muDetectPlaylist(raw, muImportSrc);
+  if (!det || !det.id){
+    if (st){
+      st.className = "mu-imp-st err";
+      st.innerHTML = det && det.short
+        ? "这是平台短链接，网页里读不到歌单 ID。请用浏览器打开分享链接，复制地址栏里带 <b>id=数字</b> 的完整链接；或直接填歌单 ID 并选平台。"
+        : "没认出歌单 ID。可以粘贴带 playlist/数字 或 special/single/数字 的链接；或直接填数字 ID 并选上面的平台。";
+    }
+    return;
+  }
+  if (det.source) muImportSrc = det.source;
+  if (btn){ btn.disabled = true; btn.textContent = "读取中…"; }
+  if (st){ st.className = "mu-imp-st"; st.textContent = "正在读取 " + (MU_SRC[det.source] || "") + " 歌单 " + det.id + "…"; }
+  try{
+    const songs = await muFetchPlaylist(det.source, det.id);
+    const pid = "pl_" + det.source + "_" + det.id;
+    const existing = muLib.filter(x => muIsMe(x.uid) && x.pid === pid)[0];
+    const name = (nm && nm.value.trim()) || (existing && existing.name) || ((MU_SRC[det.source] || "音乐") + "歌单 · " + det.id);
+    await muSavePlaylist({ pid, name, source:det.source, desc:"", songs }, existing);
+    muView = "library"; try{ localStorage.setItem("muView", "library"); }catch(e){}
+    muOpen = { uid:String(me.id), pid };
+    toast("已导入「" + name + "」" + songs.length + " 首");
+    renderMusic();
+  }catch(e){
+    if (st){ st.className = "mu-imp-st err"; st.textContent = "导入失败：" + (e.message || "网络或平台接口暂时不可用") + "。可以稍后重试，或换一个歌单链接 / ID。"; }
+    if (btn){ btn.disabled = false; btn.textContent = "导入"; }
+  }
+}
+async function muRenameOpenPl(){
+  if (!muOpen) return;
+  const pl = muFindPl(muOpen);
+  if (!pl || !muIsMe(pl.uid) || pl.pid === "fav") return;
+  const v = prompt("歌单名称", pl.name);
+  if (!v || !v.trim()) return;
+  const name = v.trim().slice(0, 40);
+  try{
+    await muSavePlaylist(Object.assign({}, pl, { name }), pl);
+    toast("已改名"); renderMusic();
+  }catch(e){ toast("改名失败：" + (e.message || e)); }
+}
+async function muDeleteOpenPl(){
+  if (!muOpen) return;
+  const pl = muFindPl(muOpen);
+  if (!pl || !muIsMe(pl.uid) || pl.pid === "fav") return;
+  if (!confirm("删除歌单「" + pl.name + "」？")) return;
+  try{
+    if (pl.rowId){
+      const r = await sb.from("requests").delete().eq("id", pl.rowId).eq("user_id", me.id);
+      if (r.error) throw r.error;
+    }
+    muLib = muLib.filter(x => x !== pl);
+    muOpen = null; toast("已删除"); renderMusic();
+  }catch(e){ toast("删除失败：" + (e.message || e)); }
+}
+function muSourceTag(src){
+  return `<span class="mu-src ${esc(src || "")}">${esc(MU_SRC[src] || src || "歌单")}</span>`;
+}
+function muTopHtml(){
+  const sub = muView === "library" ? "每个人的喜欢和歌单，都能互相查看" : "搜到就点歌，直接放整首";
+  return `<div class="topbar"><div><h2>动漫音乐</h2><p class="cnt">${sub}</p></div></div>
+    <div class="mu-tabs">
+      <button class="mu-tab ${muView === "radio" ? "on" : ""}" data-muview="radio">🎵 点歌台</button>
+      <button class="mu-tab ${muView === "library" ? "on" : ""}" data-muview="library">❤ 喜欢与歌单</button>
+    </div>`;
+}
+function bindMuTabs(m){
+  m.querySelectorAll("[data-muview]").forEach(b => b.onclick = () => {
+    muView = b.dataset.muview === "library" ? "library" : "radio";
+    try{ localStorage.setItem("muView", muView); }catch(e){}
+    if (muView === "radio") muOpen = null;
+    renderMusic();
+    if (muView === "library" && muLibReady){
+      muLibFetch(true).then(() => { if (tab === "music" && muView === "library") renderMusic(); });
+    }
+  });
+}
+
+function muDetailHtml(pl){
+  const owner = muIsMe(pl.uid) ? me.username : (pl.uid && muLib.some(x => String(x.uid) === String(pl.uid)) ? userName(pl.uid) : userName(pl.uid));
+  const isFav = pl.pid === "fav", own = muIsMe(pl.uid);
+  return `<div class="mu-lib">
+    <div class="mu-detail-top">
+      <button class="mu-back" id="muBack">← 返回收藏</button>
+      <div class="mu-detail-acts">
+        ${(!isFav && own) ? `<button class="mu-btn-link" id="muRename">改名</button><button class="mu-btn-link danger" id="muDel">删除</button>` : ""}
+      </div>
+    </div>
+    <div class="mu-box mu-detail-hd">
+      <div class="mu-detail-ic">${isFav ? "❤" : "♪"}</div>
+      <div class="mu-detail-t"><h3>${esc(pl.name)}${isFav ? "" : " " + muSourceTag(pl.source)}</h3>
+        <p>${esc(owner)}${isFav ? " 的喜欢" : " 的歌单"} · ${pl.songs.length} 首${pl.updated ? " · 更新于 " + esc(String(pl.updated).slice(0, 10)) : ""}</p></div>
+      <button class="mu-playall" id="muPlPlayAll" ${pl.songs.length ? "" : "disabled"}>▶ 播放全部</button>
+    </div>
+    <div class="mu-pl-songs" id="muPlSongs">
+      ${pl.songs.length ? pl.songs.map((song, i) => `<div class="mu-q mu-plsong">
+        <span class="mu-no">${i + 1}</span>
+        <div class="mu-art">${song.art ? `<img src="${esc(song.art)}" alt="" loading="lazy">` : "♪"}</div>
+        <div class="mu-t"><b>${esc(song.t)}</b><span>${esc(song.a || "")}</span></div>
+        ${muLikeBtn(song)}
+        <button class="mu-qp" data-plsong="${i}" title="播放">▶</button>
+      </div>`).join("") : `<div class="hint">这里还没有歌曲。</div>`}
+    </div>
+    ${(!isFav && own) ? `<div class="mu-imp-st">重新导入同一个链接会更新这个歌单的歌曲；也可以在上面改名或删除。</div>` : ""}
+  </div>`;
+}
+function bindMuDetail(m, pl){
+  const back = m.querySelector("#muBack"); if (back) back.onclick = () => { muOpen = null; renderMusic(); };
+  const playAll = m.querySelector("#muPlPlayAll"); if (playAll) playAll.onclick = () => muPlayList(pl, 0);
+  m.querySelectorAll("[data-plsong]").forEach(b => b.onclick = () => muPlayList(pl, +b.dataset.plsong));
+  const ren = m.querySelector("#muRename"); if (ren) ren.onclick = () => muRenameOpenPl();
+  const del = m.querySelector("#muDel"); if (del) del.onclick = () => muDeleteOpenPl();
+  muBindLikes(m);
+}
+function muPlCardHtml(pl, showOwner){
+  const owner = muIsMe(pl.uid) ? me.username : userName(pl.uid);
+  return `<div class="mu-plc" data-plcard="1" data-uid="${esc(String(pl.uid))}" data-pid="${esc(pl.pid)}">
+    <div class="mu-plc-ic">${pl.pid === "fav" ? "❤" : "♪"}</div>
+    <div class="mu-plc-t"><b>${esc(pl.name)}</b><span>${showOwner ? esc(owner) + " · " : ""}${pl.songs.length} 首</span></div>
+    ${muSourceTag(pl.source)}
+    <button class="mu-plc-play" data-plplay="1" data-uid="${esc(String(pl.uid))}" data-pid="${esc(pl.pid)}" title="播放">▶</button>
+  </div>`;
+}
+function muLibMainHtml(){
+  const map = new Map();
+  const getU = (uid, name) => {
+    const k = String(uid);
+    if (!map.has(k)) map.set(k, { uid:k, name:name || userName(uid), favs:[], pls:[] });
+    return map.get(k);
+  };
+  const myU = getU(me.id, me.username);
+  myU.favs = muLiked.slice();
+  muLib.forEach(r => {
+    const u = getU(r.uid, muIsMe(r.uid) ? me.username : userName(r.uid));
+    if (r.pid === "fav"){ if (!muIsMe(r.uid)) u.favs = r.songs.slice(); }
+    else u.pls.push(r);
+  });
+  const users = Array.from(map.values());
+  const myPls = muLib.filter(r => muIsMe(r.uid) && r.pid !== "fav");
+  const otherPls = muLib.filter(r => !muIsMe(r.uid) && r.pid !== "fav");
+  const myFavCount = muLiked.length;
+  return `<div class="mu-lib">
+    <div class="mu-box">
+      <div class="mu-lib-hd"><b>导入音乐平台歌单</b><span>QQ音乐 / 网易云 / 酷狗</span></div>
+      <div class="mu-src-chips" id="muSrcChips">
+        ${["netease", "tencent", "kugou"].map(k => `<button class="mu-src-chip ${muImportSrc === k ? "on" : ""}" data-msrc="${k}">${MU_SRC[k]}</button>`).join("")}
+      </div>
+      <div class="mu-imp-row"><input id="muImportIn" placeholder="粘贴歌单链接或数字 ID…" autocomplete="off"><button id="muImportGo">导入</button></div>
+      <div class="mu-imp-row"><input id="muImportName" placeholder="给歌单起个名字（可留空）" maxlength="40" autocomplete="off"></div>
+      <div class="mu-imp-st" id="muImportSt">粘贴 QQ音乐 / 网易云 / 酷狗 的歌单分享链接会自动识别平台；只填数字 ID 时按上面选中的平台读取。</div>
+    </div>
+
+    <div class="mu-box">
+      <div class="mu-lib-hd"><b>我的喜欢</b><span>${myFavCount} 首</span></div>
+      <div class="mu-myfav">
+        <button class="mu-myfav-play" id="muPlayMyFav" ${myFavCount ? "" : "disabled"}>▶ 播放我的喜欢</button>
+        <button class="mu-btn-link" id="muOpenMyFav">查看列表 →</button>
+      </div>
+    </div>
+
+    <div class="mu-box">
+      <div class="mu-lib-hd"><b>我的歌单</b><span>${myPls.length} 个</span></div>
+      ${myPls.length ? myPls.map(pl => muPlCardHtml(pl, false)).join("") : `<div class="mu-imp-st">还没有导入歌单，上面粘贴一个链接试试。</div>`}
+    </div>
+
+    <div class="mu-box">
+      <div class="mu-lib-hd"><b>每个人的喜欢</b><span>${users.length} 位成员</span></div>
+      <div class="mu-user-grid">${users.map(u => `<div class="mu-ucard" data-userfav="${esc(u.uid)}">
+        <span class="mu-ava" style="background:${colorOf(u.name)}">${esc((u.name || "某").slice(0, 1))}</span>
+        <div class="mu-uc-t"><b>${esc(u.name)}${muIsMe(u.uid) ? "（我）" : ""}</b><span>❤ ${u.favs.length} 首 · ${u.pls.length} 个歌单</span></div>
+        <i>${u.favs.length ? "▶" : ""}</i>
+      </div>`).join("")}</div>
+    </div>
+
+    <div class="mu-box">
+      <div class="mu-lib-hd"><b>大家的歌单</b><span>${otherPls.length} 个</span></div>
+      ${otherPls.length ? otherPls.map(pl => muPlCardHtml(pl, true)).join("") : `<div class="mu-imp-st">其他成员还没有导入歌单。等 TA 们导入后，这里就能直接点开听、看到 TA 们的喜欢的歌。</div>`}
+    </div>
+  </div>`;
+}
+function bindMuLibrary(m){
+  m.querySelectorAll("[data-msrc]").forEach(b => b.onclick = () => {
+    muImportSrc = b.dataset.msrc;
+    m.querySelectorAll("[data-msrc]").forEach(x => x.classList.toggle("on", x === b));
+  });
+  const go = m.querySelector("#muImportGo"); if (go) go.onclick = () => muDoImport(go);
+  const inp = m.querySelector("#muImportIn"); if (inp) inp.onkeydown = e => { if (e.key === "Enter") muDoImport(go); };
+  const nm = m.querySelector("#muImportName"); if (nm) nm.onkeydown = e => { if (e.key === "Enter") muDoImport(go); };
+  const playMyFav = m.querySelector("#muPlayMyFav"); if (playMyFav) playMyFav.onclick = () => muPlayList({ name:"我喜欢的音乐", songs:muLiked }, 0);
+  const openMyFav = m.querySelector("#muOpenMyFav"); if (openMyFav) openMyFav.onclick = () => { muOpen = { uid:String(me.id), pid:"fav" }; renderMusic(); };
+  m.querySelectorAll("[data-plcard]").forEach(el => {
+    el.onclick = e => {
+      if (e.target.closest("[data-plplay]")) return;
+      muOpen = { uid:el.dataset.uid, pid:el.dataset.pid }; renderMusic();
+    };
+  });
+  m.querySelectorAll("[data-plplay]").forEach(el => el.onclick = e => {
+    e.stopPropagation();
+    const pl = muFindPl({ uid:el.dataset.uid, pid:el.dataset.pid });
+    if (pl) muPlayList(pl, 0);
+  });
+  m.querySelectorAll("[data-userfav]").forEach(el => el.onclick = () => {
+    muOpen = { uid:el.dataset.userfav, pid:"fav" }; renderMusic();
+  });
+  muBindLikes(m);
+}
+
 function renderMusic(){
   const m = $("#main");
   if (!m) return;
+  if (muView === "library"){
+    if (!muLibReady && !muLibBroken){
+      m.innerHTML = muTopHtml() + `<div class="mu-hint">正在读取大家的音乐收藏…</div>`;
+      bindMuTabs(m);
+      muLibFetch().then(() => { if (tab === "music" && muView === "library") renderMusic(); });
+      return;
+    }
+    if (muLibBroken && !muLibReady){
+      m.innerHTML = muTopHtml() + `<div class="mu-hint">音乐收藏读取失败：它和求片板共用 <b>requests</b> 表，请确认表已启用，或稍后重新进入音乐区再试。</div>`;
+      bindMuTabs(m);
+      return;
+    }
+    if (muOpen){
+      const pl = muFindPl(muOpen);
+      if (pl){
+        m.innerHTML = muTopHtml() + muDetailHtml(pl);
+        bindMuTabs(m); bindMuDetail(m, pl);
+        return;
+      }
+      muOpen = null;
+    }
+    m.innerHTML = muTopHtml() + muLibMainHtml();
+    bindMuTabs(m); bindMuLibrary(m);
+    return;
+  }
+
   const chips = ["LiSA", "Aimer", "YOASOBI", "結束バンド", "MYGO", "米津玄師", "宇多田ヒカル", "Ado"];
-  m.innerHTML = `<div class="topbar"><div><h2>动漫音乐</h2><p class="cnt">搜到就点歌，直接放整首</p></div></div>
+  m.innerHTML = muTopHtml() + `
     <div id="muLastBox"></div>
     <div class="mu-search"><input id="muQ" placeholder="搜歌名或歌手：紅蓮華 / LiSA / YOASOBI"><button id="muGo">搜索</button></div>
     <div class="mu3-chips" id="muChips">${chips.map(x => `<button data-q="${x}">${x}</button>`).join("")}</div>
-    <div id="muRes" class="mu-res"><div class="mu-hint">不用贴链接了：搜到歌名点「点歌」，<b>直接整首播放</b>，同时进点歌台。</div></div>
+    <div id="muRes" class="mu-res"><div class="mu-hint">不用贴链接了：搜到歌名点「点歌」，<b>直接整首播放</b>，同时进点歌台；点 ♡ 可以收藏进「我的喜欢」。</div></div>
     <div class="mu-sec"><div class="mu-hd"><b>点歌台</b><span id="muCnt">加载中…</span></div>
       <div class="mu3-qbar">
         <button id="muPlayAll">▶ 从头连播</button>
@@ -8409,6 +8939,7 @@ function renderMusic(){
         </div>
       </div>
     </details>`;
+  bindMuTabs(m);
   muLastChip();
   document.getElementById("muGo").onclick = () => muSearch(document.getElementById("muQ").value);
   document.getElementById("muQ").onkeydown = e => { if (e.key === "Enter") muSearch(e.target.value); };
