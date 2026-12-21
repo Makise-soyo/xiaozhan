@@ -2336,6 +2336,21 @@ html[data-theme="dark"] .mu-live-btn.go{color:#2a2024}
 .mu-sh-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mu-sh-t i{font-style:normal;color:var(--muted);font-size:10px}
 .mu-sh-row b{color:var(--accent);font-variant-numeric:tabular-nums;flex:none}
+.mu-pladd{border:1px solid rgba(226,96,123,.35);background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:6px 7px;font-size:10.5px;font-weight:700;cursor:pointer;flex:none;white-space:nowrap;line-height:1.2}
+.mu-pladd:disabled{opacity:.55}
+.mu-rk{display:flex;flex-direction:column;gap:12px}
+.mu-rk-sec{margin:0}
+.mu-rk-list,.mu-rk-users{display:flex;flex-direction:column}
+.mu-rk-row,.mu-rk-u{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);min-width:0}
+.mu-rk-row:last-child,.mu-rk-u:last-child{border-bottom:0}
+.mu-rk-no{width:22px;height:22px;border-radius:7px;background:rgba(128,128,128,.1);color:var(--muted);font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-variant-numeric:tabular-nums}
+.mu-rk-no.top{background:var(--accent-soft);color:var(--accent)}
+.mu-rk-t{flex:1;min-width:0}
+.mu-rk-t b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-rk-t span{display:block;font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-rk-b{flex:none;text-align:right;font-size:9.5px;color:var(--muted);line-height:1.5;font-variant-numeric:tabular-nums}
+.mu-rk-b b{display:block;font-size:10.5px;color:var(--accent)}
+.mu-rk-note{font-size:10px;color:var(--faint);line-height:1.6;padding:0 2px}
 </style>
 </head>
 <body>
@@ -8152,7 +8167,7 @@ async function drawWeekly(){
 let muAudio = null, muQ = [], muI = -1;
 let muAuto = localStorage.getItem("muAuto") !== "0";
 let muLoop = localStorage.getItem("muLoop") === "1";
-let muView = localStorage.getItem("muView") === "library" ? "library" : "radio";
+let muView = (() => { const v = localStorage.getItem("muView"); return v === "library" || v === "rank" ? v : "radio"; })();
 let muLib = [], muLibReady = false, muLibLoading = false, muLibBroken = false;
 let muLiked = [], muFavSyncT = null, muFavSyncing = false, muFavPending = false;
 let muOpen = null, muImportSrc = "netease";
@@ -8162,7 +8177,12 @@ const MU_SRC = { netease:"网易云", tencent:"QQ音乐", kugou:"酷狗", liked:
 const MU_LIVE_KIND = "mu_live";
 const MU_STAT_KIND = "mu_stat";
 let muSongPlays = {}, muStatRowId = 0, muStatLoaded = false, muCurReqId = 0;
+let muStatDirty = {}, muStatInflight = {}, muStatFlushRunning = false, muStatFlushTimer = null;
+let muQueueSeq = 0, muDoneIds = new Set();
 let muPlaySeq = 0, muResolveFails = 0;
+const MU_LISTEN_KIND = "mu_listen";
+let muListenDev = "", muListenRowId = 0, muListenTotalMs = 0, muListenPendingMs = 0, muListenSaving = false, muListenLoaded = false, muListenLoading = false, muListenLastTick = 0, muListenTimer = null, muListenHooked = false;
+let muRankData = { songs:[], users:[], loaded:false, loading:false, at:0, error:"" }, muRankT = null;
 let muAudioRole = "idle"; // lead 主持人 | follow 跟随 | idle
 let muLive = null, muLiveRowId = 0, muLivePollT = null, muLivePollBusy = false, muLiveVisHooked = false;
 let muLiveSid = "", muLiveSong = null, muLiveLastBody = "";
@@ -8170,6 +8190,7 @@ let muLiveAppliedSid = "", muLiveAppliedKey = "";
 let muLiveFollow = localStorage.getItem("muLiveFollow") !== "0";
 let muLivePlayBlocked = false, muLiveBlockedNotified = "";
 let muLivePubChain = Promise.resolve();
+let muLiveRev = 0, muLiveAnchor = { sid:"", rev:0, pos:0, t:0 }, muLiveLastRefresh = 0;
 let muVol  = Math.min(1, Math.max(0, parseFloat(localStorage.getItem("muVol") || "0.9")));
 let muLastVol = muVol > 0 ? muVol : 0.9;
 
@@ -8234,7 +8255,7 @@ function fmtT(s){ if (!isFinite(s) || s < 0) s = 0; s = Math.floor(s); return Ma
 function muAudioPlay(a, live){
   if (!a || !a.url) return toast("这首没有可播放的地址");
   const follow = !!(live && live.follow);
-  const reqId = (!follow && a._reqId) ? a._reqId : 0;
+  const reqId = (!follow && a._reqId && muFrom === "queue") ? a._reqId : 0;
   const startPaused = !!(follow && live.paused);
   try{ if (muAudio) muAudio.pause(); }catch(e){}
   muCloseStage();
@@ -8282,17 +8303,39 @@ function muAudioPlay(a, live){
   };
   audio.onwaiting = () => { if (sub) sub.textContent = (a.a || "") + " · 加载中…"; };
   audio.onplaying = () => { if (sub) sub.textContent = subTitle(); };
+  audio.onpause = () => { try{ muListenFlush(true); }catch(e){} };
   audio.onerror = () => {
     if (a.kind === "nc"){
       const pi = (a.pi || 0) + 1;
       if (pi < MU_PX.length){ a.pi = pi; audio.src = ncUrl(a.id, pi); audio.play().catch(() => {}); return; }
     }
-    toast("这首放不出来（可能没版权），换一首"); hideAudioBar();
+    if (reqId){
+      toast("《" + (a.t || "这首") + "》放不出来，已从点歌台跳过");
+      muQueueDropFailed(reqId);
+      return;
+    }
+    toast("这首放不出来（可能没版权），换一首");
+    if (muFrom === "pl" && muAuto && muPl && muPl.length > 1){
+      setTimeout(() => { try{ muNext(); }catch(e){} }, 250);
+      return;
+    }
+    hideAudioBar();
   };
   audio.onended = () => {
+    try{ muListenFlush(true); }catch(e){}
     if (muLoop){ audio.currentTime = 0; audio.play().catch(() => {}); return; }
     if (follow){ if (sub) sub.textContent = (a.a || "") + " · 一起听 · 等待下一首…"; return; }
-    if (reqId) muFinishRequest(reqId, a._song || a);
+    const finishedSong = a._song || a;
+    const wasQueue = !!(reqId && muFrom === "queue");
+    if (wasQueue){
+      const ok = muAdvanceQueueAfterFinish(reqId, finishedSong, !!(muAuto && !muLoop));
+      if (!ok){
+        if (muAudioRole === "lead"){ muLivePublish("stop", 0); muAudioRole = "idle"; muLiveAppliedSid = ""; }
+        hideAudioBar();
+      }
+      return;
+    }
+    if (reqId) muFinishRequest(reqId, finishedSong);
     if (muAuto){
       const ok = muNext();
       if (ok === false){
@@ -8496,10 +8539,13 @@ async function muPlayItem(it, idx, from){
   if (!it) return;
   const seq = ++muPlaySeq;
   muLivePlayBlocked = false;
-  muCurReqId = it._reqId || 0;
+  muCurReqId = from === "pl" ? 0 : (it._reqId || 0);
   muFrom = from === "pl" ? "pl" : "queue";
   try{ localStorage.setItem("muLast", JSON.stringify({ kind: it.kind, id: it.id, bv: it.bv, t: it.t, a: it.a, art: it.art, url: it.url })); }catch(e){}
-  muI = (typeof idx === "number" && idx >= 0) ? idx : muI;
+  if (from !== "pl"){
+    if (typeof idx === "number" && idx >= 0) muI = idx;
+    else if (!it._reqId) muI = -1;
+  }
   try{ if (muAudio) muAudio.pause(); }catch(e){}
   if (it.kind === "bili"){
     muResolveFails = 0;
@@ -8515,6 +8561,7 @@ async function muPlayItem(it, idx, from){
   } else {
     const origin = { kind: it.kind, id: it.id, url: it.url || "", t: it.t || "", a: it.a || "", bv: it.bv || "" };
     let play = Object.assign({}, it);
+    if (from === "pl") play._reqId = 0;
     if (muNeedsResolve(it)){
       toast("正在解析《" + (it.t || "歌曲") + "》…");
       let res = null;
@@ -8524,7 +8571,8 @@ async function muPlayItem(it, idx, from){
         muResolveFails++;
         hideAudioBar();
         if (muAudioRole === "lead"){ muLivePublish("stop", 0); muAudioRole = "idle"; muLiveAppliedSid = ""; }
-        if (muFrom === "pl" && muPl && muPl.length > 1 && muResolveFails < 6){
+        const canSkip = (muFrom === "pl" && muPl && muPl.length > 1) || (muFrom === "queue" && muQ && muQ.length > 1);
+        if (canSkip && muResolveFails < 6){
           toast("《" + (it.t || "这首") + "》暂时没找到可播源，自动跳下一首");
           setTimeout(() => { if (seq === muPlaySeq) muNext(); }, 350);
         } else {
@@ -8554,14 +8602,32 @@ function muMarkPlaying(){
 function muNext(){
   if (muFrom === "pl" && muPl && muPl.length){
     let n = muPlI + 1;
-    if (n >= muPl.length){ if (!muLoop){ toast("歌单放完了"); return false; } n = 0; }
+    if (n >= muPl.length){
+      if (muLoop) n = 0;
+      else if (muQ && muQ.length){
+        muFrom = "queue"; muCurReqId = 0; muI = 0;
+        toast("歌单放完，接着放点歌台");
+        muPlayItem(muQ[0], 0);
+        return true;
+      } else { toast("歌单放完了"); return false; }
+    }
     muPlI = n;
     muPlayItem(muPl[n], -1, "pl");
     return true;
   }
   if (!muQ.length){ toast("点歌台还是空的"); return false; }
-  let n = muI + 1;
-  if (n >= muQ.length){ if (!muLoop){ toast("点歌台放完了"); return false; } n = 0; }
+  let cur = -1;
+  if (muCurReqId) cur = muQ.findIndex(x => String(x._reqId) === String(muCurReqId));
+  else if (muI >= 0 && muI < muQ.length) cur = muI;
+  let n;
+  if (cur >= 0){
+    n = cur + 1;
+    if (n >= muQ.length){
+      if (muQ.length <= 1 && !muLoop){ toast("点歌台没有下一首了"); return false; }
+      n = 0;
+    }
+  } else n = 0;
+  muI = n;
   muPlayItem(muQ[n], n);
   return true;
 }
@@ -8627,6 +8693,7 @@ async function muSearch(q){
 /* ---------- 点歌 ---------- */
 async function muAdd(item, btn){
   if (!item) return;
+  if (!me) return toast("请先登录");
   if (btn){ btn.disabled = true; btn.textContent = "…"; }
   const payload = { kind: item.kind, id: item.id, t: item.t, a: item.a, art: item.art, url: item.url, by: me && me.username };
   const { data: ins, error } = await sb.from("requests").insert({ user_id: me.id, kind: "song", body: JSON.stringify(payload), status: "open" }).select("id");
@@ -8635,11 +8702,12 @@ async function muAdd(item, btn){
     if (btn){ btn.disabled = false; btn.textContent = "点歌"; }
     return;
   }
-  if (ins && ins[0] && ins[0].id) item._reqId = ins[0].id;
+  const rid = (ins && ins[0] && ins[0].id) || 0;
   toast("已进点歌台，开始播");
   if (btn) btn.textContent = "✓ 已点";
-  muPlayItem(item, -1);
+  muPlayItem(Object.assign({}, item, { _reqId: rid }), -1);
   muQueue();
+  if (tab === "music" && muView === "rank") muRankFetch(false);
 }
 
 async function muAddLink(btn){
@@ -8658,6 +8726,14 @@ async function muAddLink(btn){
 }
 
 /* ---------- 点歌台 ---------- */
+function muTimeout(p, ms){
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const t = setTimeout(() => { if (done) return; done = true; reject(new Error("timeout")); }, ms || 8000);
+    Promise.resolve(p).then(v => { if (done) return; done = true; clearTimeout(t); resolve(v); },
+      e => { if (done) return; done = true; clearTimeout(t); reject(e); });
+  });
+}
 function muKindTag(k){
   if (k === "nc") return `<span class="mu-kind">网易云</span>`;
   if (k === "bili") return `<span class="mu-kind">B站</span>`;
@@ -8665,47 +8741,140 @@ function muKindTag(k){
   return `<span class="mu-kind tr">试听</span>`;
 }
 
-async function muQueue(){
+function muQueuePaint(){
   const host = document.getElementById("muQ2");
   if (!host) return;
-  const { data, error } = await sb.from("requests").select("id,user_id,body,status,created_at")
-    .eq("kind", "song").order("created_at", { ascending: true }).limit(80);
-  if (error){ host.innerHTML = `<div class="mu-hint">读取点歌台失败：${esc(error.message)}</div>`; return; }
-  const rows = (data || []).filter(r => r.status !== "done");
-  const parsed = rows.map(r => { let o = {}; try{ o = JSON.parse(r.body || "{}"); }catch(e){}; o._reqId = r.id; return o; });
-  muQ = parsed;
-  if (muCurReqId){
-    const ci = muQ.findIndex(x => x._reqId === muCurReqId);
-    muI = ci >= 0 ? ci : -1;
-  } else if (muI >= muQ.length) muI = -1;
   const cnt = document.getElementById("muCnt");
-  if (cnt) cnt.textContent = rows.length ? `${rows.length} 首排队中` : "还没有人点歌";
-  if (!rows.length){
-    host.innerHTML = `<div class="empty">还没人点歌。上面搜一首，点「点歌」就开始放。</div>`;
+  if (cnt) cnt.textContent = muQ.length ? `${muQ.length} 首排队中` : "还没有人点歌";
+  if (!muQ.length){
+    host.innerHTML = `<div class="empty">还没人点歌。上面搜一首，点「点歌」就开始放；也可以在歌单里点「点歌」加入。</div>`;
     return;
   }
-  host.innerHTML = rows.map((r, i) => {
-    const s2 = parsed[i];
-    const mine = r.user_id === me.id || (me && me.role === "admin");
+  host.innerHTML = muQ.map((s2, i) => {
+    const mine = me && (String(s2._uid) === String(me.id) || me.role === "admin");
     return `<div class="mu-q${i === muI ? " on" : ""}">
       <span class="mu-no">${i + 1}</span>
       <div class="mu-art">${s2.art ? `<img src="${esc(s2.art)}" alt="" loading="lazy">` : "♪"}</div>
-      <div class="mu-t"><b>${esc(s2.t || "未知歌曲")}</b><span>${esc(s2.a || "")}${s2.a ? " · " : ""}${esc(s2.by || userName(r.user_id))} 点的</span>${muCountChip(s2)}</div>
+      <div class="mu-t"><b>${esc(s2.t || "未知歌曲")}</b><span>${esc(s2.a || "")}${s2.a ? " · " : ""}${esc(s2.by || userName(s2._uid))} 点的</span>${muCountChip(s2)}</div>
       ${muLikeBtn(s2)}
       ${muKindTag(s2.kind)}
       <button class="mu-qp" data-i="${i}" title="播放">▶</button>
-      ${mine ? `<button class="mu-done" data-id="${r.id}" title="标记已播">✓</button>` : ""}
+      ${mine ? `<button class="mu-done" data-id="${s2._reqId}" title="标记已播">✓</button>` : ""}
     </div>`;
   }).join("");
-  host.querySelectorAll(".mu-qp").forEach(b => b.onclick = () => muPlayItem(parsed[+b.dataset.i], +b.dataset.i));
-  host.querySelectorAll(".mu-done").forEach(b => b.onclick = async () => {
-    const { error: e2 } = await sb.from("requests").update({ status: "done" }).eq("id", +b.dataset.id);
-    if (e2) return toast("操作失败：" + e2.message);
-    muQueue();
-  });
+  host.querySelectorAll(".mu-qp").forEach(b => b.onclick = () => { const i = +b.dataset.i; muI = i; muPlayItem(muQ[i], i); });
+  host.querySelectorAll(".mu-done").forEach(b => b.onclick = () => muManualDone(b.dataset.id));
   muBindLikes(host);
 }
-
+async function muQueue(){
+  const host = document.getElementById("muQ2");
+  const seq = ++muQueueSeq;
+  let data = null, error = null;
+  try{
+    const r = await muTimeout(sb.from("requests").select("id,user_id,body,status,created_at")
+      .eq("kind", "song").neq("status", "done").order("created_at", { ascending: true }).limit(80), 9000);
+    data = r && r.data; error = r && r.error;
+  }catch(e){ error = { message: (e && e.message) === "timeout" ? "读取超时" : ((e && e.message) || "网络错误") }; }
+  if (seq !== muQueueSeq) return;
+  if (error){ if (host) host.innerHTML = `<div class="mu-hint">读取点歌台失败：${esc(error.message)}</div>`; return; }
+  const parsed = (data || []).filter(r => r.status !== "done" && !muDoneIds.has(String(r.id))).map(r => {
+    let o = {}; try{ o = JSON.parse(r.body || "{}"); }catch(e){}
+    o._reqId = r.id; o._uid = r.user_id; return o;
+  }).filter(o => o && o.t);
+  muQ = parsed;
+  if (muCurReqId){
+    const ci = muQ.findIndex(x => String(x._reqId) === String(muCurReqId));
+    muI = ci;
+  } else if (muI >= muQ.length) muI = -1;
+  muQueuePaint();
+}
+function muMarkDoneServer(rid, cb){
+  if (!rid || !me) return;
+  let tries = 0;
+  const run = async () => {
+    tries++;
+    try{
+      const r = await muTimeout(sb.from("requests").update({ status:"done" }).eq("id", rid), 9000);
+      if (r && r.error) throw r.error;
+      if (typeof cb === "function") cb(true);
+      if (document.getElementById("muQ2")) muQueue();
+      return;
+    }catch(e){
+      if (tries < 4){ setTimeout(run, 600 * tries); return; }
+      muDoneIds.delete(String(rid));
+      toast("同步点歌状态失败，请检查网络后重试");
+      if (document.getElementById("muQ2")) muQueue();
+      if (typeof cb === "function") cb(false);
+    }
+  };
+  run();
+}
+function muManualDone(rid){
+  if (!rid) return;
+  const ridKey = String(rid);
+  if (muDoneIds.has(ridKey)) return;
+  const idx = muQ.findIndex(x => String(x._reqId) === ridKey);
+  const song = idx >= 0 ? muQ[idx] : null;
+  muDoneIds.add(ridKey);
+  if (idx >= 0) muQ.splice(idx, 1);
+  if (muCurReqId && String(muCurReqId) === ridKey) muCurReqId = 0;
+  if (muCurReqId){
+    muI = muQ.findIndex(x => String(x._reqId) === String(muCurReqId));
+  } else if (muI >= muQ.length) muI = -1;
+  muQueuePaint();
+  if (song) muStatBump(song);
+  muMarkDoneServer(rid, null);
+}
+function muAdvanceQueueAfterFinish(rid, song, autoNext){
+  const ridKey = String(rid);
+  const idx = muQ.findIndex(x => String(x._reqId) === ridKey);
+  if (idx >= 0) muQ.splice(idx, 1);
+  const firstDone = !muDoneIds.has(ridKey);
+  muDoneIds.add(ridKey);
+  if (firstDone){
+    muStatBump(song);
+    muMarkDoneServer(rid, null);
+  }
+  let nextItem = null, n = -1;
+  if (autoNext && muQ.length){
+    n = idx >= 0 ? (idx < muQ.length ? idx : 0) : 0;
+    nextItem = muQ[n];
+  }
+  if (nextItem){
+    muI = n;
+    muQueuePaint();
+    muPlayItem(nextItem, n);
+    return true;
+  }
+  muI = -1; muCurReqId = 0;
+  muQueuePaint();
+  return false;
+}
+function muFinishRequest(rid, song){
+  if (!rid) return;
+  return muAdvanceQueueAfterFinish(rid, song, false);
+}
+function muQueueDropFailed(rid){
+  const ridKey = String(rid || "");
+  if (!ridKey) return;
+  const idx = muQ.findIndex(x => String(x._reqId) === ridKey);
+  muDoneIds.add(ridKey);
+  if (idx >= 0) muQ.splice(idx, 1);
+  if (String(muCurReqId) === ridKey) muCurReqId = 0;
+  const autoNext = !!(muAuto && !muLoop);
+  let nextItem = null, n = -1;
+  if (autoNext && muQ.length){
+    n = idx >= 0 ? (idx < muQ.length ? idx : 0) : 0;
+    nextItem = muQ[n];
+  }
+  if (nextItem){ muI = n; muQueuePaint(); muPlayItem(nextItem, n); }
+  else {
+    muI = -1; muCurReqId = 0;
+    muQueuePaint(); hideAudioBar();
+    if (muAudioRole === "lead"){ try{ muLivePublish("stop", 0); }catch(e){} muAudioRole = "idle"; muLiveAppliedSid = ""; }
+  }
+  muMarkDoneServer(rid, null);
+}
 function muLastChip(){
   const host = document.getElementById("muLastBox");
   if (!host) return;
@@ -8991,17 +9160,19 @@ function muSourceTag(src){
   return `<span class="mu-src ${esc(src || "")}">${esc(MU_SRC[src] || src || "歌单")}</span>`;
 }
 function muTopHtml(){
-  const sub = muView === "library" ? "每个人的喜欢和歌单，都能互相查看" : "搜到就点歌，直接放整首";
+  const sub = muView === "library" ? "每个人的喜欢和歌单，都能互相查看" : (muView === "rank" ? "点歌最多的人气歌曲与每个人的听歌记录" : "搜到就点歌，直接放整首");
   return `<div class="topbar"><div><h2>动漫音乐</h2><p class="cnt">${sub}</p></div></div>
     <div class="mu-tabs">
       <button class="mu-tab ${muView === "radio" ? "on" : ""}" data-muview="radio">🎵 点歌台</button>
       <button class="mu-tab ${muView === "library" ? "on" : ""}" data-muview="library">❤ 喜欢与歌单</button>
+      <button class="mu-tab ${muView === "rank" ? "on" : ""}" data-muview="rank">🏆 音乐榜单</button>
     </div>
     <div id="muLiveBanner"></div>`;
 }
 function bindMuTabs(m){
   m.querySelectorAll("[data-muview]").forEach(b => b.onclick = () => {
-    muView = b.dataset.muview === "library" ? "library" : "radio";
+    const v = b.dataset.muview;
+    muView = (v === "library" || v === "rank") ? v : "radio";
     try{ localStorage.setItem("muView", muView); }catch(e){}
     if (muView === "radio") muOpen = null;
     renderMusic();
@@ -9048,73 +9219,365 @@ function muStatRender(){
   });
   muStatHistRender();
 }
+function muStatAddPending(clean){
+  const apply = (src) => {
+    Object.keys(src).forEach(k => {
+      const add = Number(src[k]) || 0; if (!add) return;
+      const cur = clean[k] || { n:0, t:"", a:"" };
+      cur.n = (Number(cur.n) || 0) + add;
+      if (!cur.t && muSongPlays[k] && muSongPlays[k].t) cur.t = muSongPlays[k].t;
+      if (!cur.a && muSongPlays[k] && muSongPlays[k].a) cur.a = muSongPlays[k].a;
+      clean[k] = cur;
+    });
+  };
+  apply(muStatDirty);
+  apply(muStatInflight);
+  return clean;
+}
 async function muStatFetch(force){
   if (!me) return;
   if (muStatLoaded && !force) return;
   try{
-    const r = await sb.from("requests").select("id,body").eq("kind", MU_STAT_KIND).order("created_at", { ascending:false }).limit(1);
+    const r = await muTimeout(sb.from("requests").select("id,body").eq("kind", MU_STAT_KIND).order("created_at", { ascending:false }).limit(1), 9000);
     if (r && !r.error){
+      let clean = {};
       if (r.data && r.data[0]){
         muStatRowId = r.data[0].id;
         let songs = {};
-        try{
-          const b = JSON.parse(r.data[0].body || "{}");
-          if (b && b.songs && typeof b.songs === "object") songs = b.songs;
-        }catch(e){}
-        const clean = {};
+        try{ const b = JSON.parse(r.data[0].body || "{}"); if (b && b.songs && typeof b.songs === "object") songs = b.songs; }catch(e){}
         Object.keys(songs).forEach(k => {
           const v = songs[k];
           const n = Number(v && (v.n != null ? v.n : v)) || 0;
           if (n > 0) clean[k] = { n, t: String((v && v.t) || ""), a: String((v && v.a) || "") };
         });
-        muSongPlays = clean;
-      } else { muStatRowId = 0; muSongPlays = {}; }
+      } else { muStatRowId = 0; }
+      muStatAddPending(clean);
+      muSongPlays = clean;
       muStatLoaded = true;
     }
   }catch(e){}
   muStatRender();
 }
-async function muStatBump(song){
-  if (!me || !song) return;
-  await muStatFetch(true);
+function muStatScheduleFlush(delay){
+  if (muStatFlushTimer) clearTimeout(muStatFlushTimer);
+  muStatFlushTimer = setTimeout(() => { muStatFlushTimer = null; muStatFlush(); }, delay == null ? 120 : delay);
+}
+function muStatBump(song){
+  if (!song) return;
   const k = muStatKey(song);
-  const cur = Object.assign({ n: 0, t: "", a: "" }, muSongPlays[k] || {});
+  const cur = Object.assign({ n:0, t:"", a:"" }, muSongPlays[k] || {});
   cur.n = Math.max(0, Number(cur.n) || 0) + 1;
   if (song.t) cur.t = String(song.t);
   if (song.a) cur.a = String(song.a);
   muSongPlays[k] = cur;
+  muStatDirty[k] = (Number(muStatDirty[k]) || 0) + 1;
   muStatLoaded = true;
   muStatRender();
-  const body = JSON.stringify({ songs: muSongPlays });
-  try{
-    if (muStatRowId){
-      const r = await sb.from("requests").update({ body }).eq("id", muStatRowId);
-      if (r && r.error) throw r.error;
-    } else {
-      const ir = await sb.from("requests").insert({ user_id: me.id, kind: MU_STAT_KIND, body, status:"open" }).select("id");
-      if (ir && ir.error) throw ir.error;
-      if (ir && ir.data && ir.data[0]) muStatRowId = ir.data[0].id;
-    }
-  }catch(e){}
+  muStatScheduleFlush(120);
 }
-async function muFinishRequest(rid, song){
-  if (!rid || !me) return;
+async function muStatFlush(){
+  if (muStatFlushRunning || !me) return;
+  if (!Object.keys(muStatDirty).length) return;
+  muStatFlushRunning = true;
   try{
-    const r = await sb.from("requests").update({ status:"done" }).eq("id", rid);
-    if (r && r.error) return;
-  }catch(e){ return; }
-  await muStatBump(song);
-  if (tab === "music" && muView === "radio") muQueue();
-  else if (document.getElementById("muQ2")) muQueue();
-  muStatRender();
-  if (muAudioRole === "lead" && muLiveSid && muLiveSong && muAudio && !muAudio.paused){
-    muLivePublish("play", muAudio.currentTime || 0);
+    while (Object.keys(muStatDirty).length){
+      const delta = muStatDirty; muStatDirty = {}; muStatInflight = delta;
+      let baseSongs = {}, baseOk = false, rowId = 0;
+      try{
+        const r = await muTimeout(sb.from("requests").select("id,body").eq("kind", MU_STAT_KIND).order("created_at", { ascending:false }).limit(1), 9000);
+        if (r && r.error) throw r.error;
+        baseOk = true;
+        if (r && r.data && r.data[0]){
+          rowId = r.data[0].id;
+          let b = {};
+          try{ b = JSON.parse(r.data[0].body || "{}"); }catch(e){}
+          if (b && b.songs && typeof b.songs === "object") baseSongs = b.songs;
+        }
+      }catch(e){ baseOk = false; }
+      if (!baseOk){
+        Object.keys(delta).forEach(k => { muStatDirty[k] = (Number(muStatDirty[k]) || 0) + (Number(delta[k]) || 0); });
+        muStatInflight = {};
+        muStatFlushRunning = false;
+        muStatScheduleFlush(2200);
+        return;
+      }
+      const merged = {};
+      Object.keys(baseSongs).forEach(k => {
+        const v = baseSongs[k];
+        const n = Number(v && (v.n != null ? v.n : v)) || 0;
+        if (n > 0) merged[k] = { n, t: String((v && v.t) || ""), a: String((v && v.a) || "") };
+      });
+      Object.keys(delta).forEach(k => {
+        const add = Number(delta[k]) || 0; if (!add) return;
+        const cur = merged[k] || { n:0, t:"", a:"" };
+        cur.n += add;
+        if (!cur.t && muSongPlays[k] && muSongPlays[k].t) cur.t = muSongPlays[k].t;
+        if (!cur.a && muSongPlays[k] && muSongPlays[k].a) cur.a = muSongPlays[k].a;
+        merged[k] = cur;
+      });
+      const body = JSON.stringify({ songs: merged });
+      try{
+        if (rowId){
+          muStatRowId = rowId;
+          const r = await muTimeout(sb.from("requests").update({ body }).eq("id", rowId), 9000);
+          if (r && r.error) throw r.error;
+        } else {
+          const ir = await muTimeout(sb.from("requests").insert({ user_id: me.id, kind: MU_STAT_KIND, body, status:"open" }).select("id"), 9000);
+          if (ir && ir.error) throw ir.error;
+          if (ir && ir.data && ir.data[0]){ muStatRowId = ir.data[0].id; }
+        }
+      }catch(e){
+        Object.keys(delta).forEach(k => { muStatDirty[k] = (Number(muStatDirty[k]) || 0) + (Number(delta[k]) || 0); });
+        muStatInflight = {};
+        muStatFlushRunning = false;
+        muStatScheduleFlush(2000);
+        return;
+      }
+      muStatInflight = {};
+      const local = {};
+      Object.keys(merged).forEach(k => { local[k] = { n: merged[k].n, t: merged[k].t, a: merged[k].a }; });
+      Object.keys(muStatDirty).forEach(k => {
+        const add = Number(muStatDirty[k]) || 0; if (!add) return;
+        const cur = local[k] || { n:0, t:(muSongPlays[k] && muSongPlays[k].t) || "", a:(muSongPlays[k] && muSongPlays[k].a) || "" };
+        cur.n += add;
+        if (!cur.t && muSongPlays[k] && muSongPlays[k].t) cur.t = muSongPlays[k].t;
+        if (!cur.a && muSongPlays[k] && muSongPlays[k].a) cur.a = muSongPlays[k].a;
+        local[k] = cur;
+      });
+      muSongPlays = local;
+      muStatLoaded = true;
+      muStatRender();
+    }
+  } finally {
+    muStatFlushRunning = false;
+    if (Object.keys(muStatDirty).length && !muStatFlushTimer) muStatScheduleFlush(120);
   }
+}
+
+/* ---------- 听歌时间（每个设备一行，榜单按人汇总） ---------- */
+function fmtListen(ms){
+  ms = Math.max(0, Number(ms) || 0);
+  const sec = Math.floor(ms / 1000);
+  if (sec >= 3600) return Math.floor(sec / 3600) + " 小时 " + Math.floor((sec % 3600) / 60) + " 分";
+  if (sec >= 60) return Math.floor(sec / 60) + " 分 " + (sec % 60) + " 秒";
+  return sec + " 秒";
+}
+function muListenLocalMs(){ return Math.max(0, muListenTotalMs) + Math.max(0, muListenPendingMs); }
+function muListenInit(){
+  if (!me) return;
+  if (!muListenDev){
+    try{ muListenDev = localStorage.getItem("muListenDev") || ""; }catch(e){}
+    if (!muListenDev){
+      muListenDev = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      try{ localStorage.setItem("muListenDev", muListenDev); }catch(e){}
+    }
+  }
+  if (!muListenTimer){
+    muListenLastTick = Date.now();
+    muListenTimer = setInterval(muListenTick, 1000);
+  }
+  if (!muListenHooked){
+    muListenHooked = true;
+    document.addEventListener("visibilitychange", function(){ if (document.hidden) muListenFlush(true); });
+    window.addEventListener("pagehide", function(){ muListenFlush(true); });
+  }
+  if (!muListenLoaded && !muListenLoading){
+    muListenLoading = true;
+    const myId = me.id, dev = muListenDev;
+    (async () => {
+      try{
+        const r = await muTimeout(sb.from("requests").select("id,body").eq("kind", MU_LISTEN_KIND).eq("user_id", myId).limit(50), 9000);
+        if (r && !r.error && r.data){
+          let best = null, bestMs = -1;
+          r.data.forEach(row => {
+            let o = {}; try{ o = JSON.parse(row.body || "{}"); }catch(e){}
+            if (o.dev === dev){ const ms = Number(o.ms) || 0; if (ms > bestMs){ best = row; bestMs = ms; } }
+          });
+          if (best){ muListenRowId = best.id; muListenTotalMs = Math.max(muListenTotalMs, bestMs); }
+        }
+      }catch(e){}
+      muListenLoading = false;
+      muListenLoaded = true;
+      if (tab === "music" && muView === "rank") muRankRender();
+    })();
+  }
+}
+function muListenTick(){
+  const now = Date.now();
+  const dt = Math.min(5000, Math.max(0, now - (muListenLastTick || now)));
+  muListenLastTick = now;
+  if (!me || !muAudio || muAudio.paused || muAudio.ended) return;
+  const played = (muAudio.currentTime || 0) > 0 || (typeof muAudio.readyState === "number" && muAudio.readyState >= 2);
+  if (!played) return;
+  muListenPendingMs += dt;
+  if (muListenPendingMs >= 5000) muListenFlush(false);
+  if (tab === "music" && muView === "rank") muRankRender();
+}
+function muListenFlush(force){
+  if (!me || !muListenDev || muListenSaving) return;
+  const pending = muListenPendingMs;
+  if (pending <= 0) return;
+  if (!force && pending < 1000) return;
+  muListenPendingMs = 0;
+  muListenTotalMs += pending;
+  muListenSaving = true;
+  const dev = muListenDev, myId = me.id, myName = me.username || "";
+  (async () => {
+    let ok = false;
+    try{
+      const body = JSON.stringify({ ms: muListenTotalMs, dev, name: myName, updated: new Date().toISOString() });
+      let rowId = muListenRowId;
+      if (!rowId){
+        const q = await muTimeout(sb.from("requests").select("id,body").eq("kind", MU_LISTEN_KIND).eq("user_id", myId).limit(50), 9000);
+        if (q && q.error) throw q.error;
+        (q && q.data || []).forEach(rr => {
+          let o = {}; try{ o = JSON.parse(rr.body || "{}"); }catch(e){}
+          if (o.dev === dev) rowId = rr.id;
+        });
+      }
+      if (rowId){
+        const r = await muTimeout(sb.from("requests").update({ body }).eq("id", rowId), 9000);
+        if (r && r.error) throw r.error;
+        muListenRowId = rowId;
+      } else {
+        const ir = await muTimeout(sb.from("requests").insert({ user_id: myId, kind: MU_LISTEN_KIND, body, status:"open" }).select("id"), 9000);
+        if (ir && ir.error) throw ir.error;
+        if (ir && ir.data && ir.data[0]) muListenRowId = ir.data[0].id;
+      }
+      ok = true;
+    }catch(e){ ok = false; }
+    if (!me || !muListenTimer || muListenDev !== dev){
+      muListenSaving = false;
+      return;
+    }
+    if (ok){
+      muListenSaving = false;
+      muListenLoaded = true;
+      if (muListenPendingMs >= 1000) muListenFlush(false);
+    } else {
+      muListenTotalMs = Math.max(0, muListenTotalMs - pending);
+      muListenPendingMs += pending;
+      muListenSaving = false;
+    }
+  })();
+}
+function muListenStop(){
+  try{ muListenFlush(true); }catch(e){}
+  if (muListenTimer){ clearInterval(muListenTimer); muListenTimer = null; }
+  muListenTotalMs = 0; muListenPendingMs = 0; muListenRowId = 0;
+  muListenSaving = false; muListenLoading = false; muListenLoaded = false;
+}
+
+/* ---------- 音乐榜单：点歌 Top 10 + 每个人的点歌次数与听歌时间 ---------- */
+function muRankRender(){
+  const host = document.getElementById("muRankBox");
+  if (!host) return;
+  const d = muRankData;
+  if (!d.loaded && d.loading){ host.innerHTML = `<div class="mu-hint">正在读取音乐榜单…</div>`; return; }
+  if (!d.loaded && d.error){ host.innerHTML = `<div class="mu-hint">榜单读取失败：${esc(d.error)}，稍后再试。</div>`; return; }
+  const songs = (d.songs || []).slice();
+  const users = (d.users || []).map(u => Object.assign({}, u, { listenMs: muIsMe(u.uid) ? Math.max(Number(u.listenMs) || 0, muListenLocalMs()) : (Number(u.listenMs) || 0) }));
+  users.sort((a, b) => (b.listenMs || 0) - (a.listenMs || 0) || (b.reqs || 0) - (a.reqs || 0) || String(a.name).localeCompare(String(b.name), "zh"));
+  host.innerHTML = `<div class="mu-rk">
+    <div class="mu-box mu-rk-sec">
+      <div class="mu-lib-hd"><b>🏆 点歌最多的 10 首</b><span>按被点次数排行</span></div>
+      ${songs.length ? `<div class="mu-rk-list">${songs.map((x, i) => `<div class="mu-rk-row">
+        <span class="mu-rk-no${i < 3 ? " top" : ""}">${i + 1}</span>
+        <div class="mu-rk-t"><b>${esc(x.t || "未知歌曲")}</b><span>${esc(x.a || "")}</span></div>
+        <div class="mu-rk-b"><b>点歌 ${Number(x.req) || 0} 次</b><span>已播 ${Number(x.play) || 0} 次</span></div>
+      </div>`).join("")}</div>` : `<div class="mu-imp-st">还没有人点歌，去点歌台点一首就能上榜。</div>`}
+    </div>
+    <div class="mu-box mu-rk-sec">
+      <div class="mu-lib-hd"><b>🎤 每个人的点歌与听歌</b><span>${users.length} 位成员</span></div>
+      ${users.length ? `<div class="mu-rk-users">${users.map(u => `<div class="mu-rk-u">
+        <span class="mu-ava" style="background:${colorOf(u.name)}">${esc((u.name || "某").slice(0, 1))}</span>
+        <div class="mu-rk-t"><b>${esc(u.name || "某成员")}${muIsMe(u.uid) ? "（我）" : ""}</b><span>点歌 ${Number(u.reqs) || 0} 次</span></div>
+        <div class="mu-rk-b"><b>${esc(fmtListen(u.listenMs))}</b><span>听歌时间</span></div>
+      </div>`).join("")}</div>` : `<div class="mu-imp-st">还没有成员记录，播放音乐后会自动累计听歌时间。</div>`}
+    </div>
+    <div class="mu-rk-note">听歌时间按实际播放的音乐自动累计；点歌次数按点歌台里的每一次点歌统计（含已播完的歌）。</div>
+  </div>`;
+}
+async function muRankFetch(force){
+  if (!me) return;
+  if (muRankData.loading && Date.now() - (muRankData.loadingAt || 0) < 15000) return;
+  if (!force && muRankData.loaded && Date.now() - (muRankData.at || 0) < 1500) return;
+  muRankData.loading = true; muRankData.loadingAt = Date.now();
+  if (tab === "music" && muView === "rank") muRankRender();
+  let errMsg = "";
+  try{
+    await Promise.race([ensurePeople().catch(() => {}), new Promise(res => setTimeout(res, 5000))]);
+    await muTimeout(muStatFetch(true), 9000).catch(() => {});
+    const [songRes, listenRes] = await muTimeout(Promise.all([
+      sb.from("requests").select("id,user_id,kind,status,body,created_at").eq("kind", "song").order("created_at", { ascending: true }).limit(1000),
+      sb.from("requests").select("id,user_id,kind,body,created_at").eq("kind", MU_LISTEN_KIND).limit(1000)
+    ]), 12000);
+    if (songRes && songRes.error) throw songRes.error;
+    if (listenRes && listenRes.error) throw listenRes.error;
+    const songRows = (songRes && songRes.data) || [];
+    const listenRows = (listenRes && listenRes.data) || [];
+    const songMap = {}, userMap = {};
+    const touchUser = (uid, name) => {
+      const k = String(uid || "");
+      if (!k) return null;
+      let u = userMap[k];
+      if (!u) u = userMap[k] = { uid:k, name:"", reqs:0, listenMs:0 };
+      const real = (people || []).find(x => String(x.id) === k);
+      const rn = real && real.username ? real.username : "";
+      const given = String(name || "");
+      if (!u.name || u.name === "某成员") u.name = rn || given || (me && k === String(me.id) ? me.username : "某成员");
+      if (rn) u.name = rn;
+      return u;
+    };
+    songRows.forEach(r => {
+      let o = {}; try{ o = JSON.parse(r.body || "{}"); }catch(e){}
+      if (!o || !o.t) return;
+      const key = muStatKey(o);
+      let cur = songMap[key];
+      if (!cur) cur = songMap[key] = { key, t:String(o.t), a:String(o.a || ""), req:0, play:0 };
+      cur.req++;
+      if (!cur.a && o.a) cur.a = String(o.a);
+      const u = touchUser(r.user_id, o.by || "");
+      if (u) u.reqs++;
+    });
+    Object.keys(muSongPlays).forEach(k => {
+      const v = muSongPlays[k] || {};
+      const n = Number(v.n) || 0;
+      if (n <= 0) return;
+      let cur = songMap[k];
+      if (!cur) cur = songMap[k] = { key:k, t:String(v.t || ""), a:String(v.a || ""), req:0, play:0 };
+      if (n > cur.play) cur.play = n;
+      if (!cur.t && v.t) cur.t = String(v.t);
+      if (!cur.a && v.a) cur.a = String(v.a);
+    });
+    (people || []).forEach(p => { if (p && p.id && p.status !== "banned") touchUser(p.id, p.username || ""); });
+    listenRows.forEach(r => {
+      let o = {}; try{ o = JSON.parse(r.body || "{}"); }catch(e){}
+      const ms = Math.max(0, Number(o.ms) || 0);
+      const u = touchUser(r.user_id, o.name || "");
+      if (u) u.listenMs += ms;
+    });
+    if (me) touchUser(me.id, me.username);
+    const own = userMap[String(me.id)];
+    if (own) own.listenMs = Math.max(own.listenMs, muListenLocalMs());
+    const songs = Object.keys(songMap).map(k => songMap[k]).filter(x => x.t && (x.req > 0 || x.play > 0))
+      .sort((a, b) => (b.req - a.req) || (b.play - a.play) || String(a.t).localeCompare(String(b.t), "zh")).slice(0, 10);
+    const users = Object.keys(userMap).map(k => userMap[k]);
+    users.sort((a, b) => (b.listenMs || 0) - (a.listenMs || 0) || (b.reqs || 0) - (a.reqs || 0) || String(a.name).localeCompare(String(b.name), "zh"));
+    muRankData = { songs, users, loaded:true, loading:false, at:Date.now(), error:"" };
+  }catch(e){
+    errMsg = (e && e.message) || "网络错误";
+    muRankData.loading = false;
+    muRankData.error = errMsg;
+  }
+  if (tab === "music" && muView === "rank") muRankRender();
 }
 function muRefreshRadioSoon(){
   if (tab === "music" && muView === "radio" && document.getElementById("muQ2")){
     muQueue();
     muStatFetch(true);
+  } else if (tab === "music" && muView === "rank" && document.getElementById("muRankBox")){
+    muStatFetch(true).then(() => { if (tab === "music" && muView === "rank") muRankFetch(true); });
   }
 }
 
@@ -9138,8 +9601,12 @@ function muLiveMakeItem(s){
   return n;
 }
 function muLiveTargetPos(st){
-  const base = Math.max(0, Number(st && st.pos) || 0);
-  if (!st || st.state === "pause") return base;
+  if (!st) return 0;
+  const base = Math.max(0, Number(st.pos) || 0);
+  if (st.state === "pause") return base;
+  if (muLiveAnchor && muLiveAnchor.sid === st.sid && Number(muLiveAnchor.rev) === Number(st.rev)){
+    return Math.max(0, muLiveAnchor.pos + (Date.now() - muLiveAnchor.t) / 1000);
+  }
   return Math.max(0, base + (Date.now() - (Number(st.at) || Date.now())) / 1000);
 }
 function muLiveSubText(st){
@@ -9148,34 +9615,49 @@ function muLiveSubText(st){
   if (st.state === "pause") return a + "一起听 · 已暂停";
   return a + "一起听 · " + (st.by || "有人") + " 发起";
 }
+function muLiveWrite(st){
+  const body = JSON.stringify(st);
+  return (async () => {
+    if (!me) return;
+    if (muLiveRowId){
+      const r = await sb.from("requests").update({ body }).eq("id", muLiveRowId);
+      if (r && r.error) throw r.error;
+      return;
+    }
+    const rr = await sb.from("requests").select("id").eq("kind", MU_LIVE_KIND).order("created_at", { ascending:false }).limit(1);
+    if (rr && rr.error) throw rr.error;
+    if (rr && rr.data && rr.data[0]) muLiveRowId = rr.data[0].id;
+    if (muLiveRowId){
+      const ur = await sb.from("requests").update({ body }).eq("id", muLiveRowId);
+      if (ur && ur.error) throw ur.error;
+    } else {
+      const ir = await sb.from("requests").insert({ user_id:me.id, kind:MU_LIVE_KIND, body, status:"open" }).select("id");
+      if (ir && ir.error) throw ir.error;
+      if (ir && ir.data && ir.data[0]) muLiveRowId = ir.data[0].id;
+    }
+  })();
+}
 function muLivePublish(state, pos){
   if (!me || !muLiveSid || !muLiveSong) return null;
-  const st = { sid:muLiveSid, rev:Date.now(), state, song:muLiveSong, pos:Math.max(0, Number(pos) || 0), at:Date.now(), by:me.username, uid:me.id };
+  muLiveRev = Math.max(Date.now(), muLiveRev + 1);
+  const st = { sid:muLiveSid, rev:muLiveRev, state, song:muLiveSong, pos:Math.max(0, Number(pos) || 0), at:Date.now(), by:me.username, uid:me.id };
   muLive = st;
   muLiveLastBody = st.sid + "|" + st.rev;
   muLiveRenderBanner();
-  const body = JSON.stringify(st);
   muLivePubChain = muLivePubChain.then(async () => {
     if (!me) return;
     try{
-      if (muLiveRowId){
-        const r = await sb.from("requests").update({ body }).eq("id", muLiveRowId);
-        if (r && r.error) throw r.error;
-      } else {
-        const rr = await sb.from("requests").select("id").eq("kind", MU_LIVE_KIND).order("created_at", { ascending:false }).limit(1);
-        if (rr && rr.error) return;
-        if (rr && rr.data && rr.data[0]) muLiveRowId = rr.data[0].id;
-        if (muLiveRowId){
-          const ur = await sb.from("requests").update({ body }).eq("id", muLiveRowId);
-          if (ur && ur.error) throw ur.error;
-        } else {
-          const ir = await sb.from("requests").insert({ user_id:me.id, kind:MU_LIVE_KIND, body, status:"open" }).select("id");
-          if (ir && ir.error) throw ir.error;
-          if (ir && ir.data && ir.data[0]) muLiveRowId = ir.data[0].id;
-        }
+      await muTimeout(muLiveWrite(st), 9000);
+    }catch(e){
+      muLiveRowId = 0;
+      if (muLive && muLive.sid === st.sid && muLive.rev === st.rev){
+        try{
+          await new Promise(res => setTimeout(res, 600));
+          if (me && muLive && muLive.sid === st.sid && muLive.rev === st.rev) await muTimeout(muLiveWrite(st), 9000);
+        }catch(e2){ muLiveRowId = 0; }
       }
-    }catch(e){}
-  }).catch(() => {});
+    }
+  }).catch(() => { muLiveRowId = 0; });
   return st;
 }
 function muLiveBlocked(st){
@@ -9237,43 +9719,75 @@ function muLiveApply(st, userGesture){
   }catch(e){}
   muLiveRenderBanner();
 }
+function muLiveMaybeRefresh(){
+  if (tab !== "music") return;
+  if (muView === "radio" && document.getElementById("muQ2")){
+    if (Date.now() - (muLiveLastRefresh || 0) < 6000) return;
+    muLiveLastRefresh = Date.now();
+    muQueue();
+    muStatFetch(true);
+  } else if (muView === "rank" && document.getElementById("muRankBox")){
+    if (Date.now() - (muLiveLastRefresh || 0) < 6000) return;
+    muLiveLastRefresh = Date.now();
+    muRankFetch(false);
+  }
+}
 async function muLivePoll(){
   if (!me || muLivePollBusy) return;
   muLivePollBusy = true;
+  let tm = null;
   try{
-    const r = await sb.from("requests").select("id,body").eq("kind", MU_LIVE_KIND).order("created_at", { ascending:false }).limit(5);
-    if (!r || r.error || !r.data || !r.data.length) return;
+    const r = await Promise.race([
+      sb.from("requests").select("id,body").eq("kind", MU_LIVE_KIND).order("created_at", { ascending:false }).limit(5).then(x => x, e => ({ error:true, message:(e && e.message) || "网络错误" })),
+      new Promise(res => { tm = setTimeout(() => res({ error:true, timeout:true }), 8000); })
+    ]);
+    if (tm){ clearTimeout(tm); tm = null; }
+    if (!r || r.error || !r.data || !r.data.length){ muLiveMaybeRefresh(); return; }
     let best = null, bestRowId = 0;
     r.data.forEach(row => {
       let o = null; try{ o = JSON.parse(row.body || "{}"); }catch(e){}
       if (!o || !o.sid || !o.song) return;
       if (!best || (Number(o.rev) || 0) > (Number(best.rev) || 0)){ best = o; bestRowId = row.id; }
     });
-    if (!best) return;
+    if (!best){ muLiveMaybeRefresh(); return; }
     if (muAudioRole === "lead" && best.sid === muLiveSid && String(best.uid) === String(me.id)){
       muLiveRowId = bestRowId;
+      muLiveMaybeRefresh();
       return;
     }
     const bodyKey = best.sid + "|" + (best.rev || 0);
     if (bodyKey === muLiveLastBody){
       muLive = best;
       if (best.state !== "stop" && muLiveFollow && muAudioRole === "follow" && muLiveAppliedSid === best.sid) muLiveApply(best, false);
+      muLiveMaybeRefresh();
       return;
     }
     muLiveLastBody = bodyKey;
     muLive = best;
+    if (best.state === "stop"){
+      muLiveAnchor = { sid:"", rev:0, pos:0, t:0 };
+    } else {
+      muLiveAnchor = { sid:best.sid, rev:Number(best.rev) || 0, pos:Math.max(0, Number(best.pos) || 0), t:Date.now() };
+    }
     muLiveRenderBanner();
     muRefreshRadioSoon();
+    setTimeout(() => {
+      if (tab === "music" && (muView === "radio" || muView === "rank")) muRefreshRadioSoon();
+    }, 1500);
     if (best.state === "stop"){
       muLiveApply(best, false);
       return;
     }
     if (muLiveFollow) muLiveApply(best, false);
   }catch(e){}
-  finally{ muLivePollBusy = false; }
+  finally{
+    if (tm) clearTimeout(tm);
+    muLivePollBusy = false;
+  }
 }
 function muLiveStart(){
   if (!me) return;
+  try{ muListenInit(); }catch(e){}
   if (!muLivePollT){
     muLivePoll();
     muLivePollT = setInterval(muLivePoll, 2500);
@@ -9285,8 +9799,11 @@ function muLiveStart(){
 }
 function muLiveStop(){
   if (muLivePollT){ clearInterval(muLivePollT); muLivePollT = null; }
+  if (muRankT){ clearInterval(muRankT); muRankT = null; }
+  try{ muListenStop(); }catch(e){}
   muLive = null; muLiveRowId = 0; muAudioRole = "idle"; muLiveSid = ""; muLiveSong = null;
   muLiveAppliedSid = ""; muLiveAppliedKey = ""; muLiveLastBody = ""; muLivePlayBlocked = false; muLiveBlockedNotified = "";
+  muLiveRev = 0; muLiveAnchor = { sid:"", rev:0, pos:0, t:0 }; muLiveLastRefresh = 0;
   try{ if (muAudio) muAudio.pause(); }catch(e){}
   hideAudioBar();
   muLiveRenderBanner();
@@ -9376,6 +9893,7 @@ function muDetailHtml(pl){
         <div class="mu-t"><b>${esc(song.t)}</b><span>${esc(song.a || "")}</span></div>
         ${muLikeBtn(song)}
         <button class="mu-qp" data-plsong="${i}" title="播放">▶</button>
+        <button class="mu-pladd" data-pladd="${i}" title="加入点歌台并播放">＋点歌</button>
       </div>`).join("") : `<div class="hint">这里还没有歌曲。</div>`}
     </div>
     ${(!isFav && own) ? `<div class="mu-imp-st">重新导入同一个链接会更新这个歌单的歌曲；也可以在上面改名或删除。</div>` : ""}
@@ -9385,6 +9903,13 @@ function bindMuDetail(m, pl){
   const back = m.querySelector("#muBack"); if (back) back.onclick = () => { muOpen = null; renderMusic(); };
   const playAll = m.querySelector("#muPlPlayAll"); if (playAll) playAll.onclick = () => muPlayList(pl, 0);
   m.querySelectorAll("[data-plsong]").forEach(b => b.onclick = () => muPlayList(pl, +b.dataset.plsong));
+  m.querySelectorAll("[data-pladd]").forEach(b => b.onclick = async () => {
+    if (b.disabled) return;
+    const song = pl.songs[+b.dataset.pladd];
+    if (!song) return;
+    await muAdd(song, b);
+    setTimeout(() => { if (b.isConnected){ b.disabled = false; b.textContent = "＋点歌"; } }, 1500);
+  });
   const ren = m.querySelector("#muRename"); if (ren) ren.onclick = () => muRenameOpenPl();
   const del = m.querySelector("#muDel"); if (del) del.onclick = () => muDeleteOpenPl();
   muBindLikes(m);
@@ -9485,6 +10010,16 @@ function bindMuLibrary(m){
 function renderMusic(){
   const m = $("#main");
   if (!m) return;
+  if (muRankT){ clearInterval(muRankT); muRankT = null; }
+  if (me) muListenInit();
+  if (muView === "rank"){
+    m.innerHTML = muTopHtml() + `<div id="muRankBox"><div class="mu-hint">正在读取音乐榜单…</div></div>`;
+    bindMuTabs(m);
+    muRankRender();
+    muRankFetch(true);
+    muRankT = setInterval(() => { if (tab === "music" && muView === "rank") muRankFetch(false); }, 8000);
+    return;
+  }
   if (muView === "library"){
     if (!muLibReady && !muLibBroken){
       m.innerHTML = muTopHtml() + `<div class="mu-hint">正在读取大家的音乐收藏…</div>`;
