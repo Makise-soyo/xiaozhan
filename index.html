@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>小站 · 相册 · 动漫</title>
+<title>soyorin · 相册 · 动漫</title>
 <meta name="theme-color" content="#e2607b">
 <script>(function(){try{var K=["sakura","mygo","mujica","monogatari","kaguya"];var sk=localStorage.getItem("xz-skin")||"sakura";if(K.indexOf(sk)<0)sk="sakura";var th=localStorage.getItem("xz-theme");var sys=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;var eff=sk==="sakura"?(th==="dark"||th==="light"?th:(sys?"dark":"light")):"dark";document.documentElement.setAttribute("data-skin",sk);document.documentElement.setAttribute("data-theme",eff);}catch(e){}})();</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="小站 · 动漫资料库">
+<meta property="og:title" content="soyorin · 动漫资料库">
 <meta property="og:description" content="1218 部动画排行、相册、聊动漫、点歌台。">
 <meta property="og:image" content="icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -4291,7 +4291,7 @@ function bindRetry(host){
 function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1900); }
 
 (function keepTitle(){
-  const want = "小站 · 相册 · 动漫";
+  const want = "soyorin · 相册 · 动漫";
   const fix = () => { if (document.title !== want) document.title = want; };
   fix(); setTimeout(fix, 300); setTimeout(fix, 1200);
   new MutationObserver(fix).observe(document.head, { childList:true, subtree:true, characterData:true });
@@ -4382,7 +4382,7 @@ async function loadMe(){
 let authMode = "in";
 function renderAuth(){
   root.innerHTML = `<div class="auth-wrap"><div class="auth">
-    <h1>小站</h1>
+    <h1>soyorin</h1>
     <p class="sub">相册 · 动漫 · 仅供受邀成员</p>
     <div class="seg"><button id="segIn" class="${authMode==="in"?"on":""}">登录</button><button id="segUp" class="${authMode==="up"?"on":""}">注册</button></div>
     <div id="fields"></div>
@@ -4449,7 +4449,7 @@ function renderBanned(){
 function renderApp(){
   if (document.getElementById("adSheet")) closeAnimeSheet();
   root.innerHTML = `<header><div class="hd">
-      <div class="logo"><i></i>小站</div>
+      <div class="logo"><i></i>soyorin</div>
       <nav>
         <button class="nav-btn ${tab==="album"?"on":""}" data-tab="album">相册</button>
         <button class="nav-btn ${tab==="anime"?"on":""}" data-tab="anime">动漫</button>
@@ -4511,7 +4511,7 @@ async function renderHome(){
   $("#main").innerHTML = `
     <div class="home-hero">
       <div class="home-glow"></div>
-      <div class="home-hero-top"><span class="hh-crest">XIAOZHAN</span><span class="home-date">${now.getMonth() + 1}月${now.getDate()}日 周${wk} · ${hm}</span></div>
+      <div class="home-hero-top"><span class="hh-crest">SOYORIN</span><span class="home-date">${now.getMonth() + 1}月${now.getDate()}日 周${wk} · ${hm}</span></div>
       <h2 class="serif">${greet}，${esc(me.username)}</h2>
       <p class="home-sub">社交 · 动漫 · 音乐 · 学习，四个板块都在这里</p>
       <div class="home-stats">
@@ -4528,7 +4528,7 @@ async function renderHome(){
     <div id="ckSec"></div>
     <div id="photoSec"></div>
     <div id="hallMini"></div>
-    <div class="home-foot">小站 · 只给这几个人看的地方</div>`;
+    <div class="home-foot">soyorin · 只给这几个人看的地方</div>`;
 
   $("#main").querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
     goTab(el.dataset.go);
@@ -6013,7 +6013,7 @@ function drawAwardVote(){
   if (!host) return;
   if (awardBroken){
     host.innerHTML = `<div class="dy-hd"><b>大家评的奖</b><span>Supabase</span></div>
-      <div class="hint">投票表还没建：把 <b>小站-年度评选.sql</b> 粘到 Supabase SQL Editor 跑一次，刷新即可投票。</div>`;
+      <div class="hint">投票表还没建：把 <b>soyorin-年度评选.sql</b> 粘到 Supabase SQL Editor 跑一次，刷新即可投票。</div>`;
     return;
   }
   if (!awardVoteReady[awardYear]){ loadAwardVote(awardYear); return; }
@@ -6826,7 +6826,7 @@ function paintBell(){
   b.classList.toggle("has", n > 0);
   const i = b.querySelector("i");
   if (i) i.textContent = n > 9 ? "9+" : (n ? String(n) : "");
-  try{ document.title = n > 0 ? "(" + n + ") 小站" : "小站 · 相册 · 动漫"; }catch(e){}
+  try{ document.title = n > 0 ? "(" + n + ") soyorin" : "soyorin · 相册 · 动漫"; }catch(e){}
 }
 
 function injectBell(){
@@ -7882,7 +7882,7 @@ function runSearch(q){
     html += xsGroup(`成员 ${pes.length}`);
     html += pes.map(p => `<div class="xs-item" data-k="member" data-v="${p.id}">
       <img alt="" style="width:28px;height:28px;border-radius:50%;background:${colorOf(p.username)}">
-      <div class="t"><b>${esc(p.username)}</b><span>${esc(p.bio || "这个小站的一员")}</span></div></div>`).join("");
+      <div class="t"><b>${esc(p.username)}</b><span>${esc(p.bio || "soyorin 的一员")}</span></div></div>`).join("");
   }
   if (gbs.length){
     html += xsGroup(`留言 ${gbs.length}`);
@@ -8150,7 +8150,7 @@ async function shareCard(rank){
     x.fillRect(90, 200, 420, 560);
     x.fillStyle = "rgba(255,255,255,.55)";
     x.font = "600 40px serif";
-    x.fillText("小站 · 动漫", 170, 470);
+    x.fillText("soyorin · 动漫", 170, 470);
   }
   x.fillStyle = "#fff";
   x.font = "700 72px serif";
@@ -8175,7 +8175,7 @@ async function shareCard(rank){
   }
   x.fillStyle = "rgba(255,255,255,.35)";
   x.font = "400 26px sans-serif";
-  x.fillText("Bangumi 第 " + (a.b || "-") + " 名  ·  小站 · 我们的私人动漫资料库", 90, H - 60);
+  x.fillText("Bangumi 第 " + (a.b || "-") + " 名  ·  soyorin · 我们的私人动漫资料库", 90, H - 60);
   const url = "4mq4tyh4vttea.doubao.link";
   x.textAlign = "right";
   x.fillStyle = "rgba(255,255,255,.28)";
@@ -8185,7 +8185,7 @@ async function shareCard(rank){
     if (!b) return toast("生成失败");
     const a2 = document.createElement("a");
     a2.href = URL.createObjectURL(b);
-    a2.download = "小站-" + title.replace(/[\\/:*?"<>|]/g, "") + ".png";
+    a2.download = "soyorin-" + title.replace(/[\\/:*?"<>|]/g, "") + ".png";
     a2.click();
     setTimeout(() => URL.revokeObjectURL(a2.href), 3000);
     toast("分享图已保存");
@@ -8288,7 +8288,7 @@ function reportImage(rep){
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = "#f2829a";
   x.font = "600 34px serif";
-  x.fillText("小站 · 我的 " + rep.year, 90, 160);
+  x.fillText("soyorin · 我的 " + rep.year, 90, 160);
   x.fillStyle = "#fff";
   x.font = "700 96px serif";
   x.fillText(rep.year + " 年度报告", 90, 280);
@@ -8316,12 +8316,12 @@ function reportImage(rep){
     x.fillText(String(i + 1), 90 + i * (bw + gap) + 26, base + 28);
   });
   x.fillStyle = "rgba(255,255,255,.3)"; x.font = "400 26px sans-serif";
-  x.fillText("小站 · 我们的私人动漫资料库", 90, H - 70);
+  x.fillText("soyorin · 我们的私人动漫资料库", 90, H - 70);
   cv.toBlob(b => {
     if (!b) return;
     const a = document.createElement("a");
     a.href = URL.createObjectURL(b);
-    a.download = "小站-" + rep.year + "年度报告.png";
+    a.download = "soyorin-" + rep.year + "年度报告.png";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
     toast("报告图已保存");
@@ -8457,7 +8457,7 @@ const XZ_ICONS = {
   ansy: XZ_IC(`<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>`)
 };
 const XZ_VIEW_HERO = {
-  album:"相册 · 把日常装进画框", wall:"聊动漫 · 找到同好", feed:"动态 · 大家都在做什么", members:"成员 · 小站的朋友们",
+  album:"相册 · 把日常装进画框", wall:"聊动漫 · 找到同好", feed:"动态 · 大家都在做什么", members:"成员 · soyorin 的朋友们",
   anime:"动画资料库 · 今晚看哪一部？", rating:"榜单 · 大家心中的神作",
   topics:"殿堂 · 年度名场面", ansy:"爱素文区 · 千早爱音 × 长崎素世", music:"点歌台 · 一起听同一首歌", english:"学习 · 今天也背几个单词"
 };
@@ -8548,7 +8548,7 @@ renderApp = function(){
   if (curBoard) BOARD_LAST[curBoard.id] = tab;
   const hero = XZ_VIEW_HERO[tab] || "";
   root.innerHTML = `<header><div class="hd">
-      <button class="logo" id="logoHome" title="回到首页"><i></i>小站</button>
+      <button class="logo" id="logoHome" title="回到首页"><i></i>soyorin</button>
       <span class="hd-spacer" style="flex:1"></span>
       <button class="ico-btn" id="searchBtn" title="全站搜索" aria-label="全站搜索">${XZ_ICONS.search}</button>
       <button class="ico-btn" id="themeBtn" title="主题装扮" aria-label="切换主题装扮">${themeBtnHtml()}</button>
@@ -12002,7 +12002,7 @@ function drawEnQuiz(host){
     host.innerHTML = `<div class="en-quiz-intro">
         <div class="en-q-ico">${sc === n ? "🏆" : sc >= n * 0.6 ? "🎉" : "💪"}</div>
         <b>答对 ${sc} / ${n} 题</b>
-        <p>${sc === n ? "全对！小站英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
+        <p>${sc === n ? "全对！soyorin 英语角的高手就是你" : sc >= n * 0.6 ? "不错，再刷一遍会记得更牢" : "别急，回去翻翻单词本再来"}</p>
         <p class="en-q-tip">${isNew ? "🎊 刷新历史最佳！" : (isListen ? "🎧 听力最佳：" : "🏅 历史最佳：") + best + " / " + n}${(enQuiz.wrong || []).length ? " · 本轮错题已收录 📕" : " · 本轮全对"}${wn ? " · 错题本共 " + wn + " 词" : ""}</p>
         ${(() => { const wl = [...new Set(enQuiz.wrong || [])].map(enFindWord).filter(Boolean); return wl.length ? `<div class="en-q-wrongs"><b>本轮错题 · 点单词再听一遍</b>${wl.map(w => `<button class="en-q-ww" data-qplay="${esc(w.w)}"><b>${esc(w.w)}</b><i>${esc(w.cn)}</i>🔊</button>`).join("")}</div>` : ""; })()}
         <div class="en-q-btns"><button class="en-btn primary" id="enQuizAgain">再来一组</button>${wn ? `<button class="en-btn" id="enQuizWrong2">📕 错题重练</button>` : ""}<button class="en-btn" id="enQuizBack">回学习大厅</button></div>
@@ -23409,7 +23409,7 @@ EN_READING.push.apply(EN_READING, [
   ]
  }
 ]);
-/* ===== 英语区 v16：采访与杂谈（小站编辑部 · 同人访谈与作品杂谈，围绕三部作品多元展开） ===== */
+/* ===== 英语区 v16：采访与杂谈（soyorin 编辑部 · 同人访谈与作品杂谈，围绕三部作品多元展开） ===== */
 EN_READING.push.apply(EN_READING, [
  {
   "id": "mygo-itv-1",
@@ -23420,7 +23420,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "Fan Interview: Translating “Mayoi” — The Word at the Heart of MyGO!!!!!",
   "zt": "同人访谈：把「迷路」翻译成英文——MyGO 的核心词",
   "desc": "和一位同人译者聊：为什么 MyGO 的台词难翻，却又让人想一读再读",
-  "frm": "小站编辑部策划的同人访谈；受访者为化名「阿蓝」，观点整理自公开粉丝讨论，不代表官方。",
+  "frm": "soyorin 编辑部策划的同人访谈；受访者为化名「阿蓝」，观点整理自公开粉丝讨论，不代表官方。",
   "words": [
    "narrative",
    "authentic",
@@ -23485,7 +23485,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "Five Things MyGO!!!!! Never Says Out Loud",
   "zt": "MyGO 杂谈：五个“没说出口”的瞬间",
   "desc": "从灯的笔记本到爽世的计划：误会和沉默怎样推动整部作品",
-  "frm": "小站编辑部《二次元杂谈》栏目，依据 TV 动画《BanG Dream! It's MyGO!!!!!》剧情整理，含主观解读。",
+  "frm": "soyorin 编辑部《二次元杂谈》栏目，依据 TV 动画《BanG Dream! It's MyGO!!!!!》剧情整理，含主观解读。",
   "words": [
    "misunderstanding",
    "tension",
@@ -23538,7 +23538,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "From CRYCHIC to MyGO!!!!!: A Band That Learns to Say Goodbye",
   "zt": "从 CRYCHIC 到 MyGO：一支乐队如何学会告别",
   "desc": "旧乐队的影子、创可贴式的关系，以及音乐里的重新开始",
-  "frm": "小站编辑部《二次元杂谈》栏目，依据 TV 动画剧情整理；涉及剧中歌曲《春日影》与 MyGO!!!!! 原创曲目，含主观解读。",
+  "frm": "soyorin 编辑部《二次元杂谈》栏目，依据 TV 动画剧情整理；涉及剧中歌曲《春日影》与 MyGO!!!!! 原创曲目，含主观解读。",
   "words": [
    "grief",
    "reconcile",
@@ -23587,7 +23587,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "Music as a Second Language: Listening to MyGO!!!!! with English Ears",
   "zt": "用英语耳朵听 MyGO：歌词里的节奏与情绪",
   "desc": "副歌、和声、呼吸与停顿：从音乐编排的角度再听一遍",
-  "frm": "小站编辑部《二次元杂谈》栏目，结合动画中的 LIVE 演出与乐队歌曲编排整理，含主观解读。",
+  "frm": "soyorin 编辑部《二次元杂谈》栏目，结合动画中的 LIVE 演出与乐队歌曲编排整理，含主观解读。",
   "words": [
    "rhythm",
    "melody",
@@ -23636,7 +23636,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "Fan Interview: How Do You Read Monogatari in 2026?",
   "zt": "同人访谈：2026 年了，物语系列该怎么读？",
   "desc": "和轻小说研究社社长聊阅读顺序、23 个篇章与动画入坑路线",
-  "frm": "小站编辑部策划的同人访谈；受访者为化名「小忍」，观点整理自公开读书会讨论，不代表官方。",
+  "frm": "soyorin 编辑部策划的同人访谈；受访者为化名「小忍」，观点整理自公开读书会讨论，不代表官方。",
   "words": [
    "narrative",
    "installment",
@@ -23703,7 +23703,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "Why Monogatari Feels Like One Long Conversation",
   "zt": "物语杂谈：为什么它像一场永远聊不完的对白",
   "desc": "西尾维新的文字游戏 × SHAFT 的视觉拼贴：话多也是一种风格",
-  "frm": "小站编辑部《二次元杂谈》栏目，结合西尾维新原著与 SHAFT 动画演出风格整理，含主观解读。",
+  "frm": "soyorin 编辑部《二次元杂谈》栏目，结合西尾维新原著与 SHAFT 动画演出风格整理，含主观解读。",
   "words": [
    "narrative",
    "prose",
@@ -23750,7 +23750,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "Growing Up in Twenty-Plus Arcs: What Araragi Learns",
   "zt": "物语杂谈：二十多个篇章里，阿良良木历到底学会了什么",
   "desc": "从《化物语》到《死物语》：一个总在帮别人的少年，如何面对自己的软弱",
-  "frm": "小站编辑部《二次元杂谈》栏目，综合《物语系列》各篇章（化物语、伤物语、伪物语、猫物语、倾物语、囮物语、鬼物语、恋物语、花物语、凭物语、终物语、续·终物语、愚物语、业物语、抚物语、结物语、忍物语、宵物语、余物语、扇物语、死物语等）主题整理，含主观解读。",
+  "frm": "soyorin 编辑部《二次元杂谈》栏目，综合《物语系列》各篇章（化物语、伤物语、伪物语、猫物语、倾物语、囮物语、鬼物语、恋物语、花物语、凭物语、终物语、续·终物语、愚物语、业物语、抚物语、结物语、忍物语、宵物语、余物语、扇物语、死物语等）主题整理，含主观解读。",
   "words": [
    "ambition",
    "compassion",
@@ -23807,7 +23807,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "Monsters Are Feelings: The Girls, the Oddities, and the Self",
   "zt": "怪异是心事的形状：物语里的少女与自我和解",
   "desc": "蟹、蜗、猿、蛇、猫、吸血鬼：每个怪异背后，都站着一位少女",
-  "frm": "小站编辑部《二次元杂谈》栏目，结合《物语系列》各篇章中的女性角色与怪异的象征意义整理，含主观解读。",
+  "frm": "soyorin 编辑部《二次元杂谈》栏目，结合《物语系列》各篇章中的女性角色与怪异的象征意义整理，含主观解读。",
   "words": [
    "apparition",
    "supernatural",
@@ -23859,7 +23859,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "Fan Interview: Three Voices on Cosmic Princess Kaguya!",
   "zt": "同人访谈：三个人聊《超时空辉夜姬》——虚拟主播、月亮与音乐",
   "desc": "一位 V 圈观众、一位音乐剧爱好者、一位《竹取物语》读者，各聊自己被打动的地方",
-  "frm": "小站编辑部策划的同人圆桌访谈（化名为「小泠」「阿澈」「小竹」，观点整理自公开粉丝讨论，非官方；剧情依据 Netflix 官方简介）。",
+  "frm": "soyorin 编辑部策划的同人圆桌访谈（化名为「小泠」「阿澈」「小竹」，观点整理自公开粉丝讨论，非官方；剧情依据 Netflix 官方简介）。",
   "words": [
    "streamer",
    "virtual",
@@ -23918,7 +23918,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "From Bamboo Cutter to Streamer: How Cosmic Princess Kaguya! Retells a Thousand-Year-Old Tale",
   "zt": "竹取物语如何变成虚拟直播：超时空辉夜姬的改编密码",
   "desc": "从竹竿到电线杆，从求婚难题到直播舞台：古老母题的新写法",
-  "frm": "小站编辑部《二次元杂谈》栏目，结合 Netflix 官方剧情简介与《竹取物语》传统情节整理，含主观解读。",
+  "frm": "soyorin 编辑部《二次元杂谈》栏目，结合 Netflix 官方剧情简介与《竹取物语》传统情节整理，含主观解读。",
   "words": [
    "myth",
    "legend",
@@ -23967,7 +23967,7 @@ EN_READING.push.apply(EN_READING, [
   "title": "When a Song Crosses the Screen: Music as the Language of Cosmic Princess Kaguya!",
   "zt": "当歌声穿过屏幕：超时空辉夜姬的音乐语言",
   "desc": "制作人彩叶 × 主唱辉夜：从词曲到舞台，音乐如何推动两人的关系",
-  "frm": "小站编辑部《二次元杂谈》栏目，结合 Netflix 官方简介（彩叶任制作人兼词曲作者、辉夜任主播兼歌手）整理，含主观解读。",
+  "frm": "soyorin 编辑部《二次元杂谈》栏目，结合 Netflix 官方简介（彩叶任制作人兼词曲作者、辉夜任主播兼歌手）整理，含主观解读。",
   "words": [
    "melody",
    "rhythm",
@@ -25122,7 +25122,7 @@ document.addEventListener("keydown", function(e){
 });
 
 
-/* ===== 爱素 CP 文区 · 数据（原创为小站编辑部创作，外部文单仅作链接索引） ===== */
+/* ===== 爱素 CP 文区 · 数据（原创为soyorin 编辑部创作，外部文单仅作链接索引） ===== */
 const ANSY_ORIGINALS = [
  {
   "id": "o1",
@@ -26017,7 +26017,7 @@ function drawAnsyComics(host){
   const artStrip = picks.length ? `<div class="ansy-art-sec"><div class="ansy-art-strip-hd"><b>🎨 画风精选</b><span>龙龙老师同款 · 精致黑白漫 / 全彩 · 左右滑动 →</span></div><div class="ansy-art-strip">${picks.map(c => `<a class="ansy-art-card" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.title)}" loading="lazy" onerror="this.style.display='none'">` : `<span class="ansy-art-blank">♡</span>`}<div class="ansy-art-info"><span class="ansy-art-badge">${esc(c.kind || "画风精选")}</span><b>${esc(c.title)}</b><span class="ansy-art-author">${esc(c.author)}</span></div></a>`).join("")}</div></div>` : "";
   host.innerHTML = `
     ${artStrip}
-    <div class="ansy-note">📖 爱素漫画 · 从 NGA、B站、微博和 Dynasty Scans 搜罗来的 ${ANSY_COMICS.length} 部公开同人漫画与短漫，点『去漫画页』直接跳原帖阅读。画风精选优先挑出龙龙（Drasdr龍龍）等精致黑白漫与全彩作品；版权归原作者与汉化者所有，小站只做导航索引，喜欢请去原帖点赞支持～</div>
+    <div class="ansy-note">📖 爱素漫画 · 从 NGA、B站、微博和 Dynasty Scans 搜罗来的 ${ANSY_COMICS.length} 部公开同人漫画与短漫，点『去漫画页』直接跳原帖阅读。画风精选优先挑出龙龙（Drasdr龍龍）等精致黑白漫与全彩作品；版权归原作者与汉化者所有，soyorin只做导航索引，喜欢请去原帖点赞支持～</div>
     <div class="ansy-comic-tip"><b>💡 读漫提示</b><span>NGA 原帖若提示风控/验证，用浏览器打开或换网络即可；Dynasty / Pixiv 为海外站点，国内可能需要代理；标注「需代理」或「NSFW」的条目请按自己情况选择。</span></div>
     <div class="ansy-tools"><input class="ansy-search" id="ansyCQ" placeholder="搜标题 / 作者 / 标签，如：Lyy、汉化、全彩…" value="${esc(ansyComicQ)}"><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" id="ansyComicFavChip">♥ 收藏 ${ANSY_FAV.size}</button></div>
     <div class="ansy-chips" id="ansyCPlats">${plats.map(([k, t]) => { const n = k === "all" ? ANSY_COMICS.length : k === "art" ? ANSY_COMICS.filter(c => c.art).length : ANSY_COMICS.filter(c => c.plat === k).length; return `<button class="ansy-chip ${ansyComicPlat === k ? "on" : ""}" data-ansycplat="${k}">${esc(t)} ${n}</button>`; }).join("")}</div>
@@ -26102,7 +26102,7 @@ function drawAnsyOrig(host){
   const list = ANSY_ORIGINALS.filter(o => !ansyFavOnly || ANSY_FAV.has("orig:" + o.id));
   const readN = ANSY_ORIGINALS.filter(o => ANSY_READ.has(o.id)).length;
   host.innerHTML = `
-    <div class="ansy-note">✍️ 站内原创 · 小站编辑部写给你的五篇爱素小短篇，点开就能读；全年龄甜饼，无虐心刀。收藏与已读记录保存在本机。</div>
+    <div class="ansy-note">✍️ 站内原创 · soyorin 编辑部写给你的五篇爱素小短篇，点开就能读；全年龄甜饼，无虐心刀。收藏与已读记录保存在本机。</div>
     <div class="ansy-subhd"><b>📚 站内原创短篇</b><span>${ANSY_ORIGINALS.length} 篇 · 已读 ${readN} 篇</span></div>
     <div class="ansy-chips"><button class="ansy-chip ${!ansyFavOnly ? "on" : ""}" data-origfav="all">全部 ${ANSY_ORIGINALS.length}</button><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" data-origfav="fav">♥ 我的收藏</button></div>
     <div id="ansyOrigList">${list.length ? list.map(ansyStoryCard).join("") : `<div class="ansy-empty">还没有收藏原创短篇～<br>点开任意一篇，点右上角「♡ 收藏」就会出现在这里。</div>`}</div>`;
@@ -26134,7 +26134,7 @@ function drawAnsyReader(host){
     <article class="ansy-article sz-${ansyReadSize}">
       <div class="ansy-badges"><span class="ansy-tag">站内原创</span>${o.tags.map(t => `<span class="ansy-tag blue">${esc(t)}</span>`).join("")}<button class="ansy-fav ${on ? "on" : ""}" data-ansyfav="${k}">${on ? "♥ 已收藏" : "♡ 收藏"}</button></div>
       <h3>${esc(o.title)}</h3>
-      <div class="ansy-art-meta">小站编辑部 · ${o.chars} 字 · 约 ${o.mins} 分钟 · ${esc(o.tags.join(" / "))}</div>
+      <div class="ansy-art-meta">soyorin 编辑部 · ${o.chars} 字 · 约 ${o.mins} 分钟 · ${esc(o.tags.join(" / "))}</div>
       ${o.paras.map(p => `<p>${esc(p)}</p>`).join("")}
       <div class="ansy-quote">“${esc(o.quote)}”</div>
       <div class="ansy-end">— 完 —</div>
@@ -26173,7 +26173,7 @@ function drawAnsyWorks(host){
   const plats = [["all", "全部平台"]];
   ANSY_WORKS.forEach(w => { if (!plats.some(p => p[0] === w.plat)) plats.push([w.plat, w.platName]); });
   host.innerHTML = `
-    <div class="ansy-note">✨ 精选文单 · 链接均来自公开同人社区（NGA / LOFTER / 晋江 / 番茄 / B站等），版权归原作者所有；小站只做推荐索引，点「去原文」跳转阅读。喜欢的话记得给原作者点赞评论支持～</div>
+    <div class="ansy-note">✨ 精选文单 · 链接均来自公开同人社区（NGA / LOFTER / 晋江 / 番茄 / B站等），版权归原作者所有；soyorin只做推荐索引，点「去原文」跳转阅读。喜欢的话记得给原作者点赞评论支持～</div>
     <div class="ansy-tools"><input class="ansy-search" id="ansyQ" placeholder="搜标题 / 作者 / 标签，如：甜、NGA、猫化…" value="${esc(ansySearch)}"><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" id="ansyWorkFavChip">♥ 收藏 ${ANSY_FAV.size}</button></div>
     <div class="ansy-chips" id="ansyPlats">${plats.map(([k, t]) => { const n = k === "all" ? ANSY_WORKS.length : ANSY_WORKS.filter(w => w.plat === k).length; return `<button class="ansy-chip ${ansyPlat === k ? "on" : ""}" data-ansyplat="${k}">${esc(t)} ${n}</button>`; }).join("")}</div>
     <div class="ansy-subhd"><b>📖 精选文单</b><span id="ansyWorkCount"></span></div>
