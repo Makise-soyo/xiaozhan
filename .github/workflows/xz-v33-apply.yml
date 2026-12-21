@@ -1,0 +1,39 @@
+name: xz-v33-apply
+on:
+  push:
+    paths:
+      - '.github/xz-v33.patch.gz.b64'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply v33 patch
+        run: |
+          set -e
+          if grep -q "homeDailyPool" index.html; then
+            echo "already applied"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import base64, gzip
+          raw = open('.github/xz-v33.patch.gz.b64', 'rb').read().strip()
+          open('/tmp/v33.patch', 'wb').write(gzip.decompress(base64.b64decode(raw)))
+          PY
+          git apply --check /tmp/v33.patch
+          git apply /tmp/v33.patch
+          python3 - <<'PY'
+          s = open('index.html', encoding='utf-8').read()
+          for k in ['home-daily', 'homeDailyPool', 'reqIsHidden', 'drawYearQuick', 'loadSupabase', 'SB_CDNS', 'aria-current="page"', 'v33 精修']:
+              assert k in s, k
+          print('ok bytes', len(s.encode('utf-8')))
+          PY
+          git config user.name "xz-bot"
+          git config user.email "xz-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "v33: 精修 UI 与稳定性（今日一番、请求卡片清理、图标统一、多 CDN 容错加载）"
+          git push
