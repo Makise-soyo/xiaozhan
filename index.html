@@ -8165,6 +8165,7 @@ async function drawWeekly(){
 
 /* ===================== 动漫音乐 · 点歌台 v4（搜索即整首） ===================== */
 let muAudio = null, muQ = [], muI = -1;
+const MU_AUDIO_POOL = new Set();
 let muAuto = localStorage.getItem("muAuto") !== "0";
 let muLoop = localStorage.getItem("muLoop") === "1";
 let muView = (() => { const v = localStorage.getItem("muView"); return v === "library" || v === "rank" ? v : "radio"; })();
@@ -8196,13 +8197,28 @@ let muLastVol = muVol > 0 ? muVol : 0.9;
 
 const MU_PX = ["https://api.qijieya.cn/meting/", "https://api.injahow.cn/meting/"];
 function ncUrl(id, i){ const b = MU_PX[i || 0] || MU_PX[0]; return b + "?server=netease&type=url&id=" + id + "&br=320"; }
+function muHardStopAudio(a, keep){
+  if (!a || a === keep) return;
+  try{ a.onended = null; a.onerror = null; a.onpause = null; a.onplaying = null; a.onwaiting = null; a.ontimeupdate = null; a.onloadedmetadata = null; }catch(e){}
+  try{ a.pause(); }catch(e){}
+  try{ a.removeAttribute("src"); a.src = ""; a.load(); }catch(e){}
+  MU_AUDIO_POOL.delete(a);
+}
+function muStopAllMusicAudios(keep){
+  Array.from(MU_AUDIO_POOL).forEach(a => { if (a !== keep) muHardStopAudio(a, keep); });
+  if (muAudio && muAudio !== keep) muHardStopAudio(muAudio, keep);
+}
 
 function muBar(){
   let b = document.getElementById("mu3Bar");
   if (!b){ b = document.createElement("div"); b.id = "mu3Bar"; b.className = "mu3-bar"; document.body.appendChild(b); }
   return b;
 }
-function hideAudioBar(){ const b = document.getElementById("mu3Bar"); if (b){ b.classList.remove("on"); b.innerHTML = ""; } }
+function hideAudioBar(){
+  muStopAllMusicAudios(null);
+  muAudio = null;
+  const b = document.getElementById("mu3Bar"); if (b){ b.classList.remove("on"); b.innerHTML = ""; }
+}
 
 function muJsonp(url){
   return new Promise((resolve, reject) => {
@@ -8257,9 +8273,11 @@ function muAudioPlay(a, live){
   const follow = !!(live && live.follow);
   const reqId = (!follow && a._reqId && muFrom === "queue") ? a._reqId : 0;
   const startPaused = !!(follow && live.paused);
-  try{ if (muAudio) muAudio.pause(); }catch(e){}
+  try{ muListenFlush(true); }catch(e){}
   muCloseStage();
   const audio = new Audio();
+  MU_AUDIO_POOL.add(audio);
+  muStopAllMusicAudios(audio);
   muAudio = audio; audio.preload = "auto"; audio.volume = muVol; audio.src = a.url;
   const bar = muBar(); bar.classList.add("on");
   const bad = a.kind === "itunes";
@@ -8292,19 +8310,22 @@ function muAudioPlay(a, live){
     </div>`;
   const prog = document.getElementById("muProg"), tc = document.getElementById("muTC"), td = document.getElementById("muTD"), sub = document.getElementById("muSub2");
   audio.ontimeupdate = () => {
+    if (muAudio !== audio) return;
     const d = audio.duration;
     if (prog && isFinite(d) && d > 0) prog.style.width = (audio.currentTime / d * 100) + "%";
     if (tc) tc.textContent = fmtT(audio.currentTime);
     if (td) td.textContent = isFinite(d) ? fmtT(d) : "--:--";
   };
   audio.onloadedmetadata = () => {
+    if (muAudio !== audio) return;
     if (td) td.textContent = fmtT(audio.duration);
     if (live && live.pos > 0 && Math.abs((audio.currentTime || 0) - live.pos) > 1.2){ try{ audio.currentTime = live.pos; }catch(e){} }
   };
-  audio.onwaiting = () => { if (sub) sub.textContent = (a.a || "") + " · 加载中…"; };
-  audio.onplaying = () => { if (sub) sub.textContent = subTitle(); };
-  audio.onpause = () => { try{ muListenFlush(true); }catch(e){} };
+  audio.onwaiting = () => { if (muAudio !== audio) return; if (sub) sub.textContent = (a.a || "") + " · 加载中…"; };
+  audio.onplaying = () => { if (muAudio !== audio) return; if (sub) sub.textContent = subTitle(); };
+  audio.onpause = () => { if (muAudio !== audio) return; try{ muListenFlush(true); }catch(e){} };
   audio.onerror = () => {
+    if (muAudio !== audio) return;
     if (a.kind === "nc"){
       const pi = (a.pi || 0) + 1;
       if (pi < MU_PX.length){ a.pi = pi; audio.src = ncUrl(a.id, pi); audio.play().catch(() => {}); return; }
@@ -8322,6 +8343,7 @@ function muAudioPlay(a, live){
     hideAudioBar();
   };
   audio.onended = () => {
+    if (muAudio !== audio) return;
     try{ muListenFlush(true); }catch(e){}
     if (muLoop){ audio.currentTime = 0; audio.play().catch(() => {}); return; }
     if (follow){ if (sub) sub.textContent = (a.a || "") + " · 一起听 · 等待下一首…"; return; }
@@ -8330,7 +8352,7 @@ function muAudioPlay(a, live){
     if (wasQueue){
       const ok = muAdvanceQueueAfterFinish(reqId, finishedSong, !!(muAuto && !muLoop));
       if (!ok){
-        if (muAudioRole === "lead"){ muLivePublish("stop", 0); muAudioRole = "idle"; muLiveAppliedSid = ""; }
+        if (muAudioRole === "lead"){ muLivePublish("stop", 0, { doneReq: reqId }); muAudioRole = "idle"; muLiveAppliedSid = ""; }
         hideAudioBar();
       }
       return;
@@ -8425,9 +8447,11 @@ function muAudioPlay(a, live){
     const t = document.getElementById("muTog"); if (t) t.textContent = "▶";
   } else {
     audio.play().then(() => {
+      if (muAudio !== audio) return;
       const t = document.getElementById("muTog"); if (t) t.textContent = "⏸";
       if (sub) sub.textContent = subTitle();
     }).catch(() => {
+      if (muAudio !== audio) return;
       if (follow){
         muLivePlayBlocked = true;
         const t = document.getElementById("muTog"); if (t) t.textContent = "▶";
@@ -8546,7 +8570,9 @@ async function muPlayItem(it, idx, from){
     if (typeof idx === "number" && idx >= 0) muI = idx;
     else if (!it._reqId) muI = -1;
   }
-  try{ if (muAudio) muAudio.pause(); }catch(e){}
+  try{ muListenFlush(true); }catch(e){}
+  muStopAllMusicAudios(null);
+  muAudio = null;
   if (it.kind === "bili"){
     muResolveFails = 0;
     const bv = it.bv || bvOf(it.t);
@@ -8705,7 +8731,12 @@ async function muAdd(item, btn){
   const rid = (ins && ins[0] && ins[0].id) || 0;
   toast("已进点歌台，开始播");
   if (btn) btn.textContent = "✓ 已点";
-  muPlayItem(Object.assign({}, item, { _reqId: rid }), -1);
+  const qItem = Object.assign({}, item, { _reqId: rid, _uid: me && me.id, by: me && me.username });
+  muQ = (muQ || []).filter(x => String(x._reqId) !== String(rid));
+  muQ.push(qItem);
+  muI = muQ.length - 1;
+  muQueuePaint();
+  muPlayItem(qItem, -1);
   muQueue();
   if (tab === "music" && muView === "rank") muRankFetch(false);
 }
@@ -8790,7 +8821,7 @@ async function muQueue(){
 }
 function muMarkDoneServer(rid, cb){
   if (!rid || !me) return;
-  let tries = 0;
+  let tries = 0, told = false;
   const run = async () => {
     tries++;
     try{
@@ -8800,14 +8831,23 @@ function muMarkDoneServer(rid, cb){
       if (document.getElementById("muQ2")) muQueue();
       return;
     }catch(e){
-      if (tries < 4){ setTimeout(run, 600 * tries); return; }
-      muDoneIds.delete(String(rid));
-      toast("同步点歌状态失败，请检查网络后重试");
-      if (document.getElementById("muQ2")) muQueue();
-      if (typeof cb === "function") cb(false);
+      // 本地保持已移除，不把歌放回队列；后台继续重试，直到服务器同步成功
+      if (tries <= 30){
+        if (tries >= 6 && !told){ told = true; toast("网络有点慢，正在后台同步点歌台…"); }
+        setTimeout(run, tries < 6 ? 600 * tries : 5000);
+      } else if (typeof cb === "function") cb(false);
     }
   };
   run();
+}
+function muPublishQueueChange(){
+  if (!me || !muLiveSid || !muLiveSong) return;
+  if (muAudioRole === "follow") return;
+  try{
+    if (muAudio && !muAudio.paused && !muAudio.ended) muLivePublish("play", muAudio.currentTime || 0);
+    else if (muAudio && !muAudio.paused) muLivePublish("pause", muAudio.currentTime || 0);
+    else muLivePublish("stop", 0);
+  }catch(e){}
 }
 function muManualDone(rid){
   if (!rid) return;
@@ -8823,6 +8863,7 @@ function muManualDone(rid){
   } else if (muI >= muQ.length) muI = -1;
   muQueuePaint();
   if (song) muStatBump(song);
+  muPublishQueueChange();
   muMarkDoneServer(rid, null);
 }
 function muAdvanceQueueAfterFinish(rid, song, autoNext){
@@ -9609,6 +9650,22 @@ function muLiveTargetPos(st){
   }
   return Math.max(0, base + (Date.now() - (Number(st.at) || Date.now())) / 1000);
 }
+function muSyncQFromLive(st){
+  if (!st || !Array.isArray(st.qids)) return;
+  const set = new Set(st.qids.map(String));
+  const keep = [];
+  let removed = false;
+  (muQ || []).forEach(x => {
+    const id = String(x._reqId || "");
+    if (id && !set.has(id)){ muDoneIds.add(id); removed = true; }
+    else keep.push(x);
+  });
+  if (!removed) return;
+  muQ = keep;
+  if (muCurReqId && !set.has(String(muCurReqId))) muCurReqId = 0;
+  if (muI >= muQ.length) muI = -1;
+  muQueuePaint();
+}
 function muLiveSubText(st){
   if (!st || !st.song) return "";
   const a = st.song.a ? st.song.a + " · " : "";
@@ -9637,10 +9694,11 @@ function muLiveWrite(st){
     }
   })();
 }
-function muLivePublish(state, pos){
+function muLivePublish(state, pos, extra){
   if (!me || !muLiveSid || !muLiveSong) return null;
   muLiveRev = Math.max(Date.now(), muLiveRev + 1);
-  const st = { sid:muLiveSid, rev:muLiveRev, state, song:muLiveSong, pos:Math.max(0, Number(pos) || 0), at:Date.now(), by:me.username, uid:me.id };
+  const qids = (muQ || []).map(x => String(x._reqId || "")).filter(Boolean);
+  const st = Object.assign({ sid:muLiveSid, rev:muLiveRev, state, song:muLiveSong, pos:Math.max(0, Number(pos) || 0), at:Date.now(), by:me.username, uid:me.id, reqId: muCurReqId || 0, qids }, extra || {});
   muLive = st;
   muLiveLastBody = st.sid + "|" + st.rev;
   muLiveRenderBanner();
@@ -9739,7 +9797,7 @@ async function muLivePoll(){
   try{
     const r = await Promise.race([
       sb.from("requests").select("id,body").eq("kind", MU_LIVE_KIND).order("created_at", { ascending:false }).limit(5).then(x => x, e => ({ error:true, message:(e && e.message) || "网络错误" })),
-      new Promise(res => { tm = setTimeout(() => res({ error:true, timeout:true }), 8000); })
+      new Promise(res => { tm = setTimeout(() => res({ error:true, timeout:true }), 5000); })
     ]);
     if (tm){ clearTimeout(tm); tm = null; }
     if (!r || r.error || !r.data || !r.data.length){ muLiveMaybeRefresh(); return; }
@@ -9758,12 +9816,14 @@ async function muLivePoll(){
     const bodyKey = best.sid + "|" + (best.rev || 0);
     if (bodyKey === muLiveLastBody){
       muLive = best;
+      muSyncQFromLive(best);
       if (best.state !== "stop" && muLiveFollow && muAudioRole === "follow" && muLiveAppliedSid === best.sid) muLiveApply(best, false);
       muLiveMaybeRefresh();
       return;
     }
     muLiveLastBody = bodyKey;
     muLive = best;
+    muSyncQFromLive(best);
     if (best.state === "stop"){
       muLiveAnchor = { sid:"", rev:0, pos:0, t:0 };
     } else {
@@ -9790,7 +9850,7 @@ function muLiveStart(){
   try{ muListenInit(); }catch(e){}
   if (!muLivePollT){
     muLivePoll();
-    muLivePollT = setInterval(muLivePoll, 2500);
+    muLivePollT = setInterval(muLivePoll, 1500);
   }
   if (!muLiveVisHooked){
     muLiveVisHooked = true;
