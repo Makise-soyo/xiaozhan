@@ -9016,6 +9016,7 @@ let muRankData = { songs:[], users:[], loaded:false, loading:false, at:0, error:
 let muAudioRole = "idle"; // lead 主持人 | follow 跟随 | idle
 let muLive = null, muLiveRowId = 0, muLivePollT = null, muLivePollBusy = false, muLiveVisHooked = false;
 let muLiveSid = "", muLiveSong = null, muLiveLastBody = "";
+let muLiveClosedSid = "";
 let muLiveAppliedSid = "", muLiveAppliedKey = "";
 let muLiveFollow = localStorage.getItem("muLiveFollow") !== "0";
 let muLivePlayBlocked = false, muLiveBlockedNotified = "";
@@ -9148,7 +9149,14 @@ function muAudioPlay(a, live){
   audio.onloadedmetadata = () => {
     if (muAudio !== audio) return;
     if (td) td.textContent = fmtT(audio.duration);
-    if (live && live.pos > 0 && Math.abs((audio.currentTime || 0) - live.pos) > 1.2){ try{ audio.currentTime = live.pos; }catch(e){} }
+    if (live && live.pos > 0){
+      const d = audio.duration;
+      if (follow && isFinite(d) && d > 0 && live.pos >= d - 0.25){
+        try{ audio.pause(); audio.currentTime = d; }catch(e){}
+        const tg = document.getElementById("muTog"); if (tg) tg.textContent = "▶";
+        if (sub) sub.textContent = (a.a ? a.a + " · " : "") + "一起听 · 等待下一首…";
+      } else if (Math.abs((audio.currentTime || 0) - live.pos) > 1.2){ try{ audio.currentTime = live.pos; }catch(e){} }
+    }
   };
   audio.onwaiting = () => { if (muAudio !== audio) return; if (sub) sub.textContent = (a.a || "") + " · 加载中…"; };
   audio.onplaying = () => { if (muAudio !== audio) return; if (sub) sub.textContent = subTitle(); };
@@ -9181,7 +9189,7 @@ function muAudioPlay(a, live){
     if (wasQueue){
       const ok = muAdvanceQueueAfterFinish(reqId, finishedSong, !!(muAuto && !muLoop));
       if (!ok){
-        if (muAudioRole === "lead"){ muLivePublish("stop", 0, { doneReq: reqId }); muAudioRole = "idle"; muLiveAppliedSid = ""; }
+        if (muAudioRole === "lead") muLiveEndLocal(0, { doneReq: reqId });
         hideAudioBar();
       }
       return;
@@ -9190,11 +9198,11 @@ function muAudioPlay(a, live){
     if (muAuto){
       const ok = muNext();
       if (ok === false){
-        if (muAudioRole === "lead"){ muLivePublish("stop", 0); muAudioRole = "idle"; muLiveAppliedSid = ""; }
+        if (muAudioRole === "lead") muLiveEndLocal(0);
         hideAudioBar();
       }
     } else {
-      if (muAudioRole === "lead"){ muLivePublish("stop", audio.currentTime || 0); muAudioRole = "idle"; muLiveAppliedSid = ""; }
+      if (muAudioRole === "lead") muLiveEndLocal(audio.currentTime || 0);
       hideAudioBar();
     }
   };
@@ -9203,7 +9211,13 @@ function muAudioPlay(a, live){
       if (audio.paused){
         muLivePlayBlocked = false;
         if (muLive && muLive.sid === muLiveAppliedSid){
-          try{ audio.currentTime = muLiveTargetPos(muLive); }catch(e){}
+          const pos = muLiveTargetPos(muLive);
+          const dur = (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : 0;
+          if (dur && pos >= dur - 0.2 && (audio.ended || (audio.currentTime || 0) >= dur - 0.25)){
+            if (sub) sub.textContent = (a.a ? a.a + " · " : "") + "一起听 · 等待下一首…";
+            return;
+          }
+          try{ audio.currentTime = pos; }catch(e){}
         }
         const p = audio.play();
         if (p && p.catch) p.catch(() => toast("点一下播放键试试"));
@@ -9230,7 +9244,7 @@ function muAudioPlay(a, live){
       muLiveFollow = false; try{ localStorage.setItem("muLiveFollow", "0"); }catch(e){}
       muAudioRole = "idle"; muLiveAppliedSid = ""; muLiveAppliedKey = "";
     } else if (muAudioRole === "lead"){
-      muLivePublish("stop", audio.currentTime || 0); muAudioRole = "idle"; muLiveAppliedSid = ""; muLiveAppliedKey = "";
+      muLiveEndLocal(audio.currentTime || 0);
     }
     hideAudioBar();
     muLiveRenderBanner();
@@ -9406,7 +9420,7 @@ async function muPlayItem(it, idx, from){
     muResolveFails = 0;
     const bv = it.bv || bvOf(it.t);
     if (!bv) return toast("这条没有 B 站号");
-    if (muAudioRole === "lead"){ muLivePublish("stop", 0); muAudioRole = "idle"; muLiveAppliedSid = ""; }
+    if (muAudioRole === "lead") muLiveEndLocal(0);
     hideAudioBar();
     muStage(it.t || bv, "B 站 · 完整播放", `<iframe src="${biliEmbed(bv)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen frameborder="0" scrolling="no"></iframe>`, "v16");
   } else if (it.kind === "nc"){
@@ -9425,7 +9439,7 @@ async function muPlayItem(it, idx, from){
       if (!res || !res.url){
         muResolveFails++;
         hideAudioBar();
-        if (muAudioRole === "lead"){ muLivePublish("stop", 0); muAudioRole = "idle"; muLiveAppliedSid = ""; }
+        if (muAudioRole === "lead") muLiveEndLocal(0);
         const canSkip = (muFrom === "pl" && muPl && muPl.length > 1) || (muFrom === "queue" && muQ && muQ.length > 1);
         if (canSkip && muResolveFails < 6){
           toast("《" + (it.t || "这首") + "》暂时没找到可播源，自动跳下一首");
@@ -9741,7 +9755,7 @@ function muQueueDropFailed(rid){
   else {
     muI = -1; muCurReqId = 0;
     muQueuePaint(); hideAudioBar();
-    if (muAudioRole === "lead"){ try{ muLivePublish("stop", 0); }catch(e){} muAudioRole = "idle"; muLiveAppliedSid = ""; }
+    if (muAudioRole === "lead"){ try{ muLiveEndLocal(0); }catch(e){} }
   }
   muMarkDoneServer(rid, null);
 }
@@ -10523,6 +10537,13 @@ function muLiveWrite(st){
     }
   })();
 }
+function muLiveEndLocal(pos, extra){
+  if (muLiveSid) muLiveClosedSid = muLiveSid;
+  try{ muLivePublish("stop", pos || 0, extra || null); }catch(e){}
+  muAudioRole = "idle"; muLiveAppliedSid = ""; muLiveAppliedKey = "";
+  muLive = null;
+  try{ muLiveRenderBanner(); }catch(e){}
+}
 function muLivePublish(state, pos, extra){
   if (!me || !muLiveSid || !muLiveSong) return null;
   muLiveRev = Math.max(Date.now(), muLiveRev + 1);
@@ -10566,6 +10587,7 @@ function muLiveApply(st, userGesture){
   if (!st || !st.song || !me) return;
   if (!muLiveFollow && !userGesture) return;
   if (st.state === "stop"){
+    if (st.sid) muLiveClosedSid = st.sid;
     if (muAudioRole === "follow" && muAudio){ try{ muAudio.pause(); }catch(e){} hideAudioBar(); }
     muAudioRole = "idle"; muLiveAppliedSid = ""; muLiveAppliedKey = "";
     muLiveRenderBanner();
@@ -10580,6 +10602,18 @@ function muLiveApply(st, userGesture){
   if (muAudio && muAudioRole === "follow" && muLiveAppliedSid === st.sid && muLiveAppliedKey === key){
     if (muLivePlayBlocked && !userGesture){ muLiveRenderBanner(); return; }
     const pos = muLiveTargetPos(st);
+    const dur = (isFinite(muAudio.duration) && muAudio.duration > 0) ? muAudio.duration : 0;
+    const atEnd = !!(muAudio.ended || (dur && (muAudio.currentTime || 0) >= dur - 0.12));
+    // 主持人侧播完末曲但停止状态尚未写入（或已离线）时，旧状态里的 pos 会继续增长。
+    // 此时不能 seek 回结尾再 play，否则浏览器会从头放约一秒又结束，形成“卡在末尾”的一秒循环。
+    if (st.state === "play" && atEnd && !(dur && pos < dur - 2)){
+      if (!muAudio.paused){ try{ muAudio.pause(); }catch(e){} }
+      muLiveSetBar(false, st);
+      const subEl = document.getElementById("muSub2");
+      if (subEl) subEl.textContent = (song.a ? song.a + " · " : "") + "一起听 · 等待下一首…";
+      muLiveRenderBanner();
+      return;
+    }
     try{
       if (st.state === "pause"){
         if (!muAudio.paused) muAudio.pause();
@@ -10642,6 +10676,11 @@ async function muLivePoll(){
       muLiveMaybeRefresh();
       return;
     }
+    if (best.sid === muLiveClosedSid && best.state !== "stop"){ muLiveMaybeRefresh(); return; }
+    if (String(best.uid) === String(me.id) && !(muAudioRole === "lead" && best.sid === muLiveSid)){
+      muLiveMaybeRefresh();
+      return;
+    }
     const bodyKey = best.sid + "|" + (best.rev || 0);
     if (bodyKey === muLiveLastBody){
       muLive = best;
@@ -10691,7 +10730,7 @@ function muLiveStop(){
   if (muRankT){ clearInterval(muRankT); muRankT = null; }
   try{ muListenStop(); }catch(e){}
   muLive = null; muLiveRowId = 0; muAudioRole = "idle"; muLiveSid = ""; muLiveSong = null;
-  muLiveAppliedSid = ""; muLiveAppliedKey = ""; muLiveLastBody = ""; muLivePlayBlocked = false; muLiveBlockedNotified = "";
+  muLiveAppliedSid = ""; muLiveAppliedKey = ""; muLiveLastBody = ""; muLiveClosedSid = ""; muLivePlayBlocked = false; muLiveBlockedNotified = "";
   muLiveRev = 0; muLiveAnchor = { sid:"", rev:0, pos:0, t:0 }; muLiveLastRefresh = 0;
   try{ if (muAudio) muAudio.pause(); }catch(e){}
   hideAudioBar();
