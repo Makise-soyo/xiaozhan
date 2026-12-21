@@ -10,6 +10,11 @@
 <meta property="og:description" content="1218 部动画排行、相册、聊动漫、点歌台。">
 <meta property="og:image" content="icon-512.png">
 <meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://aka.doubaocdn.com">
+<link rel="preconnect" href="https://bgmimg.sakuraspark.fun">
+<link rel="preconnect" href="https://api.qijieya.cn">
+<link rel="dns-prefetch" href="https://s4.anilist.co">
+<link rel="preload" as="image" href="https://aka.doubaocdn.com/s/g7RjRJ7BrU">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
   :root{
@@ -2612,6 +2617,41 @@ html[data-theme="dark"] .x-tab.on{background:var(--xz-grad)!important;color:#fff
 .bnav-tx{line-height:1.1}
 @media(min-width:760px){.bnav{padding-left:18px;padding-right:18px}.bnav .nav-btn{min-height:60px}}
 
+/* ===== v33 精修：顶部图标 / 今日一番 / 页面淡入 ===== */
+.hd .ico-btn svg,.hd .bell svg{width:17px;height:17px;display:block}
+.bnav .nav-btn:active .bnav-ic{transform:scale(.9)}
+@keyframes xzFadeIn{from{opacity:.25}to{opacity:1}}
+.xz-view{animation:xzFadeIn .28s ease both}
+@media(prefers-reduced-motion:reduce){.xz-view{animation:none}}
+.home-daily{position:relative;display:flex;align-items:center;gap:13px;padding:12px;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,rgba(255,242,247,.95),rgba(243,238,255,.92) 55%,rgba(255,246,236,.92));border:1px solid rgba(240,106,150,.16);box-shadow:0 16px 34px -24px rgba(100,45,90,.55);cursor:pointer;transition:transform .18s,box-shadow .18s}
+.home-daily:active{transform:scale(.985)}
+@media(hover:hover){.home-daily:hover{box-shadow:0 18px 36px -22px rgba(240,106,150,.65)}}
+.home-daily::after{content:"❀";position:absolute;right:-6px;bottom:-22px;font-size:84px;line-height:1;color:rgba(240,106,150,.09);pointer-events:none;transform:rotate(-14deg)}
+.hd-cover{position:relative;flex:none;width:70px;height:98px;border-radius:13px;overflow:hidden;background:linear-gradient(150deg,#ffd9e6,#e6dcff);box-shadow:0 10px 20px -12px rgba(90,40,80,.6)}
+.hd-cover img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.hd-cover span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:rgba(255,255,255,.9)}
+.hd-info{min-width:0;flex:1;position:relative;z-index:1}
+.hd-eyebrow{display:block;font-size:8.5px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:3px}
+.hd-info b{display:block;font-family:"Noto Serif SC",serif;font-size:16px;line-height:1.35;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-info p{margin:4px 0 7px;font-size:10.5px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.hd-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}
+.hd-tags span{font-size:9px;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.72);border:1px solid rgba(240,106,150,.14);color:var(--muted)}
+.hd-go{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--accent)}
+html[data-theme="dark"] .home-daily{background:linear-gradient(120deg,rgba(43,32,52,.92),rgba(36,32,56,.9) 55%,rgba(48,35,44,.9));border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .hd-tags span{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.09)}
+html[data-theme="dark"] .hd-info b{color:var(--ink)}
+.hd-side{display:none}
+@media(min-width:760px){
+  .home-daily{padding:16px 20px;gap:18px}
+  .hd-cover{width:84px;height:118px}
+  .hd-info b{font-size:20px}
+  .hd-info p{-webkit-line-clamp:2;font-size:11.5px;max-width:560px}
+  .hd-side{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-left:auto;padding-right:30px;position:relative;z-index:1}
+  .hd-side b{font-family:"Noto Serif SC",serif;font-size:34px;line-height:1;color:rgba(240,106,150,.55)}
+  .hd-side span{font-size:8.5px;letter-spacing:.18em;color:var(--muted)}
+  html[data-theme="dark"] .hd-side b{color:rgba(255,154,190,.62)}
+}
+
 </style>
 </head>
 <body>
@@ -2656,7 +2696,6 @@ html[data-theme="dark"] .x-tab.on{background:var(--xz-grad)!important;color:#fff
 <div id="notices"><div class="nt-box"><h4>消息中心<button id="ntClose" type="button">关闭</button></h4><div id="ntList"></div></div></div>
 
 
-<script src="https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* =========================================================
    配置
@@ -3994,19 +4033,58 @@ function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add(
   new MutationObserver(fix).observe(document.head, { childList:true, subtree:true, characterData:true });
 })();
 
-function boot(){
+const SB_CDNS = [
+  "https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
+  "https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"
+];
+function loadSupabase(i){
+  i = i || 0;
+  if (window.supabase && window.supabase.createClient) return Promise.resolve(true);
+  if (i >= SB_CDNS.length) return Promise.resolve(false);
+  return new Promise(resolve => {
+    const sc = document.createElement("script");
+    let done = false;
+    const finish = ok => { if (done) return; done = true; clearTimeout(tm); sc.onload = sc.onerror = null; resolve(ok); };
+    const tm = setTimeout(() => { try{ sc.remove(); }catch(e){} finish(false); }, 4500);
+    sc.src = SB_CDNS[i]; sc.async = true;
+    sc.onload = () => finish(!!(window.supabase && window.supabase.createClient));
+    sc.onerror = () => finish(false);
+    document.head.appendChild(sc);
+  }).then(ok => ok || loadSupabase(i + 1));
+}
+function bootFail(){
+  if (me) return;
+  root.innerHTML = `<div class="setup"><h1>连接暂时走丢了</h1><p>登录服务没有加载出来，可能是网络波动。请检查网络后再试一次。</p><button onclick="location.reload()" style="margin-top:14px;padding:10px 22px;border:none;border-radius:99px;background:linear-gradient(120deg,#ff8aae,#a98cff);color:#fff;font-size:14px;font-weight:600;cursor:pointer">重新加载</button></div>`;
+}
+async function boot(){
+  if (me) return;
   if (!SB_URL.startsWith("http") || SB_KEY.startsWith("YOUR_")){
     root.innerHTML = `<div class="setup"><h1>未配置</h1><p>请先填写 Supabase 地址与 publishable key。</p></div>`;
     return;
   }
-  sb = window.supabase.createClient(SB_URL, SB_KEY, {
-    auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:false }
-  });
+  if (!(window.supabase && window.supabase.createClient)){
+    const ok = await loadSupabase(0);
+    if (me) return;
+    if (!ok) return bootFail();
+  }
+  if (me) return;
+  try{
+    sb = window.supabase.createClient(SB_URL, SB_KEY, {
+      auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:false }
+    });
+  }catch(e){ return bootFail(); }
   start();
 }
 
 async function start(){
-  const { data:{ session } } = await sb.auth.getSession();
+  if (me) return;
+  let session = null;
+  try{
+    const res = await sb.auth.getSession();
+    session = res && res.data && res.data.session;
+  }catch(e){}
+  if (me) return;
   if (!session) return renderAuth();
   await loadMe();
 }
@@ -4181,6 +4259,7 @@ async function renderHome(){
     <div class="home-tiles">${tiles.map(([k, t, d, ic, wide]) => `
       <div class="ht${wide ? " ht-wide" : ""}" data-go="${k}"><span class="ht-ic">${XZ_ICONS[tileIcon[ic]] || ""}</span><b>${t}</b><span class="ht-d">${d}</span></div>`).join("")}
     </div>
+    <div class="home-sec" id="dailySec"></div>
     <div id="siteSec"></div>
     <div id="ckSec"></div>
     <div id="photoSec"></div>
@@ -4191,6 +4270,7 @@ async function renderHome(){
     goTab(el.dataset.go);
   });
 
+  drawHomeDaily();
   drawHomeSites();
   drawCheckin();
   drawHomeHall();
@@ -4200,6 +4280,44 @@ async function renderHome(){
   photos = (r && r.data) || photos || [];
   drawHomePhotos();
   const c = document.getElementById("hsPhoto"); if (c) c.textContent = photos.length;
+}
+
+let homeDailyIdx = 0;
+function homeDailyPool(){
+  return ANIME.filter(a => a.cover && a.s && a.b > 0 && a.b <= 220 && a.y >= 1990);
+}
+function drawHomeDaily(shuffle){
+  const host = document.getElementById("dailySec");
+  if (!host) return;
+  const pool = homeDailyPool();
+  if (!pool.length){ host.innerHTML = ""; return; }
+  const now = new Date();
+  if (shuffle){
+    const step = 1 + Math.floor(Math.random() * Math.max(1, pool.length - 1));
+    homeDailyIdx = (homeDailyIdx + step) % pool.length;
+  } else {
+    const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    homeDailyIdx = seed % pool.length;
+  }
+  const a = pool[homeDailyIdx % pool.length];
+  const typeName = a.f === "Movie" ? "剧场版" : a.f === "Special" ? "特别篇" : a.f;
+  const sub = `${a.y || "年份未知"} · ${typeName || "动画"}${a.e ? " · " + a.e + " 集" : ""}`;
+  host.innerHTML = `<div class="home-sec"><div class="dy-hd"><b>今日一番</b><span class="more" id="dailyShuffle">换一部 ↻</span></div>
+    <div class="home-daily" id="dailyCard" role="button" tabindex="0" aria-label="查看今日推荐：${esc(a.zh || a.t)}">
+      <div class="hd-cover"><span>✿</span>${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}</div>
+      <div class="hd-info"><span class="hd-eyebrow">TODAY'S PICK · ${now.getMonth() + 1}月${now.getDate()}日</span>
+        <b>${esc(a.zh || a.t)}</b><p>${esc(a.t)}</p>
+        <div class="hd-tags"><span>★ ${a.s.toFixed(2)}</span><span>${esc(sub)}</span></div>
+        <span class="hd-go">查看详情 →</span></div>
+      <div class="hd-side"><b>#${a.b || "—"}</b><span>BANGUMI RANK</span></div>
+    </div></div>`;
+  const card = document.getElementById("dailyCard");
+  if (card){
+    card.onclick = () => openAnimeSheet(a.r);
+    card.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openAnimeSheet(a.r); } };
+  }
+  const sh = document.getElementById("dailyShuffle");
+  if (sh) sh.onclick = e => { e.stopPropagation(); drawHomeDaily(true); };
 }
 
 let homeSiteAll = false;
@@ -4597,10 +4715,7 @@ function renderAnime(){
             </select></label>
           </div>
         </div>
-        <div class="ayear-quick" id="ayearQuick">
-          <button class="chip ${animeState.year==="all"?"on":""}" data-year="all">全部年份</button>
-          ${ANIME_YEARS.filter(it => it.y > 0).slice(0, 9).map(it => `<button class="chip ${String(animeState.year)===String(it.y)?"on":""}" data-year="${it.y}">${it.y}</button>`).join("")}
-        </div>
+        <div class="ayear-quick" id="ayearQuick"></div>
         <div class="chips" id="amarks">
           ${[["all","全部"],["seen","我看过"],["unseen","还没看"],["mine","我留言过"],["rated","我评过"],["fav","我收藏"]].map(([k,t]) =>
             `<button class="chip ${animeState.mark===k?"on":""}" data-mark="${k}">${t}</button>`).join("")}
@@ -4650,14 +4765,27 @@ function renderAnime(){
     const v = e.target.value;
     aqTimer = setTimeout(() => { animeState.q = v; animeState.shown = 60; drawAnime(); }, 120);
   };
+  const drawYearQuick = () => {
+    const box = $("#ayearQuick");
+    if (!box) return;
+    const rec = ANIME_YEARS.filter(it => it.y > 0);
+    let list = rec.slice(0, 9);
+    if (animeState.year !== "all" && !list.some(it => String(it.y) === String(animeState.year))){
+      const hit = ANIME_YEARS.find(it => String(it.y) === String(animeState.year));
+      if (hit) list = [hit].concat(list.slice(0, 8));
+    }
+    box.innerHTML = `<button class="chip ${animeState.year==="all"?"on":""}" data-year="all">全部年份</button>`
+      + list.map(it => `<button class="chip ${String(animeState.year)===String(it.y)?"on":""}" data-year="${it.y}">${it.y}</button>`).join("");
+    box.querySelectorAll(".chip").forEach(c => { c.onclick = () => applyAnimeYear(c.dataset.year); });
+  };
   const applyAnimeYear = y => {
     animeState.year = String(y || "all"); animeState.shown = 60;
     const sel = $("#ayear"); if (sel) sel.value = animeState.year;
-    document.querySelectorAll("#ayearQuick .chip").forEach(x => x.classList.toggle("on", x.dataset.year === animeState.year));
+    drawYearQuick();
     drawAnime();
   };
   $("#ayear").onchange = e => applyAnimeYear(e.target.value);
-  document.querySelectorAll("#ayearQuick .chip").forEach(c => c.onclick = () => applyAnimeYear(c.dataset.year));
+  drawYearQuick();
   $("#atype").onchange = e => { animeState.type = e.target.value; animeState.shown = 60; drawAnime(); };
   $("#asort").onchange = e => { animeState.sort = e.target.value; animeState.shown = 60; drawAnime(); };
   $("#amore").onclick = () => { animeState.shown += 60; drawAnime(); };
@@ -6443,7 +6571,8 @@ function injectBell(){
   if (!document.getElementById("bellBtn")){
     const b = document.createElement("button");
     b.className = "bell"; b.id = "bellBtn"; b.title = "消息"; b.type = "button";
-    b.innerHTML = "<span>🔔</span><i></i>";
+    b.setAttribute("aria-label", "消息通知");
+    b.innerHTML = `${XZ_IC(`<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>`)}<i></i>`;
     b.onclick = openNotices;
     const chip = hd.querySelector(".me-chip");
     if (chip) chip.parentNode.insertBefore(b, chip); else hd.appendChild(b);
@@ -6757,6 +6886,32 @@ function drawReqPage(){
   drawReqList();
 }
 
+function reqParsed(r){
+  const raw = String(r && r.body != null ? r.body : "").trim();
+  let obj = null;
+  if (raw && (raw[0] === "{" || raw[0] === "[")){ try{ obj = JSON.parse(raw); }catch(e){} }
+  return { raw, obj };
+}
+function reqIsHidden(r){
+  const k = String((r && r.kind) || "");
+  if (k === "song" || k === "party" || k.startsWith("mu_")) return true;
+  const { obj } = reqParsed(r);
+  if (obj && !Array.isArray(obj)){
+    if (obj.kind && ["nc", "url", "itunes", "bili"].indexOf(String(obj.kind)) >= 0) return true;
+    if ((obj.t || obj.title) && (obj.id || obj.url || obj.a || obj.artist)) return true;
+    if (obj.rank && (obj.when || obj.note)) return true;
+  }
+  return false;
+}
+function reqText(r){
+  const { raw, obj } = reqParsed(r);
+  if (raw && (raw[0] === "{" || raw[0] === "[")){
+    if (obj) { const t = feedBodyText(raw); if (t) return t; }
+    return raw.replace(/[{}"\[\]]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  return raw;
+}
+
 function drawReqList(){
   const box = $("#rqList");
   if (!box) return;
@@ -6765,14 +6920,14 @@ function drawReqList(){
     box.innerHTML = '<div class="hint">求片板还没启用：在 Supabase 跑一次建 <b>requests</b> 表的脚本。</div>';
     return;
   }
-  const list = XT.reqs.filter(r => r.kind !== "song" && !String(r.kind || "").startsWith("mu_")).slice().sort((a, b) => (a.status === "done" ? 1 : 0) - (b.status === "done" ? 1 : 0));
+  const list = XT.reqs.filter(r => !reqIsHidden(r)).slice().sort((a, b) => (a.status === "done" ? 1 : 0) - (b.status === "done" ? 1 : 0));
   if (num) num.textContent = `${list.length} 条 · ${list.filter(r => r.status !== "done").length} 条待解决`;
   if (!list.length){ box.innerHTML = '<div class="hint">还没有人发请求。第一个求资源的人往往收获最多。</div>'; return; }
   box.innerHTML = list.map(r => {
     const can = r.user_id === me.id || me.role === "admin";
     const open = !!xReqOpen[r.id];
     return `<div class="x-req" data-rq="${r.id}">
-      <div class="x-req-hd"><span class="x-tag">${XRQK[r.kind] || "请求"}</span><b>${esc(r.body)}</b>
+      <div class="x-req-hd"><span class="x-tag">${XRQK[r.kind] || "请求"}</span><b>${esc(reqText(r))}</b>
         ${r.status === "done" ? '<span class="x-done">已解决</span>' : ""}</div>
       <div class="x-req-sub"><span>${esc(xName(r))} · ${when(r.created_at)}</span>
         <button class="x-link" data-toggle="${r.id}">${open ? "收起" : "回复"}</button>
@@ -7240,7 +7395,9 @@ try{
 function applyTheme(t){
   document.documentElement.setAttribute("data-theme", t);
   const b = document.getElementById("themeBtn");
-  if (b) b.textContent = t === "dark" ? "☀" : "☾";
+  if (b) b.innerHTML = t === "dark"
+    ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2z"/></svg>`;
   const m = document.querySelector('meta[name="theme-color"]');
   if (m) m.setAttribute("content", t === "dark" ? "#131316" : "#f7f5f2");
 }
@@ -7937,6 +8094,9 @@ const XZ_IC = s => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const XZ_SEARCH_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>`;
 const XZ_ICONS = {
   home: XZ_IC(`<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/>`),
+  search: XZ_IC(`<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>`),
+  sun: XZ_IC(`<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>`),
+  moon: XZ_IC(`<path d="M20 15.2A8.2 8.2 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2z"/>`),
   social: XZ_IC(`<circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.2c2.6.2 4.5 2 4.5 4.5"/>`),
   anime: XZ_IC(`<rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9l4.5 2.5L10 14z" fill="currentColor" stroke="none"/><path d="M8 21h8"/>`),
   study: XZ_IC(`<path d="M4 5.5c2.5-.8 5.5-.8 8 .8 2.5-1.6 5.5-1.6 8-.8v13c-2.5-.8-5.5-.8-8 .8-2.5-1.6-5.5-1.6-8-.8z"/><path d="M12 6.3v13"/>`),
@@ -8040,15 +8200,15 @@ renderApp = function(){
   root.innerHTML = `<header><div class="hd">
       <button class="logo" id="logoHome" title="回到首页"><i></i>小站</button>
       <span class="hd-spacer" style="flex:1"></span>
-      <button class="ico-btn" id="searchBtn" title="全站搜索">⌕</button>
-      <button class="ico-btn" id="themeBtn" title="白天 / 夜晚">${siteTheme === "dark" ? "☀" : "☾"}</button>
+      <button class="ico-btn" id="searchBtn" title="全站搜索" aria-label="全站搜索">${XZ_ICONS.search}</button>
+      <button class="ico-btn" id="themeBtn" title="白天 / 夜晚" aria-label="切换白天或夜晚主题">${siteTheme === "dark" ? XZ_ICONS.sun : XZ_ICONS.moon}</button>
       <button class="me-chip" data-tab="members"><span class="dot" style="background:${colorOf(me.username)}">${esc(me.username.slice(0, 1))}</span><b>${esc(me.username)}</b></button>
       <button class="quit" onclick="signOut()">退出</button>
-    </div>${curBoard && curBoard.tabs.length > 1 ? `<div class="subnav"><div class="subnav-in">${curBoard.tabs.map(([k, t]) => `<button class="sub-btn ${tab === k ? "on" : ""}" data-tab="${k}">${t}</button>`).join("")}</div></div>` : ""}</header>
+    </div>${curBoard && curBoard.tabs.length > 1 ? `<div class="subnav"><div class="subnav-in">${curBoard.tabs.map(([k, t]) => `<button class="sub-btn ${tab === k ? "on" : ""}" data-tab="${k}"${tab === k ? ' aria-current="page"' : ''}>${t}</button>`).join("")}</div></div>` : ""}</header>
     <main id="main" class="xz-view xz-view-${tab}" data-hero="${esc(hero)}"></main>
     <nav class="bnav" id="bnav" aria-label="主导航"><div class="bnav-in">${BOTTOM_TABS.map(t => {
       const active = t.id === "home" ? tab === "home" : !!(curBoard && curBoard.id === t.id);
-      return `<button class="bnav-btn nav-btn${active ? " on" : ""}" ${t.id === "home" ? `data-home="1"` : `data-board="${t.id}"`} aria-label="${t.name}"><span class="bnav-ic">${XZ_ICONS[t.icon] || ""}</span><span class="bnav-tx">${t.name}</span></button>`;
+      return `<button class="bnav-btn nav-btn${active ? " on" : ""}" ${t.id === "home" ? `data-home="1"` : `data-board="${t.id}"`} aria-label="${t.name}"${active ? ' aria-current="page"' : ''}><span class="bnav-ic">${XZ_ICONS[t.icon] || ""}</span><span class="bnav-tx">${t.name}</span></button>`;
     }).join("")}</div></nav>`;
   document.querySelectorAll(".nav-btn[data-board]").forEach(b => {
     b.onclick = () => {
