@@ -2351,6 +2351,267 @@ html[data-theme="dark"] .mu-live-btn.go{color:#2a2024}
 .mu-rk-b{flex:none;text-align:right;font-size:9.5px;color:var(--muted);line-height:1.5;font-variant-numeric:tabular-nums}
 .mu-rk-b b{display:block;font-size:10.5px;color:var(--accent)}
 .mu-rk-note{font-size:10px;color:var(--faint);line-height:1.6;padding:0 2px}
+/* ===================== v32 · 樱色幻想 UI ===================== */
+:root{
+  --bg:#fbf5f8; --card:rgba(255,255,255,.9); --ink:#2b2233; --muted:#7e7389; --faint:#b2a7bb;
+  --line:rgba(92,58,108,.11); --accent:#f06a96; --accent-soft:#fdeaf1; --accent2:#9a7cf2;
+  --gold:#dca23a; --shadow:0 2px 5px rgba(90,50,90,.04),0 18px 38px -24px rgba(120,60,110,.42);
+  --xz-grad:linear-gradient(135deg,#ff7fa8 0%,#f06a96 45%,#9b82f4 100%);
+}
+html[data-theme="dark"]{
+  --bg:#110f18; --card:rgba(29,26,40,.9); --ink:#f3ecf6; --muted:#aaa0b6; --faint:#776e83;
+  --line:rgba(255,255,255,.10); --accent:#ff86ae; --accent-soft:rgba(255,134,174,.14); --accent2:#b49aff;
+  --gold:#edc35b; --shadow:0 2px 6px rgba(0,0,0,.35),0 20px 44px -24px rgba(0,0,0,.8);
+  --xz-grad:linear-gradient(135deg,#ff8fb4 0%,#f06a96 46%,#a98bf8 100%);
+}
+html{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(540px 440px at 100% -6%, rgba(255,152,190,.30), transparent 64%),
+    radial-gradient(520px 460px at -8% 12%, rgba(177,150,255,.22), transparent 66%),
+    radial-gradient(700px 520px at 55% 108%, rgba(120,214,226,.19), transparent 66%);
+  background-attachment:fixed;
+  min-height:100%;
+}
+html[data-theme="dark"]{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(540px 440px at 100% -6%, rgba(255,110,160,.18), transparent 64%),
+    radial-gradient(520px 460px at -8% 12%, rgba(155,125,255,.18), transparent 66%),
+    radial-gradient(700px 520px at 55% 108%, rgba(80,175,195,.13), transparent 66%);
+  background-attachment:fixed;
+}
+body{background:transparent!important;color:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url('https://aka.doubaocdn.com/s/m0F5aXqWg0') center 16%/cover no-repeat;
+  opacity:.075;filter:saturate(1.1);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.2) 60%,transparent 92%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.2) 60%,transparent 92%);
+}
+html[data-theme="dark"] body::before{opacity:.05}
+
+/* ---------- 顶栏：只留品牌与工具 ---------- */
+header{background:rgba(255,250,252,.80)!important;backdrop-filter:blur(22px) saturate(1.5)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5)!important;border-bottom:1px solid rgba(240,106,150,.12)!important;box-shadow:none!important}
+html[data-theme="dark"] header{background:rgba(16,14,24,.82)!important;border-bottom-color:rgba(255,255,255,.07)!important}
+.hd{min-height:56px;padding:9px 14px;gap:7px}
+.logo{font-size:17.5px;gap:9px;letter-spacing:.1em;color:var(--ink)!important}
+.logo i{
+  width:32px;height:32px;border-radius:11px;
+  background:url('https://aka.doubaocdn.com/s/m0F5aXqWg0') center 30%/cover no-repeat!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 3.5px rgba(240,106,150,.35),0 6px 14px -5px rgba(240,106,150,.7)!important;
+  animation:none!important;
+}
+.logo::after{
+  content:"アニメ部";font-family:"Noto Sans SC",sans-serif;font-weight:500;
+  font-size:8.5px;letter-spacing:.14em;color:#c06c90;background:rgba(255,255,255,.62);
+  border:1px solid rgba(240,106,150,.2);padding:2px 7px;border-radius:99px;margin-left:2px;
+}
+html[data-theme="dark"] .logo::after{background:rgba(255,255,255,.08);color:#f5a7c2;border-color:rgba(255,134,174,.25)}
+@media(max-width:600px){.logo::after{display:none}}
+.hd .ico-btn,.hd .bell{
+  width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.78);
+  border:1px solid rgba(240,106,150,.14);box-shadow:0 4px 10px -6px rgba(90,40,80,.35);
+  display:flex;align-items:center;justify-content:center;padding:0;font-size:15px;color:var(--muted);
+  transition:transform .16s,background .16s,color .16s;
+}
+.hd .bell span{font-size:14px;line-height:1}
+.hd .ico-btn:hover,.hd .bell:hover{background:#fff;color:var(--accent);transform:translateY(-1px)}
+.hd .bell i{top:-2px;right:-2px;min-width:15px;height:15px;line-height:15px;border:1.5px solid #fff;background:linear-gradient(135deg,#ff6f9c,#e85e8a);box-shadow:0 3px 8px -4px rgba(240,80,130,.9)}
+html[data-theme="dark"] .hd .ico-btn,html[data-theme="dark"] .hd .bell{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .hd .bell i{border-color:#1b1726}
+.me-chip{gap:6px;max-width:96px}
+.me-chip .dot{width:28px;height:28px;font-size:11px;box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 3.5px rgba(240,106,150,.35)}
+.me-chip b{font-size:11px;color:var(--muted)}
+.quit{padding:6px 9px;border-radius:99px;border:1px solid rgba(240,106,150,.16);background:rgba(255,255,255,.55);font-size:10.5px;color:var(--muted)}
+html[data-theme="dark"] .quit{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+
+/* ---------- 二级胶囊导航 ---------- */
+.subnav{box-shadow:none!important;border-bottom:1px solid rgba(240,106,150,.10);background:transparent!important}
+.subnav-in{padding:2px 14px 10px;gap:7px}
+.sub-btn{border:1px solid rgba(240,106,150,.15);background:rgba(255,255,255,.74);color:var(--muted);padding:6px 14px;border-radius:99px;font-size:12px;font-weight:500;box-shadow:0 2px 8px -7px rgba(90,40,80,.4);backdrop-filter:blur(10px)}
+.sub-btn.on{background:var(--xz-grad)!important;color:#fff!important;border-color:transparent!important;font-weight:600;box-shadow:0 8px 16px -9px rgba(240,106,150,.85)}
+html[data-theme="dark"] .sub-btn{background:rgba(40,35,56,.8);border-color:rgba(255,255,255,.08);color:var(--muted)}
+
+/* ---------- 底部四区导航（B 站风格） ---------- */
+.bnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:55;
+  padding:0 10px calc(5px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,rgba(255,250,252,.78),rgba(255,248,251,.96) 46%);
+  backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+  border-top:1px solid rgba(240,106,150,.15);
+  box-shadow:0 -14px 34px -24px rgba(100,40,90,.5);
+}
+.bnav::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#ff9dbb,#b596ff,#8bd9e2,transparent)}
+.bnav-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.bnav .nav-btn{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:58px;padding:5px 4px 5px;border:none;border-radius:0;background:transparent!important;
+  color:var(--muted)!important;box-shadow:none!important;font-size:10.5px;font-weight:600;letter-spacing:.05em;
+  transition:color .18s;
+}
+.bnav .bnav-ic{display:flex;width:34px;height:28px;align-items:center;justify-content:center;border-radius:11px;transition:transform .22s cubic-bezier(.2,.7,.3,1),background .22s,box-shadow .22s}
+.bnav .bnav-ic svg{width:21px;height:21px;display:block}
+.bnav .nav-btn.on{color:var(--accent)!important}
+.bnav .nav-btn.on .bnav-ic{background:var(--xz-grad);color:#fff;box-shadow:0 8px 18px -8px rgba(240,106,150,.95);transform:translateY(-2px) scale(1.05)}
+.bnav .nav-btn.on::after{content:"";position:absolute;bottom:1px;width:14px;height:3px;border-radius:3px;background:var(--xz-grad)}
+html[data-theme="dark"] .bnav{background:linear-gradient(180deg,rgba(20,17,29,.8),rgba(17,15,24,.97) 46%);border-top-color:rgba(255,255,255,.08);box-shadow:0 -14px 34px -24px rgba(0,0,0,.9)}
+html[data-theme="dark"] .bnav .nav-btn.on{background:transparent!important;color:var(--accent)!important;box-shadow:none!important}
+
+/* ---------- 页面布局与每页动漫横幅 ---------- */
+main{max-width:1020px;padding:16px 14px 112px!important}
+@media(max-width:520px){main{padding:14px 12px 108px!important}}
+main.xz-view:not(.xz-view-home)::before{
+  content:"❀  " attr(data-hero);
+  display:flex;align-items:flex-end;height:116px;border-radius:22px;margin:0 0 15px;padding:14px 17px 15px;
+  color:#fff;font-family:"Noto Serif SC",Georgia,serif;font-size:15.5px;font-weight:700;letter-spacing:.06em;line-height:1.45;
+  background-size:cover;background-position:center 32%;
+  text-shadow:0 2px 14px rgba(25,12,35,.7);
+  box-shadow:0 18px 36px -24px rgba(95,35,85,.55),inset 0 0 0 1px rgba(255,255,255,.25);
+  position:relative;overflow:hidden;
+}
+main.xz-view-album::before{background-image:linear-gradient(100deg,rgba(55,24,44,.86) 0%,rgba(105,48,76,.55) 50%,rgba(255,184,150,.12) 100%),url('https://aka.doubaocdn.com/s/FJEUh5MssZ');background-position:center,center 44%}
+main.xz-view-wall::before{background-image:linear-gradient(100deg,rgba(20,42,52,.86) 0%,rgba(38,82,88,.52) 52%,rgba(130,220,210,.10) 100%),url('https://aka.doubaocdn.com/s/gBFbk4BH28');background-position:center,center 38%}
+main.xz-view-feed::before{background-image:linear-gradient(100deg,rgba(48,22,42,.86) 0%,rgba(116,50,86,.52) 52%,rgba(255,180,205,.12) 100%),url('https://aka.doubaocdn.com/s/g7RjRJ7BrU');background-position:center,center 22%}
+main.xz-view-members::before{background-image:linear-gradient(100deg,rgba(50,28,46,.86) 0%,rgba(100,62,86,.52) 52%,rgba(255,200,180,.12) 100%),url('https://aka.doubaocdn.com/s/FJEUh5MssZ');background-position:center,center 40%}
+main.xz-view-anime::before{background-image:linear-gradient(100deg,rgba(20,16,32,.9) 0%,rgba(48,34,72,.56) 52%,rgba(240,150,190,.16) 100%),url('https://aka.doubaocdn.com/s/7ZRExLIoQJ');background-position:center,center 30%}
+main.xz-view-rating::before{background-image:linear-gradient(100deg,rgba(16,34,64,.88) 0%,rgba(39,72,112,.52) 52%,rgba(150,210,255,.14) 100%),url('https://aka.doubaocdn.com/s/dz9BZeQWU7');background-position:center,center 24%}
+main.xz-view-topics::before{background-image:linear-gradient(100deg,rgba(58,32,44,.84) 0%,rgba(130,76,92,.48) 52%,rgba(255,210,190,.14) 100%),url('https://aka.doubaocdn.com/s/m0F5aXqWg0');background-position:center,center 32%}
+main.xz-view-ansy::before{background-image:linear-gradient(100deg,rgba(52,32,58,.84) 0%,rgba(118,76,110,.48) 52%,rgba(255,200,220,.14) 100%),url('https://aka.doubaocdn.com/s/Sm0FXB4kF7');background-position:center,center 26%}
+main.xz-view-music::before{background-image:linear-gradient(100deg,rgba(24,28,62,.88) 0%,rgba(58,66,118,.52) 52%,rgba(190,210,255,.12) 100%),url('https://aka.doubaocdn.com/s/kEPiGqoVx2');background-position:center,center 22%}
+main.xz-view-english::before{background-image:linear-gradient(100deg,rgba(45,32,26,.84) 0%,rgba(112,84,48,.5) 52%,rgba(255,224,160,.14) 100%),url('https://aka.doubaocdn.com/s/VQ0SSLt7pQ');background-position:center,center 24%}
+
+/* ---------- 首页：主视觉卡片 ---------- */
+.home-hero{
+  min-height:218px;border-radius:24px;padding:20px 18px 16px;margin:0 0 14px;
+  background-image:linear-gradient(100deg,rgba(28,16,34,.94) 0%,rgba(58,28,56,.82) 40%,rgba(76,36,60,.32) 72%,rgba(76,36,60,.10) 100%),url('https://aka.doubaocdn.com/s/g7RjRJ7BrU');
+  background-size:cover;background-position:center,center 20%;
+  color:#fff;box-shadow:0 22px 46px -26px rgba(80,30,70,.75),inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.home-glow{right:-36px;top:-70px;width:210px;height:210px;background:radial-gradient(circle,rgba(255,130,180,.55),transparent 68%)}
+.home-hero-top{align-items:center}
+.hh-crest{font-size:9px;letter-spacing:.24em;color:#ffd7e4;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.22)}
+.home-date{font-size:10px;color:#f3dbe4;background:rgba(255,255,255,.09);padding:2px 8px;border-radius:99px}
+.home-hero h2{font-size:26px;margin:11px 0 5px;letter-spacing:.06em;text-shadow:0 2px 14px rgba(20,8,24,.45)}
+.home-sub{font-size:11.5px;color:#f1d4e0;letter-spacing:.03em}
+.home-stats{gap:8px;margin-top:15px}
+.home-stats>div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:9px 10px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.home-stats b{font-size:19px;color:#ffe0ae;line-height:1.2}
+.home-stats span{font-size:9.5px;color:#ecd7e0}
+.home-tiles{gap:10px;margin-bottom:17px}
+.ht{
+  border-radius:18px;padding:13px 13px 12px;background:rgba(255,255,255,.86);
+  border:1px solid rgba(240,106,150,.13);box-shadow:0 12px 26px -22px rgba(100,45,90,.5);
+  overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);--htc:#f06a96;--htg:linear-gradient(135deg,#ff8eb0,#ffb199);
+}
+.ht::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:3px;border-radius:0 4px 4px 0;background:var(--htg);opacity:.9}
+.ht[data-go="album"]{--htc:#ff8eb0;--htg:linear-gradient(135deg,#ff8eb0,#ffb199)}
+.ht[data-go="anime"]{--htc:#9b85f4;--htg:linear-gradient(135deg,#9b85f4,#6fb7f0)}
+.ht[data-go="topics"]{--htc:#e2aa45;--htg:linear-gradient(135deg,#e9bc5c,#e78a68)}
+.ht[data-go="music"]{--htc:#59b9d8;--htg:linear-gradient(135deg,#65c7e2,#7f9ef2)}
+.ht[data-go="english"]{--htc:#5cb88e;--htg:linear-gradient(135deg,#6fc99c,#8dd7c2)}
+.ht[data-go="ansy"]{--htc:#ee6f9e;--htg:linear-gradient(135deg,#ff7fa8,#d48ef0)}
+.ht .ht-ic{right:11px;top:10px;width:32px;height:32px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--htg);opacity:.95;box-shadow:0 8px 16px -10px var(--htc)}
+.ht .ht-ic svg{width:18px;height:18px;display:block}
+.ht b{font-size:15.5px;letter-spacing:.04em;color:var(--ink)}
+.ht-d{font-size:10.5px;color:var(--muted);margin-top:4px;padding-right:34px;line-height:1.55}
+html[data-theme="dark"] .ht{background:rgba(29,26,40,.86);border-color:rgba(255,255,255,.08)}
+.dy-hd b{font-family:"Noto Serif SC",serif;font-size:14.5px;color:var(--ink)}
+.dy-hd b::before{content:"❀";color:var(--accent);font-size:11px;margin-right:5px;font-family:"Noto Sans SC",sans-serif}
+.dy-hd .more{color:var(--accent);font-size:10.5px}
+.ck-wrap,.home-sec .hm-card,.st{border-radius:18px;border-color:rgba(240,106,150,.14);box-shadow:0 12px 28px -22px rgba(100,45,90,.45)}
+.ht:active,.chip:active,.sub-btn:active,.bnav .nav-btn:active{transform:scale(.97)}
+
+/* ---------- 章节标题 / 工具栏 / 通用卡片 ---------- */
+.sec-hd{flex-wrap:wrap;align-items:center;gap:3px 9px;margin-bottom:12px}
+.sec-hd h3{font-size:16px;white-space:nowrap;line-height:1.5}
+.sec-hd h3::before{content:"✿";left:0;top:50%;width:auto;height:auto;margin-top:0;transform:translateY(-50%);background:none;box-shadow:none;color:var(--accent);font-size:12px;line-height:1;border-radius:0}
+.sec-hd p{font-size:10.5px;flex:1;min-width:140px;line-height:1.5}
+.toolbar{background:rgba(255,255,255,.72);border:1px solid rgba(240,106,150,.14);border-radius:20px;padding:12px;gap:10px;box-shadow:0 14px 30px -24px rgba(100,45,90,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-bottom:12px}
+.tb-row{flex-direction:column!important;align-items:stretch!important;gap:8px!important}
+.anime-search{position:relative;display:flex;align-items:center;gap:8px}
+.anime-search .as-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--accent);pointer-events:none;opacity:.85}
+.anime-search .as-ic svg{width:17px;height:17px;display:block}
+.anime-search input{width:100%;height:42px;padding-left:36px!important;border-radius:13px!important;background:rgba(255,255,255,.9)!important;border:1px solid rgba(240,106,150,.16)!important;font-size:12.5px!important}
+.anime-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.af{display:flex;flex-direction:column;gap:3px;min-width:0}
+.af>span{font-size:9px;color:var(--faint);letter-spacing:.1em;padding-left:4px;font-weight:600}
+.anime-filters select.input{width:100%!important;max-width:none!important;flex:1!important;height:38px;padding:0 6px;font-size:11.5px;border-radius:11px;font-weight:500;color:var(--ink)}
+.ayear-quick{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:1px}
+.ayear-quick::-webkit-scrollbar{display:none}
+.ayear-quick .chip{flex:none;padding:4px 10px;font-size:11px;border-radius:99px;box-shadow:none}
+.ayear-quick .chip.on{background:var(--xz-grad);border-color:transparent;color:#fff;box-shadow:0 5px 12px -8px rgba(240,106,150,.9)}
+.chip{border:1px solid rgba(240,106,150,.16);background:rgba(255,255,255,.78);color:var(--muted);padding:6px 12px;font-size:11.5px;border-radius:99px;font-weight:500;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .15s,background .15s,color .15s,border-color .15s}
+.chip.on{background:var(--xz-grad)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 6px 14px -8px rgba(240,106,150,.9);font-weight:600}
+.input,select.input{height:42px;border-radius:12px;border:1px solid rgba(240,106,150,.16);background:rgba(255,255,255,.88);padding:0 12px;color:var(--ink);font-size:12.5px}
+html[data-theme="dark"] .toolbar,html[data-theme="dark"] .chip,html[data-theme="dark"] .input,html[data-theme="dark"] select.input,html[data-theme="dark"] .anime-search input{background:rgba(34,30,48,.9)!important;border-color:rgba(255,255,255,.1)!important;color:var(--ink)!important}
+html[data-theme="dark"] .chip.on{background:var(--xz-grad)!important;color:#fff!important}
+.rank-list{border-radius:20px;background:rgba(255,255,255,.86);border:1px solid rgba(240,106,150,.13);box-shadow:0 16px 34px -26px rgba(100,45,90,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.rank-row{padding:10px 12px;gap:10px}
+.rank-row:active{background:rgba(240,106,150,.05)}
+@media(hover:hover){.rank-row:hover{background:linear-gradient(90deg,rgba(240,106,150,.07),rgba(155,130,244,.04))}}
+.rank-no{width:34px;height:26px;line-height:26px;border-radius:9px;background:rgba(240,106,150,.08);font-size:10.5px;letter-spacing:.03em;color:var(--muted);flex:none}
+.rank-row.top1 .rank-no{background:linear-gradient(135deg,#f3cf72,#d9a233);color:#fff;text-shadow:none}
+.rank-row.top2 .rank-no{background:linear-gradient(135deg,#d9e0e9,#9aa5b4);color:#fff;text-shadow:none}
+.rank-row.top3 .rank-no{background:linear-gradient(135deg,#e4b191,#c38258);color:#fff;text-shadow:none}
+.rank-thumb{width:42px;height:58px;border-radius:10px;box-shadow:0 6px 14px -8px rgba(60,30,60,.5);border-color:rgba(240,106,150,.15)}
+.rank-cn{font-size:13.5px;font-weight:600;color:var(--ink)}
+.rank-en{font-size:10px;color:var(--muted)}
+.rank-score{color:#e2863c;font-size:13px}
+.fav-b{font-size:15px}
+.fav-b.on{color:#f05288}
+.eye{width:28px;height:28px;border-color:rgba(240,106,150,.22);background:rgba(255,255,255,.7);color:var(--muted)}
+html[data-theme="dark"] .eye{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:var(--muted)}
+.eye.on{background:linear-gradient(135deg,#ff8aae,#f06a96);border-color:transparent;box-shadow:0 5px 12px -6px rgba(240,106,150,.8)}
+html[data-theme="dark"] .rank-list{background:rgba(29,26,40,.86);border-color:rgba(255,255,255,.08)}
+.more-btn{height:44px;border-radius:99px;border:1px solid rgba(240,106,150,.2);background:rgba(255,255,255,.78);color:var(--accent);font-weight:600;font-size:12.5px;box-shadow:0 8px 20px -16px rgba(240,106,150,.8)}
+.gacha,.quiz,.mu-box,.who-sec,.res,.st,.dy-card,.mu-ucard,.wy-i{border-radius:18px;border-color:rgba(240,106,150,.14);background:rgba(255,255,255,.82);box-shadow:0 12px 28px -22px rgba(100,45,90,.45)}
+.gacha-stage{border-radius:16px;background:linear-gradient(150deg,#fff2f6,#f3efff 58%,#f8f6f1);border-color:rgba(240,106,150,.24)}
+.g-btn{border-radius:99px}
+.g-btn.main{background:var(--xz-grad);border-color:transparent}
+.opt{border-radius:12px;border-color:rgba(240,106,150,.15);background:rgba(255,255,255,.84)}
+
+/* ---------- 音乐 / 英语 / 通用组件细化 ---------- */
+.mu-search input{height:44px;border-radius:14px;border-color:rgba(240,106,150,.16);background:rgba(255,255,255,.88)}
+.mu-search button{background:var(--xz-grad);color:#fff;border-radius:14px;box-shadow:0 8px 16px -9px rgba(240,106,150,.9)}
+.mu-tabs{gap:8px}
+.mu-tab{border-radius:14px;border-color:rgba(240,106,150,.14);background:rgba(255,255,255,.76);font-size:12px;font-weight:600}
+.mu-tab.on{background:var(--xz-grad);color:#fff;border-color:transparent;box-shadow:0 8px 16px -9px rgba(240,106,150,.85)}
+.mu3-chips button{border-radius:99px;border-color:rgba(240,106,150,.16);background:rgba(255,255,255,.78);font-size:11.5px;padding:6px 12px}
+.mu3-chips button:hover{border-color:rgba(240,106,150,.42);color:var(--accent)}
+.mu3-qbar button{background:var(--xz-grad);border-radius:99px;padding:8px 15px;box-shadow:0 8px 16px -10px rgba(240,106,150,.9)}
+.mu3-bar{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;border-radius:20px!important;background:rgba(31,24,40,.95)!important;border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 48px -20px rgba(40,10,40,.65)!important}
+.mu-bar{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;border-radius:20px!important;background:rgba(31,24,40,.95)!important}
+html[data-theme="dark"] .mu-box,html[data-theme="dark"] .gacha,html[data-theme="dark"] .quiz,html[data-theme="dark"] .mu-ucard,html[data-theme="dark"] .wy-i,html[data-theme="dark"] .opt,html[data-theme="dark"] .dy-card{background:rgba(29,26,40,.86);border-color:rgba(255,255,255,.08)}
+.en-tabs button{border-radius:99px;border-color:rgba(240,106,150,.15);background:rgba(255,255,255,.78);padding:6px 14px}
+.en-tabs button.on{background:var(--xz-grad);color:#fff;border-color:transparent;box-shadow:0 7px 14px -9px rgba(240,106,150,.9)}
+.en-ck{border-radius:20px}
+#totop{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;background:rgba(255,255,255,.9);border-color:rgba(240,106,150,.22);color:var(--accent);z-index:56}
+.toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+.mu-stage,.mu-bili{z-index:74}
+@media(max-width:520px){
+  .home-hero{min-height:204px;padding:17px 15px 14px}
+  .home-hero h2{font-size:23px}
+  .hd{gap:5px;padding:9px 10px}
+  .logo{font-size:16px;gap:7px}
+  .logo i{width:29px;height:29px}
+  .hd .ico-btn,.hd .bell{width:31px;height:31px}
+  .me-chip .dot{width:26px;height:26px}
+  .quit{padding:5px 7px;font-size:10px}
+}
+@media(max-width:350px){
+  .anime-filters{gap:4px}
+  .anime-filters select.input{font-size:10.5px;padding:0 3px}
+}
+
+/* v32 补充：聊动漫子标签与底部导航细节 */
+.x-tab{border:1px solid rgba(240,106,150,.15);background:rgba(255,255,255,.78);color:var(--muted);border-radius:99px;padding:7px 14px;font-size:12px;font-weight:500}
+.x-tab.on{background:var(--xz-grad)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 7px 14px -9px rgba(240,106,150,.9);font-weight:600}
+html[data-theme="dark"] .x-tab{background:rgba(34,30,48,.9);border-color:rgba(255,255,255,.1);color:var(--muted)}
+html[data-theme="dark"] .x-tab.on{background:var(--xz-grad)!important;color:#fff!important}
+.bnav-tx{line-height:1.1}
+@media(min-width:760px){.bnav{padding-left:18px;padding-right:18px}.bnav .nav-btn{min-height:60px}}
+
 </style>
 </head>
 <body>
@@ -3631,6 +3892,11 @@ const ANIME = ANIME_RAW.trim().split("\n").map(l => {
   const p = l.split("|");
   return { r:+p[0], t:dec(p[1]), s:+p[2], f:dec(p[3]), e:+p[4], y:+p[5], zh:dec(p[6]), b:+(p[7]||0), src:(p[8]||"r"), cover:(p[9]||"").trim() };
 });
+const ANIME_YEARS = (() => {
+  const m = {};
+  ANIME.forEach(a => { const y = Number(a.y) || 0; m[y] = (m[y] || 0) + 1; });
+  return Object.keys(m).map(Number).sort((a, b) => b - a).map(y => ({ y, n: m[y] }));
+})();
 
 /* 资源站 */
 const SITES = [
@@ -3692,7 +3958,7 @@ const CHARS = [
    ========================================================= */
 const root = document.getElementById("root");
 let sb = null, me = null, photos = [], tab = "home", lbItem = null, sheetResolve = null;
-let animeState = { q:"", type:"all", sort:"rank", shown:60, mark:"all" };
+let animeState = { q:"", type:"all", year:"all", sort:"rank", shown:60, mark:"all" };
 let quizState = { i:-1, right:0, total:0, answered:false, streak:0, best:0, points:0 };
 let people = [], scores = {}, marks = new Map(), markPeople = {}, cmtCount = {}, myCommentCount = 0;
 let socialReady = false, socialBroken = false, scoresBroken = false, wallBroken = false;
@@ -3892,19 +4158,20 @@ async function renderHome(){
   const h = now.getHours();
   const greet = h < 5 ? "还没睡吗" : h < 9 ? "早上好" : h < 12 ? "上午好" : h < 14 ? "午安" : h < 19 ? "下午好" : "晚上好";
   const tiles = [
-    ["album", "相册", "社交 · 照片墙", "▦"],
-    ["anime", "动漫库", `${ANIME.length} 部 · 追番与评分`, "▤"],
-    ["topics", "殿堂", "动漫 · TOP10 名人堂年度奖", "✦"],
-    ["music", "音乐", "点歌台 · 一起听", "♪"],
-    ["english", "英语", "单词本 · 六级词 · MyGO 专区", "✎"],
-    ["ansy", "爱素文区", "千早爱音 × 长崎素世 · 小说漫画同人", "♡"]
+    ["album", "相册", "社交 · 照片墙", "相册"],
+    ["anime", "动漫库", `${ANIME.length} 部 · 追番与评分`, "动漫"],
+    ["topics", "殿堂", "动漫 · TOP10 名人堂年度奖", "殿堂"],
+    ["music", "音乐", "点歌台 · 一起听", "音乐"],
+    ["english", "英语", "学习 · 单词本 · 六级词 · MyGO 专区", "学习"],
+    ["ansy", "爱素文区", "千早爱音 × 长崎素世 · 小说漫画同人", "爱素"]
   ];
+  const tileIcon = { "相册":"album", "动漫":"anime", "殿堂":"topics", "音乐":"music", "学习":"english", "爱素":"ansy" };
   $("#main").innerHTML = `
     <div class="home-hero">
       <div class="home-glow"></div>
       <div class="home-hero-top"><span class="hh-crest">XIAOZHAN</span><span class="home-date">${now.getMonth() + 1}月${now.getDate()}日 周${wk} · ${hm}</span></div>
       <h2 class="serif">${greet}，${esc(me.username)}</h2>
-      <p class="home-sub">社交 · 动漫 · 音乐 · 英语，四个板块都在这里</p>
+      <p class="home-sub">社交 · 动漫 · 音乐 · 学习，四个板块都在这里</p>
       <div class="home-stats">
         <div><b id="hsPhoto">—</b><span>张照片</span></div>
         <div><b>${ANIME.length}</b><span>部番剧</span></div>
@@ -3912,7 +4179,7 @@ async function renderHome(){
       </div>
     </div>
     <div class="home-tiles">${tiles.map(([k, t, d, ic, wide]) => `
-      <div class="ht${wide ? " ht-wide" : ""}" data-go="${k}"><span class="ht-ic">${ic}</span><b>${t}</b><span class="ht-d">${d}</span></div>`).join("")}
+      <div class="ht${wide ? " ht-wide" : ""}" data-go="${k}"><span class="ht-ic">${XZ_ICONS[tileIcon[ic]] || ""}</span><b>${t}</b><span class="ht-d">${d}</span></div>`).join("")}
     </div>
     <div id="siteSec"></div>
     <div id="ckSec"></div>
@@ -4309,20 +4576,30 @@ async function toggleMark(rank, force){
 function renderAnime(){
   $("#main").innerHTML = `
     <div class="sec">
-      <div class="sec-hd"><h3>动画资料库</h3><p>Bangumi 评分前 500 + 热门人气补充 · 共 ${ANIME.length} 部 · 同步 2026-12</p></div>
+      <div class="sec-hd"><h3>动画资料库</h3><p>Bangumi 评分前 500 + 热门人气补充 · 共 ${ANIME.length} 部 · 可按具体年份筛选</p></div>
       <div class="toolbar">
         <div class="tb-row">
-          <input class="input" id="aq" placeholder="搜索片名（中文 / 日文原名）" value="${esc(animeState.q)}">
-          <select class="input" id="atype">
-            <option value="all">全部类型</option>
-            ${["TV","Movie","OVA","ONA","Special"].map(t => `<option value="${t}" ${animeState.type===t?"selected":""}>${t==="Movie"?"剧场版":t==="Special"?"特别篇":t}</option>`).join("")}
-          </select>
-          <select class="input" id="asort">
-            <option value="rank" ${animeState.sort==="rank"?"selected":""}>按排名</option>
-            <option value="score" ${animeState.sort==="score"?"selected":""}>按评分</option>
-            <option value="year" ${animeState.sort==="year"?"selected":""}>按年份</option>
-            <option value="rscore" ${animeState.sort==="rscore"?"selected":""}>按站内评分</option>
-          </select>
+          <div class="anime-search"><span class="as-ic">${XZ_SEARCH_SVG}</span><input class="input" id="aq" placeholder="搜索片名（中文 / 日文原名）" value="${esc(animeState.q)}"></div>
+          <div class="anime-filters">
+            <label class="af"><span>年份</span><select class="input" id="ayear">
+              <option value="all" ${animeState.year==="all"?"selected":""}>全部年份</option>
+              ${ANIME_YEARS.map(it => `<option value="${it.y}" ${String(animeState.year)===String(it.y)?"selected":""}>${it.y ? it.y + " 年" : "年份未知"}（${it.n} 部）</option>`).join("")}
+            </select></label>
+            <label class="af"><span>类型</span><select class="input" id="atype">
+              <option value="all">全部类型</option>
+              ${["TV","Movie","OVA","ONA","Special"].map(t => `<option value="${t}" ${animeState.type===t?"selected":""}>${t==="Movie"?"剧场版":t==="Special"?"特别篇":t}</option>`).join("")}
+            </select></label>
+            <label class="af"><span>排序</span><select class="input" id="asort">
+              <option value="rank" ${animeState.sort==="rank"?"selected":""}>按排名</option>
+              <option value="score" ${animeState.sort==="score"?"selected":""}>按评分</option>
+              <option value="year" ${animeState.sort==="year"?"selected":""}>按年份</option>
+              <option value="rscore" ${animeState.sort==="rscore"?"selected":""}>按站内评分</option>
+            </select></label>
+          </div>
+        </div>
+        <div class="ayear-quick" id="ayearQuick">
+          <button class="chip ${animeState.year==="all"?"on":""}" data-year="all">全部年份</button>
+          ${ANIME_YEARS.filter(it => it.y > 0).slice(0, 9).map(it => `<button class="chip ${String(animeState.year)===String(it.y)?"on":""}" data-year="${it.y}">${it.y}</button>`).join("")}
         </div>
         <div class="chips" id="amarks">
           ${[["all","全部"],["seen","我看过"],["unseen","还没看"],["mine","我留言过"],["rated","我评过"],["fav","我收藏"]].map(([k,t]) =>
@@ -4373,6 +4650,14 @@ function renderAnime(){
     const v = e.target.value;
     aqTimer = setTimeout(() => { animeState.q = v; animeState.shown = 60; drawAnime(); }, 120);
   };
+  const applyAnimeYear = y => {
+    animeState.year = String(y || "all"); animeState.shown = 60;
+    const sel = $("#ayear"); if (sel) sel.value = animeState.year;
+    document.querySelectorAll("#ayearQuick .chip").forEach(x => x.classList.toggle("on", x.dataset.year === animeState.year));
+    drawAnime();
+  };
+  $("#ayear").onchange = e => applyAnimeYear(e.target.value);
+  document.querySelectorAll("#ayearQuick .chip").forEach(c => c.onclick = () => applyAnimeYear(c.dataset.year));
   $("#atype").onchange = e => { animeState.type = e.target.value; animeState.shown = 60; drawAnime(); };
   $("#asort").onchange = e => { animeState.sort = e.target.value; animeState.shown = 60; drawAnime(); };
   $("#amore").onclick = () => { animeState.shown += 60; drawAnime(); };
@@ -4414,13 +4699,14 @@ function filteredAnime(){
       || (kwRaw.length >= 4 && String(a.y) === kwRaw)
       || (kwRaw.length >= 2 && String(a.b) === kwRaw);
     const okT = animeState.type === "all" || a.f === animeState.type;
+    const okY = animeState.year === "all" || String(a.y) === String(animeState.year);
     let okM = true;
     if (animeState.mark === "seen") okM = marks.get(a.r) === true;
     if (animeState.mark === "unseen") okM = marks.get(a.r) !== true;
     if (animeState.mark === "mine") okM = (cmtCount[a.r] || 0) > 0;
     if (animeState.mark === "rated") okM = myRatings.has(a.r);
     if (animeState.mark === "fav") okM = myLikes.has("anime:" + a.r);
-    return okQ && okT && okM;
+    return okQ && okT && okY && okM;
   });
   if (animeState.sort === "rank") rows = rows.slice().sort((a,b) => (a.b||99999) - (b.b||99999) || a.r - b.r);
   if (animeState.sort === "score") rows = rows.slice().sort((a,b) => b.s - a.s || (a.b||99999) - (b.b||99999));
@@ -7647,12 +7933,30 @@ compress = function(file, maxSide = 1600, quality = .85){
 };
 
 /* --- 顶部栏：社交 / 动漫 / 音乐 / 英语 四大板块 --- */
+const XZ_IC = s => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s}</svg>`;
+const XZ_SEARCH_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>`;
+const XZ_ICONS = {
+  home: XZ_IC(`<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/>`),
+  social: XZ_IC(`<circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.2c2.6.2 4.5 2 4.5 4.5"/>`),
+  anime: XZ_IC(`<rect x="3" y="5" width="18" height="13" rx="3"/><path d="M10 9l4.5 2.5L10 14z" fill="currentColor" stroke="none"/><path d="M8 21h8"/>`),
+  study: XZ_IC(`<path d="M4 5.5c2.5-.8 5.5-.8 8 .8 2.5-1.6 5.5-1.6 8-.8v13c-2.5-.8-5.5-.8-8 .8-2.5-1.6-5.5-1.6-8-.8z"/><path d="M12 6.3v13"/>`),
+  album: XZ_IC(`<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.5-4 3.5 3 3-2.5 5 4"/>`),
+  topics: XZ_IC(`<path d="M4 17l1.5-9 4.5 4 2-6 2 6 4.5-4L20 17z"/><path d="M5 20h14"/>`),
+  music: XZ_IC(`<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>`),
+  english: XZ_IC(`<path d="M4 5.5c2.5-.8 5.5-.8 8 .8 2.5-1.6 5.5-1.6 8-.8v13c-2.5-.8-5.5-.8-8 .8-2.5-1.6-5.5-1.6-8-.8z"/><path d="M12 6.3v13"/>`),
+  ansy: XZ_IC(`<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>`)
+};
+const XZ_VIEW_HERO = {
+  album:"相册 · 把日常装进画框", wall:"聊动漫 · 找到同好", feed:"动态 · 大家都在做什么", members:"成员 · 小站的朋友们",
+  anime:"动画资料库 · 今晚看哪一部？", rating:"榜单 · 大家心中的神作",
+  topics:"殿堂 · 年度名场面", ansy:"爱素文区 · 千早爱音 × 长崎素世", music:"点歌台 · 一起听同一首歌", english:"学习 · 今天也背几个单词"
+};
 const BOARDS = [
-  { id:"social", name:"社交", icon:"✿", tabs:[["album","相册"],["wall","聊动漫"],["feed","动态"],["members","成员"]] },
+  { id:"social", name:"社交", icon:"✿", tabs:[["album","相册"],["wall","聊动漫"],["feed","动态"],["music","音乐"],["members","成员"]] },
   { id:"anime", name:"动漫", icon:"✦", tabs:[["anime","动漫"],["rating","榜单"],["topics","殿堂"],["ansy","爱素文区"]] },
-  { id:"music", name:"音乐", icon:"♪", tabs:[["music","点歌台"]] },
-  { id:"english", name:"英语", icon:"✎", tabs:[["english","英语角"]] }
+  { id:"english", name:"学习", icon:"✎", tabs:[["english","英语角"]] }
 ];
+const BOTTOM_TABS = [{ id:"home", name:"首页", icon:"home" }].concat(BOARDS.map(b => ({ id:b.id, name:b.name, icon:b.id === "english" ? "study" : b.id })));
 const NAV_LIST = [["home","首页"]].concat.apply([], BOARDS.map(b => b.tabs));
 const BOARD_LAST = {};
 function boardOf(tab){
@@ -7732,15 +8036,20 @@ renderApp = function(){
   if (document.getElementById("adSheet")) closeAnimeSheet();
   const curBoard = boardOf(tab);
   if (curBoard) BOARD_LAST[curBoard.id] = tab;
+  const hero = XZ_VIEW_HERO[tab] || "";
   root.innerHTML = `<header><div class="hd">
       <button class="logo" id="logoHome" title="回到首页"><i></i>小站</button>
-      <nav>${BOARDS.map(b => `<button class="nav-btn ${curBoard && curBoard.id === b.id ? "on" : ""}" data-board="${b.id}"><em class="nb-ic">${b.icon}</em>${b.name}</button>`).join("")}</nav>
+      <span class="hd-spacer" style="flex:1"></span>
       <button class="ico-btn" id="searchBtn" title="全站搜索">⌕</button>
       <button class="ico-btn" id="themeBtn" title="白天 / 夜晚">${siteTheme === "dark" ? "☀" : "☾"}</button>
       <button class="me-chip" data-tab="members"><span class="dot" style="background:${colorOf(me.username)}">${esc(me.username.slice(0, 1))}</span><b>${esc(me.username)}</b></button>
       <button class="quit" onclick="signOut()">退出</button>
     </div>${curBoard && curBoard.tabs.length > 1 ? `<div class="subnav"><div class="subnav-in">${curBoard.tabs.map(([k, t]) => `<button class="sub-btn ${tab === k ? "on" : ""}" data-tab="${k}">${t}</button>`).join("")}</div></div>` : ""}</header>
-    <main id="main"></main>`;
+    <main id="main" class="xz-view xz-view-${tab}" data-hero="${esc(hero)}"></main>
+    <nav class="bnav" id="bnav" aria-label="主导航"><div class="bnav-in">${BOTTOM_TABS.map(t => {
+      const active = t.id === "home" ? tab === "home" : !!(curBoard && curBoard.id === t.id);
+      return `<button class="bnav-btn nav-btn${active ? " on" : ""}" ${t.id === "home" ? `data-home="1"` : `data-board="${t.id}"`} aria-label="${t.name}"><span class="bnav-ic">${XZ_ICONS[t.icon] || ""}</span><span class="bnav-tx">${t.name}</span></button>`;
+    }).join("")}</div></nav>`;
   document.querySelectorAll(".nav-btn[data-board]").forEach(b => {
     b.onclick = () => {
       const bd = BOARDS.filter(x => x.id === b.dataset.board)[0];
@@ -7749,6 +8058,8 @@ renderApp = function(){
       else goTab(BOARD_LAST[bd.id] || bd.tabs[0][0]);
     };
   });
+  const homeNb = document.querySelector("#bnav [data-home]");
+  if (homeNb) homeNb.onclick = () => goTab("home");
   document.querySelectorAll(".sub-btn[data-tab]").forEach(b => { b.onclick = () => goTab(b.dataset.tab); });
   const lh = document.getElementById("logoHome");
   if (lh) lh.onclick = () => goTab("home");
