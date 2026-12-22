@@ -1,0 +1,22 @@
+name: xz-v43-apply
+on:
+  push:
+    paths:
+      - '.github/xz-v43-trigger'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verify and commit v43
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 120 -o /tmp/index.new.html https://aka.doubaocdn.com/s/kfvsWKhNp7
+          echo "0d722551836fe984675c5b99c0814507a8f31daf6e708b22ed21b440d6d929a7  /tmp/index.new.html" | sha256sum -c -
+          cp /tmp/index.new.html index.html
+          git config user.name "xz-bot"
+          git config user.email "xz-bot@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "v43: multiplayer listening room (online presence, auto-join playback, global dock) + stress fixes"; git push; fi
