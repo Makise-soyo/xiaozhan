@@ -1,0 +1,50 @@
+name: xz-v40-apply
+on:
+  push:
+    paths:
+      - '.github/xz-v40-trigger'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build v40 index.html (Sakiko opening voice)
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/2V9nyPuYqy" -o /tmp/sakiko.mp3
+          python3 - <<'PY'
+          import base64, hashlib, pathlib, re
+          mp3 = pathlib.Path('/tmp/sakiko.mp3').read_bytes()
+          assert hashlib.sha256(mp3).hexdigest() == '46ff65657f5d10626c886279b45a1f9d58689b1ae4debb184182d19fc1ca6983', 'mp3 hash mismatch'
+          s = pathlib.Path('index.html').read_text(encoding='utf-8')
+          b = base64.b64encode(mp3).decode('ascii')
+          m = re.search(r'(<audio id="mjVoice"[^>]*src="data:audio/mpeg;base64,)([^"]+)(")', s)
+          assert m, 'audio tag missing'
+          s = s[:m.start(2)] + b + s[m.end(2):]
+          reps = [
+              ('播放三角初华的开幕语音', '播放丰川祥子的开幕语音'),
+              ('三角初华 · 开幕语音', '丰川祥子 · 开幕语音'),
+              ('三角初华 · 语音播放中', '丰川祥子 · 语音播放中'),
+              ('点击聆听初华语音', '点击聆听祥子语音'),
+              ('重播初华语音', '重播祥子语音'),
+              ('「ようこそ、アヴェ・ムジカの世界へ。さあ、今夜の仮面舞踏会を始めましょう。」', '「…ようこそ。Ave Mujicaの世界へ。」'),
+              ('欢迎来到 Ave Mujica 的世界。来吧，今晚的假面舞会开始了。', '欢迎来到 Ave Mujica 的世界。'),
+              ('/* ===================== v39 · 三角初华开场语音 + 顶格图片铺满 + 布局精修 ===================== */', '/* ===================== v39 · 顶格图片铺满 + 布局精修（v40 起语音改为丰川祥子原话） ===================== */\n/* ===================== v40 · 丰川祥子原话开场语音：…ようこそ。Ave Mujicaの世界へ。 ===================== */'),
+          ]
+          for a, c in reps:
+              assert s.count(a) >= 1, a
+              s = s.replace(a, c)
+          out = s.encode('utf-8')
+          h = hashlib.sha256(out).hexdigest()
+          assert h == 'c92a79724d583b9b9bd0539fe09de325acc83cb06982997aeb2d6b6c39c622f6', h
+          pathlib.Path('index.html').write_bytes(out)
+          print('v40 built', len(out), h)
+          PY
+      - name: Commit v40
+        run: |
+          git config user.name "xz-bot"
+          git config user.email "xz-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "v40: 开场语音改为丰川祥子原话「…ようこそ。Ave Mujicaの世界へ。」"
+          git push
