@@ -3359,6 +3359,152 @@ html[data-skin="mujica"] .mu-doll-card:nth-child(8){order:8;grid-column:span 2}
   .fortune.flash{animation:none!important}
   .xs-qbtn,.xs-act{transition:none!important}
 }
+/* ===================== v42 · 全景不裁剪：暗夜美术馆 / 画框主视觉 / 画框横幅 / 沉浸灯箱 ===================== */
+/* 首页主视觉：完整 3:2 原图装入画框，不再 cover 裁剪 */
+html[data-skin="mujica"] .xz-view-home .home-hero-art{
+  padding:38px 12px 12px!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;
+  background:radial-gradient(circle at 50% 46%,rgba(163,31,60,.22),rgba(7,3,6,.96) 74%)!important;
+}
+html[data-skin="mujica"] .xz-view-home .home-hero-art::before{top:10px!important;left:14px!important;z-index:3!important;white-space:nowrap}
+html[data-skin="mujica"] .xz-view-home .home-hero-art::after{display:none!important}
+html[data-skin="mujica"] .xz-view-home .home-hero-art img{
+  width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:3/2!important;
+  object-fit:contain!important;object-position:center!important;border-radius:10px!important;
+  border:1px solid rgba(237,210,154,.2)!important;box-shadow:0 16px 34px -22px #000!important;background:#080406!important;
+}
+
+/* 假面人偶剧场：暗夜美术馆 · 四列/三列/两列瀑布流，图片按原始比例完整展示，说明牌放在图下 */
+html[data-skin="mujica"] .mu-doll-gallery{
+  padding:18px 16px 16px!important;border-radius:24px!important;
+  background:radial-gradient(560px 260px at 88% -10%,rgba(163,31,60,.28),transparent 65%),linear-gradient(160deg,rgba(26,10,17,.96),rgba(9,4,7,.98))!important;
+}
+html[data-skin="mujica"] .mu-doll-hd{align-items:center!important;justify-content:space-between!important;padding:0 2px 14px!important;gap:10px!important;flex-wrap:wrap}
+html[data-skin="mujica"] .mu-doll-hd-l{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0;flex:1}
+html[data-skin="mujica"] .mu-doll-hd-l span{font-size:10.5px!important;letter-spacing:.1em;color:#b49c8b}
+html[data-skin="mujica"] .mu-doll-play{
+  flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:99px;
+  border:1px solid rgba(237,210,154,.34);background:rgba(163,31,60,.18);color:#f2d8a5;
+  font:inherit;font-size:11px;letter-spacing:.06em;cursor:pointer;transition:background .18s,border-color .18s,transform .18s;
+}
+html[data-skin="mujica"] .mu-doll-play:hover{background:rgba(163,31,60,.36);border-color:rgba(237,210,154,.62);transform:translateY(-1px)}
+html[data-skin="mujica"] .mu-doll-play:focus-visible{outline:2px solid #e8c98f;outline-offset:2px}
+html[data-skin="mujica"] .mu-row{display:contents}
+html[data-skin="mujica"] .mu-doll-grid{
+  display:block!important;grid-template-columns:none!important;grid-auto-rows:auto!important;grid-auto-flow:row!important;
+  column-count:2!important;column-gap:11px!important;gap:0!important;
+}
+@media(min-width:640px) and (max-width:1179px){html[data-skin="mujica"] .mu-doll-grid{column-count:3!important;column-gap:14px!important}}
+/* 桌面端：分排展墙（justified rows），每排按原图比例撑满整行，图片完整不裁剪、不留空洞 */
+@media(min-width:1180px){
+  html[data-skin="mujica"] .mu-doll-grid{display:flex!important;flex-direction:column!important;gap:16px!important;column-count:auto!important}
+  html[data-skin="mujica"] .mu-row{display:flex!important;gap:16px!important;align-items:stretch!important}
+  html[data-skin="mujica"] .mu-row .mu-doll-card{
+    display:flex!important;flex-direction:column!important;flex:var(--ar,1) 1 0%!important;width:auto!important;min-width:0!important;
+    margin:0!important;height:auto!important;order:0!important;
+  }
+  html[data-skin="mujica"] .mu-row .mu-doll-pic{padding:0!important}
+  html[data-skin="mujica"] .mu-row .mu-doll-card img{border-radius:0!important;box-shadow:none!important}
+  html[data-skin="mujica"] .mu-row .mu-doll-card figcaption{flex:1}
+}
+html[data-skin="mujica"] .mu-doll-card{
+  position:relative!important;display:inline-block!important;box-sizing:border-box!important;width:100%!important;height:auto!important;
+  margin:0 0 16px!important;break-inside:avoid!important;-webkit-column-break-inside:avoid!important;page-break-inside:avoid!important;
+  border-radius:14px!important;overflow:hidden!important;vertical-align:top;cursor:zoom-in;
+  border:1px solid rgba(217,178,111,.24)!important;background:linear-gradient(180deg,#140910,#0b0508)!important;
+  box-shadow:0 18px 34px -24px #000,inset 0 1px 0 rgba(237,210,154,.06)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+html[data-skin="mujica"] .mu-doll-card:hover{transform:translateY(-3px)!important;border-color:rgba(237,210,154,.52)!important;box-shadow:0 24px 40px -22px rgba(163,31,60,.55)!important}
+html[data-skin="mujica"] .mu-doll-card:focus-visible{outline:2px solid #e8c98f;outline-offset:2px}
+html[data-skin="mujica"] .mu-doll-pic{position:relative;display:block;padding:7px 7px 0;background:radial-gradient(circle at 50% 40%,rgba(163,31,60,.16),rgba(7,3,6,.9) 78%)}
+html[data-skin="mujica"] .mu-doll-card img{
+  position:static!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;
+  max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;
+  background:#080406!important;border-radius:9px!important;filter:none!important;transform:none!important;
+  box-shadow:0 6px 18px -12px #000;
+}
+@media(hover:hover){html[data-skin="mujica"] .mu-doll-card:hover img{transform:none!important;filter:brightness(1.04)!important}}
+html[data-skin="mujica"] .mu-doll-zoom{
+  position:absolute;right:13px;top:13px;z-index:2;padding:4px 8px;border-radius:99px;font-size:9.5px;letter-spacing:.06em;
+  color:#f2e3d5;background:rgba(8,4,7,.76);border:1px solid rgba(237,210,154,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;transform:translateY(-3px);transition:opacity .18s,transform .18s;pointer-events:none;
+}
+html[data-skin="mujica"] .mu-doll-card:hover .mu-doll-zoom,
+html[data-skin="mujica"] .mu-doll-card:focus-visible .mu-doll-zoom{opacity:1;transform:none}
+@media(hover:none){html[data-skin="mujica"] .mu-doll-zoom{opacity:.88;transform:none;font-size:9px;padding:3px 7px}}
+html[data-skin="mujica"] .mu-doll-card figcaption{
+  position:static!important;left:auto!important;right:auto!important;bottom:auto!important;z-index:auto!important;
+  display:flex!important;align-items:flex-start;gap:9px;padding:10px 11px 11px!important;
+  background:linear-gradient(180deg,rgba(24,10,17,.96),rgba(11,5,9,.98))!important;
+  border-top:1px solid rgba(217,178,111,.15)!important;
+}
+html[data-skin="mujica"] .mu-doll-no{
+  flex:none;font-family:"Noto Serif SC",serif;font-size:10px!important;letter-spacing:.08em;color:rgba(217,178,111,.66)!important;
+  line-height:1.45!important;margin-top:1px!important;padding:0!important;background:none!important;border:none!important;
+}
+html[data-skin="mujica"] .mu-doll-tx{flex:1;min-width:0}
+html[data-skin="mujica"] .mu-doll-tx b{
+  display:block!important;font-family:"Noto Serif SC",serif;font-size:12.5px!important;letter-spacing:.02em;color:#f0d7a4!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4!important;
+}
+html[data-skin="mujica"] .mu-doll-tx span{
+  display:block!important;font-size:10px!important;color:#b49c8b!important;margin-top:3px!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.45!important;
+}
+@media(max-width:639px){
+  html[data-skin="mujica"] .mu-doll-gallery{padding:14px 10px 6px!important;border-radius:18px!important}
+  html[data-skin="mujica"] .mu-doll-hd{padding:0 4px 11px!important;align-items:center!important}
+  html[data-skin="mujica"] .mu-doll-hd-l{flex-direction:column;align-items:flex-start;gap:3px!important}
+  html[data-skin="mujica"] .mu-doll-hd b{font-size:17px!important}
+  html[data-skin="mujica"] .mu-doll-hd-l span{font-size:9px!important;letter-spacing:.05em}
+  html[data-skin="mujica"] .mu-doll-play{padding:6px 10px!important;font-size:10px!important}
+  html[data-skin="mujica"] .mu-doll-grid{column-count:2!important;column-gap:10px!important}
+  html[data-skin="mujica"] .mu-doll-card{margin-bottom:10px!important;border-radius:12px!important}
+  html[data-skin="mujica"] .mu-doll-pic{padding:5px 5px 0!important}
+  html[data-skin="mujica"] .mu-doll-card img{border-radius:7px!important}
+  html[data-skin="mujica"] .mu-doll-card figcaption{padding:8px 8px 9px!important;gap:6px!important}
+  html[data-skin="mujica"] .mu-doll-no{font-size:9px!important}
+  html[data-skin="mujica"] .mu-doll-tx b{font-size:11.5px!important}
+  html[data-skin="mujica"] .mu-doll-tx span{font-size:9px!important;margin-top:2px!important}
+}
+
+/* 子页横幅：保留氛围底，主图 contain 完整呈现，不再裁切 */
+html[data-skin="mujica"] main.xz-view:not(.xz-view-home)::before{
+  background-size:100% 100%,100% 100%,contain!important;
+  background-position:center,center,right 34px center!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-width:979px){
+  html[data-skin="mujica"] main.xz-view:not(.xz-view-home)::before{
+    background-size:100% 100%,100% 100%,auto 86%!important;
+    background-position:center,center,right 14px center!important;
+  }
+}
+
+/* 主题预览：整幅展示 */
+.tskin[data-tskin="mujica"] .tskin-pv{
+  background-size:contain!important;background-position:center!important;background-color:#080406!important;
+  box-shadow:inset 0 0 0 1px rgba(237,210,154,.28)!important;
+}
+.tskin[data-tskin="mujica"] .tskin-pv::after{background:linear-gradient(180deg,rgba(8,4,7,0) 62%,rgba(8,4,7,.36))!important}
+
+/* 灯箱：画框式观展 + 1:1 原尺寸 */
+#lb.mu-lb{background:radial-gradient(circle at 50% 36%,rgba(44,14,26,.97),rgba(9,4,7,.99) 72%)}
+#lb.mu-lb img{max-width:min(92vw,1360px);max-height:76vh;border-radius:10px;border:1px solid rgba(237,210,154,.26);box-shadow:0 34px 80px -34px #000;background:#070305}
+#lb.mu-lb .lb-bar{background:linear-gradient(180deg,transparent,rgba(7,3,6,.84))}
+#lb.mu-lb .lb-bar .t b{font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:.04em;color:#f2d8a5}
+#lb.mu-lb .lb-bar .t span{display:block;max-width:min(72vw,760px);line-height:1.55;margin-top:2px}
+#lb .lb-act#lbZoom.on{background:rgba(217,178,111,.28);border-color:rgba(237,210,154,.6);color:#f2d8a5}
+#lb.zoomed{overflow:auto!important;align-items:flex-start!important;justify-content:flex-start!important;padding:74px 24px 120px!important}
+#lb.zoomed img{max-width:none!important;max-height:none!important;width:auto!important;height:auto!important;margin:0 auto!important;border-radius:4px!important}
+#lb.zoomed .lb-close,#lb.zoomed .lb-bar{position:fixed!important}
+#lb.zoomed .lb-nav{position:fixed!important}
+@media(max-width:520px){
+  #lb.mu-lb img{max-width:94vw;max-height:70vh}
+  #lb.mu-lb .lb-bar .t b{font-size:13px}
+  #lb.mu-lb .lb-bar .t span{font-size:10px;max-width:62vw}
+  #lb.zoomed{padding:66px 12px 112px!important}
+}
 </style>
 </head>
 <body>
@@ -3510,6 +3656,7 @@ html[data-skin="mujica"] .mu-doll-card:nth-child(8){order:8;grid-column:span 2}
   <button class="lb-nav" id="lbNext">›</button>
   <div class="lb-bar">
     <div class="t"><b id="lbTitle"></b><span id="lbMeta"></span><div class="lb-who" id="lbWho"></div></div>
+    <button class="lb-act" id="lbZoom" title="切换原图尺寸">1:1</button>
     <button class="lb-act" id="lbDown" title="下载">↓</button>
     <button class="lb-like" id="lbLike">♡</button>
     <button class="lb-del" id="lbDel">删除</button>
@@ -5104,6 +5251,18 @@ async function renderHome(){
     ["https://aka.doubaocdn.com/s/XXMTNV0zUE", 895, 1080, "Timoris × Amoris", "提线人偶的夜谈"],
     ["https://aka.doubaocdn.com/s/OHchMKkUxP", 896, 1152, "Timoris · 恐惧", "红幕前的剑誓"]
   ];
+  window.__muDolls = muDolls;
+  const muCard = i => {
+    const [src, w, h, n, c] = muDolls[i];
+    return `
+        <figure class="mu-doll-card" data-mu-i="${i}" style="--ar:${(w / h).toFixed(4)}" tabindex="0" role="button" aria-label="查看原图：${esc(n)}">
+          <div class="mu-doll-pic">
+            <img src="${src}" width="${w}" height="${h}" alt="${esc(n)}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async">
+            <span class="mu-doll-zoom" aria-hidden="true">⤢ 原图</span>
+          </div>
+          <figcaption><span class="mu-doll-no">${String(i + 1).padStart(2, "0")}</span><span class="mu-doll-tx"><b>${esc(n)}</b><span>${esc(c)}</span></span></figcaption>
+        </figure>`;
+  };
   $("#main").innerHTML = `
     <div class="home-hero">
       <div class="home-glow"></div>
@@ -5121,10 +5280,11 @@ async function renderHome(){
       <div class="ht${wide ? " ht-wide" : ""}" data-go="${k}"><span class="ht-ic">${XZ_ICONS[tileIcon[ic]] || ""}</span><b>${t}</b><span class="ht-d">${d}</span></div>`).join("")}
     </div>
     <section class="mu-doll-gallery" aria-label="Ave Mujica 假面人偶剧场">
-      <div class="mu-doll-hd"><b>假面人偶剧场</b><span>全员人偶 · 假面舞会</span></div>
-      <div class="mu-doll-grid">${muDolls.map(([src, w, h, n, c]) => `
-        <figure class="mu-doll-card"><img src="${src}" width="${w}" height="${h}" alt="${esc(n)}" loading="lazy" decoding="async"><figcaption><b>${esc(n)}</b><span>${esc(c)}</span></figcaption></figure>`).join("")}
+      <div class="mu-doll-hd">
+        <div class="mu-doll-hd-l"><b>假面人偶剧场</b><span>暗夜美术馆 · 8 幅全幅展陈 · 不裁剪</span></div>
+        <button class="mu-doll-play" id="muDollPlay" type="button">⛶ 全屏看展</button>
       </div>
+      <div class="mu-doll-grid" id="muDollGrid">${muDolls.map((_, i) => muCard(i)).join("")}</div>
     </section>
     <div class="home-desktop-cols">
       <div class="home-col home-col-a"><div id="dailySec"></div><div id="siteSec"></div></div>
@@ -5132,6 +5292,7 @@ async function renderHome(){
     </div>
     <div class="home-foot">soyorin · 只给这几个人看的地方</div>`;
 
+  if (typeof arrangeMuGallery === "function") arrangeMuGallery();
   $("#main").querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
     goTab(el.dataset.go);
   });
@@ -7114,8 +7275,8 @@ function openPhoto(id){
   $("#lbImg").src = p.url;
   $("#lbTitle").textContent = p.title || "未命名";
   const name = p.profiles && p.profiles.username ? p.profiles.username : "成员";
-  $("#lbMeta").textContent = p.owner ? `${name} · ${new Date(p.created_at).toLocaleDateString("zh-CN")}`
-    : (String(p.id).startsWith("sc-") ? "名场面 · 来自名场面库" : "官方图 · 来自 B 站");
+  $("#lbMeta").textContent = p.meta ? p.meta : (p.owner ? `${name} · ${new Date(p.created_at).toLocaleDateString("zh-CN")}`
+    : (String(p.id).startsWith("sc-") ? "名场面 · 来自名场面库" : "官方图 · 来自 B 站"));
   $("#lbDel").style.display = (p.owner && (p.owner === me.id || me.role === "admin")) ? "inline-block" : "none";
 
   const idx = pool.findIndex(x => x.id === p.id);
@@ -7125,12 +7286,13 @@ function openPhoto(id){
 
   const tgt = "photo:" + p.id;
   const lk = $("#lbLike");
+  lk.style.display = p.noSocial ? "none" : "";
   const paint = () => {
     const n = likeCnt.get(tgt) || 0;
     lk.classList.toggle("on", myLikes.has(tgt));
     lk.innerHTML = `${myLikes.has(tgt) ? "❤" : "♡"} ${n || ""}`;
     const who = likePeople.get(tgt) || [];
-    $("#lbWho").textContent = who.length ? `${who.slice(0, 6).join("、")}${who.length > 6 ? ` 等 ${who.length} 人` : ""} 点了爱心` : "";
+    $("#lbWho").textContent = p.noSocial ? "" : (who.length ? `${who.slice(0, 6).join("、")}${who.length > 6 ? ` 等 ${who.length} 人` : ""} 点了爱心` : "");
   };
   paint();
   lk.onclick = async () => {
@@ -7146,6 +7308,10 @@ function openPhoto(id){
     document.body.appendChild(a); a.click(); a.remove();
     toast("开始下载");
   };
+  $("#lb").classList.remove("zoomed");
+  const zb = $("#lbZoom");
+  if (zb){ zb.classList.remove("on"); zb.textContent = "1:1"; }
+  $("#lb").classList.toggle("mu-lb", !!p.noSocial);
   $("#lb").classList.add("on");
 }
 
@@ -27472,6 +27638,114 @@ boot();
       window.randomAnime();
     }
   });
+})();
+</script>
+
+<script>
+/* ===================== v42 · 暗夜美术馆交互 / 灯箱 1:1 / 签文复制 / 标签页滚动记忆 ===================== */
+(function(){
+  // 桌面端 980px+：把 8 张画作分成 3+5 两排展墙（每排等高于原比例，撑满整行）；移动端保持 1→8 顺序双列瀑布流
+  window.arrangeMuGallery = function(){
+    var grid = document.getElementById('muDollGrid');
+    if (!grid) return;
+    var cards = {};
+    grid.querySelectorAll('.mu-doll-card').forEach(function(c){ cards[c.dataset.muI] = c; });
+    if (!Object.keys(cards).length) return;
+    var desk = window.matchMedia('(min-width:1180px)').matches;
+    if (desk){
+      if (grid.querySelector('.mu-row')) return;
+      grid.innerHTML = '';
+      [[0,1,4],[2,3,5,6,7]].forEach(function(arr, ri){
+        var row = document.createElement('div');
+        row.className = 'mu-row ' + (ri ? 'mu-row-b' : 'mu-row-a');
+        arr.forEach(function(i){ if (cards[i]) row.appendChild(cards[i]); });
+        grid.appendChild(row);
+      });
+    } else {
+      if (!grid.querySelector('.mu-row')) return;
+      grid.innerHTML = '';
+      for (var i = 0; i < 8; i++){ if (cards[i]) grid.appendChild(cards[i]); }
+    }
+  };
+  try{
+    var mq = window.matchMedia('(min-width:1180px)');
+    if (mq.addEventListener) mq.addEventListener('change', function(){ if (document.getElementById('muDollGrid')) window.arrangeMuGallery(); });
+  }catch(err){}
+
+  // 画廊灯箱
+  window.openMuGallery = function(i){
+    var list = window.__muDolls || [];
+    if (!list.length) return;
+    lbOverride = list.map(function(a, k){
+      var src = a[0], w = a[1], h = a[2], title = a[3], cap = a[4];
+      return {
+        id: 'ext-mu-' + k, url: src, title: title,
+        meta: '假面人偶剧场 · ' + cap + ' · ' + w + '×' + h + ' · ' + (k + 1) + '/' + list.length + ' · 点击 1:1 看原尺寸',
+        owner: null, profiles: null, noSocial: true
+      };
+    });
+    openPhoto('ext-mu-' + i);
+  };
+
+  // 灯箱 1:1 缩放
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'), zb = document.getElementById('lbZoom');
+  if (lb && img && zb){
+    zb.onclick = function(e){
+      e.stopPropagation();
+      if (!lb.classList.contains('on')) return;
+      var z = lb.classList.toggle('zoomed');
+      zb.classList.toggle('on', z);
+      zb.textContent = z ? '适应' : '1:1';
+    };
+  }
+
+  // 画廊卡片 / 全屏看展 / 运势签复制（事件委托，重渲染后依然生效）
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var play = t.closest('#muDollPlay');
+    if (play){ if (typeof openMuGallery === 'function') openMuGallery(0); return; }
+    var card = t.closest('.mu-doll-card');
+    if (card && card.dataset.muI != null){ if (typeof openMuGallery === 'function') openMuGallery(+card.dataset.muI); return; }
+    if (t.closest('#fortuneShuffle')) return;
+    var ft = t.closest('#fortuneCard');
+    if (ft){
+      var q = document.getElementById('ftQuote'), g = document.getElementById('ftGood'), b = document.getElementById('ftBad'), no = document.getElementById('ftNo');
+      var txt = [(no ? no.textContent + ' · ' : '') + (q ? q.textContent : ''), g ? g.textContent : '', b ? b.textContent : '', '— soyorin · 假面运势签'].filter(Boolean).join('\n');
+      var done = function(){ try{ toast('签文已复制 ✓'); }catch(err){} };
+      var fail = function(){ try{ toast('复制失败，请手动选择文字'); }catch(err){} };
+      try{
+        if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, fail); }
+        else fail();
+      }catch(err){ fail(); }
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains('mu-doll-card')) return;
+    e.preventDefault();
+    if (typeof openMuGallery === 'function') openMuGallery(+t.dataset.muI);
+  });
+
+  // 每个标签页的滚动位置记忆：切回来直接回到刚才看的地方；首次进入仍在顶部
+  if (!window.__xzScrollMemReady && typeof window.goTab === 'function'){
+    window.__xzScrollMemReady = true;
+    var mem = {}, origGoTab = window.goTab;
+    window.goTab = function(k, opts){
+      opts = opts || {};
+      var prev = (typeof tab !== 'undefined') ? tab : '';
+      var fromHist = !!opts.fromHistory;
+      if (!fromHist && prev && prev !== k) mem[prev] = window.scrollY || document.documentElement.scrollTop || 0;
+      origGoTab(k, opts);
+      if (fromHist || opts.keepScroll || prev === k) return;
+      var y = mem[k] || 0;
+      if (y > 0){
+        requestAnimationFrame(function(){ try{ window.scrollTo(0, y); }catch(err){} });
+        setTimeout(function(){ if (tab === k && Math.abs((window.scrollY || 0) - y) > 4){ try{ window.scrollTo(0, y); }catch(err){} } }, 90);
+      }
+    };
+  }
 })();
 </script>
 </body>
