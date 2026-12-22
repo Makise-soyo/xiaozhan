@@ -317,7 +317,7 @@
   .card-mini b{display:block;font-size:9px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .card-mini .rr{font-size:8px;font-weight:700;letter-spacing:.06em}
 
-  /* 猜角色 */
+  /* 旧答题样式（v41 起不再使用） */
   .quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);position:relative}
   .q-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px}
   .q-pts{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -3321,6 +3321,44 @@ html[data-skin="mujica"] .mu-doll-card:nth-child(8){order:8;grid-column:span 2}
   html[data-skin="mujica"] .mu-doll-card:nth-child(7){order:6;grid-column:span 1}
   html[data-skin="mujica"] .mu-doll-card:nth-child(8){order:8;grid-column:span 1}
 }
+/* ===================== v41 · 移除猜角色 + 假面运势签 + 命令面板 + 随机漫游 + 阅读进度线 ===================== */
+::selection{background:rgba(163,31,60,.55);color:#fff1d2}
+#xzProgress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:9998;pointer-events:none;background:linear-gradient(90deg,#8f1730,#d9b26f 55%,#f6e1b4);transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:opacity .25s ease;box-shadow:0 0 10px rgba(217,178,111,.5)}
+#xzProgress.on{opacity:1}
+.fortune{position:relative;overflow:hidden;border:1px solid rgba(217,178,111,.26);border-radius:18px;padding:16px 18px 15px;background:linear-gradient(135deg,rgba(44,14,26,.94),rgba(16,7,12,.96) 58%,rgba(28,10,18,.94));box-shadow:0 18px 40px -30px #000,inset 0 1px 0 rgba(255,235,200,.07);display:flex;align-items:stretch;gap:14px;min-height:124px}
+.fortune::before{content:"";position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(163,31,60,.36),transparent 68%);pointer-events:none}
+.fortune::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#8f1730,#d9b26f);opacity:.85}
+.ft-mark{flex:none;width:44px;height:44px;margin-top:2px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#1b0b11;background:linear-gradient(135deg,#f2d8a5,#d9b26f 52%,#a31f3c);box-shadow:0 8px 20px -10px rgba(217,178,111,.8)}
+.ft-body{flex:1;min-width:0;position:relative;z-index:1}
+.ft-eyebrow{display:block;font-size:9px;letter-spacing:.22em;color:#b49c8b;text-transform:uppercase}
+.ft-quote{margin:6px 0 10px;font-family:"Noto Serif SC",serif;font-size:15px;line-height:1.65;color:#f3dfc2;letter-spacing:.015em}
+.ft-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ft-tags span{display:inline-flex;align-items:center;gap:4px;font-size:10px;line-height:1;padding:5px 9px;border-radius:99px;border:1px solid rgba(217,178,111,.24)}
+.ft-good{color:#f0d7a4;background:rgba(217,178,111,.09)}
+.ft-bad{color:#d99aa8;background:rgba(163,31,60,.12);border-color:rgba(163,31,60,.28)!important}
+.ft-no{position:absolute;right:14px;bottom:11px;font-family:"Noto Serif SC",serif;font-size:10px;letter-spacing:.12em;color:rgba(217,178,111,.55);z-index:1}
+.fortune.flash{animation:ftFlash .9s ease}
+@keyframes ftFlash{0%{box-shadow:0 0 0 0 rgba(217,178,111,.55),0 18px 40px -30px #000}100%{box-shadow:0 0 0 16px rgba(217,178,111,0),0 18px 40px -30px #000}}
+.xs-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 2px}
+.xs-qbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:11px;border:1px solid rgba(217,178,111,.18);background:rgba(255,255,255,.035);color:#f0e2d4;font:inherit;font-size:12.5px;text-align:left;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.xs-qbtn:hover{background:rgba(163,31,60,.22);border-color:rgba(217,178,111,.42);transform:translateY(-1px)}
+.xs-qbtn i{font-style:normal;font-size:10px;color:#b49c8b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xs-acts{display:flex;flex-wrap:wrap;gap:7px;padding:0 2px}
+.xs-act{padding:9px 13px;border-radius:99px;border:1px solid rgba(217,178,111,.28);background:rgba(217,178,111,.07);color:#f0d7a4;font:inherit;font-size:12px;cursor:pointer;transition:background .16s,border-color .16s}
+.xs-act:hover{background:rgba(163,31,60,.25);border-color:rgba(217,178,111,.55)}
+.xs-hint{padding:12px 4px 2px;font-size:10.5px;line-height:1.7;color:var(--faint,#8b766b);text-align:center}
+#randChip{white-space:nowrap}
+@media(max-width:520px){
+  .fortune{padding:13px 13px 12px;gap:10px;min-height:0}
+  .ft-mark{width:36px;height:36px;font-size:16px}
+  .ft-quote{font-size:13.5px;margin:5px 0 9px}
+  .ft-no{display:none}
+  .xs-quick{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .fortune.flash{animation:none!important}
+  .xs-qbtn,.xs-act{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -4781,7 +4819,7 @@ const SITES = [
   {n:"Anime News Network", u:"https://www.animenewsnetwork.com", t:"资讯", tag:"需代理", ok:false, d:"英文业界新闻、销量与评分。"}
 ];
 
-/* 猜角色题库 */
+/* 角色数据集（供旧数据兼容保留） */
 const CHARS = [
   ["忍野忍","物语系列"],["阿良良木历","物语系列"],["战场原黑仪","物语系列"],["八九寺真宵","物语系列"],
   ["绫波丽","新世纪福音战士"],["明日香","新世纪福音战士"],["碇真嗣","新世纪福音战士"],
@@ -4813,7 +4851,7 @@ let animeState = { q:"", type:"all", year:"all", sort:"rank", shown:60, mark:"al
 let quizState = { i:-1, right:0, total:0, answered:false, streak:0, best:0, points:0 };
 let people = [], scores = {}, marks = new Map(), markPeople = {}, cmtCount = {}, myCommentCount = 0;
 let socialReady = false, socialBroken = false, scoresBroken = false, wallBroken = false;
-let activeAnime = null, showAllRatings = false, boardMode = "quiz";
+let activeAnime = null, showAllRatings = false, boardMode = "rate";
 /* 站内评分 */
 let ratings = [], myRatings = new Map(), ratingAgg = new Map(), ratingBroken = false, ratingsReady = false;
 
@@ -5090,7 +5128,7 @@ async function renderHome(){
     </section>
     <div class="home-desktop-cols">
       <div class="home-col home-col-a"><div id="dailySec"></div><div id="siteSec"></div></div>
-      <div class="home-col home-col-b"><div id="ckSec"></div><div id="photoSec"></div><div id="hallMini"></div></div>
+      <div class="home-col home-col-b"><div id="fortuneSec"></div><div id="ckSec"></div><div id="photoSec"></div><div id="hallMini"></div></div>
     </div>
     <div class="home-foot">soyorin · 只给这几个人看的地方</div>`;
 
@@ -5100,6 +5138,7 @@ async function renderHome(){
 
   drawHomeDaily();
   drawHomeSites();
+  if (typeof drawFortune === "function") drawFortune();
   drawCheckin();
   drawHomeHall();
 
@@ -5576,16 +5615,7 @@ function renderAnime(){
       </div>
     </div>
 
-    <div class="sec">
-      <div class="sec-hd"><h3>猜角色</h3><p>答对得分，积分进成员排行榜</p></div>
-      <div class="quiz" id="quizBox">
-        <div class="q-top"><span id="qIdx">第 1 题</span><span>积分 <b class="q-pts" id="qPts">0</b></span></div>
-        <div class="q-char" id="qChar">—</div>
-        <div class="q-ask">出自哪部作品？</div>
-        <div class="opts" id="qOpts"></div>
-        <div class="q-streak" id="qStreak"></div>
-      </div>
-    </div>`;
+    `;
 
   let aqTimer = null;
   $("#aq").oninput = e => {
@@ -5624,7 +5654,6 @@ function renderAnime(){
   $("#draw10").onclick = () => drawCards(10);
 
   drawAnime();
-  nextQuestion();
   Promise.all([loadSocial(), loadRatings()]).then(() => {
     if (!document.getElementById("alist")) return;
     drawAnime();
@@ -6017,59 +6046,6 @@ function drawCards(n){
       <span style="color:#b3ada1">#${a.b || "-"}</span>
     </div>`;
   }).join("");
-}
-
-/* 猜角色 */
-const CHARS_POOL = CHARS;
-function nextQuestion(){
-  quizState.answered = false;
-  const idx = Math.floor(Math.random() * CHARS_POOL.length);
-  quizState.i = idx;
-  const [ch, ans] = CHARS_POOL[idx];
-  const pool = [...new Set(CHARS_POOL.filter(c => c[1] !== ans).map(c => c[1]))].sort(() => Math.random() - .5).slice(0, 3);
-  const opts = [...pool, ans].sort(() => Math.random() - .5);
-
-  const qChar = $("#qChar");
-  if (!qChar) return;
-  qChar.textContent = ch;
-  $("#qIdx").textContent = `第 ${quizState.total + 1} 题 · 连对 ${quizState.streak}`;
-  const pts = $("#qPts"); if (pts) pts.textContent = quizState.points;
-  const st = $("#qStreak");
-  if (st) st.textContent = quizState.streak >= 3 ? `🔥 连对 ${quizState.streak} 题，每题加成 +${Math.min(quizState.streak * 2, 10)}` : "";
-  $("#qOpts").innerHTML = opts.map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("");
-  $("#qOpts").querySelectorAll(".opt").forEach(b => {
-    b.onclick = () => {
-      if (quizState.answered) return;
-      quizState.answered = true;
-      quizState.total++;
-      const ok = b.dataset.o === ans;
-      if (ok){
-        quizState.right++; quizState.streak++;
-        if (quizState.streak > quizState.best) quizState.best = quizState.streak;
-        const gain = 10 + Math.min((quizState.streak - 1) * 2, 10);
-        quizState.points += gain;
-        b.classList.add("ok");
-        floatPoint("+" + gain);
-        saveScore();
-      } else {
-        quizState.streak = 0;
-        b.classList.add("bad");
-        $("#qOpts").querySelectorAll(".opt").forEach(x => { if (x.dataset.o === ans) x.classList.add("ok"); });
-        saveScore();
-      }
-      const pts = $("#qPts"); if (pts) pts.textContent = quizState.points;
-      setTimeout(nextQuestion, ok ? 780 : 1350);
-    };
-  });
-}
-function floatPoint(txt){
-  const box = $("#quizBox");
-  if (!box) return;
-  const el = document.createElement("div");
-  el.className = "float-pt";
-  el.textContent = txt;
-  box.appendChild(el);
-  setTimeout(() => el.remove(), 1000);
 }
 
 /* =========================================================
@@ -6933,14 +6909,12 @@ async function renderMembers(){
   });
 
   const metrics = {
-    quiz: { label:"猜角色分", pick:u => (scores[u.id] && scores[u.id].quiz_points) || 0, unit:"分",
-            sub:u => `答对 ${(scores[u.id] && scores[u.id].quiz_right) || 0} 题 · 看过 ${seenCnt[u.id] || 0} 部` },
     rate: { label:"评分部数", pick:u => rateCnt[u.id] || 0, unit:"部",
             sub:u => rateCnt[u.id] ? `平均给 ${(rateSum[u.id] / rateCnt[u.id]).toFixed(1)} 分` : "还没评过" },
     seen: { label:"看过部数", pick:u => seenCnt[u.id] || 0, unit:"部",
             sub:u => `评过 ${rateCnt[u.id] || 0} 部 · 留言 ${cmtCnt[u.id] || 0} 条` }
   };
-  const M = metrics[boardMode] || metrics.quiz;
+  const M = metrics[boardMode] || metrics.rate;
   const board = active.map(u => ({
     u, val:M.pick(u),
     qr:(scores[u.id] && scores[u.id].quiz_right) || 0,
@@ -6955,7 +6929,7 @@ async function renderMembers(){
     <div class="sec">
     <div class="sec-hd"><h3>排行榜</h3><p>${M.label} · 同分看评分和看番量</p></div>
     <div class="chips" style="margin-bottom:10px">
-      ${[["quiz","猜角色"],["rate","评分"],["seen","看番"]].map(([k,t]) =>
+      ${[["rate","评分"],["seen","看番"]].map(([k,t]) =>
         `<button class="chip ${boardMode===k?"on":""}" data-board="${k}">${t}</button>`).join("")}
     </div>
     <div class="rank-board">`;
@@ -7081,7 +7055,7 @@ async function openMember(u){
       <div class="avatar" style="background:${colorOf(u.username)}">${esc(u.username.slice(0,1))}</div>
       <div style="flex:1;min-width:0">
         <h3>${esc(u.username)}${u.role === "admin" ? ' <span class="badge admin">管理员</span>' : ""}${u.id === me.id ? ' <span class="badge" >我</span>' : ""}</h3>
-        <p>${u.status === "banned" ? "已被封禁" : "成员"} · ${sc.quiz_points || 0} 分 · 答对 ${sc.quiz_right || 0} 题</p>
+        <p>${u.status === "banned" ? "已被封禁" : "成员"} · 评分与看番记录都在这里</p>
       </div>
       <button class="mini" id="memClose">关闭</button>
     </div>
@@ -8043,7 +8017,6 @@ function badgesOf(u){
   if (rs >= 20) out.push("影评人"); else if (rs >= 5) out.push("打分员");
   if ((memberSeen[uid] || 0) >= 30) out.push("看番狂人");
   const sc = scores[uid] || {};
-  if ((sc.quiz_right || 0) >= 20) out.push("猜题王");
   if (XT.scenes.filter(s => s.user_id === uid).length >= 3) out.push("名场面收藏家");
   if (XT.res.filter(r => r.user_id === uid).length >= 3) out.push("资源分享者");
   if (XT.files.filter(f => f.user_id === uid).length >= 3) out.push("文件管理员");
@@ -8343,7 +8316,7 @@ function openSearch(){
   const mask = document.createElement("div");
   mask.className = "xs-mask";
   mask.innerHTML = `<div class="xs-box">
-    <div class="xs-top"><input class="xs-in" id="xsIn" placeholder="搜番名 / 照片 / 留言 / 成员…" autocomplete="off">
+    <div class="xs-top"><input class="xs-in" id="xsIn" placeholder="搜番名 / 照片 / 留言 / 成员，或直接跳转…" autocomplete="off">
       <button class="ico-btn" id="xsClose">✕</button></div>
     <div class="xs-list" id="xsList"><div class="xs-none">输入关键词开始搜索</div></div>
   </div>`;
@@ -8355,9 +8328,10 @@ function openSearch(){
   let timer = null;
   inp.oninput = () => {
     clearTimeout(timer);
-    timer = setTimeout(() => runSearch(inp.value.trim()), 90);
+    timer = setTimeout(() => runSearch(inp.value.trim()), 70);
   };
   inp.onkeydown = e => { if (e.key === "Escape") closeSearch(); };
+  runSearch("");
   ensurePeople().catch(() => {}).then(() => ensureSearchData()).catch(() => {});
 }
 function xsGroup(title){
@@ -8366,7 +8340,21 @@ function xsGroup(title){
 function runSearch(q){
   const host = document.getElementById("xsList");
   if (!host) return;
-  if (!q){ host.innerHTML = `<div class="xs-none">输入关键词开始搜索</div>`; return; }
+  if (!q){
+    const quick = [
+      ["home","首页","舞台大厅"],["album","相册","照片墙"],["anime","动漫库",ANIME.length + " 部番剧"],["music","音乐","点歌台 · 一起听"],
+      ["english","英语角","单词 · 四六级"],["ansy","爱素文区","爱音 × 素世"],["members","成员","排行榜"],["wall","留言墙","说点什么"],
+      ["topics","殿堂","年度名场面"],["rating","榜单","站内评分"]
+    ];
+    host.innerHTML = `<div class="xs-grp">快捷跳转</div><div class="xs-quick">${quick.map(([k,t,d]) => `<button type="button" class="xs-qbtn" data-xgo="${k}"><span>${t}</span><i>${esc(d)}</i></button>`).join("")}</div><div class="xs-grp">快捷动作</div><div class="xs-acts"><button type="button" class="xs-act" data-xact="random">🎲 随机抽一部番</button><button type="button" class="xs-act" data-xact="fortune">❦ 看今日运势签</button></div><div class="xs-hint">输入关键词搜索番剧 / 照片 / 留言 / 成员<br>Ctrl / ⌘ + K 打开命令面板 · Esc 关闭 · R 随机番剧 · G 后按 H / A / M / E / S / F 跳转</div>`;
+    host.querySelectorAll("[data-xgo]").forEach(b => b.onclick = () => { const k = b.dataset.xgo; closeSearch(); goTab(k); });
+    host.querySelectorAll("[data-xact]").forEach(b => b.onclick = () => {
+      const a = b.dataset.xact; closeSearch();
+      if (a === "random"){ if (typeof randomAnime === "function") randomAnime(); }
+      else if (typeof focusFortune === "function") focusFortune();
+    });
+    return;
+  }
   const low = q.toLowerCase();
   const hit = s => s && String(s).toLowerCase().includes(low);
   const ans = ANIME.filter(a => hit(a.zh) || hit(a.t)).sort((a, b) => (a.b || 9999) - (b.b || 9999)).slice(0, 10);
@@ -9151,6 +9139,13 @@ function injectWantChip(){
     const cnt = document.getElementById("acount");
     if (cnt && cnt.parentNode === bar) bar.insertBefore(b, cnt);
     else bar.appendChild(b);
+    if (!document.getElementById("randChip")){
+      const rc = document.createElement("button");
+      rc.id = "randChip"; rc.className = "chip"; rc.textContent = "🎲 随机一部";
+      rc.onclick = () => { if (typeof randomAnime === "function") randomAnime(); };
+      if (cnt && cnt.parentNode === bar) bar.insertBefore(rc, cnt);
+      else bar.appendChild(rc);
+    }
   };
   setTimeout(tick, 40);
 }
@@ -27385,6 +27380,99 @@ function drawEnCultureArticle(host, c){
   };
 }
 boot();
+</script>
+
+<script>
+/* ===================== v41 · 假面运势签 / 命令面板 / 随机漫游 / 键盘快捷键 / 阅读进度线 ===================== */
+(function(){
+  var bar = document.createElement('div');
+  bar.id = 'xzProgress'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var ticking = false;
+  function upd(){
+    ticking = false;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    var p = h > 60 ? Math.min(1, Math.max(0, y / h)) : 0;
+    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    bar.classList.toggle('on', p > 0.008);
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(upd); } }, { passive:true });
+  window.addEventListener('resize', upd, { passive:true });
+  setTimeout(upd, 80);
+
+  window.XZ_FORTUNES = [
+    { q:'假面戴得再久，也别忘记摘下来的那一刻。', g:'听一首老歌', b:'逞强硬撑' },
+    { q:'今夜的舞台，只为清醒的人亮灯。', g:'补一部番', b:'熬夜刷手机' },
+    { q:'月光不会催促人偶，但音乐会记得每一次转身。', g:'整理歌单', b:'把事拖到明天' },
+    { q:'越是想逃的台词，越值得大声念完。', g:'背十个单词', b:'自我怀疑' },
+    { q:'幕布落下不是结束，是为了下一次更漂亮的登场。', g:'好好休息', b:'深夜 emo' },
+    { q:'别把真心锁在后台，观众席里有人一直等你。', g:'给朋友留句话', b:'冷战' },
+    { q:'玫瑰带刺，是因为它知道温柔也需要边界。', g:'早点睡', b:'勉强自己' },
+    { q:'命运只是提线，落子的人始终是你。', g:'做完一件小事', b:'空想' },
+    { q:'灯亮之前，先把呼吸放稳。', g:'喝一杯温水', b:'空腹硬扛' },
+    { q:'所有走调的音，都能在下一小节被原谅。', g:'开口练习', b:'苛责自己' },
+    { q:'你不需要永远优雅，偶尔狼狈也很真实。', g:'看番放松', b:'内耗' },
+    { q:'舞会终会散场，但属于你的那束光不会。', g:'记录今天', b:'否定自己' }
+  ];
+  var ftStep = 0;
+  window.drawFortune = function(shuffle){
+    var host = document.getElementById('fortuneSec'); if (!host) return;
+    var n = XZ_FORTUNES.length, now = new Date();
+    if (!host.querySelector('.fortune')){
+      var seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+      ftStep = seed % n;
+      host.innerHTML = '<div class="home-sec"><div class="dy-hd"><b>假面运势签</b><span class="more" id="fortuneShuffle">再抽一签 ↻</span></div><div class="fortune" id="fortuneCard"><div class="ft-mark" aria-hidden="true">❦</div><div class="ft-body"><span class="ft-eyebrow">MASQUERADE ORACLE · 今日签</span><p class="ft-quote" id="ftQuote"></p><div class="ft-tags"><span class="ft-good" id="ftGood"></span><span class="ft-bad" id="ftBad"></span></div></div><div class="ft-no" id="ftNo"></div></div></div>';
+    }
+    if (shuffle){ var step = 1 + Math.floor(Math.random() * Math.max(1, n - 1)); ftStep = (ftStep + step) % n; }
+    var f = XZ_FORTUNES[((ftStep % n) + n) % n];
+    var q = document.getElementById('ftQuote'); if (q) q.textContent = '「' + f.q + '」';
+    var g = document.getElementById('ftGood'); if (g) g.textContent = '宜 · ' + f.g;
+    var b = document.getElementById('ftBad'); if (b) b.textContent = '忌 · ' + f.b;
+    var no = document.getElementById('ftNo'); if (no) no.textContent = '第 ' + String((((ftStep % n) + n) % n) + 1).padStart(2, '0') + ' 签';
+    var sh = document.getElementById('fortuneShuffle');
+    if (sh) sh.onclick = function(e){
+      e.stopPropagation(); drawFortune(true);
+      var c = document.getElementById('fortuneCard');
+      if (c){ c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
+    };
+  };
+  window.focusFortune = function(){
+    goTab('home');
+    setTimeout(function(){
+      var f = document.getElementById('fortuneCard');
+      if (!f) return;
+      try{ f.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){ f.scrollIntoView(); }
+      f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash');
+    }, 90);
+  };
+  window.randomAnime = function(){
+    if (typeof ANIME === 'undefined' || !ANIME.length){ toast('番剧库还在路上'); return; }
+    var a = ANIME[Math.floor(Math.random() * ANIME.length)];
+    if (typeof openAnimeSheet === 'function') openAnimeSheet(a.r);
+  };
+
+  var gPending = 0;
+  document.addEventListener('keydown', function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target || {};
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '') || t.isContentEditable) return;
+    if (document.querySelector('.xs-mask')) return;
+    var k = (e.key || '').toLowerCase();
+    if (gPending){
+      clearTimeout(gPending); gPending = 0;
+      var map = { h:'home', a:'anime', m:'music', e:'english', s:'album', f:'ansy' };
+      if (map[k]){ e.preventDefault(); goTab(map[k]); }
+      return;
+    }
+    if (k === 'g'){ gPending = setTimeout(function(){ gPending = 0; }, 900); return; }
+    if (k === 'r'){
+      if (document.querySelector('.sheet.on,#mem.on,#lb.on,#adSheet.on,#mujicaIntro')) return;
+      e.preventDefault();
+      window.randomAnime();
+    }
+  });
+})();
 </script>
 </body>
 </html>
