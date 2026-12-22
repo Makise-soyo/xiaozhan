@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>soyorin · 相册 · 动漫</title>
-<meta name="theme-color" content="#e2607b">
-<script>(function(){try{var K=["sakura","mygo","mujica","monogatari","kaguya"];var sk=localStorage.getItem("xz-skin")||"sakura";if(K.indexOf(sk)<0)sk="sakura";var th=localStorage.getItem("xz-theme");var sys=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;var eff=sk==="sakura"?(th==="dark"||th==="light"?th:(sys?"dark":"light")):"dark";document.documentElement.setAttribute("data-skin",sk);document.documentElement.setAttribute("data-theme",eff);}catch(e){}})();</script>
+<meta name="theme-color" content="#080407">
+<link rel="preload" as="image" href="https://aka.doubaocdn.com/s/2MzV5EhXBb">
+<script>(function(){try{localStorage.setItem("xz-skin","mujica");localStorage.setItem("xz-theme","dark");}catch(e){}document.documentElement.setAttribute("data-skin","mujica");document.documentElement.setAttribute("data-theme","dark");})();</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="soyorin · 动漫资料库">
 <meta property="og:description" content="1218 部动画排行、相册、聊动漫、点歌台。">
@@ -2984,9 +2985,292 @@ html[data-theme="dark"] .tskin{background:rgba(255,255,255,.045)}
 html[data-skin="mygo"] .look-skins button.on,html[data-skin="monogatari"] .look-skins button.on{color:#06131f}
 html[data-skin="kaguya"] .look-skins button.on{color:#04101f}
 
+/* ===================== v38 · 只保留 Ave Mujica · 桌面端优化 ===================== */
+.bnav-brand,.bnav-quick,.bnav-foot,.hd-crumb,.hd-search-tx,.hd-kbd{display:none}
+.home-desktop-cols{display:block}
+.tskin-grid{grid-template-columns:1fr}
+.tskin-pv{height:196px}
+.tskin[data-tskin="mujica"] .tskin-bar{display:none!important}
+.tskin[data-tskin="mujica"] .tskin-pv::after{background:linear-gradient(180deg,transparent 56%,rgba(8,4,7,.58))!important}
+.tskin[data-tskin="mujica"] .tskin-sym{color:#f2d8a5;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.tskin b{font-size:14.5px;padding-right:24px}
+.tskin small{font-size:11px;padding-right:24px}
+.tskin-ck{right:12px;bottom:12px;width:24px;height:24px;font-size:13px}
+#themeSheet .theme-box{max-width:460px!important}
+
+@media(min-width:980px){
+  html[data-skin="mujica"]{scrollbar-color:rgba(217,178,111,.42) #080407}
+  html[data-skin="mujica"] body{overflow-x:clip}
+  html[data-skin="mujica"]::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(217,178,111,.58),rgba(163,31,60,.55));border-radius:20px;border:2px solid transparent;background-clip:padding-box}
+
+  /* 顶栏：让出左侧导航，改为桌面工具条 */
+  html[data-skin="mujica"] header{margin-left:220px;box-shadow:0 16px 36px -30px #000!important}
+  html[data-skin="mujica"] .hd{max-width:none;min-height:68px;padding:0 max(34px,calc((100vw - 220px - 1260px)/2));gap:12px}
+  html[data-skin="mujica"] .hd .logo{display:none}
+  html[data-skin="mujica"] .hd .ico-btn,html[data-skin="mujica"] .hd .bell{width:38px;height:38px}
+  html[data-skin="mujica"] .hd #searchBtn{width:252px;height:38px;border-radius:12px;justify-content:flex-start;gap:9px;padding:0 12px;background:rgba(24,10,16,.86)!important;border-color:rgba(217,178,111,.2)!important;box-shadow:0 10px 22px -18px #000!important}
+  html[data-skin="mujica"] .hd #searchBtn:hover{background:rgba(42,15,25,.94)!important;border-color:rgba(237,210,154,.42)!important;transform:none}
+  html[data-skin="mujica"] .hd #searchBtn svg{width:16px!important;height:16px!important;flex:none;color:#d9b26f}
+  html[data-skin="mujica"] .hd-search-tx{display:block;flex:1;text-align:left;font-size:12px;font-weight:400;letter-spacing:.02em;color:#937b70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-skin="mujica"] .hd-kbd{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;border:1px solid rgba(217,178,111,.22);background:rgba(217,178,111,.07);font-family:inherit;font-size:11px;color:#b49c8b;flex:none}
+  html[data-skin="mujica"] .hd-crumb{display:flex;align-items:center;gap:12px;font-family:"Noto Serif SC",serif;font-size:14px;letter-spacing:.1em;color:#c9b19c;white-space:nowrap}
+  html[data-skin="mujica"] .hd-crumb::before{content:"";width:1px;height:17px;background:rgba(217,178,111,.26)}
+  html[data-skin="mujica"] .hd .me-chip{max-width:none;gap:8px;padding:4px 11px 4px 5px;border-radius:99px;border:1px solid rgba(217,178,111,.18);background:rgba(217,178,111,.055)}
+  html[data-skin="mujica"] .hd .me-chip b{display:block;font-size:12px;color:#e7d3b9}
+  html[data-skin="mujica"] .hd .me-chip .dot{width:29px;height:29px;font-size:11px}
+  html[data-skin="mujica"] .hd .quit{padding:7px 12px;border-radius:99px;font-size:11.5px;background:rgba(255,255,255,.035);border-color:rgba(217,178,111,.18)}
+  html[data-skin="mujica"] .subnav{background:rgba(8,4,7,.72)!important}
+  html[data-skin="mujica"] .subnav-in{max-width:none;padding:0 max(34px,calc((100vw - 220px - 1260px)/2)) 11px;gap:8px}
+  html[data-skin="mujica"] .sub-btn{padding:6px 16px;font-size:12.5px}
+
+  /* 左侧固定导航 */
+  html[data-skin="mujica"] .bnav{
+    left:0;right:auto;top:0;bottom:0;width:220px;height:100vh;z-index:60;
+    display:flex;flex-direction:column;align-items:stretch;
+    padding:26px 16px calc(18px + env(safe-area-inset-bottom,0px))!important;
+    background:radial-gradient(360px 260px at 50% 0%,rgba(163,31,60,.36),transparent 70%),linear-gradient(180deg,#13070d 0%,#090408 52%,#050204 100%)!important;
+    border-top:none!important;border-right:1px solid rgba(217,178,111,.24)!important;box-shadow:20px 0 48px -34px #000!important;
+  }
+  html[data-skin="mujica"] .bnav::before{left:0;right:0;top:auto;bottom:0;height:2px;background:linear-gradient(90deg,transparent,rgba(217,178,111,.5),rgba(163,31,60,.75),transparent)!important}
+  html[data-skin="mujica"] .bnav::after{content:"❦";position:absolute;right:-16px;bottom:74px;font-size:170px;line-height:1;color:rgba(217,178,111,.04);pointer-events:none;z-index:0}
+  html[data-skin="mujica"] .bnav-brand{display:flex;align-items:center;gap:11px;padding:0 8px;margin-bottom:30px;position:relative;z-index:1}
+  html[data-skin="mujica"] .bnav-brand i{width:42px;height:42px;border-radius:13px;flex:none;background:url('https://aka.doubaocdn.com/s/2MzV5EhXBb') center 32%/cover no-repeat;box-shadow:0 0 0 2px #0a0508,0 0 0 3.5px rgba(217,178,111,.5),0 8px 18px -8px rgba(163,31,60,.75)}
+  html[data-skin="mujica"] .bnav-brand b{display:block;font-family:"Noto Serif SC",serif;font-size:21px;line-height:1.15;letter-spacing:.12em;color:#f2d8a5}
+  html[data-skin="mujica"] .bnav-brand span{display:block;margin-top:2px;font-size:9px;letter-spacing:.18em;color:#b49c8b;text-transform:uppercase}
+  html[data-skin="mujica"] .bnav-in{max-width:none;width:100%;margin:0;display:flex;flex-direction:column;gap:7px;position:relative;z-index:1}
+  html[data-skin="mujica"] .bnav .nav-btn{flex-direction:row;justify-content:flex-start;gap:11px;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid transparent;font-size:13.5px;letter-spacing:.09em;color:#b9a08f!important}
+  html[data-skin="mujica"] .bnav .bnav-ic{width:28px;height:28px;border-radius:9px;background:rgba(217,178,111,.07);color:#c9ad8f;flex:none}
+  html[data-skin="mujica"] .bnav .nav-btn:hover{background:rgba(217,178,111,.06)!important;color:#f0d7a4!important}
+  html[data-skin="mujica"] .bnav .nav-btn.on{background:linear-gradient(100deg,rgba(163,31,60,.45),rgba(163,31,60,.12) 64%,transparent)!important;border-color:rgba(217,178,111,.3);color:#f6e0b4!important;box-shadow:inset 2px 0 0 #d9b26f!important}
+  html[data-skin="mujica"] .bnav .nav-btn.on .bnav-ic{background:linear-gradient(135deg,#edd29a,#c9974c 46%,#8f1730);color:#19090e;transform:none;box-shadow:0 8px 16px -9px rgba(217,178,111,.65)}
+  html[data-skin="mujica"] .bnav .nav-btn.on::after{display:none}
+  html[data-skin="mujica"] .bnav-quick{display:block;margin-top:24px;padding-top:18px;border-top:1px solid rgba(217,178,111,.14);position:relative;z-index:1}
+  html[data-skin="mujica"] .bnav-quick-t{display:block;margin:0 9px 8px;font-size:9px;letter-spacing:.22em;color:#836a5f}
+  html[data-skin="mujica"] .bnav-quick-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;border-radius:9px;background:transparent;color:#b49c8b;font-size:12px;text-align:left;cursor:pointer;transition:background .16s,color .16s}
+  html[data-skin="mujica"] .bnav-quick-btn::after{content:"›";opacity:.35}
+  html[data-skin="mujica"] .bnav-quick-btn:hover{background:rgba(217,178,111,.07);color:#f0d7a4}
+  html[data-skin="mujica"] .bnav-quick-btn.on{color:#f2d8a5;background:rgba(217,178,111,.09)}
+  html[data-skin="mujica"] .bnav-foot{display:block;margin-top:auto;padding:12px 8px 0;font-size:9px;letter-spacing:.12em;color:#6e5850;position:relative;z-index:1}
+
+  /* 主内容区 */
+  html[data-skin="mujica"] main{margin:0 0 0 220px!important;max-width:none!important;min-height:calc(100vh - 68px);padding:28px max(34px,calc((100vw - 220px - 1260px)/2)) 68px!important}
+  html[data-skin="mujica"] main.xz-view:not(.xz-view-home)::before{height:168px;border-radius:22px;margin-bottom:20px;padding:24px 30px;font-size:22px;letter-spacing:.08em}
+
+  /* 首页：双栏主视觉 + 六宫格入口 + 四列图廊 + 双栏仪表盘 */
+  html[data-skin="mujica"] .xz-view-home .home-hero{
+    display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);column-gap:36px;align-items:center;
+    min-height:436px;padding:34px 36px;margin:0 0 18px;border-radius:24px;
+  }
+  html[data-skin="mujica"] .xz-view-home .home-hero-top{grid-column:1;grid-row:1;align-self:end}
+  html[data-skin="mujica"] .xz-view-home .home-hero h2{grid-column:1;grid-row:2;margin:22px 0 12px;font-size:40px;line-height:1.24;letter-spacing:.06em}
+  html[data-skin="mujica"] .xz-view-home .home-sub{grid-column:1;grid-row:3;font-size:14px;line-height:1.7;letter-spacing:.04em}
+  html[data-skin="mujica"] .xz-view-home .home-stats{grid-column:1;grid-row:4;margin-top:26px;gap:10px;align-self:start}
+  html[data-skin="mujica"] .xz-view-home .home-stats>div{padding:12px 14px;border-radius:13px}
+  html[data-skin="mujica"] .xz-view-home .home-stats b{font-size:25px}
+  html[data-skin="mujica"] .xz-view-home .home-stats span{font-size:11px;margin-top:3px}
+  html[data-skin="mujica"] .xz-view-home .home-hero-art{grid-column:2;grid-row:1/5;margin:0;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:10px;border-radius:18px}
+  html[data-skin="mujica"] .xz-view-home .home-hero-art::before{left:16px;top:16px;font-size:10px;padding:4px 10px}
+  html[data-skin="mujica"] .xz-view-home .home-hero-art img{width:100%;height:auto;max-height:430px;object-fit:contain}
+  html[data-skin="mujica"] .home-tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin:0 0 18px}
+  html[data-skin="mujica"] .home-tiles .ht{min-height:96px;padding:14px 14px 13px;border-radius:15px}
+  html[data-skin="mujica"] .home-tiles .ht b{font-size:16px}
+  html[data-skin="mujica"] .home-tiles .ht-d{margin-top:5px;padding-right:36px;font-size:10.5px}
+  html[data-skin="mujica"] .mu-doll-gallery{margin-bottom:20px;padding:18px 16px 8px;border-radius:22px}
+  html[data-skin="mujica"] .mu-doll-hd{padding:0 4px 14px}
+  html[data-skin="mujica"] .mu-doll-hd b{font-size:19px}
+  html[data-skin="mujica"] .mu-doll-hd span{font-size:10.5px}
+  html[data-skin="mujica"] .mu-doll-grid{column-gap:14px}
+  html[data-skin="mujica"] .mu-doll-card{width:calc(100% - 14px);margin:0 14px 14px 0;border-radius:15px}
+  html[data-skin="mujica"] .mu-doll-card figcaption{padding:10px 12px 11px}
+  html[data-skin="mujica"] .mu-doll-card figcaption b{font-size:13px}
+  html[data-skin="mujica"] .mu-doll-card figcaption span{font-size:10.5px;margin-top:3px}
+  html[data-skin="mujica"] .home-desktop-cols{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:20px;align-items:start}
+  html[data-skin="mujica"] .home-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+  html[data-skin="mujica"] .home-desktop-cols .home-sec{margin-bottom:0}
+  html[data-skin="mujica"] .home-desktop-cols #ckSec .ck-wrap{margin-bottom:0}
+  html[data-skin="mujica"] .home-daily{padding:16px 18px;gap:16px}
+  html[data-skin="mujica"] .home-foot{margin-top:22px;padding-bottom:6px}
+
+  /* 子页：工具条与网格 */
+  html[data-skin="mujica"] .toolbar.tb-row{flex-direction:row!important;align-items:center!important;flex-wrap:wrap;gap:12px!important;padding:14px 16px!important}
+  html[data-skin="mujica"] .toolbar.tb-row .anime-search{flex:1 1 280px}
+  html[data-skin="mujica"] .toolbar.tb-row .anime-filters{display:flex;gap:8px;flex:1.6 1 520px}
+  html[data-skin="mujica"] .toolbar.tb-row .af{flex:1;min-width:108px}
+  html[data-skin="mujica"] .toolbar.tb-row .ayear-quick{flex:1 1 100%}
+  html[data-skin="mujica"] main.xz-view-anime .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+  html[data-skin="mujica"] main.xz-view-anime .grid.g4{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+
+  /* 桌面弹层居中 */
+  html[data-skin="mujica"] .sheet{align-items:center!important;padding:24px}
+  html[data-skin="mujica"] .sheet-box{max-width:560px;border-radius:22px!important;padding:22px 24px!important;animation:xzPop .22s ease}
+  html[data-skin="mujica"] #themeSheet .theme-box{max-width:480px!important;padding:24px 24px 22px!important;border:1px solid rgba(217,178,111,.24);box-shadow:0 28px 70px -30px #000}
+  html[data-skin="mujica"] #themeSheet .grab{display:none}
+  html[data-skin="mujica"] #themeSheet .tskin-sub{margin:5px 0 16px!important;font-size:12px!important}
+  html[data-skin="mujica"] #themeSheet .tskin-pv{height:236px}
+  html[data-skin="mujica"] #themeSheet .tskin{padding:10px;background:rgba(255,255,255,.03)}
+  html[data-skin="mujica"] #themeSheet .tskin:hover{transform:none}
+  html[data-skin="mujica"] .grab{display:none}
+  @keyframes xzPop{from{transform:translateY(10px) scale(.985);opacity:.4}to{transform:none;opacity:1}}
+
+  /* 浮层与播放条避开左侧导航 */
+  html[data-skin="mujica"] .mu-bar,html[data-skin="mujica"] .mu3-bar{left:calc(50% + 110px)!important;bottom:18px!important;width:min(calc(100vw - 220px - 48px),760px)!important}
+  html[data-skin="mujica"] .mu-stage{left:calc(50% + 110px);width:min(calc(100vw - 220px - 48px),780px)}
+  html[data-skin="mujica"] #totop{bottom:26px!important;right:26px!important}
+  html[data-skin="mujica"] .toast{bottom:26px!important}
+}
+
+@media(min-width:1320px){
+  html[data-skin="mujica"] main.xz-view-anime .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+
+/* ===================== v38 · 开场进入动画：五人图由近到远 → 欢迎语 → 进场 ===================== */
+html.mj-intro-lock body{overflow:hidden!important}
+html.mj-intro-lock header,html.mj-intro-lock main{filter:blur(6px) brightness(.66);opacity:.56}
+html.mj-intro-leave header,html.mj-intro-leave main{transition:filter .9s ease,opacity .9s ease}
+#mujicaIntro{
+  position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(13px,2.1vh,24px);
+  padding:22px;overflow:hidden;pointer-events:none;color:#f5eadc;
+  background:radial-gradient(ellipse at 50% 34%,rgba(163,31,60,.4),transparent 56%),radial-gradient(circle at 84% 12%,rgba(217,178,111,.14),transparent 38%),linear-gradient(180deg,#070306 0%,#12060d 48%,#050204 100%);
+}
+#mujicaIntro::before{
+  content:"";position:absolute;inset:-8%;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(237,210,154,.04) 0 1px,transparent 1px 68px),linear-gradient(180deg,transparent 62%,rgba(0,0,0,.35));
+  -webkit-mask-image:radial-gradient(ellipse at 50% 46%,#000 12%,transparent 76%);mask-image:radial-gradient(ellipse at 50% 46%,#000 12%,transparent 76%);
+}
+#mujicaIntro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 36%,rgba(3,1,2,.82) 100%)}
+.mj-intro-orn{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg);z-index:0;font-size:clamp(220px,34vw,540px);line-height:1;color:rgba(217,178,111,.038);pointer-events:none;user-select:none}
+.mj-intro-frame{
+  position:relative;z-index:2;flex:none;width:min(74vw,840px,calc(54vh*1.5));aspect-ratio:3/2;
+  border-radius:16px;overflow:hidden;border:1px solid rgba(237,210,154,.5);background:#0b0508;
+  box-shadow:0 0 0 6px rgba(8,4,7,.72),0 0 0 7px rgba(217,178,111,.2),0 30px 90px -26px rgba(163,31,60,.82),0 0 70px rgba(217,178,111,.12);
+}
+.mj-intro-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,4,7,.16),transparent 30%,rgba(8,4,7,.28) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 6px);opacity:.4}
+.mj-intro-frame img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:53% 44%;transform:scale(2.45);filter:blur(9px) brightness(.42) saturate(.7);will-change:transform,filter}
+@keyframes mjFrameIn{0%{opacity:.72;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes mjZoomOut{
+  0%{transform:scale(2.45);filter:blur(9px) brightness(.42) saturate(.7)}
+  16%{filter:blur(4px) brightness(.62) saturate(.8)}
+  55%{transform:scale(1.36);filter:blur(1px) brightness(.88) saturate(.95)}
+  100%{transform:scale(1);filter:blur(0) brightness(1) saturate(1)}
+}
+.mj-intro-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;max-width:92vw;text-align:center}
+.mj-intro-eyebrow{display:flex;align-items:center;gap:14px;font-size:clamp(9px,1.1vw,12px);letter-spacing:.42em;color:#d9b26f;opacity:0}
+.mj-intro-eyebrow::before,.mj-intro-eyebrow::after{content:"";width:clamp(24px,5vw,72px);height:1px}
+.mj-intro-eyebrow::before{background:linear-gradient(90deg,transparent,rgba(217,178,111,.56))}
+.mj-intro-eyebrow::after{background:linear-gradient(90deg,rgba(217,178,111,.56),transparent)}
+.mj-intro-title{
+  margin:2px 0 0;font-family:"Noto Serif SC",Georgia,serif;font-weight:700;font-size:clamp(24px,3.2vw,40px);line-height:1.42;letter-spacing:.12em;
+  color:#f7e3bb;text-wrap:balance;text-shadow:0 2px 24px rgba(163,31,60,.65),0 0 30px rgba(217,178,111,.18);
+  opacity:0;filter:blur(12px);
+}
+.mj-intro-title em{font-style:normal;background:linear-gradient(180deg,#fff3d4 0%,#e7c37d 54%,#b8863f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 12px rgba(163,31,60,.6))}
+.mj-intro-sub{margin:5px 0 0;font-size:clamp(10px,1.15vw,13px);letter-spacing:.26em;color:#b49c8b;opacity:0}
+@keyframes mjFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mjTitleIn{
+  0%{opacity:0;filter:blur(14px);letter-spacing:.34em;transform:translateY(10px) scale(.97)}
+  55%{opacity:1}
+  100%{opacity:1;filter:blur(0);letter-spacing:.1em;transform:none}
+}
+@keyframes mjIntroOut{0%{opacity:1;transform:scale(1);visibility:visible}100%{opacity:0;transform:scale(1.035);visibility:hidden}}
+.mj-intro-skip{
+  position:absolute;right:clamp(14px,2.4vw,30px);top:clamp(14px,2.4vw,26px);z-index:6;pointer-events:auto;
+  border:1px solid rgba(217,178,111,.3);background:rgba(10,5,8,.56);color:#c9b19c;font-family:inherit;font-size:11px;letter-spacing:.16em;
+  padding:8px 13px;border-radius:99px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s,color .2s,background .2s;
+}
+.mj-intro-skip:hover{border-color:rgba(237,210,154,.62);color:#f6e0b4;background:rgba(34,11,20,.8)}
+.mj-spark{position:absolute;z-index:1;width:6px;height:6px;border-radius:64% 8% 64% 8%;background:linear-gradient(140deg,#e0a35f,#a31f3c);box-shadow:0 0 12px rgba(237,210,154,.4);opacity:0;pointer-events:none}
+.mj-spark.s1{left:11%;top:66%;animation-delay:.25s}
+.mj-spark.s2{left:21%;top:24%;animation-delay:1.05s}
+.mj-spark.s3{left:81%;top:27%;animation-delay:.65s}
+.mj-spark.s4{left:88%;top:69%;animation-delay:1.55s}
+.mj-spark.s5{left:68%;top:83%;animation-delay:.1s}
+.mj-spark.s6{left:30%;top:79%;animation-delay:1.85s}
+@keyframes mjSpark{0%{opacity:0;transform:translate3d(0,18px,0) rotate(0deg) scale(.6)}20%{opacity:.82}75%{opacity:.45}100%{opacity:0;transform:translate3d(28px,-72px,0) rotate(110deg) scale(1)}}
+/* 页面脚本就绪后再开幕，保证每次都能看到完整动画 */
+html.mj-intro-play #mujicaIntro{animation:mjIntroOut .8s cubic-bezier(.4,0,.2,1) 3.06s forwards}
+html.mj-intro-play .mj-intro-frame{animation:mjFrameIn .85s cubic-bezier(.2,.8,.2,1) both}
+html.mj-intro-play .mj-intro-frame img{animation:mjZoomOut 2.08s cubic-bezier(.16,.82,.24,1) both}
+html.mj-intro-play .mj-intro-eyebrow{animation:mjFadeUp .7s ease .92s forwards}
+html.mj-intro-play .mj-intro-title{animation:mjTitleIn 1.05s cubic-bezier(.18,.78,.22,1) 1.22s forwards}
+html.mj-intro-play .mj-intro-sub{animation:mjFadeUp .75s ease 1.72s forwards}
+html.mj-intro-play .mj-spark{animation:mjSpark 4.8s ease-in-out infinite}
+html.mj-intro-play .mj-spark.s1{animation-delay:.25s}
+html.mj-intro-play .mj-spark.s2{animation-delay:1.05s}
+html.mj-intro-play .mj-spark.s3{animation-delay:.65s}
+html.mj-intro-play .mj-spark.s4{animation-delay:1.55s}
+html.mj-intro-play .mj-spark.s5{animation-delay:.1s}
+html.mj-intro-play .mj-spark.s6{animation-delay:1.85s}
+@media(max-width:520px){
+  #mujicaIntro{gap:14px;padding:18px}
+  .mj-intro-frame{width:min(86vw,840px,calc(52vh*1.5));border-radius:13px}
+  .mj-intro-title{font-size:22px;line-height:1.5;letter-spacing:.08em}
+  .mj-intro-sub{letter-spacing:.18em}
+  .mj-intro-skip{font-size:10px;padding:7px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+  #mujicaIntro{display:none!important}
+  html.mj-intro-lock body{overflow:auto!important}
+  html.mj-intro-lock header,html.mj-intro-lock main{filter:none!important;opacity:1!important}
+}
 </style>
 </head>
 <body>
+
+<div id="mujicaIntro" role="presentation" aria-hidden="true">
+  <button class="mj-intro-skip" id="mjIntroSkip" type="button" aria-label="跳过开场动画">跳过 SKIP</button>
+  <div class="mj-intro-orn" aria-hidden="true">❦</div>
+  <i class="mj-spark s1"></i><i class="mj-spark s2"></i><i class="mj-spark s3"></i><i class="mj-spark s4"></i><i class="mj-spark s5"></i><i class="mj-spark s6"></i>
+  <div class="mj-intro-frame"><img src="https://aka.doubaocdn.com/s/2MzV5EhXBb" width="1200" height="800" alt="Ave Mujica 五人假面舞会" fetchpriority="high" decoding="async"></div>
+  <div class="mj-intro-copy">
+    <span class="mj-intro-eyebrow">AVE MUJICA · MASQUERADE</span>
+    <h1 class="mj-intro-title">欢迎来到 <em>Ave Mujica</em> 的世界</h1>
+    <p class="mj-intro-sub">假面舞会启幕 · 提线人偶剧场</p>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('mujicaIntro');
+  if(!el) return;
+  var de=document.documentElement, reduce=false;
+  try{ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduce){ el.remove(); return; }
+  de.classList.add('mj-intro-lock');
+  var done=false;
+  function unlock(){
+    de.classList.add('mj-intro-leave');
+    de.classList.remove('mj-intro-lock');
+    setTimeout(function(){ de.classList.remove('mj-intro-leave'); }, 1150);
+  }
+  function leave(){
+    if(done) return; done=true;
+    unlock();
+    setTimeout(function(){ if(el.parentNode) el.remove(); }, 880);
+  }
+  function skip(){
+    if(done) return; done=true;
+    el.style.animation='none';
+    el.style.transition='opacity .28s ease, transform .28s ease';
+    void el.offsetWidth;
+    el.style.opacity='0'; el.style.transform='scale(1.03)';
+    unlock();
+    setTimeout(function(){ if(el.parentNode) el.remove(); }, 320);
+  }
+  var btn=document.getElementById('mjIntroSkip');
+  if(btn) btn.addEventListener('click', skip);
+  var started=false;
+  function start(){
+    if(done||started) return; started=true;
+    requestAnimationFrame(function(){
+      if(done) return;
+      de.classList.add('mj-intro-play');
+      setTimeout(leave, 3060);
+      setTimeout(function(){ if(el.parentNode) el.remove(); de.classList.remove('mj-intro-lock','mj-intro-leave'); }, 4000);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
+</script>
 
 <div id="root"></div>
 <div id="offline">当前网络似乎断开了，操作可能失败</div>
@@ -3012,9 +3296,8 @@ html[data-skin="kaguya"] .look-skins button.on{color:#04101f}
   <div class="sheet-box theme-box">
     <div class="grab"></div>
     <div class="tskin-hd"><b>主题装扮</b><button class="tskin-close" id="tskinClose" type="button" aria-label="关闭">×</button></div>
-    <p class="tskin-sub">选一套喜欢的氛围，切换后会自动记住</p>
+    <p class="tskin-sub">Ave Mujica · 暗黑假面人偶，已固定为站内唯一主题</p>
     <div class="tskin-grid" id="tskinGrid"></div>
-    <div class="tskin-mode" id="tskinMode"><span>樱色幻想 · 明暗</span><button type="button" data-smode="light">☀ 白天</button><button type="button" data-smode="dark">☾ 夜晚</button></div>
   </div>
 </div>
 
@@ -4618,11 +4901,10 @@ async function renderHome(){
         <figure class="mu-doll-card"><img src="${src}" width="${w}" height="${h}" alt="${esc(n)}" loading="lazy" decoding="async"><figcaption><b>${esc(n)}</b><span>${esc(c)}</span></figcaption></figure>`).join("")}
       </div>
     </section>
-    <div class="home-sec" id="dailySec"></div>
-    <div id="siteSec"></div>
-    <div id="ckSec"></div>
-    <div id="photoSec"></div>
-    <div id="hallMini"></div>
+    <div class="home-desktop-cols">
+      <div class="home-col home-col-a"><div id="dailySec"></div><div id="siteSec"></div></div>
+      <div class="home-col home-col-b"><div id="ckSec"></div><div id="photoSec"></div><div id="hallMini"></div></div>
+    </div>
     <div class="home-foot">soyorin · 只给这几个人看的地方</div>`;
 
   $("#main").querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
@@ -7737,16 +8019,12 @@ openAnimeSheet = function(rank){
 
 /* ===================== v3 新增：主题 / 封面 / 搜索 / 动态 / 报告 ===================== */
 
-/* --- 深色模式 + 多主题皮肤 --- */
+/* --- 唯一主题：Ave Mujica · 暗黑假面人偶（不再提供其他皮肤与日夜切换） --- */
 const THEME_KEY = "xz-theme";
 const SKIN_KEY = "xz-skin";
-const SKIN_ORDER = ["sakura", "mygo", "mujica", "monogatari", "kaguya"];
+const SKIN_ORDER = ["mujica"];
 const SKINS = {
-  sakura: { name:"樱色幻想", sub:"粉樱 × 玻璃糖纸", sym:"❀", tag:"SAKURA", colors:["#ff8fb4","#f06a96","#a98bf8"], themeLight:"#f7f5f2", themeDark:"#131316", darkOnly:false },
-  mygo: { name:"MyGO!!!!!", sub:"雨夜 Livehouse", sym:"♪", tag:"MYGO", colors:["#35d6ff","#5a9dff","#b36bff"], themeDark:"#07131f", darkOnly:true },
-  mujica: { name:"Ave Mujica", sub:"暗黑假面人偶", sym:"❦", tag:"MUJICA", colors:["#edd29a","#a31f3c","#14070d"], themeDark:"#080407", darkOnly:true },
-  monogatari: { name:"物语 · 星空黑仪", sub:"紫夜星轨", sym:"✧", tag:"MONOGATARI", colors:["#b894ff","#8460f6","#e3507f"], themeDark:"#090712", darkOnly:true },
-  kaguya: { name:"超时空辉夜姬", sub:"赛博和风", sym:"◈", tag:"KAGUYA", colors:["#3ff2ff","#5a8dff","#ff54d8"], themeDark:"#050a1a", darkOnly:true }
+  mujica: { name:"Ave Mujica", sub:"暗黑假面人偶", sym:"❦", tag:"MUJICA", colors:["#edd29a","#a31f3c","#14070d"], themeDark:"#080407", darkOnly:true }
 };
 const XZ_SKIN_SVG = {
   light: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2z"/></svg>`,
@@ -7756,90 +8034,43 @@ const XZ_SKIN_SVG = {
   monogatari: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.6 6.2 6.6.5-5 4.3 1.6 6.4L12 16.6l-5.8 3.6 1.6-6.4-5-4.3 6.6-.5z"/><circle cx="19" cy="4" r="1" fill="currentColor" stroke="none"/></svg>`,
   kaguya: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 8l3 4-3 4-3-4z"/></svg>`
 };
-let siteTheme = "light";
-let siteSkin = "sakura";
-function themePref(){ try{ const v = localStorage.getItem(THEME_KEY); return v === "dark" || v === "light" ? v : ""; }catch(e){ return ""; } }
-function skinPref(){ try{ const v = localStorage.getItem(SKIN_KEY); return SKIN_ORDER.indexOf(v) >= 0 ? v : "sakura"; }catch(e){ return "sakura"; } }
-function sysDark(){ try{ return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }catch(e){ return false; } }
-siteTheme = themePref() || (sysDark() ? "dark" : "light");
-siteSkin = skinPref();
-try{
-  if (window.matchMedia){
-    const mq = matchMedia("(prefers-color-scheme: dark)");
-    const onSys = e => { if (!themePref() && siteSkin === "sakura"){ siteTheme = e.matches ? "dark" : "light"; applyTheme(siteTheme); } };
-    if (mq.addEventListener) mq.addEventListener("change", onSys);
-    else if (mq.addListener) mq.addListener(onSys);
-  }
-}catch(e){}
-function themeBtnHtml(){
-  if (siteSkin !== "sakura") return XZ_SKIN_SVG[siteSkin] || XZ_SKIN_SVG.light;
-  return siteTheme === "dark" ? XZ_SKIN_SVG.dark : XZ_SKIN_SVG.light;
-}
-function applyTheme(t){
-  if (t === "dark" || t === "light") siteTheme = t;
-  if (SKIN_ORDER.indexOf(siteSkin) < 0) siteSkin = "sakura";
-  const eff = (siteSkin === "sakura") ? siteTheme : "dark";
+let siteTheme = "dark";
+let siteSkin = "mujica";
+function themePref(){ return "dark"; }
+function skinPref(){ return "mujica"; }
+function sysDark(){ return true; }
+function themeBtnHtml(){ return XZ_SKIN_SVG.mujica || XZ_SKIN_SVG.dark; }
+function applyTheme(){
+  siteTheme = "dark"; siteSkin = "mujica";
+  try{ localStorage.setItem(SKIN_KEY, "mujica"); localStorage.setItem(THEME_KEY, "dark"); }catch(e){}
   const de = document.documentElement;
-  de.setAttribute("data-skin", siteSkin);
-  de.setAttribute("data-theme", eff);
+  de.setAttribute("data-skin", "mujica");
+  de.setAttribute("data-theme", "dark");
   const b = document.getElementById("themeBtn");
   if (b){
     b.innerHTML = themeBtnHtml();
-    b.title = "主题装扮"; b.setAttribute("aria-label", "切换主题装扮");
+    b.title = "唯一主题 · Ave Mujica 暗黑假面人偶"; b.setAttribute("aria-label", "查看当前主题");
   }
   const m = document.querySelector('meta[name="theme-color"]');
-  if (m){
-    const conf = SKINS[siteSkin] || SKINS.sakura;
-    m.setAttribute("content", siteSkin === "sakura" ? (siteTheme === "dark" ? conf.themeDark : conf.themeLight) : conf.themeDark);
-  }
+  if (m) m.setAttribute("content", "#080407");
 }
 function setSkin(skin, silent){
-  if (SKIN_ORDER.indexOf(skin) < 0) skin = "sakura";
-  siteSkin = skin;
-  try{ localStorage.setItem(SKIN_KEY, siteSkin); }catch(e){}
-  applyTheme(siteTheme);
-  if (!silent){
-    const nm = SKINS[siteSkin] ? SKINS[siteSkin].name : "樱色幻想";
-    toast(siteSkin === "sakura" ? "回到樱色幻想" : nm + " 主题已换上");
-  }
+  siteSkin = "mujica"; siteTheme = "dark";
+  applyTheme();
+  if (!silent) toast("站内只有 Ave Mujica · 暗黑假面人偶");
   try{ if (document.getElementById("lookSec") && typeof drawLook === "function") drawLook(); }catch(e){}
 }
-function toggleTheme(){
-  if (siteSkin !== "sakura"){ siteSkin = "sakura"; try{ localStorage.setItem(SKIN_KEY, "sakura"); }catch(e){} siteTheme = "light"; }
-  else siteTheme = siteTheme === "dark" ? "light" : "dark";
-  try{ localStorage.setItem(THEME_KEY, siteTheme); }catch(e){}
-  applyTheme(siteTheme);
-  toast(siteTheme === "dark" ? "夜晚模式已开启" : "回到白天");
-}
+function toggleTheme(){ applyTheme(); toast("Ave Mujica · 暗黑假面人偶"); }
 function renderThemeSheet(){
   const grid = document.getElementById("tskinGrid");
   if (!grid) return;
-  grid.innerHTML = SKIN_ORDER.map(k => {
-    const s = SKINS[k];
-    const on = siteSkin === k;
-    return `<button class="tskin${on ? " on" : ""}" type="button" data-tskin="${k}" style="--c1:${s.colors[0]};--c2:${s.colors[1]};--c3:${s.colors[2]}">
+  const s = SKINS.mujica;
+  grid.innerHTML = `<button class="tskin on" type="button" data-tskin="mujica" style="--c1:${s.colors[0]};--c2:${s.colors[1]};--c3:${s.colors[2]}">
       <span class="tskin-pv"><em>${s.tag}</em><i class="tskin-sym">${s.sym}</i><i class="tskin-bar"></i><i class="tskin-bar s"></i></span>
-      <b>${s.name}</b><small>${s.sub}${k === "sakura" ? " · 支持日夜" : ""}</small>${on ? '<span class="tskin-ck">✓</span>' : ""}
+      <b>${s.name}</b><small>${s.sub} · 唯一主题</small><span class="tskin-ck">✓</span>
     </button>`;
-  }).join("");
-  grid.querySelectorAll("[data-tskin]").forEach(b => {
-    b.onclick = () => { const k = b.dataset.tskin; if (k !== siteSkin) setSkin(k); closeThemePicker(); };
-  });
-  const mode = document.getElementById("tskinMode");
-  if (mode){
-    mode.style.display = siteSkin === "sakura" ? "" : "none";
-    mode.querySelectorAll("[data-smode]").forEach(b => {
-      b.classList.toggle("on", b.dataset.smode === siteTheme);
-      b.onclick = () => {
-        const th = b.dataset.smode;
-        siteTheme = th;
-        try{ localStorage.setItem(THEME_KEY, th); }catch(e){}
-        applyTheme(siteTheme);
-        renderThemeSheet();
-        toast(th === "dark" ? "樱色幻想 · 夜晚模式" : "樱色幻想 · 白天模式");
-      };
-    });
-  }
+  const card = grid.querySelector("[data-tskin]");
+  if (card) card.onclick = () => closeThemePicker();
 }
 function openThemePicker(){
   const el = document.getElementById("themeSheet");
@@ -7848,11 +8079,12 @@ function openThemePicker(){
     el._bound = true;
     el.onclick = e => { if (e.target === el || e.target.id === "tskinClose") closeThemePicker(); };
   }
+  applyTheme();
   renderThemeSheet();
   el.classList.add("on");
 }
 function closeThemePicker(){ const el = document.getElementById("themeSheet"); if (el) el.classList.remove("on"); }
-applyTheme(siteTheme);
+applyTheme();
 
 /* --- 封面缩略图 --- */
 function phThumb(){
@@ -8642,19 +8874,27 @@ renderApp = function(){
   const curBoard = boardOf(tab);
   if (curBoard) BOARD_LAST[curBoard.id] = tab;
   const hero = XZ_VIEW_HERO[tab] || "";
+  const crumb = tab === "home" ? "首页 · 舞台大厅" : esc((XZ_VIEW_HERO[tab] || "页面").split(" · ")[0]);
+  const quickLinks = [["album","相册"],["anime","动漫库"],["music","音乐"],["english","英语角"],["ansy","爱素文区"]];
   root.innerHTML = `<header><div class="hd">
       <button class="logo" id="logoHome" title="回到首页"><i></i>soyorin</button>
+      <button class="ico-btn" id="searchBtn" title="全站搜索（按 / 快速打开）" aria-label="全站搜索">${XZ_ICONS.search}<span class="hd-search-tx">搜索番剧、音乐、成员…</span><kbd class="hd-kbd">/</kbd></button>
+      <span class="hd-crumb">${crumb}</span>
       <span class="hd-spacer" style="flex:1"></span>
-      <button class="ico-btn" id="searchBtn" title="全站搜索" aria-label="全站搜索">${XZ_ICONS.search}</button>
-      <button class="ico-btn" id="themeBtn" title="主题装扮" aria-label="切换主题装扮">${themeBtnHtml()}</button>
+      <button class="ico-btn" id="themeBtn" title="唯一主题 · Ave Mujica 暗黑假面人偶" aria-label="查看当前主题">${themeBtnHtml()}</button>
       <button class="me-chip" data-tab="members"><span class="dot" style="background:${colorOf(me.username)}">${esc(me.username.slice(0, 1))}</span><b>${esc(me.username)}</b></button>
       <button class="quit" onclick="signOut()">退出</button>
     </div>${curBoard && curBoard.tabs.length > 1 ? `<div class="subnav"><div class="subnav-in">${curBoard.tabs.map(([k, t]) => `<button class="sub-btn ${tab === k ? "on" : ""}" data-tab="${k}"${tab === k ? ' aria-current="page"' : ''}>${t}</button>`).join("")}</div></div>` : ""}</header>
     <main id="main" class="xz-view xz-view-${tab}" data-hero="${esc(hero)}"></main>
-    <nav class="bnav" id="bnav" aria-label="主导航"><div class="bnav-in">${BOTTOM_TABS.map(t => {
+    <nav class="bnav" id="bnav" aria-label="主导航">
+      <div class="bnav-brand"><i></i><div><b>soyorin</b><span>Ave Mujica</span></div></div>
+      <div class="bnav-in">${BOTTOM_TABS.map(t => {
       const active = t.id === "home" ? tab === "home" : !!(curBoard && curBoard.id === t.id);
       return `<button class="bnav-btn nav-btn${active ? " on" : ""}" ${t.id === "home" ? `data-home="1"` : `data-board="${t.id}"`} aria-label="${t.name}"${active ? ' aria-current="page"' : ''}><span class="bnav-ic">${XZ_ICONS[t.icon] || ""}</span><span class="bnav-tx">${t.name}</span></button>`;
-    }).join("")}</div></nav>`;
+    }).join("")}</div>
+      <div class="bnav-quick" aria-label="常去页面"><span class="bnav-quick-t">常去舞台</span>${quickLinks.map(([k, t]) => `<button type="button" class="bnav-quick-btn${tab === k ? " on" : ""}" data-quick="${k}">${t}</button>`).join("")}</div>
+      <div class="bnav-foot">❦ 假面舞会永不落幕</div>
+    </nav>`;
   document.querySelectorAll(".nav-btn[data-board]").forEach(b => {
     b.onclick = () => {
       const bd = BOARDS.filter(x => x.id === b.dataset.board)[0];
@@ -8672,9 +8912,22 @@ renderApp = function(){
   if (chip) chip.onclick = () => { goTab("members"); };
   const sbBtn = document.getElementById("searchBtn");
   if (sbBtn) sbBtn.onclick = () => openSearch();
+  document.querySelectorAll(".bnav-quick-btn[data-quick]").forEach(b => {
+    b.onclick = () => goTab(b.dataset.quick);
+  });
+  if (!window.__xzSearchHotkey){
+    window.__xzSearchHotkey = true;
+    document.addEventListener("keydown", e => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target || {};
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") || t.isContentEditable) return;
+      const btn = document.getElementById("searchBtn");
+      if (btn){ e.preventDefault(); btn.click(); }
+    });
+  }
   const thBtn = document.getElementById("themeBtn");
   if (thBtn) thBtn.onclick = () => openThemePicker();
-  applyTheme(siteTheme);
+  applyTheme();
 
   if (tab === "home") renderHome();
   else if (tab === "album") renderAlbum();
@@ -8867,31 +9120,18 @@ async function drawCheckin(){
   };
 }
 
-/* ===================== 外观（多主题 + 樱色明暗） ===================== */
+/* ===================== 外观（固定唯一主题：Ave Mujica · 暗黑假面人偶） ===================== */
 function drawLook(){
   const host = document.getElementById("lookSec");
   if (!host) return;
-  const sk = SKINS[siteSkin] || SKINS.sakura;
-  const pref = themePref();
-  const cur = pref || "auto";
-  const opts = [["auto", "跟随系统"], ["light", "浅色"], ["dark", "深色"]];
+  const sk = SKINS.mujica;
   host.innerHTML = `<div class="look-wrap">
-    <div class="dy-hd"><b>主题装扮</b><span>${esc(sk.name)} · ${siteSkin === "sakura" ? (siteTheme === "dark" ? "夜晚模式" : "白天模式") : esc(sk.sub)}</span></div>
-    <div class="look-skins">${SKIN_ORDER.map(k => `<button type="button" data-lskin="${k}" class="${siteSkin === k ? "on" : ""}" style="--c1:${SKINS[k].colors[0]};--c2:${SKINS[k].colors[1]}"><i>${SKINS[k].sym}</i><span>${esc(SKINS[k].name)}</span></button>`).join("")}</div>
-    ${siteSkin === "sakura" ? `<div class="look-row">${opts.map(([k, t]) => `<button data-p="${k}" class="${cur === k ? "on" : ""}">${t}</button>`).join("")}</div>` : `<p class="look-note">当前主题为夜色风格；切回「樱色幻想」可切换白天 / 夜晚。</p>`}
+    <div class="dy-hd"><b>主题装扮</b><span>${esc(sk.name)} · ${esc(sk.sub)}</span></div>
+    <div class="look-skins"><button type="button" data-lskin="mujica" class="on" style="--c1:${sk.colors[0]};--c2:${sk.colors[1]}"><i>${sk.sym}</i><span>${esc(sk.name)}</span></button></div>
+    <p class="look-note">已固定为唯一主题 · 暗黑假面人偶，不再提供其他皮肤或白天 / 夜晚切换。</p>
   </div>`;
   host.querySelectorAll("[data-lskin]").forEach(b => b.onclick = () => {
-    const k = b.dataset.lskin;
-    if (k === siteSkin) return;
-    setSkin(k);
-    drawLook();
-  });
-  host.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
-    const k = b.dataset.p;
-    try{ if (k === "auto") localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, k); }catch(e){}
-    siteTheme = k === "auto" ? (sysDark() ? "dark" : "light") : k;
-    applyTheme(siteTheme);
-    drawLook();
+    siteSkin = "mujica"; siteTheme = "dark"; applyTheme();
   });
 }
 
