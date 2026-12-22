@@ -1,0 +1,42 @@
+name: xz-v38-apply
+on:
+  push:
+    paths:
+      - '.github/xz-v38.patch.gz.b64'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Decode and apply patch
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, pathlib
+          raw = pathlib.Path('.github/xz-v38.patch.gz.b64').read_text()
+          pathlib.Path('/tmp/v38.patch').write_bytes(gzip.decompress(base64.b64decode(raw)))
+          print('patch bytes', pathlib.Path('/tmp/v38.patch').stat().st_size)
+          PY
+          git apply --check /tmp/v38.patch
+          git apply /tmp/v38.patch
+      - name: Verify markers
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          s = pathlib.Path('index.html').read_text(encoding='utf-8')
+          need = ['id="mujicaIntro"', 'mj-intro-play', 'mjZoomOut', 'home-desktop-cols', 'bnav-quick', 'hd-crumb', 'const SKIN_ORDER = ["mujica"];', 'function muLiveEndLocal']
+          miss = [m for m in need if m not in s]
+          if miss:
+              print('missing markers:', miss); sys.exit(1)
+          print('markers ok; bytes', len(s.encode('utf-8')))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "xz-bot"
+          git config user.email "xz-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "v38: 锁定 Mujica 唯一主题、桌面端优化与开场动画"
+          git push
