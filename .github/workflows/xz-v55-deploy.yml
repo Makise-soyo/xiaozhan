@@ -14,10 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download merged v56 HTML
+      - name: Download merged v57 HTML
         run: |
           set -euo pipefail
-          curl -fL --connect-timeout 20 --max-time 240 --retry 3 --retry-delay 2 -o /tmp/xz_v55.html "https://aka.doubaocdn.com/s/S5Rh2rKnDR"
+          curl -fL --connect-timeout 20 --max-time 240 --retry 3 --retry-delay 2 -o /tmp/xz_v55.html "https://aka.doubaocdn.com/s/VseOwqDrQ5"
           test -s /tmp/xz_v55.html
           wc -c /tmp/xz_v55.html
           sha256sum /tmp/xz_v55.html
@@ -59,8 +59,12 @@ jobs:
           grep -q "id=\"xzV56Script\"" /tmp/xz_v55.html
           grep -q "window.__xzV56" /tmp/xz_v55.html
           grep -q "homeAnimeCard" /tmp/xz_v55.html
+          grep -q "id=\"xzV57Script\"" /tmp/xz_v55.html
+          grep -q "window.__xzV57" /tmp/xz_v55.html
+          grep -q "XZPatch" /tmp/xz_v55.html
+          grep -q "xzHomeBar" /tmp/xz_v55.html
 
-      - name: Copy v56 to index.html and push
+      - name: Copy v57 to index.html and push
         run: |
           set -euo pipefail
           cp /tmp/xz_v55.html index.html
@@ -71,5 +75,5 @@ jobs:
             echo "index.html already up to date"
             exit 0
           fi
-          git commit -m "Deploy soyorin v56: episode progress, link health, heatmap, ready hand raise, handover, member intersection"
+          git commit -m "Deploy soyorin v57: home quick bar & lite/full view, dialog a11y, temp row housekeeping, link-health cloud sync, self-check panel"
           git push origin main
