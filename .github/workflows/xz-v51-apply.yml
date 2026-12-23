@@ -1,0 +1,25 @@
+name: xz-v51-apply
+on:
+  push:
+    paths:
+      - ".github/xz-v51-trigger"
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download and verify
+        run: |
+          set -e
+          curl -fL --retry 4 --retry-delay 3 -o /tmp/index.html "https://aka.doubaocdn.com/s/eB7ZgIlocw"
+          echo "9ad3a1faae275e726f1ea4e22410110adbf95ef88e951422b6a5199e41dcc169  /tmp/index.html" | sha256sum -c -
+          cp /tmp/index.html index.html
+      - name: commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "v51: Bilibili dual engine - volume control + 720P" || true
+          git push
