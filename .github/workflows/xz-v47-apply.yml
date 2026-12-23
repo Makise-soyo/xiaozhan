@@ -1,0 +1,25 @@
+name: xz-v47-apply
+on:
+  push:
+    paths:
+      - ".github/xz-v47-trigger"
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download and verify
+        run: |
+          set -e
+          curl -fL --retry 4 --retry-delay 3 -o /tmp/index.html "https://aka.doubaocdn.com/s/5N2PT9V9s1"
+          echo "9368fa1157c35ce5fe619c4c765de1b16316913890b742d80d14ce0af5058e18  /tmp/index.html" | sha256sum -c -
+          cp /tmp/index.html index.html
+      - name: commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "v47: Bilibili HD login helper + music Bilibili audio-only/mini/video modes + synced pause" || true
+          git push
