@@ -1,0 +1,26 @@
+name: xz-v48-apply
+on:
+  push:
+    paths:
+      - '.github/workflows/xz-v48-trigger'
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download v48 bundle and verify SHA
+        run: |
+          curl -fsSL --retry 3 --max-time 120 'https://aka.doubaocdn.com/s/Qb0dizjL6v' -o /tmp/new-index.html
+          echo 'b62515028b7947803695fea35ebecdb8e9067360f63aa05e166c2d2a6129031b  /tmp/new-index.html' | sha256sum -c -
+      - name: Commit and push v48
+        run: |
+          cp /tmp/new-index.html index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git diff --cached --quiet || git commit -m 'v48: 音乐升为顶级分区 + 音乐/影视全面优化（全局播放条、一起听房间、乐观点歌、搜索缓存联想、续播/自动连播/筛选）'
+          git push origin HEAD:main
