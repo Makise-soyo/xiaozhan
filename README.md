@@ -1,1 +1,73 @@
-IyBzb3lvcmlu77yI5bCP56uZIMK3IHhpYW96aGFu77yJCgo+IOengeS6uuWKqOa8q+i1hOaWmeW6kyArIOWlveWPi+ekvuS6pOerme+8mui/veeVqiAvIOebuOWGjCAvIOivhOWIhiAvIOS4gOi1t+eci+aUvuaYoOWOhSAvIOS4gOi1t+WQrCAvIOiLseivreinkuOAggo+IOe6v+S4iuWcsOWdgO+8mmh0dHBzOi8vbWFraXNlLXNveW8uZ2l0aHViLmlvL3hpYW96aGFuLwoKIyMg6L+Z5piv5LuA5LmICgrkuIDkuKrpnaLlkJHlsI/lnIjlrZDnmoTjgIxBQ0cg56eB5Lq65Z+65Zyw44CN77ya6LWE5paZ5bqT6LSf6LSj44CM5pyJ5LuA5LmI44CB55yL5Yiw5ZOq5LqG44CN77yM5pS+5pig5Y6F5ZKM5LiA6LW35ZCs6LSf6LSj44CM5LiA6LW355yLIC8g5LiA6LW35ZCs44CN77yM56S+5Lqk5Yy66LSf6LSj44CM6LCB5Zyo44CB6IGK5LuA5LmI44CB5LqS55u455yL6L+H5LuA5LmI44CN44CCCgojIyDlip/og73muIXljZUKCi0gKirliqjmvKvotYTmlpnlupMqKu+8mjEyMDArIOmDqOeVquWJp+adoeebruOAgeaQnOe0oiAvIOWIhuexuyAvIOivhOWIhuOAgeivpuaDheW8ueeql+OAjOeci+WIsOesrOWHoOmbhuOAjei/m+W6pu+8iHY1Nu+8ieOAgeWkseaViOeJh+WNlemTvuaOpeeBsOWMliArIOKaoCDlt7LlpLHmlYjlvr3moIfvvIh2NTbvvInjgIIKLSAqKummlumhtSoq77ya6Zeu5YCZIGhlcm/jgIHlnKjnur/mlL7mmKDljaHjgIHnu6fnu63ov73nlarljaHvvIh2NTbvvInjgIHlv6vmjbflhaXlj6PmnaEgK+OAjOeyvueugCAvIOWujOaVtOmmlumhteOAjeinhuWbvuWIh+aNou+8iHY1N++8jOm7mOiupOeyvueugO+8jOiusOS9j+WBj+Wlve+8ieOAgeetvuWIsOWFqOW5tOeDreWKm+Wbvu+8iHY1Nu+8jDUzIOWRqCDDlyA3IOWkqe+8jOaJi+acuuWPr+aoqua7keW5tuiHquWKqOa7muWIsOS7iuWkqe+8ieOAggotICoq5LiA6LW355yL5pS+5pig5Y6FKirvvJpCIOermeW1jOWFpeaSreaUvuWZqOWkmuS6uuWQjOatpe+8iOaSreaUviAvIOaaguWBnCAvIOi/m+W6piAvIOaNoueJh++8ieOAgeaIv+mXtOiBiuWkqeOAgfCfmYvjgIzmiJHlh4blpIflpb3kuobjgI3lh4blpIfmoI/vvIh2NTbvvInjgIHmiL/kuLvmjonnur/oh6rliqjnp7vkuqTmjqfliLbmnYPvvIh2NTbvvIzlv4Pot7MgNTVzIC8gMTEwcyDkuKTmoaPliKTlrprvvIzlnKjlnLrmiJDlkZjmjIkgdWlkIOaOkuW6j+esrOS4gOS6uuaOpeeuoe+8ieOAggotICoq5LiA6LW35ZCsKirvvJrngrnmrYzlj7DjgIHmrYzor43jgIHlpJrkurrlkIzmraXpmJ/liJfjgIIKLSAqKuebuOWGjCAvIOekvuS6pCoq77ya54Wn54mH5aKZ44CB54Gv566x44CB54K56LWe44CB55WZ6KiA5p2/44CB5oiQ5ZGY5Li76aG144CM5L2g5ZKMIFRBIOeahOS6pOmbhuOAje+8iHY1Nu+8muWFseWQjOeci+i/hyAvIOmDveWcqOi/vSAvIOWFseWQjOivhOWIhiAvIOWPo+WRs+WlkeWQiCAvIOeFp+eJh+S6kui1nu+8ieOAggotICoq6Iux6K+t6KeSIC8g5a2m5LmgKirvvJrljZXor43mnKzjgIHlha3nuqfor43jgIFNeUdPIOS4k+WMuuOAgeeIsee0oOaWh+WMuuWQjOS6uumYheivu+OAggotICoq56uZ5YaF5bel5YW3KirvvJrlhajlsYDmkJzntKLjgIHpgJrnn6XjgIHkuLvpopjnmq7ogqTjgIFg77yf5LiJ5Y+l6K+d55yL5oeCYCDmlrDmiYvmjIflvJXvvIh2NTcg6aaW6aG15Y+v5LiA6ZSu6LCD6LW377yJ44CB6Ieq5qOA6Z2i5p2/77yIdjU377ya5Zyw5Z2A5ZCO5YqgIGA/ZGlhZz0xYCDmiJbmjqfliLblj7AgYHh6RGlhZ09wZW4oKWDvvInjgIIKCiMjIOaKgOacr+agiOS4juaetuaehAoKLSAqKuWJjeerryoq77ya5Y2V5paH5Lu2IGBpbmRleC5odG1sYO+8iEhUTUwgKyBDU1MgKyDljp/nlJ8gSlPvvIzml6DmnoTlu7rmraXpqqTjgIHml6DmoYbmnrbvvInvvJvmlbDmja7lj6/op4bljJbkuI7kuqTkupLlhajpg6jmiYvlhpnjgIIKLSAqKuWQjuerryoq77yaU3VwYWJhc2XvvIhBdXRoIOeZu+W9lSArIFBvc3RncmVzIOihqCArIFJlYWx0aW1lIOW5v+aSrSAvIHByZXNlbmNlIOmikemBk+eUqOS6juaUvuaYoOWOheWQjOatpe+8ieOAggotICoq5omY566hKirvvJpHaXRIdWIgUGFnZXPvvIhgbWFpbmAg5YiG5pSv5qC555uu5b2VIGBpbmRleC5odG1sYO+8ieOAggotICoq6YOo572yKirvvJpgLmdpdGh1Yi93b3JrZmxvd3MveHotdjU1LWRlcGxveS55bWxgIOKAlOKAlCBwdXNoIGBtYWluYCDml7bku47lm7rlrpogQ0ROIOmTvuaOpeaLieWPluaLvOijheWlveeahOaVtOWMheimhuebliBgaW5kZXguaHRtbGAg4oaSIOWGheiBlOiEmuacrOivreazleajgOafpSDihpIg54mI5pys5qCH6K6wIGdyZXAg4oaSIOiHquWKqOaPkOS6pOW5tuaOqOmAge+8iFBhZ2VzIOe6piAxMOKAkzMwIOenkueUn+aViO+8ieOAggogID4g4pqg77iPIOS7u+S9leWvuSBgbWFpbmAg55qEIHB1c2gg6YO95Lya6Kem5Y+R6K+lIHdvcmtmbG93IOeUqOmTvuaOpemHjOeahOaVtOWMheimhuebliBgaW5kZXguaHRtbGDjgILlj5HmlrDniYjopoHlhYjmiormlrDljIXkuIrkvKDmi7/liLDmlrDpk77mjqXvvIzlho3mlLkgd29ya2Zsb3cg6YeM55qE5LiL6L295Zyw5Z2A44CCCi0gKirooaXkuIHliIblsYLvvIh2NTcg6LW377yJKirvvJp2NTUg5bqV56i/ICsgdjU2IOi/veWKoOWxgiArIHY1NyDov73liqDlsYLvvIznlLEgYFhaUGF0Y2gud3JhcChuYW1lLCBmYWN0b3J5KWAg57uf5LiA5YyF6KO55YWo5bGA5Ye95pWw5bm255m76K6w5YiwIGBYWlBhdGNoLmxpc3Rg77yM6Ieq5qOA6Z2i5p2/5Y+v5p+l5q+P5Liq6KGl5LiB5piv5ZCm5oiQ5Yqf5aWX5LiK44CCCi0gKirop4bop4nmiZPno6jlsYLvvIh2NTjvvIkqKu+8mue6r+agt+W8j+i/veWKoCBgPHN0eWxlIGlkPSJ4elY1OFN0eWxlIj5gICsgMTIg6KGM6ISa5pysIGA8c2NyaXB0IGlkPSJ4elY1OFNjcmlwdCI+YO+8jOS4jeaWsOWinuS7u+S9leWKn+iDveOAgue7n+S4gOa3seiTneeOu+eSg+ihqOmdoiArIDFweCDpq5jlhYnmj4/ovrkgKyDmn5TlkozlpJbpmLTlvbHvvIzmuJDlj5jlj6rnlKjkuo7kuLvmk43kvZwgLyDmv4DmtLvmgIHvvIzlnIbop5IgMjDigJMyNO+8jOihrOe6v+agh+mimOaLieW8gOWtl+i3neOAgeaVsOWtl+eUqOihrOe6v+mHkeiJsu+8jGhvdmVyIOi9u+aKrCArIGBmb2N1cy12aXNpYmxlYCDnhKbngrnnjq/jgILlhajpg6jop4TliJnpmZDlrpogYGh0bWxbZGF0YS1za2luXTpub3QoW2RhdGEtc2tpbj0ic2FrdXJhIl0pYO+8jOa1heiJsiBzYWt1cmEg55qu6IKk5LiN5Y+X5b2x5ZON44CCCgojIyBTdXBhYmFzZSDooagKCnwg6KGoIHwg55So6YCUIHwKfCAtLS0gfCAtLS0gfAp8IGByZXF1ZXN0c2AgfCDkuIfog73kuovku7booajvvJrlh6DljYHnp40gYGtpbmRgIOi9veiNt++8iOaUvuaYoOWOhSBgeHpfY2luZW1hX2xpdmVgIC8gYHh6X2NpbmVtYV9wcmVzZW5jZWAgLyBgeHpfY2luZW1hX2NoYXRg44CB6L+955Wq6L+b5bqmIGB4el9hbmltZV9lcGDjgIHmlLbol48v54mH5Y2VIGBmYXZgIC8gYGxpc3Rg44CB5beh5qOA5LiK5LqRIGB4el9saW5rX2hlYWx0aGAg562J77yJ77yM5a2X5q61IGBpZCwgdXNlcl9pZCwga2luZCwgYm9keSh0ZXh0KSwgc3RhdHVzLCBjcmVhdGVkX2F0YCB8CnwgYHBob3Rvc2AgfCDnm7jlhoznhafniYfvvIhgb3duZXIsIHVybCwgdGl0bGUsIGNyZWF0ZWRfYXRg77yJIHwKfCBgZ3Vlc3Rib29rYCB8IOeVmeiogOadv++8iGB1c2VyX2lkLCBib2R5LCB0b3BpYywgY3JlYXRlZF9hdGDvvIkgfAp8IGBjb21tZW50c2AgLyBgbGlrZXNgIC8gYG1hcmtzYCB8IOivhOiuuuOAgeeCuei1nuOAgeagh+iusCB8CnwgYHJhdGluZ3NgIC8gYHByb2dyZXNzYCAvIGBjaGVja2luYCB8IOivhOWIhuOAgeingueci+i/m+W6puOAgeavj+aXpeetvuWIsCB8CnwgYHByb2ZpbGVzYCAvIGBhd2FyZHNgIC8gYG5vdGljZXNgIC8gYHNjb3Jlc2AgLyBgd2Vla2x5X3ZvdGVgIC8gYHJlc291cmNlc2AgLyBgc2NlbmVzYCAvIGBmaWxlc2AgfCDmiJDlkZjotYTmlpnjgIHmrr/loILlpZbpobnjgIHlhazlkYrjgIHmr4/lkajmipXnpajjgIHotYTmupDlr7zoiKrjgIHlnLrmma/jgIHmlofku7YgfAoKIyMjIHJlcXVlc3RzIOmHjOe6puWumuaIkOS/l+eahCBraW5k77yI6YOo5YiG77yJCgp8IGtpbmQgfCDlkKvkuYkgfCDnlJ/lkb3lkajmnJ8gfAp8IC0tLSB8IC0tLSB8IC0tLSB8CnwgYHh6X2FuaW1lX2VwYCB8IOeci+WIsOesrOWHoOmbhiBge3JhbmssIGVwLCBhdH1g77yM5q+P55So5oi35q+P6YOo5LiA6KGMIHwg6ZW/5pyfIHwKfCBgeHpfbGlua19oZWFsdGhgIHwg54mH5Y2VL+aUtuiXj+WkseaViOW3oeajgOe7k+aenCBge3YsYXQsaXRlbXM6e2J2Ontvayxjb2RlLGF0fX19YO+8jOavj+eUqOaIt+S4gOihjCB8IOmVv+acn++8jOi3qOiuvuWkh+WQiOW5tiB8CnwgYHh6X2NpbmVtYV9saXZlYCB8IOaUvuaYoOWOheW9k+WJjeWcuuasoe+8iOWQqyBzaWQgLyByZXYgLyBzdGF0ZSAvIGJ2IC8gcG9zIC8gY3RybFVpZCAvIGhi77yJIHwg5Li05pe277yMPjIg5aSp55Sx5YmN56uv5riF55CGIHwKfCBgeHpfY2luZW1hX3ByZXNlbmNlYCB8IOaUvuaYoOWOheWcqOWcuuW/g+i3syB8IOS4tOaXtu+8jD42IOWwj+aXtua4heeQhiB8CnwgYHh6X2NpbmVtYV9jaGF0YCB8IOaUvuaYoOWOheiBiuWkqSB8IOS4tOaXtu+8jD43IOWkqea4heeQhiB8CgojIyDmlbDmja7msrvnkIbvvIh2NTfvvIkKCi0gKirov4fmnJ/kuLTml7booYzmuIXnkIYqKu+8muavj+S4queZu+W9leeUqOaIt+avjyAxMiDlsI/ml7bmnIDlpJrmuIXkuIDmrKHoh6rlt7HnmoTml6fooYzvvIjlj6rliKDoh6rlt7HnmoTvvIxSTFMg5YWB6K6477yJ44CCCi0gKirlt6Hmo4DkuIrkupEqKu+8mueJh+WNleWkseaViOe7k+aenOaMieeUqOaIt+S4gOihjOWtmCBgeHpfbGlua19oZWFsdGhg77yM5bimIGRlYm91bmNlIOiHquWKqOaOqOmAge+8jOWQr+WKqOaXtuaLieWPluWQiOW5tui+g+aWsOiusOW9le+8jOaNouiuvuWkh+S5n+iDveeci+WIsOWkseaViOW+veagh+OAggotICoq6Ieq5qOA6Z2i5p2/KirvvJpgP2RpYWc9MWAg5omT5byA77yM5qOA5p+l6aG5IDEyIOmhueKAlOKAlOmmlumhteWuueWZqOOAgXY1NS92NTYg5qCH6K6w44CBcmVuZGVySG9tZSDljIXoo7njgIFYWlBhdGNoIOWFqOmDqOaIkOWKn+OAgeWKqOa8q+W6k+aVsOaNruOAgWxvY2FsU3RvcmFnZeOAgVN1cGFiYXNlIOivu+WPluOAgeS4tOaXtuihjOa4heeQhuOAgeW3oeajgOS4iuS6keOAgemmlumhteinhuWbvuOAgeW8ueWxguaXoOmanOeijeOAggotICoq5pWw5o2u5bqT57Si5byV5bu66K6uKirvvJrop4EgW2B2NTdfc3VwYWJhc2VfdHVuaW5nLnNxbGBdKC4vdjU3X3N1cGFiYXNlX3R1bmluZy5zcWwp77yI6ZyA56uZ6ZW/5YiwIFN1cGFiYXNlIFNRTCBFZGl0b3Ig5omL5Yqo5omn6KGM5LiA5qyh77yM5bmC562J44CB5LiN5pS55pWw5o2u77yJ44CCCgojIyDml6Dpmpznoo3kuI7np7vliqjnq6/vvIh2NTfvvIkKCi0g5by55bGC77yI5oiQ5ZGY5Li76aG1IC8g5Yqo5ryr6K+m5oOFIC8g5o2i6IKkIC8g54Gv566xIC8g6L6T5YWl5qGG77yJ57uf5LiA77yaYHJvbGU9ZGlhbG9nYCArIGBhcmlhLW1vZGFsPXRydWVg44CBYEVzY2Ag5YWz6Zet44CBYFRhYmAg54Sm54K55ZyI5a6a44CB5YWz6Zet5ZCO54Sm54K55b2S6L+Y77yb5byC5q2l6YeN57uY5YaF5a655ZCO6Ieq5Yqo5oqK54Sm54K55ouJ5Zue5by55bGC5YaF44CCCi0gMzkwcHgg5omL5py66KeG5Y+j77ya5peg5paH5qGj57qn5qiq5ZCR5rqi5Ye677yb54Ot5Yqb5Zu+5a655Zmo5YaF5qiq5ruR5bm25pi+56S644CM5bem5Y+z5ruR5Yqo55yL5YWo5bm044CN5o+Q56S677yb5Yqo5ryr6K+m5oOF5pON5L2c5oyJ6ZKu5Y2V6KGM5LiN5oqY6KGM44CCCgojIyDniYjmnKzorrDlvZUKCi0gKip2NTjvvIjop4bop4nmiZPno6jlsYLvvIzml6Dlip/og73mlLnliqjvvIkqKu+8mumhtuagjyAvIOS+p+agjyAvIOS6jOe6p+WvvOiIqueOu+eSg+iDtuWbiuOAgeWMuuWdl+agh+mimOOAgemAmueUqOeOu+eSg+WNoeeJh+S4juaMiemSriAvIGNoaXAgLyDovpPlhaXmoYbjgIHpppbpobUgaGVybyAvIOW/q+aNt+adoSAvIOaUvuaYoOWNoSAvIOe7p+e7rei/veeVquWNoeOAgeWKqOa8q+WIl+ihqOS4juivpuaDheW8ueWxguOAgeaIkOWRmOW8ueWxguOAgVRvYXN0IC8g6Ieq5qOA6Z2i5p2/77yb5rex6Imy5Li76aKY5LiL5q6L55WZ55qE55m95bqV57uE5Lu277yI5paH5pys5Z+f44CB6K+E5YiG5Y2h44CB5oq95Y2h57uT5p6c44CB566A5LuL6YGu572p44CB6aqo5p625bGP44CB5Y2g5L2N5bqV562J77yJ57uf5LiA5pS55rex6Imy77yb5L+u5aSN5omL5py656uv5bqV6YOo5a+86Iiq6KKr6KaG55uW44CB6aG25qCP5oyJ6ZKu5pKR5a695a+86Ie05qiq5ZCR5rqi5Ye644CB5Yqo5ryr6K+m5oOF5by55bGC6LaF5a69562J6Zeu6aKY44CCCi0gKip2NTfvvIjmlLblj6PkuI7msrvnkIbvvIkqKu+8mlhaUGF0Y2gg6KGl5LiB5rOo5YaM6KGo77yb6aaW6aG15b+r5o235YWl5Y+j5p2hICsg57K+566AL+WujOaVtOinhuWbvu+8m+W8ueWxgumUruebmOaXoOmanOeije+8m+i/h+acn+S4tOaXtuihjOa4heeQhu+8m+WkseaViOW3oeajgOS4iuS6ke+8m+iHquajgOmdouadv++8m+enu+WKqOerr+e7huiKguOAggotICoqdjU2KirvvJrnnIvliLDnrKzlh6Dpm4YgKyDpppbpobXjgIznu6fnu63ov73nlarjgI3ljaHvvJvniYfljZXlpLHmlYjlt6Hmo4DvvJvlhajlubTnrb7liLDng63lipvlm77vvJvmlL7mmKDljoXlh4blpIfmoI8gKyDmiL/kuLvmjonnur/oh6rliqjnp7vkuqTvvJvmiJDlkZjkuLvpobXjgIzkvaDlkowgVEEg55qE5Lqk6ZuG44CN44CCCi0gKip2NTUg5Y+K5Lul5YmNKirvvJrotYTmlpnlupPjgIHnm7jlhozjgIHor4TliIbjgIHmlL7mmKDljoXjgIHkuIDotbflkKzjgIHoi7Hor63op5LjgIHkuLvpopjnmq7ogqTjgIHmkJzntKLnrYnln7rnoYDlip/og73jgIIKCiMjIOacrOWcsOiwg+ivlQoKLSDnm7TmjqXnlKjmtY/op4jlmajmiZPlvIAgYGluZGV4Lmh0bWxgIOWPr+eci+mdmeaAgeeVjOmdou+8m+eZu+W9lSAvIOWunuaXtuWQjOatpeS+nei1lue6v+S4iuWfn+WQjeS4jiBTdXBhYmFzZe+8jOW7uuiuruebtOaOpeiuv+mXrue6v+S4iuWcsOWdgOW5tuW8gOaOp+WItuWPsOOAggotIOaOp+WItuWPsOWPr+eUqOiwg+ivleWFpeWPo++8mmBfX3h6VjU3Ll90LmRpYWdEYXRhKClg77yI6Ieq5qOA5pWw5o2u77yJ44CBYFhaUGF0Y2gubGlzdGDvvIjooaXkuIHnirbmgIHvvInjgIFgeHpEaWFnT3BlbigpYO+8iOiHquajgOmdouadv++8ieOAgWBfX3h6VjU2Ll90YO+8iHY1NiDlrZDmqKHlnZfvvInjgIFgX194elY1OGDvvIh2NTgg6KeG6KeJ5bGC54q25oCB77yJ44CCCg==
+# soyorin（小站 · xiaozhan）
+
+> 私人动漫资料库 + 好友社交站：追番 / 相册 / 评分 / 一起看放映厅 / 一起听 / 英语角。
+> 线上地址：https://makise-soyo.github.io/xiaozhan/
+
+## 这是什么
+
+一个面向小圈子的「ACG 私人基地」：资料库负责「有什么、看到哪了」，放映厅和一起听负责「一起看 / 一起听」，社交区负责「谁在、聊什么、互相看过什么」。
+
+## 功能清单
+
+- **动漫资料库**：1200+ 部番剧条目、搜索 / 分类 / 评分、详情弹窗「看到第几集」进度（v56）、失效片单链接灰化 + ⚠ 已失效徽标（v56）。
+- **首页**：问候 hero、在线放映卡、继续追番卡（v56）、快捷入口条 +「精简 / 完整首页」视图切换（v57，默认精简，记住偏好）、签到全年热力图（v56，53 周 × 7 天，手机可横滑并自动滚到今天）。
+- **一起看放映厅**：B 站嵌入播放器多人同步（播放 / 暂停 / 进度 / 换片）、房间聊天、🙋「我准备好了」准备栏（v56）、房主掉线自动移交控制权（v56，心跳 55s / 110s 两档判定，在场成员按 uid 排序第一人接管）。
+- **一起听**：点歌台、歌词、多人同步队列。
+- **相册 / 社交**：照片墙、灯箱、点赞、留言板、成员主页「你和 TA 的交集」（v56：共同看过 / 都在追 / 共同评分 / 口味契合 / 照片互赞）。
+- **英语角 / 学习**：单词本、六级词、MyGO 专区、爱素文区同人阅读。
+- **站内工具**：全局搜索、通知、主题皮肤、`？三句话看懂` 新手指引（v57 首页可一键调起）、自检面板（v57：地址后加 `?diag=1` 或控制台 `xzDiagOpen()`）。
+
+## 技术栈与架构
+
+- **前端**：单文件 `index.html`（HTML + CSS + 原生 JS，无构建步骤、无框架）；数据可视化与交互全部手写。
+- **后端**：Supabase（Auth 登录 + Postgres 表 + Realtime 广播 / presence 频道用于放映厅同步）。
+- **托管**：GitHub Pages（`main` 分支根目录 `index.html`）。
+- **部署**：`.github/workflows/xz-v55-deploy.yml` —— push `main` 时从固定 CDN 链接拉取拼装好的整包覆盖 `index.html` → 内联脚本语法检查 → 版本标记 grep → 自动提交并推送（Pages 约 10–30 秒生效）。
+  > ⚠️ 任何对 `main` 的 push 都会触发该 workflow 用链接里的整包覆盖 `index.html`。发新版要先把新包上传拿到新链接，再改 workflow 里的下载地址。
+- **补丁分层（v57 起）**：v55 底稿 + v56 追加层 + v57 追加层，由 `XZPatch.wrap(name, factory)` 统一包裹全局函数并登记到 `XZPatch.list`，自检面板可查每个补丁是否成功套上。
+- **视觉打磨层（v58）**：纯样式追加 `<style id="xzV58Style">` + 12 行脚本 `<script id="xzV58Script">`，不新增任何功能。统一深蓝玻璃表面 + 1px 高光描边 + 柔和外阴影，渐变只用于主操作 / 激活态，圆角 20–24，衬线标题拉开字距、数字用衬线金色，hover 轻抬 + `focus-visible` 焦点环。全部规则限定 `html[data-skin]:not([data-skin="sakura"])`，浅色 sakura 皮肤不受影响。
+
+## Supabase 表
+
+| 表 | 用途 |
+| --- | --- |
+| `requests` | 万能事件表：几十种 `kind` 载荷（放映厅 `xz_cinema_live` / `xz_cinema_presence` / `xz_cinema_chat`、追番进度 `xz_anime_ep`、收藏/片单 `fav` / `list`、巡检上云 `xz_link_health` 等），字段 `id, user_id, kind, body(text), status, created_at` |
+| `photos` | 相册照片（`owner, url, title, created_at`） |
+| `guestbook` | 留言板（`user_id, body, topic, created_at`） |
+| `comments` / `likes` / `marks` | 评论、点赞、标记 |
+| `ratings` / `progress` / `checkin` | 评分、观看进度、每日签到 |
+| `profiles` / `awards` / `notices` / `scores` / `weekly_vote` / `resources` / `scenes` / `files` | 成员资料、殿堂奖项、公告、每周投票、资源导航、场景、文件 |
+
+### requests 里约定成俗的 kind（部分）
+
+| kind | 含义 | 生命周期 |
+| --- | --- | --- |
+| `xz_anime_ep` | 看到第几集 `{rank, ep, at}`，每用户每部一行 | 长期 |
+| `xz_link_health` | 片单/收藏失效巡检结果 `{v,at,items:{bv:{ok,code,at}}}`，每用户一行 | 长期，跨设备合并 |
+| `xz_cinema_live` | 放映厅当前场次（含 sid / rev / state / bv / pos / ctrlUid / hb） | 临时，>2 天由前端清理 |
+| `xz_cinema_presence` | 放映厅在场心跳 | 临时，>6 小时清理 |
+| `xz_cinema_chat` | 放映厅聊天 | 临时，>7 天清理 |
+
+## 数据治理（v57）
+
+- **过期临时行清理**：每个登录用户每 12 小时最多清一次自己的旧行（只删自己的，RLS 允许）。
+- **巡检上云**：片单失效结果按用户一行存 `xz_link_health`，带 debounce 自动推送，启动时拉取合并较新记录，换设备也能看到失效徽标。
+- **自检面板**：`?diag=1` 打开，检查项 12 项——首页容器、v55/v56 标记、renderHome 包裹、XZPatch 全部成功、动漫库数据、localStorage、Supabase 读取、临时行清理、巡检上云、首页视图、弹层无障碍。
+- **数据库索引建议**：见 [`v57_supabase_tuning.sql`](./v57_supabase_tuning.sql)（需站长到 Supabase SQL Editor 手动执行一次，幂等、不改数据）。
+
+## 无障碍与移动端（v57）
+
+- 弹层（成员主页 / 动漫详情 / 换肤 / 灯箱 / 输入框）统一：`role=dialog` + `aria-modal=true`、`Esc` 关闭、`Tab` 焦点圈定、关闭后焦点归还；异步重绘内容后自动把焦点拉回弹层内。
+- 390px 手机视口：无文档级横向溢出；热力图容器内横滑并显示「左右滑动看全年」提示；动漫详情操作按钮单行不折行。
+
+## 版本记录
+
+- **v58（视觉打磨层，无功能改动）**：顶栏 / 侧栏 / 二级导航玻璃胶囊、区块标题、通用玻璃卡片与按钮 / chip / 输入框、首页 hero / 快捷条 / 放映卡 / 继续追番卡、动漫列表与详情弹层、成员弹层、Toast / 自检面板；深色主题下残留的白底组件（文本域、评分卡、抽卡结果、简介遮罩、骨架屏、占位底等）统一改深色；修复手机端底部导航被覆盖、顶栏按钮撑宽导致横向溢出、动漫详情弹层超宽等问题。
+- **v57（收口与治理）**：XZPatch 补丁注册表；首页快捷入口条 + 精简/完整视图；弹层键盘无障碍；过期临时行清理；失效巡检上云；自检面板；移动端细节。
+- **v56**：看到第几集 + 首页「继续追番」卡；片单失效巡检；全年签到热力图；放映厅准备栏 + 房主掉线自动移交；成员主页「你和 TA 的交集」。
+- **v55 及以前**：资料库、相册、评分、放映厅、一起听、英语角、主题皮肤、搜索等基础功能。
+
+## 本地调试
+
+- 直接用浏览器打开 `index.html` 可看静态界面；登录 / 实时同步依赖线上域名与 Supabase，建议直接访问线上地址并开控制台。
+- 控制台可用调试入口：`__xzV57._t.diagData()`（自检数据）、`XZPatch.list`（补丁状态，含 `ui58`）、`xzDiagOpen()`（自检面板）、`__xzV56._t`（v56 子模块）、`__xzV58`（v58 视觉层状态）。
