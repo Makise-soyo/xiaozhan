@@ -13720,21 +13720,29 @@ function ciJsonpView(bv, page, ms){
     const cb = "__xz_bv_cb_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     const sc = document.createElement("script");
     let done = false, tm = null;
-    const fin = (v) => {
+    const fin = (v, keepCb) => {
       if (done) return; done = true;
       try{ clearTimeout(tm); }catch(e){}
-      try{ delete window[cb]; }catch(e){ window[cb] = undefined; }
-      try{ sc.onload = sc.onerror = null; sc.remove(); }catch(e){}
+      try{ sc.onload = sc.onerror = null; }catch(e){}
+      if (keepCb){
+        // 超时不代表请求失败：B站 JSONP 偶尔要 7~10 秒才回来。保留空回调直到脚本返回，避免迟到的响应报 ReferenceError
+        window[cb] = () => {};
+        try{ sc.remove(); }catch(e){}
+        setTimeout(() => { try{ delete window[cb]; }catch(e){ window[cb] = undefined; } }, 45000);
+      } else {
+        try{ delete window[cb]; }catch(e){ window[cb] = undefined; }
+        try{ sc.remove(); }catch(e){}
+      }
       resolve(v || null);
     };
     window[cb] = (json) => {
       let m = null;
       try{ m = ciParseViewJson(json, page); }catch(e){}
-      fin((m && (m.title || m.cover || m.dur)) ? m : null);
+      fin((m && (m.title || m.cover || m.dur)) ? m : null, false);
     };
     sc.async = true;
-    sc.onerror = () => fin(null);
-    tm = setTimeout(() => fin(null), ms || 6500);
+    sc.onerror = () => fin(null, false);
+    tm = setTimeout(() => fin(null, true), ms || 12000);
     sc.src = "https://api.bilibili.com/x/web-interface/view?bvid=" + encodeURIComponent(bv) + "&jsonp=jsonp&callback=" + encodeURIComponent(cb);
     (document.head || document.documentElement).appendChild(sc);
   });
@@ -13751,7 +13759,7 @@ async function ciFetchMeta(bv, page){
   const tasks = [
     async () => { const r = await ciFetchText(viewUrl, 4500); const m = ciParseViewJson(JSON.parse(r), page); if (m && (m.title || m.cover || m.dur)) return m; throw new Error("bad-view"); },
     // 直连在 GitHub Pages 上会被 CORS/防盗链拦住；150ms 后无果就走 JSONP（script 标签不受 CORS 限制）
-    async () => { await new Promise(r => setTimeout(r, 150)); if (jsonpDone) return null; return ciJsonpView(bv, page, 6500); },
+    async () => { await new Promise(r => setTimeout(r, 150)); if (jsonpDone) return null; return ciJsonpView(bv, page, 12000); },
     async () => { const t = await ciFetchText("https://api.allorigins.win/get?url=" + encView, 7500); const j = JSON.parse(t); const c = j && j.contents; return ciParseViewJson(typeof c === "string" ? JSON.parse(c) : c, page); },
     async () => { const t = await ciFetchText("https://api.allorigins.win/raw?url=" + encView, 7500); return ciParseViewJson(JSON.parse(t), page); },
     async () => { const t = await ciFetchText("https://api.codetabs.com/v1/proxy?quest=" + encView, 7500); return ciParseViewJson(JSON.parse(t), page); },
@@ -13778,7 +13786,7 @@ async function ciFetchMeta(bv, page){
     tasks.forEach(fn => {
       Promise.resolve().then(fn).then(finish).catch(() => {}).finally(() => { if (--left <= 0 && !done){ done = true; jsonpDone = true; resolve(partial); } });
     });
-    setTimeout(() => { if (!done){ done = true; jsonpDone = true; resolve(partial); } }, 8200);
+    setTimeout(() => { if (!done){ done = true; jsonpDone = true; resolve(partial); } }, 14000);
   });
   ciMetaCache[key] = { meta, at:Date.now() };
   return meta;
