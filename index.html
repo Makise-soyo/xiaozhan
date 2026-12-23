@@ -33457,9 +33457,11 @@ document.addEventListener("visibilitychange", () => {
     ciReadyReset(String(live.sid));
     const on = ciOnlineCompute(); const watchers = on.watchers || [];
     const present = {}; watchers.forEach(p => { present[String(p.uid)] = p; });
-    Object.keys(ciReadyMap).forEach(uid => { if (!present[uid]) delete ciReadyMap[uid]; });
+    // 在线状态同步可能晚于“准备好了”广播：未在场者给 45 秒宽限再清理，避免刚举手就被误删
+    Object.keys(ciReadyMap).forEach(uid => { const r = ciReadyMap[uid]; if (!present[uid] && Date.now() - (Number(r && r.at) || 0) > 45000) delete ciReadyMap[uid]; });
     const people = Object.keys(ciReadyMap);
-    const total = Math.max(1, watchers.length), readyN = people.length, all = readyN >= total;
+    const uidSet = new Set(watchers.map(p => String(p.uid))); people.forEach(u => uidSet.add(u));
+    const total = Math.max(1, uidSet.size), readyN = people.length, all = readyN >= total;
     let bar = document.getElementById("ciReadyBar");
     if (!bar){
       bar = document.createElement("div"); bar.id = "ciReadyBar"; bar.className = "ci-ready-bar";
