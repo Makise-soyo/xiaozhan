@@ -10751,7 +10751,7 @@ const MU_PRESENCE_KIND = "mu_presence";
 const MU_LIVE_CHANNEL = "xz:listen";
 let muLiveDev = "", muLiveOnline = { count:0, people:[] }, muLivePresenceRows = [];
 let muLivePresenceRowId = 0, muLivePresenceT = null, muLivePresenceBusy = false, muLivePresenceFetchBusy = false, muLivePresenceLast = 0;
-let muLiveChannel = null, muLiveChannelReady = false, muLiveChannelStatus = "", muLiveChannelHasCh = false;
+let muLiveChannel = null, muLiveChannelReady = false, muLiveChannelStatus = "", muLiveChannelHasCh = false, muLiveChannelRetryAt = 0;
 let muLiveAutoNotifiedSid = "", muLiveUnlockHooked = false, muLiveTrackLast = 0;
 let muLivePlayBlocked = false, muLiveBlockedNotified = "";
 let muLivePubChain = Promise.resolve();
@@ -13036,6 +13036,7 @@ function muLiveChannelStart(){
       muLiveChannelStatus = String(status || "");
       if (status === "SUBSCRIBED"){
         muLiveChannelReady = true;
+        muLiveChannelRetryAt = 0;
         muLiveTrack(true);
         muLiveSendHello();
         muLivePresenceFetch();
@@ -13056,6 +13057,16 @@ function muLiveChannelStop(){
     }catch(e){}
   }
   muLiveChannel = null; muLiveChannelReady = false; muLiveChannelStatus = "";
+}
+function muLiveEnsureChannel(){
+  // Realtime 频道偶发 CLOSED（休眠/切换网络/后台节流）时自动重建；失败期间有 1.5s 轮询与 DB 在线兜底
+  if (!me || !muLiveChannelHasCh || muLiveChannelReady) return;
+  const st = muLiveChannel && muLiveChannel.state;
+  if (muLiveChannel && st && st !== "closed" && st !== "errored") return;
+  if (Date.now() < (muLiveChannelRetryAt || 0)) return;
+  muLiveChannelRetryAt = Date.now() + 6000;
+  try{ muLiveChannelStop(); }catch(e){}
+  try{ muLiveChannelStart(); }catch(e){}
 }
 function muLivePresenceBody(leave){
   const m = muLivePresenceMeta();
@@ -13480,6 +13491,7 @@ function muLiveHandleIncoming(best, source){
 }
 async function muLivePoll(){
   if (!me || muLivePollBusy) return;
+  muLiveEnsureChannel();
   // v43：一次 5s 超时后短暂冷却，避免下一拍定时轮询立刻再次打满挂起请求
   if (Date.now() < (muLivePollCoolUntil || 0)) return;
   muLivePollBusy = true;
@@ -13522,6 +13534,7 @@ function muLiveStart(){
   muLiveHookUnlock();
   muLiveChannelHasCh = !!(sb && typeof sb.channel === "function");
   muLiveChannelStart();
+  muLiveEnsureChannel();
   muLiveRefreshOnline();
   muLiveTrack(true);
   muLivePresenceFlush();
@@ -13534,6 +13547,7 @@ function muLiveStart(){
   if (!muLivePresenceT){
     muLivePresenceT = setInterval(() => {
       if (!me) return;
+      muLiveEnsureChannel();
       if (!document.hidden) muLivePresenceFetch();
       const now = Date.now();
       if (now - (muLivePresenceLast || 0) >= 12000){ muLivePresenceLast = now; muLivePresenceFlush(); }
@@ -13544,6 +13558,7 @@ function muLiveStart(){
     document.addEventListener("visibilitychange", function(){
       if (!me) return;
       if (!document.hidden){
+        muLiveEnsureChannel();
         muLivePoll(); muLivePresenceFetch(); muLivePresenceFlush(); muLiveTrack(true); muLiveDockPaint();
       } else {
         muLivePresenceFlush();
@@ -13570,7 +13585,7 @@ function muLiveStop(){
   muLive = null; muLiveRowId = 0; muLivePollCoolUntil = 0; muAudioRole = "idle"; muLiveSid = ""; muLiveSong = null;
   muLiveAppliedSid = ""; muLiveAppliedKey = ""; muLiveLastBody = ""; muLiveClosedSid = ""; muLivePlayBlocked = false; muLiveBlockedNotified = "";
   muLiveRev = 0; muLiveAnchor = { sid:"", rev:0, pos:0, t:0 }; muLiveLastRefresh = 0;
-  muLiveChannelReady = false; muLiveChannelStatus = ""; muLivePresenceRows = []; muLiveOnline = { count: me ? 1 : 0, people: [] };
+  muLiveChannelReady = false; muLiveChannelStatus = ""; muLiveChannelRetryAt = 0; muLivePresenceRows = []; muLiveOnline = { count: me ? 1 : 0, people: [] };
   muLivePresenceRowId = 0; muLivePresenceBusy = false; muLivePresenceFetchBusy = false; muLivePresenceLast = 0;
   muLiveAutoNotifiedSid = ""; muLiveTrackLast = 0;
   try{ if (muAudio) muAudio.pause(); }catch(e){}
@@ -14336,7 +14351,13 @@ function ciEnsureChannel(){
 function ciListFind(bv, page){ return (ciList || []).find(x => x.bv === bv && (x.page || 1) === (page || 1)); }
 function ciFavFind(bv, page){ return (ciFav || []).find(x => x.bv === bv && (x.page || 1) === (page || 1)); }
 function ciIsDeleted(delList, x){
-  return (delList || []).some(d => (d.rid && x.rid && String(d.rid) === String(x.rid)) || (d.bv === x.bv && (d.page || 1) === (x.page || 1)));
+  return (delList || []).some(d => {
+    if (d.rid && x.rid && String(d.rid) === String(x.rid)) return true;
+    if (d.bv !== x.bv || (d.page || 1) !== (x.page || 1)) return false;
+    const da = Number(d.at) || 0, xa = Number(x.at) || 0;
+    // 同 bv+page 的旧删除标记只屏蔽删除前加入的旧行；删除后重新加入（x.at 更新）应正常显示
+    return !da || !xa || xa <= da;
+  });
 }
 function ciFmtDur(sec){ sec = Math.max(0, Math.floor(Number(sec) || 0)); if (!sec) return ""; const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return (h ? h + ":" + ("0" + m).slice(-2) : m) + ":" + ("0" + s).slice(-2); }
 async function ciListFetch(force){
