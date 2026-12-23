@@ -4388,6 +4388,35 @@ html[data-look="mygo"] .lb-row.me{background:linear-gradient(120deg,rgba(52,40,8
   .mygo-hero-dot{width:6px;height:6px}
   .mygo-hero-dot.on{width:17px}
 }
+
+/* ===================== v54 首页正在发生 / 房间分享 / 弹幕补发 ===================== */
+.home-live-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;margin:0 0 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(120deg,var(--card),var(--accent-soft) 130%);box-shadow:0 18px 40px -30px rgba(0,0,0,.65)}
+.home-live-card.liveon{border-color:var(--accent);box-shadow:0 18px 40px -26px var(--accent)}
+.home-live-dot{width:9px;height:9px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 4px var(--accent-soft);flex:none}
+.home-live-card.liveon .home-live-dot{background:var(--accent);animation:xzLivePulse 1.5s ease-in-out infinite}
+@keyframes xzLivePulse{0%,100%{box-shadow:0 0 0 3px var(--accent-soft)}50%{box-shadow:0 0 0 7px transparent}}
+.home-live-body{flex:1;min-width:200px;display:flex;flex-direction:column;gap:3px}
+.home-live-k{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.home-live-card b.home-live-t{font-size:16px;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.home-live-sub{font-size:12px;color:var(--muted);line-height:1.5}
+.home-live-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.home-live-btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .12s,filter .15s;font-family:inherit}
+.home-live-btn:hover{filter:brightness(1.08)}
+.home-live-btn:active{transform:scale(.96)}
+.home-live-btn.go{border:none;background:var(--xz-grad,linear-gradient(120deg,#f0cd8c,#e2607b));color:#1b0b14;box-shadow:0 8px 18px -12px var(--accent)}
+.home-live-people{display:flex;align-items:center;gap:5px;margin-left:2px}
+.home-live-people i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:800;color:#170d15;border:2px solid var(--card);margin-left:-7px}
+.home-live-people i:first-child{margin-left:0}
+@media(max-width:560px){
+  .home-live-card{padding:12px 13px;gap:10px}
+  .home-live-acts{width:100%}
+  .home-live-btn{flex:1;text-align:center}
+}
+.ci-stage-share,.ci-now-share,.mu-room-share,#ciGlobalBar .cig-share{appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f3e6ea;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+.ci-stage-share:hover,.ci-now-share:hover,.mu-room-share:hover,#ciGlobalBar .cig-share:hover{filter:brightness(1.12)}
+.ci-now-share{background:var(--card);color:var(--ink);border-color:var(--line)}
+.mu-room-share{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#f6e8ec}
+#ciGlobalBar .cig-share{padding:7px 9px}
 </style>
 </head>
 <body>
@@ -6122,6 +6151,66 @@ async function albumPhotos(){
 }
 
 /* ===================== 进站首页 ===================== */
+function xzHomeLivePaint(){
+  const host = document.getElementById("homeLiveCard"); if (!host) return;
+  const cLive = (typeof ciLiveOf === "function") ? ciLiveOf() : null;
+  const mLive = (typeof muLive !== "undefined" && muLive && muLive.state !== "stop") ? muLive : null;
+  const cOn = (typeof ciOnlineCompute === "function") ? ciOnlineCompute() : { watchers:[], people:[] };
+  const mOn = (typeof muLiveOnlineCompute === "function") ? muLiveOnlineCompute() : { count:1, people:[] };
+  const rawPeople = (cLive && cOn.watchers && cOn.watchers.length) ? cOn.watchers : ((mOn.people && mOn.people.length) ? mOn.people : (cOn.people || []));
+  const people = rawPeople.slice(0, 5);
+  let kind = "idle", k = "", title = "", sub = "", goLabel = "", extra = "";
+  if (cLive){
+    kind = "cinema"; k = "🎬 正在放映";
+    const by = cLive.ownerBy || cLive.by || userName(cLive.uid) || "某成员";
+    const watching = cOn.watching || 1;
+    let pos = 0; try{ pos = (typeof ciTargetPos === "function") ? ciTargetPos(cLive) : (cLive.pos || 0); }catch(e){}
+    const clock = (typeof ciFmtClock === "function") ? ciFmtClock(pos) : "";
+    const dur = cLive.dur ? (" / " + ciFmtClock(cLive.dur)) : "";
+    title = cLive.t || cLive.bv;
+    sub = by + " 发起 · " + watching + " 人正在看 · " + (cLive.state === "pause" ? "⏸ 已暂停" : ("▶ " + clock + dur));
+    goLabel = "▶ 立即加入放映";
+    extra = `<button type="button" class="home-live-btn" data-hl-act="cinelib">看片单</button>`;
+  } else if (mLive){
+    kind = "music"; k = "🎧 正在一起听";
+    const by = mLive.by || userName(mLive.uid) || "某成员";
+    const song = (mLive.song && mLive.song.t) || "当前歌曲";
+    const artist = (mLive.song && mLive.song.a) || "";
+    title = song;
+    sub = by + " 点歌" + (artist ? " · " + artist : "") + " · " + (mLive.state === "pause" ? "⏸ 已暂停" : "同步播放中") + " · " + (mOn.count || 1) + " 人在线";
+    goLabel = "▶ 立即加入一起听";
+    extra = `<button type="button" class="home-live-btn" data-hl-act="music">去点歌台</button>`;
+  } else {
+    k = "现在还没有人开场";
+    title = "要不……你来开第一场？";
+    sub = "当前 " + (cOn.count || 1) + " 人在线 · 可以开一场 B 站放映，或者放首歌大家一起听";
+    goLabel = "🎬 开一场放映";
+    extra = `<button type="button" class="home-live-btn" data-hl-act="music">🎧 去点歌/一起听</button>`;
+  }
+  const sig = [kind, cLive && cLive.sid, cLive && cLive.rev, cLive && cLive.state, mLive && mLive.sid, mLive && mLive.state, title, sub, people.map(p => (p && (p.name || p.username)) || "").join(",")].join("|");
+  if (host.dataset.sig === sig && host.innerHTML) return;
+  host.dataset.sig = sig;
+  host.className = "home-live-card" + (kind !== "idle" ? " liveon" : "");
+  const ppl = people.length ? `<span class="home-live-people">${people.map(p => { const nm = String((p && (p.name || p.username)) || "某成员"); return `<i style="background:${colorOf(nm.slice(0, 1))}" title="${esc(nm)}">${esc(nm.slice(0, 1))}</i>`; }).join("")}</span>` : "";
+  host.innerHTML = `<i class="home-live-dot"></i><div class="home-live-body"><span class="home-live-k">${k}</span><b class="home-live-t">${esc(title)}</b><span class="home-live-sub">${esc(sub)}</span></div><div class="home-live-acts">${ppl}<button type="button" class="home-live-btn go" data-hl-act="join">${goLabel}</button>${extra}</div>`;
+  host.querySelectorAll("[data-hl-act]").forEach(b => {
+    b.onclick = () => {
+      const act = b.dataset.hlAct;
+      if (act === "join"){
+        if (kind === "cinema" && ciLiveOf()){ ciGoWatch(); }
+        else if (kind === "music" && muLive && muLive.state !== "stop"){
+          if (!muLiveFollow) muLiveJoin();
+          goTab("musicroom");
+        } else {
+          goTab("cinema");
+          setTimeout(() => { const q = document.getElementById("ciQ"); if (q) q.focus(); }, 220);
+        }
+      } else if (act === "cinelib"){ goTab("cinelib"); }
+      else if (act === "music"){ goTab("music"); }
+    };
+  });
+}
+
 async function renderHome(){
   const now = new Date();
   const wk = "日一二三四五六"[now.getDay()];
@@ -6220,6 +6309,7 @@ async function renderHome(){
         </div>
       </div>
     </div>
+    <div id="homeLiveCard" class="home-live-card"></div>
     <div class="home-tiles">${tiles.map(([k, t, d, ic, wide]) => `
       <div class="ht${wide ? " ht-wide" : ""}" data-go="${k}"><span class="ht-ic">${XZ_ICONS[tileIcon[ic]] || ""}</span><b>${t}</b><span class="ht-d">${d}</span></div>`).join("")}
     </div>
@@ -6257,6 +6347,12 @@ async function renderHome(){
   if (typeof drawFortune === "function") drawFortune();
   drawCheckin();
   drawHomeHall();
+  xzHomeLivePaint();
+  if (window.__xzHomeLiveT){ clearInterval(window.__xzHomeLiveT); window.__xzHomeLiveT = null; }
+  window.__xzHomeLiveT = setInterval(() => {
+    if (tab === "home" && document.getElementById("homeLiveCard")) xzHomeLivePaint();
+    else { clearInterval(window.__xzHomeLiveT); window.__xzHomeLiveT = null; }
+  }, 1500);
 
   const r = await albumPhotos().catch(() => ({ data:null }));
   if (!document.getElementById("photoSec")) return;
@@ -10201,6 +10297,7 @@ window.addEventListener("popstate", function(e){
   }
 });
 renderApp = function(){
+  if (tab !== "home" && window.__xzHomeLiveT){ try{ clearInterval(window.__xzHomeLiveT); }catch(e){} window.__xzHomeLiveT = null; }
   if (document.getElementById("adSheet")) closeAnimeSheet();
   const curBoard = boardOf(tab);
   try{ document.documentElement.classList.toggle("xz-on-music", !!(curBoard && curBoard.id === "music")); }catch(e){}
@@ -10502,6 +10599,80 @@ function deepLink(){
   }catch(e){}
 }
 setTimeout(deepLink, 2000);
+
+/* ===================== v54 房间分享链接 & 自动加入 ===================== */
+function xzRoomUrl(kind){
+  const k = kind === "music" ? "music" : "cinema";
+  return location.origin + location.pathname + "?room=" + k + "#" + (k === "music" ? "musicroom" : "cinema");
+}
+function xzCopyText(text, okMsg){
+  const done = () => toast(okMsg || "已复制");
+  try{
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(() => { try{ prompt("复制这个链接：", text); }catch(e){} });
+    } else { try{ prompt("复制这个链接：", text); }catch(e){} }
+  }catch(e){ try{ prompt("复制这个链接：", text); }catch(e2){} }
+}
+function xzShareRoom(kind){
+  const u = xzRoomUrl(kind);
+  xzCopyText(u, kind === "music" ? "🎧 一起听房间链接已复制，发给好友点开自动加入" : "🎬 放映厅房间链接已复制，发给好友点开自动加入");
+}
+let xzRoomPending = "", xzRoomTries = 0;
+try{
+  const rk = String(new URLSearchParams(location.search).get("room") || "").toLowerCase();
+  if (rk === "cinema" || rk === "music") xzRoomPending = rk;
+}catch(e){}
+function xzRoomClearUrl(kind){
+  try{ history.replaceState(history.state, "", location.pathname + "#" + (kind === "music" ? "musicroom" : "cinema")); }catch(e){}
+}
+function xzRoomConsume(){
+  if (!me || !xzRoomPending) return;
+  const k = xzRoomPending;
+  if (k === "cinema"){
+    const liveC = (typeof ciLiveOf === "function") ? ciLiveOf() : null;
+    if (!liveC){
+      if (xzRoomTries >= 10){
+        xzRoomPending = ""; xzRoomTries = 0;
+        if (tab !== "cinema") goTab("cinema");
+        xzRoomClearUrl("cinema");
+        toast("当前没有人正在放映，先看看片单或开一场吧");
+      } else xzRoomTries++;
+      return;
+    }
+    xzRoomPending = ""; xzRoomTries = 0;
+    xzRoomClearUrl("cinema");
+    if (tab !== "cinema") goTab("cinema");
+    setTimeout(() => {
+      if (ciLiveOf()){
+        ciJoinShow();
+        toast("🎬 已通过房间链接进入放映：《" + (liveC.t || liveC.bv) + "》");
+      }
+    }, 160);
+  } else {
+    const liveM = (typeof muLive !== "undefined" && muLive && muLive.state !== "stop") ? muLive : null;
+    if (!liveM){
+      if (xzRoomTries >= 10){
+        xzRoomPending = ""; xzRoomTries = 0;
+        if (tab !== "musicroom") goTab("musicroom");
+        xzRoomClearUrl("music");
+        toast("当前没有正在进行的「一起听」，去点歌台开一首吧");
+      } else xzRoomTries++;
+      return;
+    }
+    xzRoomPending = ""; xzRoomTries = 0;
+    xzRoomClearUrl("music");
+    if (tab !== "musicroom") goTab("musicroom");
+    setTimeout(() => {
+      try{
+        if (!muLiveFollow) muLiveJoin();
+        else if (muLive && muLive.state !== "stop") muLiveApply(muLive, true);
+        goTab("musicroom");
+        toast("🎧 已通过房间链接进入一起听：《" + ((muLive && muLive.song && muLive.song.t) || "当前歌曲") + "》");
+      }catch(e){}
+    }, 180);
+  }
+}
+window.__xzV54 = true;
 
 /* ===================== 每周一起看（投票） ===================== */
 function weekInfo(d){
@@ -12359,6 +12530,7 @@ function muPaintRoom(){
           <button type="button" id="muRoomMute" title="静音 / 取消静音">${md && md.muted ? "🔇" : "🔊"}</button>
           ${md && md.kind === "audio" ? `<input type="range" id="muRoomVol" min="0" max="100" step="1" value="${Math.round(muVol * 100)}" aria-label="音量">` : ""}
           ${live ? (muAudioRole === "lead" ? `<button type="button" id="muRoomFollow" class="mu-room-follow on">⏹ 停止一起听</button>` : `<button type="button" id="muRoomFollow" class="mu-room-follow${muLiveFollow ? " on" : ""}">${muLiveFollow ? "退出跟随" : "▶ 重新一起听"}</button>`) : ""}
+          ${live ? `<button type="button" id="muRoomShare" class="mu-room-share" title="复制房间链接，好友点开自动加入一起听">🔗 分享房间</button>` : ""}
         </div>
         <div class="mu-room-sync">${live ? (muLiveFollow ? (muAudioRole === "lead" ? "你是当前发起人，暂停 / 切歌全员同步；本地可静音调音量" : `已和 ${by} 同步，暂停 / 切歌所有人一起；想安静听可以退出跟随`) : "你已退出跟随，当前仅自己安静听；其他人不受影响") : "一个人点歌，全场自动进入并同步；也可以直接贴 B 站链接开播"}</div>
         ${md && md.kind === "bili" ? `<div class="mu-room-modes"><span>B站视图</span><button type="button" data-room-mode="audio" class="${muBiliViewMode === "audio" ? "on" : ""}">仅音源</button><button type="button" data-room-mode="video" class="${muBiliViewMode === "video" ? "on" : ""}">视频</button><button type="button" data-room-mode="mini" class="${muBiliViewMode === "mini" ? "on" : ""}">小窗</button></div>` : ""}
@@ -12400,6 +12572,7 @@ function muPaintRoom(){
     else if (muLiveFollow) muLiveLeave(); else muLiveJoin();
     muPaintRoom();
   };
+  const mshr = box.querySelector("#muRoomShare"); if (mshr) mshr.onclick = () => xzShareRoom("music");
   box.querySelectorAll("[data-room-mode]").forEach(b => b.onclick = () => { muBiliSetMode(b.dataset.roomMode); muPaintRoom(); });
   box.querySelectorAll("[data-mu-qi]").forEach(b => b.onclick = () => {
     const i = Number(b.dataset.muQi) || 0;
@@ -13846,6 +14019,7 @@ const CI_DEL_KIND = "xz_cinema_del";
 const CI_FAV_KIND = "xz_cinema_fav";
 const CI_FAV_DEL_KIND = "xz_cinema_favdel";
 const CI_PRESENCE_KIND = "xz_cinema_presence";
+const CI_CHAT_KIND = "xz_cinema_chat";
 const CI_LIVE_TTL = 180 * 1000;
 let ciLive = null, ciRole = "idle", ciSid = "";
 let ciWatchLast = 0, ciLibFilterQ = "", ciFavFilterQ = "", ciKeysHooked = false;
@@ -13966,9 +14140,10 @@ function ciRenderGlobalBar(){
   document.documentElement.classList.toggle("ci-has-live", true);
   if (sig === ciBarSig && bar.classList.contains("on")) return;
   ciBarSig = sig;
-  bar.innerHTML = `<i class="cig-dot"></i><div class="cig-tx"><b><em>${esc(by)}</em> 正在看视频：《${esc(live.t || live.bv)}》</b><span>${live.state === "pause" ? "⏸ 已暂停" : "● 同步放映中"} · ${watching} 人正在看 · 点右边一起去看，别人的音乐会自动停下</span></div><button type="button" class="cig-go" id="ciGlobalGo">一起去看 →</button>`;
+  bar.innerHTML = `<i class="cig-dot"></i><div class="cig-tx"><b><em>${esc(by)}</em> 正在看视频：《${esc(live.t || live.bv)}》</b><span>${live.state === "pause" ? "⏸ 已暂停" : "● 同步放映中"} · ${watching} 人正在看 · 点右边一起去看，别人的音乐会自动停下</span></div><button type="button" class="cig-share" id="ciGlobalShare">🔗 分享房间</button><button type="button" class="cig-go" id="ciGlobalGo">一起去看 →</button>`;
   bar.classList.add("on");
   const go = document.getElementById("ciGlobalGo"); if (go) go.onclick = () => ciGoWatch();
+  const gsh = document.getElementById("ciGlobalShare"); if (gsh) gsh.onclick = () => xzShareRoom("cinema");
 }
 function ciGoWatch(){
   const live = ciLiveOf();
@@ -14027,6 +14202,8 @@ function ciHeartbeat(){
 }
 function ciGlobalTick(){
   if (!me) return;
+  try{ xzRoomConsume(); }catch(e){}
+  if (tab === "home"){ try{ xzHomeLivePaint(); }catch(e){} }
   // 即使当前没有放映，也要保持影视频道在线：在线人数、共享片单/收藏和弹幕同步都依赖它
   try{ ciEnsureChannel(); }catch(e){}
   const live = ciLiveOf();
@@ -14311,6 +14488,7 @@ function ciChannelStart(){
         ciTrack(true);
         // 有人（重新）连上频道时，无论当前在哪个页都刷新一次共享片单/收藏，补偿断线期间漏掉的广播
         ciListFetch(true);
+        try{ if (ciStageActive()){ const lvC = ciLiveOf(); if (lvC) ciChatLoadHistory(lvC.sid, true); } }catch(e){}
       });
       ch.on("broadcast", { event:"list" }, () => { ciListFetch(true); });
       ch.on("broadcast", { event:"fav" }, () => { ciListFetch(true); });
@@ -14325,6 +14503,7 @@ function ciChannelStart(){
       if (status === "SUBSCRIBED"){
         ciChannelReady = true; ciChannelRetryAt = 0;
         ciTrack(true); ciSendHello(); ciPresenceFetch(); ciRefreshOnline();
+        try{ if (ciStageActive()){ const lvC = ciLiveOf(); if (lvC) ciChatLoadHistory(lvC.sid, true); } }catch(e){}
       } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED"){
         ciChannelReady = false; ciRefreshOnline();
       }
@@ -14673,9 +14852,36 @@ function ciPaintListSlots(){
 }
 
 /* ---------- 实时弹幕 ---------- */
+let ciChatHistorySid = "";
+async function ciChatLoadHistory(sid, force){
+  sid = String(sid || "");
+  if (!me || !sid || (!force && ciChatHistorySid === sid)) return false;
+  try{
+    const r = await muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_CHAT_KIND).order("created_at", { ascending:false }).limit(60), 8000);
+    if (!r || r.error || !Array.isArray(r.data)) throw (r && r.error) || new Error("chat history fail");
+    const live = ciLiveOf();
+    if (!live || String(live.sid) !== sid) return false;
+    const rows = r.data.slice().reverse();
+    const map = new Map();
+    rows.forEach(row => {
+      let o = null; try{ o = JSON.parse(row.body || "{}"); }catch(e){}
+      if (!o || !o.mid || !o.text) return;
+      if (o.sid && String(o.sid) !== sid) return;
+      map.set(String(o.mid), { mid:String(o.mid), uid:String(o.uid || row.user_id || ""), name:o.name || "某成员", text:String(o.text).slice(0, 120), at:Number(o.at) || Date.parse(row.created_at) || Date.now() });
+    });
+    ciChat.forEach(x => map.set(String(x.mid), x));
+    const merged = Array.from(map.values()).sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-80);
+    ciChat = merged;
+    ciChatHistorySid = sid;
+    ciPaintChat();
+    return true;
+  }catch(e){ return false; }
+}
 function ciHandleChat(m){
   if (!m || !m.mid || !m.text) return;
   if (!ciStageActive()) return;
+  const liveC = (typeof ciLiveOf === "function") ? ciLiveOf() : null;
+  if (liveC && m.sid && String(m.sid) !== String(liveC.sid)) return;
   if (ciChat.some(x => x.mid === String(m.mid))) return;
   ciChat.push({ mid:String(m.mid), uid:String(m.uid || ""), name:m.name || "某成员", text:String(m.text).slice(0, 120), at:Number(m.at) || Date.now() });
   if (ciChat.length > 80) ciChat = ciChat.slice(-80);
@@ -14686,11 +14892,16 @@ function ciSendChat(text){
   if (!me) return;
   const t = String(text || "").trim().slice(0, 120);
   if (!t) return;
-  const msg = { mid:String(me.id) + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5), uid:String(me.id), name:me.username || "我", text:t, at:Date.now() };
+  const live = (typeof ciLiveOf === "function") ? ciLiveOf() : null;
+  const msg = { mid:String(me.id) + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5), uid:String(me.id), sid:live ? String(live.sid) : "", name:me.username || "我", text:t, at:Date.now() };
   ciChat.push(msg);
   if (ciChat.length > 80) ciChat = ciChat.slice(-80);
   ciSend("chat", msg);
   ciPaintChat();
+  // v54：弹幕落库，断线/收起重开/新成员加入时能补拉最近记录
+  try{
+    if (live) muTimeout(sb.from("requests").insert({ user_id:me.id, kind:CI_CHAT_KIND, body:JSON.stringify(msg), status:"open" }), 8000).catch(() => {});
+  }catch(e){}
 }
 function ciPaintChat(){
   const list = document.getElementById("ciChatList"); if (!list) return;
@@ -14787,7 +14998,7 @@ function ciStartShow(item, opts){
   };
   ciLive = st; ciLiveLastBody = st.sid + "|" + st.rev;
   ciAnchor = { sid:st.sid, rev:st.rev, pos:startPos, t:Date.now() };
-  ciChat = []; ciChatUnread = 0;
+  ciChat = []; ciChatUnread = 0; ciChatHistorySid = "";
   try{ localStorage.removeItem("ciLastWatch"); }catch(e){}
   // 有人开始放视频：本机音乐立刻停；若本机是音乐发起人，同时广播停止，让所有人的音乐一起结束
   ciStopMusicForCinema(st);
@@ -15093,13 +15304,14 @@ function ciOpenStage(st, host, opts){
   const same = !!(h.classList.contains("on") && h.dataset.bv === String(st.bv) && Number(h.dataset.page || 1) === Math.max(1, parseInt(st.page, 10) || 1) && h.dataset.sid === String(st.sid));
   if (!same){
     ciUiSid = ""; ciUiBv = ""; ciUiPage = 0; ciUiPaused = false;
-    ciChat = []; ciChatUnread = 0;
+    ciChat = []; ciChatUnread = 0; ciChatHistorySid = "";
     h.dataset.sid = String(st.sid); h.dataset.bv = String(st.bv);
     h.innerHTML = `<div class="ci-theater">
       <div class="ci-theater-bar">
         <span class="ci-live-tag"><i></i>LIVE</span>
         <div class="ci-theater-tt"><b id="ciStageTitle"></b><span id="ciStageSub"></span></div>
         <span class="ci-stage-online" id="ciStageOnline"></span>
+        <button type="button" class="ci-stage-share" id="ciStageShare" title="复制放映厅链接，好友点开自动加入">🔗 分享</button>
         <a class="ci-stage-origin" id="ciStageOrigin" target="_blank" rel="noopener" title="去 B 站原页看 1080P / 4K（登录账号）">原页高清 ↗</a>
         <button type="button" class="ci-stage-x" id="ciStageX" title="收起播放画面（放映继续，可随时从顶部横幅重新进入）">✕</button>
       </div>
@@ -15123,9 +15335,12 @@ function ciOpenStage(st, host, opts){
     h.classList.add("on");
     const x = document.getElementById("ciStageX");
     if (x) x.onclick = () => ciLeaveShow();
+    const ssh = document.getElementById("ciStageShare");
+    if (ssh) ssh.onclick = () => xzShareRoom("cinema");
     const form = document.getElementById("ciChatForm");
     if (form) form.onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("ciChatInput"); if (inp){ ciSendChat(inp.value); inp.value = ""; } };
     ciStagePaint(st, host, Object.assign({ force:true }, opts || {}));
+    try{ ciChatLoadHistory(st.sid); }catch(e){}
   } else {
     h.dataset.sid = String(st.sid);
     h.dataset.bv = String(st.bv);
@@ -15172,11 +15387,13 @@ function ciPaintNow(){
     </div>
     <div class="ci-now-acts">
       <button type="button" class="ci-now-join" id="ciNowJoin">${(ciStageActive() && ciUiSid === String(live.sid)) ? "放映画面已展开 ✓" : "进入一起看 · 同页播放"}</button>
+      <button type="button" class="ci-now-share" id="ciNowShare">🔗 分享房间</button>
       <button type="button" class="ci-now-end" id="ciNowEnd">■ 结束放映</button>
     </div>
   </div>`;
   const j = document.getElementById("ciNowJoin");
   if (j) j.onclick = () => ciJoinShow();
+  const nsh = document.getElementById("ciNowShare"); if (nsh) nsh.onclick = () => xzShareRoom("cinema");
   const e = document.getElementById("ciNowEnd"); if (e) e.onclick = () => ciEndShow(false);
   try{ ciRenderGlobalBar(); }catch(err){}
 }
@@ -15573,7 +15790,7 @@ function ciStop(){
   ciRev = 0; ciAnchor = { sid:"", rev:0, pos:0, t:0 }; ciPubChain = Promise.resolve();
   ciList = []; ciListReady = false; ciListBroken = false; ciListBusy = false; ciListWant = false; ciListAt = 0; ciListMut++; ciDelList = [];
   ciFav = []; ciFavDelList = []; ciFavReady = false; ciFavBroken = false;
-  ciChat = []; ciChatUnread = 0; ciOnline = { count:me ? 1 : 0, watching:0, people:[], watchers:[] };
+  ciChat = []; ciChatUnread = 0; ciChatHistorySid = ""; ciOnline = { count:me ? 1 : 0, watching:0, people:[], watchers:[] };
   ciPresenceRows = []; ciPresenceRowId = 0; ciPresenceBusy = false; ciPresenceFetchBusy = false; ciPresenceLast = 0; ciTrackLast = 0;
   ciChannelReady = false; ciChannelHasCh = false;
   ciGlobalT = null; ciBarSig = "";
