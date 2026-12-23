@@ -1,0 +1,30 @@
+name: xz-v53c-deploy
+on:
+  push:
+    paths:
+      - '.github/workflows/xz-v53c-deploy.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify and copy
+        run: |
+          set -e
+          curl -fsSL 'https://aka.doubaocdn.com/s/TUsqWfO4AE' -o /tmp/index.html
+          echo 'af687ec27778899a8305bf62d93546d62d2e5ddb002caf34959683ce200032bc  /tmp/index.html' | sha256sum -c -
+          ls -l /tmp/index.html
+          cp /tmp/index.html index.html
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          if git diff --cached --quiet; then
+            echo 'no change'
+          else
+            git commit -m 'v53c: fix music channel auto-rebuild and re-add after delete'
+            git push
+          fi
