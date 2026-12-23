@@ -1,0 +1,25 @@
+name: xz-v51b-apply
+on:
+  push:
+    paths:
+      - ".github/xz-v51b-trigger"
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download and verify
+        run: |
+          set -e
+          curl -fL --retry 4 --retry-delay 3 -o /tmp/index.html "https://aka.doubaocdn.com/s/2MBTYbKdTU"
+          echo "0559e323dbd9f04cda7a14345c86cfa3a2db78607d864b1c9168e0d2a2e237d1  /tmp/index.html" | sha256sum -c -
+          cp /tmp/index.html index.html
+      - name: commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "v51.1: Bilibili volume deck with popup slot" || true
+          git push
