@@ -9743,7 +9743,7 @@ renderApp = function(){
       <button class="ico-btn" id="searchBtn" title="全站搜索（按 / 快速打开）" aria-label="全站搜索">${XZ_ICONS.search}<span class="hd-search-tx">搜索番剧、音乐、成员…</span><kbd class="hd-kbd">/</kbd></button>
       <span class="hd-crumb">${crumb}</span>
       <span class="hd-spacer" style="flex:1"></span>
-      <button class="ico-btn bili-hd-btn" id="biliHdBtn" title="B站画质与登录说明：站内 iframe 无法读取 B 站登录态，原页可看高清" aria-label="B站高清画质说明"><span class="hd-bili-long">B站高清</span><span class="hd-bili-short">HD</span></button>
+      <button class="ico-btn bili-hd-btn" id="biliHdBtn" title="B站画质说明：站内 720P；1080P / 4K 请到 B 站原页登录观看" aria-label="B站高清画质说明"><span class="hd-bili-long">B站高清</span><span class="hd-bili-short">HD</span></button>
       <button class="ico-btn" id="themeBtn" title="唯一主题 · Ave Mujica 暗黑假面人偶" aria-label="查看当前主题">${themeBtnHtml()}</button>
       <button class="me-chip" data-tab="members"><span class="dot" style="background:${colorOf(me.username)}">${esc(me.username.slice(0, 1))}</span><b>${esc(me.username)}</b></button>
       <button class="quit" onclick="signOut()">退出</button>
@@ -10371,7 +10371,7 @@ function biliHdRefreshPlayers(){
       ciLoadFrame(pos, true);
     }
   }catch(e){}
-  toast("🔄 已刷新站内播放器；若仍提示未登录，点「原页看高清 ↗」用 B 站原页取最高画质");
+  toast("🔄 已刷新站内播放器（720P 模式）；要 1080P / 4K 请点「原页看高清」");
 }
 function biliCurrentVideo(){
   let bv = "", page = 1;
@@ -10389,7 +10389,7 @@ function biliHdSyncModal(){
   const curEl = m.querySelector("#biliHdCur"), org = m.querySelector("#biliHdOrigin");
   if (org) org.dataset.url = cur ? cur.url : "https://www.bilibili.com/";
   if (org) org.textContent = cur ? ("▶ 原页看高清 " + cur.bv + (cur.page > 1 ? (" P" + cur.page) : "") + " ↗") : "去 B 站首页 ↗";
-  if (curEl) curEl.innerHTML = cur ? ("当前播放：<b>" + esc(cur.bv) + (cur.page > 1 ? (" · P" + cur.page) : "") + "</b> · 站内播放器使用独立访客态，点左侧按钮到原页用你的登录账号看最高画质。") : "当前没有正在播放的 B 站视频；点下方按钮可先去 B 站登录 / 确认账号。";
+  if (curEl) curEl.innerHTML = cur ? ("当前播放：<b>" + esc(cur.bv) + (cur.page > 1 ? (" · P" + cur.page) : "") + "</b> · 站内 720P；要 1080P / 4K 点左侧到原页（登录后手动切清晰度）。") : "当前没有正在播放的 B 站视频；点下方按钮可先去 B 站登录 / 确认账号。";
 }
 function openBiliHdHelp(){
   let m = document.getElementById("biliHdMask");
@@ -10401,11 +10401,11 @@ function openBiliHdHelp(){
       <button type="button" class="bili-hd-x" id="biliHdX" aria-label="关闭">✕</button>
       <div class="bili-hd-kicker">BILIBILI · HD QUALITY</div>
       <h3>B 站画质与登录说明</h3>
-      <p class="bili-hd-lead">站内播放器是 B 站官方外链 iframe，已默认携带 <code>high_quality=1</code> + <code>fourk=1</code>；但 B 站的登录 Cookie 是 SameSite=Lax，<b>跨站 iframe 不会携带登录态</b>。所以即使你在 B 站登录成功，站内播放器通常仍显示未登录 / 最高约 720P——<b>这不是登录失败，是浏览器与 B 站的跨站限制。</b></p>
+      <p class="bili-hd-lead">站内播放器已从旧的 <code>player.bilibili.com</code>（已固定 360P、忽略 high_quality）换成 B 站官方 html5 播放器，并明确携带 <code>quality=64</code> + <code>high_quality=1</code>，<b>未登录实测也能拿到 720P</b>。<br>但 B 站登录 Cookie 是 SameSite=Lax，<b>跨站 iframe 不会携带登录态</b>——所以 1080P / 1080P+ / 4K 仍需到 B 站原页用你的账号看；<b>这不是登录失败，是浏览器与 B 站的跨站限制。</b></p>
       <div class="bili-hd-steps">
-        <div><b>1</b><span><b>想真正 1080P / 1080P+ / 4K：</b>点「原页看高清」在新标签页打开当前视频的 B 站原页；原页是 bilibili.com 顶级窗口，会直接使用你的登录账号，按账号权限切换最高清晰度。</span></div>
-        <div><b>2</b><span><b>想在站内一起看：</b>直接用站内播放器（外链允许的最高清晰度 + 同步暂停/进度）；也可尝试允许 bilibili.com 第三方 Cookie 后点「刷新站内播放器」（Chrome/Edge：设置 → 隐私和安全 → 第三方 Cookie → 允许 bilibili.com；Safari 默认拦截，成功率低）。</span></div>
-        <div><b>3</b><span>站内播放器内齿轮也能手动切清晰度；若仍被限制，就是外链未登录上限。</span></div>
+        <div><b>1</b><span><b>站内观看（720P）：</b>直接用站内播放器，默认 720P；如果视频源本身最高只有 480P / 360P，会自动降级。若画面仍显示 360P，先点「刷新站内播放器」强制重载。</span></div>
+        <div><b>2</b><span><b>想看 1080P / 1080P+ / 4K：</b>点「原页看高清」打开当前视频的 B 站原页；原页使用你的登录账号，在播放器右下角「清晰度」里手动选 1080P（B 站有时会默认自动 360P）。</span></div>
+        <div><b>3</b><span>为什么不能在本页登录 B 站账号？B 站官方登录页禁止被 iframe 嵌入（X-Frame-Options），且跨站 Cookie 不会携带；本站也不会收集你的 B 站账号密码。</span></div>
       </div>
       <p class="bili-hd-tip" id="biliHdCur"></p>
       <p class="bili-hd-tip">为什么不能直接在本页输入账号？B 站官方登录页禁止被 iframe 嵌入（X-Frame-Options），本站也不会收集你的 B 站账号密码。</p>
@@ -10440,17 +10440,20 @@ function biliEmbed(bv, page, opts){
   opts = opts || {};
   const pg = Math.max(1, parseInt(page, 10) || 1);
   const autoplay = opts.autoplay === false ? 0 : 1;
-  const muted = opts.muted ? 1 : 0;
+  const muted = !!opts.muted;
   const start = Math.max(0, Math.floor(Number(opts.start) || 0));
-  // v47：high_quality=1 为外链最高画质；fourk=1 允许大会员 4K；登录 B 站后由播放器按账号权限取最高清晰度
-  let q = "&autoplay=" + autoplay + "&muted=" + muted + "&high_quality=1&fourk=1&danmaku=0&isOutside=true&as_wide=1&page=" + pg;
+  // v50：B 站旧外链播放器 player.bilibili.com 已忽略 high_quality、固定 360P；
+  // 改用官方 html5 播放器页，quality=64 明确请求 720P（实测匿名可拿到 720P MP4，更高清晰度需到 B 站原页登录）
+  let q = "&quality=64&high_quality=1&danmaku=0&as_wide=1&page=" + pg + "&p=" + pg;
+  if (autoplay) q += "&autoplay=1";
+  if (muted) q += "&muted=1";
   if (start > 1) q += "&t=" + start;
   if (BILI_HD_REV > 0) q += "&_hdr=" + BILI_HD_REV;
+  const base = "https://www.bilibili.com/blackboard/html5mobileplayer.html?";
   if (String(bv).indexOf("BV") === 0)
-    return "https://player.bilibili.com/player.html?bvid=" + encodeURIComponent(bv) + q;
-  return "https://player.bilibili.com/player.html?aid=" + encodeURIComponent(String(bv).replace(/^av/i, "")) + q;
+    return base + "bvid=" + encodeURIComponent(bv) + q;
+  return base + "aid=" + encodeURIComponent(String(bv).replace(/^av/i, "")) + q;
 }
-
 function muStage(title, sub, inner, cls, meta){
   let host = document.getElementById("muStage");
   if (!host){ host = document.createElement("div"); host.id = "muStage"; host.className = "mu-stage"; document.body.appendChild(host); }
@@ -10458,7 +10461,7 @@ function muStage(title, sub, inner, cls, meta){
   host.dataset.kind = meta.kind || "";
   host.dataset.sid = meta.sid || "";
   host.dataset.bv = meta.bv || "";
-  const openLink = meta.openUrl ? `<a class="mu-bili-open" href="${esc(meta.openUrl)}" target="_blank" rel="noopener" title="在 B 站打开原视频">原页↗</a>` : "";
+  const openLink = meta.openUrl ? `<a class="mu-bili-open" href="${esc(meta.openUrl)}" target="_blank" rel="noopener" title="去 B 站原页看 1080P / 4K（登录账号）">原页高清↗</a>` : "";
   host.innerHTML = `<div class="mu-bili-hd"><b>${esc(title)}</b><span id="muBiliSub">${esc(sub)}</span>${openLink}${meta.extraBtns || ""}
       <button id="muNextB" title="下一首">⏭</button><button id="muStageX" title="关闭">✕</button></div>
     <div class="mu-stage-body ${cls || ""}">${inner}</div>`;
@@ -14316,7 +14319,7 @@ function ciOpenStage(st, host, opts){
         <span class="ci-live-tag"><i></i>LIVE</span>
         <div class="ci-theater-tt"><b id="ciStageTitle"></b><span id="ciStageSub"></span></div>
         <span class="ci-stage-online" id="ciStageOnline"></span>
-        <a class="ci-stage-origin" id="ciStageOrigin" target="_blank" rel="noopener" title="在 B 站打开原视频">去 B 站原页 ↗</a>
+        <a class="ci-stage-origin" id="ciStageOrigin" target="_blank" rel="noopener" title="去 B 站原页看 1080P / 4K（登录账号）">原页高清 ↗</a>
         <button type="button" class="ci-stage-x" id="ciStageX" title="收起放映画面">✕</button>
       </div>
       <div class="ci-theater-body">
