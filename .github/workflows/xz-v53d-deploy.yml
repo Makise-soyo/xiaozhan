@@ -8,12 +8,13 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Download, verify and copy
         run: |
           set -e
-          curl -fsSL 'https://aka.doubaocdn.com/s/0spU2BO6ib' -o /tmp/index.html
+          curl -fsSL --connect-timeout 20 --max-time 180 --retry 3 --retry-delay 3 'https://aka.doubaocdn.com/s/0spU2BO6ib' -o /tmp/index.html
           echo '3dbaa573bf46a1522759366705740f81ff6e16ad9591a1aab1923718c4e65440  /tmp/index.html' | sha256sum -c -
           ls -l /tmp/index.html
           cp /tmp/index.html index.html
