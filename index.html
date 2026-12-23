@@ -10585,7 +10585,7 @@ function biliEmbed(bv, page, opts){
     let vq = "&page=" + pg + "&p=" + pg + "&danmaku=0&high_quality=1&as_wide=1";
     vq += autoplay ? "&autoplay=1" : "&autoplay=0";
     if (muted) vq += "&muted=1";
-    if (start > 1) vq += "&t=" + start;
+    if (start > 0) vq += "&t=" + start;
     if (BILI_HD_REV > 0) vq += "&_hdr=" + BILI_HD_REV;
     return "https://player.bilibili.com/player.html?" + idParam + vq;
   }
@@ -10593,7 +10593,7 @@ function biliEmbed(bv, page, opts){
   let q = "&quality=64&high_quality=1&danmaku=0&as_wide=1&page=" + pg + "&p=" + pg;
   if (autoplay) q += "&autoplay=1";
   if (muted) q += "&muted=1";
-  if (start > 1) q += "&t=" + start;
+  if (start > 0) q += "&t=" + start;
   if (BILI_HD_REV > 0) q += "&_hdr=" + BILI_HD_REV;
   return "https://www.bilibili.com/blackboard/html5mobileplayer.html?" + idParam + q;
 }
@@ -13489,7 +13489,7 @@ let ciSeenSid = "", ciFinishingSid = "";
 let ciLiveRowId = 0, ciPollT = null, ciPollBusy = false, ciPollCoolUntil = 0;
 let ciLiveLastBody = "", ciClosedSid = "", ciNotifiedSid = "", ciBlocked = false, ciBlockedSid = "";
 let ciRev = 0, ciAnchor = { sid:"", rev:0, pos:0, t:0 }, ciPubChain = Promise.resolve();
-let ciChannel = null, ciChannelReady = false, ciChannelHasCh = false;
+let ciChannel = null, ciChannelReady = false, ciChannelHasCh = false, ciChannelRetryAt = 0;
 let ciOnline = { count:0, watching:0, people:[], watchers:[] };
 let ciPresenceRows = [], ciPresenceRowId = 0, ciPresenceT = null, ciPresenceBusy = false, ciPresenceFetchBusy = false, ciPresenceLast = 0;
 let ciTrackLast = 0, ciVisHooked = false, ciHbAt = 0, ciHbBusy = false;
@@ -13656,6 +13656,7 @@ function ciGlobalTick(){
     return;
   }
   try{ ciHeartbeat(); }catch(e){}
+  try{ ciEnsureChannel(); }catch(e){}
   if (tab === "cinema" && ciStageActive()) ciPositionStage();
   const pos = ciTargetPos(live);
   const dur = Math.max(0, Number(live.dur) || 0);
@@ -13947,6 +13948,16 @@ function ciChannelStop(){
     }catch(e){}
   }
   ciChannel = null; ciChannelReady = false;
+}
+function ciEnsureChannel(){
+  // Realtime 频道偶发 CLOSED（休眠/切换网络/令牌刷新）时自动重建；失败期间有 1.5s 轮询兜底
+  if (!me || !ciChannelHasCh || ciChannelReady) return;
+  const st = ciChannel && ciChannel.state;
+  if (ciChannel && st && st !== "closed" && st !== "errored") return;
+  if (Date.now() < (ciChannelRetryAt || 0)) return;
+  ciChannelRetryAt = Date.now() + 6000;
+  try{ ciChannelStop(); }catch(e){}
+  try{ ciChannelStart(); }catch(e){}
 }
 
 /* ---------- 共享片单 / 收藏区 ---------- */
