@@ -2452,7 +2452,7 @@ html[data-theme="dark"] .sub-btn{background:rgba(40,35,56,.8);border-color:rgba(
   box-shadow:0 -14px 34px -24px rgba(100,40,90,.5);
 }
 .bnav::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#ff9dbb,#b596ff,#8bd9e2,transparent)}
-.bnav-in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.bnav-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 .bnav .nav-btn{
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   min-height:58px;padding:5px 4px 5px;border:none;border-radius:0;background:transparent!important;
@@ -3871,6 +3871,152 @@ html.ci-lock, html.ci-lock body{overflow:hidden}
   .bili-hd-card{padding:24px 18px 18px}
   .bili-hd-card h3{font-size:21px}
 }
+</style>
+<style id="xz-v48-style">
+/* ===== v48：音乐厅 / 一起听 / 全局播放条 ===== */
+.mu-topbar{align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:8px}
+.mu-topbar h2{margin:0}
+.mu-top-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mu-top-join,.mu-top-hd{appearance:none;border:1px solid rgba(232,116,142,.42);background:linear-gradient(135deg,rgba(122,28,48,.92),rgba(52,16,28,.92));color:#ffe8ee;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .12s,box-shadow .2s,background .2s}
+.mu-top-join:hover,.mu-top-hd:hover{box-shadow:0 6px 20px -8px rgba(232,116,142,.7);transform:translateY(-1px)}
+.mu-top-hd{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#e8d8dc}
+.mu-live-btn.danger{background:rgba(160,36,50,.22);border-color:rgba(255,110,120,.45);color:#ffd9dd}
+.mu-live-btn.danger:hover{background:rgba(180,40,56,.4)}
+.mu-nowbar{display:none;margin:0 0 12px;padding:10px 12px;border:1px solid rgba(232,116,142,.28);border-radius:14px;background:linear-gradient(100deg,rgba(44,14,24,.94),rgba(18,13,19,.94));box-shadow:0 12px 30px -22px rgba(232,116,142,.55);backdrop-filter:blur(8px)}
+.mu-nowbar.on{display:block}
+.mu-nowbar-in{display:flex;align-items:center;gap:10px;min-width:0}
+.mu-nowbar-art{width:42px;height:42px;border-radius:10px;flex:0 0 42px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#4c1626,#160c12);border:1px solid rgba(232,116,142,.35);color:#ffd9e2;font-size:18px}
+.mu-nowbar-art img{width:100%;height:100%;object-fit:cover;display:block}
+.mu-nowbar-t{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mu-nowbar-t b{font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-nowbar-t span{font-size:11px;color:#b9a6ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-nowbar-t i{font-style:normal;color:#e78aa0}
+.mu-nowbar-prog{flex:0 1 132px;height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;min-width:64px}
+.mu-nowbar-prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b51f3e,#ff9bb2)}
+.mu-nowbar-time{flex:0 0 auto;font-size:11px;font-variant-numeric:tabular-nums;color:#cdb9c0;min-width:74px;text-align:right}
+.mu-nowbar-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.mu-nowbar-acts button{appearance:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#f4e6ea;border-radius:10px;padding:6px 9px;font-size:13px;line-height:1.2;cursor:pointer;transition:background .15s,transform .1s}
+.mu-nowbar-acts button:hover{background:rgba(232,116,142,.24)}
+.mu-nowbar-acts button:active{transform:scale(.95)}
+.mu-nowbar-acts input[type=range]{width:74px;accent-color:#e05a78;cursor:pointer}
+.mu-room-wrap{margin-top:2px}
+.mu-room-box{animation:xzRoomIn .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xzRoomIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mu-room-stage{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:stretch;padding:20px;border-radius:22px;border:1px solid rgba(232,116,142,.26);background:linear-gradient(120deg,rgba(64,17,31,.94),rgba(18,13,19,.96) 58%,rgba(38,15,24,.94));box-shadow:0 26px 60px -42px rgba(232,116,142,.75);overflow:hidden}
+.mu-room-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 220px at 12% 8%,rgba(232,116,142,.2),transparent 65%)}
+.mu-room-cover{position:relative;z-index:1;aspect-ratio:1/1;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#5a182b,#170c13 75%);border:1px solid rgba(255,170,190,.3);box-shadow:0 18px 40px -22px rgba(0,0,0,.9)}
+.mu-room-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.mu-room-note{font-size:64px;color:rgba(255,205,218,.7);text-shadow:0 0 30px rgba(232,116,142,.6)}
+.mu-room-eq{position:absolute;left:12px;bottom:12px;display:flex;align-items:flex-end;gap:3px;height:22px;padding:5px 7px;border-radius:8px;background:rgba(12,7,10,.62);backdrop-filter:blur(4px)}
+.mu-room-eq i{display:block;width:3px;border-radius:2px;background:#ff9db4;animation:xzEq .9s ease-in-out infinite}
+.mu-room-eq i:nth-child(1){height:8px;animation-delay:-.2s}.mu-room-eq i:nth-child(2){height:15px;animation-delay:-.45s}.mu-room-eq i:nth-child(3){height:11px;animation-delay:-.1s}.mu-room-eq i:nth-child(4){height:18px;animation-delay:-.3s}
+.mu-room-eq.paused i{animation-play-state:paused;opacity:.45}
+@keyframes xzEq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.mu-room-info{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.mu-room-k{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;color:#f0a8ba;font-weight:700;text-transform:uppercase}
+.mu-room-k span{letter-spacing:0;color:#c3aeb5;font-weight:500;text-transform:none;font-size:12px;margin-left:auto}
+.mu-room-dot{width:8px;height:8px;border-radius:50%;background:#ff5270;box-shadow:0 0 0 4px rgba(255,82,112,.16);animation:xzPulse 1.5s ease-in-out infinite}
+.mu-room-dot.paused{animation:none;background:#8d7a80;box-shadow:none}
+@keyframes xzPulse{0%,100%{opacity:1}50%{opacity:.45}}
+.mu-room-info h2{margin:10px 0 4px;font-size:clamp(24px,2.6vw,36px);line-height:1.18;color:#fff;overflow-wrap:anywhere}
+.mu-room-artist{margin:0 0 14px;color:#d3bcc3;font-size:14px}
+.mu-room-progress{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.mu-room-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b51f3e,#ff9db4);transition:width .18s linear;box-shadow:0 0 14px rgba(255,130,155,.55)}
+.mu-room-time{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:#bca9af;font-variant-numeric:tabular-nums}
+.mu-room-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.mu-room-ctl button{appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(26,17,23,.78);color:#f6e8ec;border-radius:12px;min-width:42px;height:42px;padding:0 12px;font-size:16px;cursor:pointer;transition:transform .1s,background .16s,border-color .16s}
+.mu-room-ctl button:hover{background:rgba(232,116,142,.22);border-color:rgba(232,116,142,.5)}
+.mu-room-ctl button:active{transform:scale(.94)}
+.mu-room-ctl .mu-room-big{width:54px;height:54px;border-radius:50%;font-size:20px;background:linear-gradient(135deg,#c92b50,#7c1934);border-color:rgba(255,185,200,.58);box-shadow:0 10px 24px -10px rgba(214,54,88,.8)}
+.mu-room-ctl .mu-room-big.on{background:linear-gradient(135deg,#2a1a20,#191116)}
+.mu-room-ctl input[type=range]{width:128px;accent-color:#e05a78;cursor:pointer}
+.mu-room-follow{margin-left:auto;font-size:13px!important;font-weight:700}
+.mu-room-follow.on{background:rgba(255,255,255,.07)!important}
+.mu-room-sync{margin-top:11px;font-size:12px;line-height:1.65;color:#bfaab1}
+.mu-room-modes{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#bfaab1}
+.mu-room-modes button{appearance:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#e6d7dc;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}
+.mu-room-modes button.on{background:rgba(232,116,142,.28);border-color:rgba(232,116,142,.58);color:#fff}
+.mu-room-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:14px;margin-top:14px}
+.mu-room-card{padding:15px 16px;border:1px solid rgba(232,116,142,.18);border-radius:17px;background:linear-gradient(160deg,rgba(33,17,25,.9),rgba(17,13,19,.92))}
+.mu-room-card-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mu-room-card-hd h3{margin:0;font-size:14px;color:#fff}
+.mu-room-card-hd b,.mu-room-card-hd span{font-size:12px;color:#e78aa0}
+.mu-room-people{display:flex;flex-wrap:wrap;gap:7px;min-height:32px}
+.mu-room-person{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);font-size:12px;color:#e8d9de}
+.mu-room-person i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#190d12}
+.mu-room-empty{font-size:12px;color:#9d8b91}
+.mu-room-tip{margin:10px 0 0;font-size:11px;color:#9d8b91;line-height:1.6}
+.mu-room-q{display:flex;flex-direction:column;gap:5px;max-height:224px;overflow:auto}
+.mu-room-qrow{appearance:none;border:1px solid transparent;background:rgba(255,255,255,.035);border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:9px;color:#f0e3e7;cursor:pointer;text-align:left;transition:background .14s,border-color .14s}
+.mu-room-qrow:hover{background:rgba(232,116,142,.14);border-color:rgba(232,116,142,.3)}
+.mu-room-qrow b{flex:1;min-width:0;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-room-qrow span{flex:0 1 42%;font-size:11px;color:#a9979d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.mu-room-add{appearance:none;width:100%;margin-top:10px;border:1px dashed rgba(232,116,142,.38);background:rgba(232,116,142,.08);color:#ffd6e0;border-radius:11px;padding:9px;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .16s}
+.mu-room-add:hover{background:rgba(232,116,142,.2)}
+@media(max-width:760px){
+  .mu-room-stage{grid-template-columns:1fr;gap:10px;padding:12px}
+  .mu-room-cover{max-width:170px;width:100%;margin:0 auto;border-radius:14px}
+  .mu-room-note{font-size:44px}
+  .mu-room-info h2{font-size:23px;margin-top:6px}
+  .mu-room-artist{margin-bottom:10px}
+  .mu-room-grid{grid-template-columns:1fr}
+  .mu-nowbar-in{flex-wrap:wrap}
+  .mu-nowbar-prog{flex:1 1 100%;order:5}
+  .mu-nowbar-time{min-width:0}
+  .mu-nowbar-acts{flex:1 1 100%;justify-content:flex-end}
+  .mu-room-follow{margin-left:0}
+}
+html[data-skin="mujica"] .mu-room-stage,html[data-skin="mujica"] .mu-nowbar{font-family:inherit}
+html.xz-on-music #mu3Bar{display:none!important}
+.mu-nowbar-prog,.mu-room-progress{cursor:pointer}
+.mu-nowbar-prog:hover i,.mu-room-progress:hover i{filter:brightness(1.15)}
+</style>
+<style id="xz-v48-cinema">
+/* ===== v48：影视增强 ===== */
+.ci-go-now{background:linear-gradient(135deg,#e24566,#9f1f3f)!important;color:#fff!important;border:1px solid rgba(255,180,196,.45)!important;box-shadow:0 8px 22px -12px rgba(226,69,102,.9);font-weight:800!important}
+.ci-go-now:hover{filter:brightness(1.08)}
+.ci-auto-ck{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#e3c6ce;cursor:pointer;user-select:none;white-space:nowrap;padding:4px 8px;border-radius:999px;border:1px solid rgba(226,96,123,.25);background:rgba(226,96,123,.08)}
+.ci-auto-ck input{accent-color:#e05a78;margin:0;cursor:pointer}
+.ci-auto-lobby{order:3}
+.ci-resume{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 12px;border-radius:16px;border:1px solid rgba(232,116,142,.32);background:linear-gradient(100deg,rgba(66,18,34,.9),rgba(20,14,22,.94));box-shadow:0 16px 38px -28px rgba(232,116,142,.8)}
+.ci-resume-cover{width:84px;height:52px;flex:0 0 84px;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:#24131b;color:#ffd4e0;font-size:20px}
+.ci-resume-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ci-resume-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ci-resume-t b{font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-resume-t span{font-size:12px;color:#c3aab2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-resume-go{appearance:none;border:1px solid rgba(255,180,196,.5);background:linear-gradient(135deg,#cf3557,#8f1c38);color:#fff;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .12s,filter .16s}
+.ci-resume-go:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.ci-resume-x{appearance:none;border:0;background:transparent;color:#a8939a;font-size:16px;cursor:pointer;padding:6px 8px;border-radius:8px}
+.ci-resume-x:hover{background:rgba(255,255,255,.08);color:#fff}
+.ci-libfilter{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 11px;border-radius:13px;border:1px solid rgba(232,116,142,.2);background:rgba(23,15,21,.78);flex-wrap:wrap}
+.ci-libfilter input{flex:1;min-width:180px;background:transparent;border:0;outline:none;color:#fff;font-size:13px}
+.ci-libfilter input::placeholder{color:#8f7f85}
+.ci-libfilter span{font-size:12px;color:#e78aa0;white-space:nowrap}
+.ci-libfilter button{appearance:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#d9c9ce;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+.ci-libfilter button:hover{background:rgba(232,116,142,.2)}
+.ci-theater:fullscreen{width:100vw!important;height:100vh!important;max-width:none!important;border-radius:0!important;background:#08060a!important;display:flex;flex-direction:column;padding:0!important}
+.ci-theater:fullscreen .ci-theater-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.ci-theater:fullscreen .ci-screen-wrap{height:100%;display:flex;flex-direction:column;padding:8px 10px 4px}
+.ci-theater:fullscreen .ci-screen{flex:1;min-height:0}
+.ci-theater:fullscreen .ci-side{max-height:none;height:100%;border-radius:0}
+@media(max-width:760px){
+  .ci-resume{flex-wrap:wrap}
+  .ci-resume-cover{width:64px;height:42px;flex-basis:64px}
+  .ci-resume-go{flex:1 1 100%;order:5}
+  .ci-auto-lobby{order:5}
+  .ci-theater:fullscreen .ci-theater-body{grid-template-columns:1fr}
+  .ci-theater:fullscreen .ci-side{display:none}
+}
+</style>
+<style id="xz-v48-sug">
+.mu-search{position:relative}
+.mu-sug{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:45;max-height:300px;overflow:auto;border-radius:13px;border:1px solid rgba(232,116,142,.32);background:rgba(21,13,19,.98);box-shadow:0 24px 50px -22px rgba(0,0,0,.9);padding:5px}
+.mu-sug.on{display:block}
+.mu-sug-row{appearance:none;width:100%;border:0;background:transparent;color:#f2e4e8;border-radius:9px;padding:8px 10px;display:flex;align-items:center;gap:9px;cursor:pointer;text-align:left;font-size:13px}
+.mu-sug-row:hover{background:rgba(232,116,142,.18)}
+.mu-sug-row span{flex:0 0 auto;opacity:.8}
+.mu-sug-row b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.mu-sug-row i{flex:0 0 auto;font-style:normal;font-size:11px;color:#b29ca3;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -9496,16 +9642,19 @@ const XZ_VIEW_HERO = {
   album:"相册 · 把日常装进画框", wall:"聊动漫 · 找到同好", feed:"动态 · 大家都在做什么", members:"成员 · soyorin 的朋友们",
   anime:"动画资料库 · 今晚看哪一部？", rating:"榜单 · 大家心中的神作",
   topics:"殿堂 · 年度名场面", ansy:"爱素文区 · 千早爱音 × 长崎素世", music:"点歌台 · 一起听同一首歌", english:"学习 · 今天也背几个单词",
-  cinema:"放映厅 · 一起看 B 站", cinelib:"放映片单 · 想一起看的都在这", cinefav:"收藏片单 · 想珍藏的都在这"
+  cinema:"放映厅 · 一起看 B 站", cinelib:"放映片单 · 想一起看的都在这", cinefav:"收藏片单 · 想珍藏的都在这",
+  musiclib:"歌单 · 每个人的私人收藏", musicrank:"榜单 · 最受欢迎的歌与听众", musicroom:"一起听 · 同一个节拍"
 };
 const BOARDS = [
-  { id:"social", name:"社交", icon:"✿", tabs:[["album","相册"],["wall","聊动漫"],["feed","动态"],["music","音乐"],["members","成员"]] },
+  { id:"social", name:"社交", icon:"✿", tabs:[["album","相册"],["wall","聊动漫"],["feed","动态"],["members","成员"]] },
   { id:"anime", name:"动漫", icon:"✦", tabs:[["anime","动漫"],["rating","榜单"],["topics","殿堂"],["ansy","爱素文区"]] },
   { id:"cinema", name:"影视", icon:"cinema", tabs:[["cinema","一起看"],["cinelib","片单"],["cinefav","收藏"]] },
+  { id:"music", name:"音乐", icon:"music", tabs:[["music","点歌台"],["musiclib","歌单"],["musicrank","榜单"],["musicroom","一起听"]] },
   { id:"english", name:"学习", icon:"✎", tabs:[["english","英语角"]] }
 ];
 const BOTTOM_TABS = [{ id:"home", name:"首页", icon:"home" }].concat(BOARDS.map(b => ({ id:b.id, name:b.name, icon:b.id === "english" ? "study" : b.id })));
 const NAV_LIST = [["home","首页"]].concat.apply([], BOARDS.map(b => b.tabs));
+function onMusicTab(){ return tab === "music" || tab === "musiclib" || tab === "musicrank" || tab === "musicroom"; }
 const BOARD_LAST = {};
 function boardOf(tab){
   for (let i = 0; i < BOARDS.length; i++){
@@ -9583,10 +9732,11 @@ window.addEventListener("popstate", function(e){
 renderApp = function(){
   if (document.getElementById("adSheet")) closeAnimeSheet();
   const curBoard = boardOf(tab);
+  try{ document.documentElement.classList.toggle("xz-on-music", !!(curBoard && curBoard.id === "music")); }catch(e){}
   if (curBoard) BOARD_LAST[curBoard.id] = tab;
   const hero = XZ_VIEW_HERO[tab] || "";
   const crumb = tab === "home" ? "首页 · 舞台大厅" : esc((XZ_VIEW_HERO[tab] || "页面").split(" · ")[0]);
-  const quickLinks = [["album","相册"],["anime","动漫库"],["music","音乐"],["cinema","影视"],["english","英语角"],["ansy","爱素文区"]];
+  const quickLinks = [["album","相册"],["anime","动漫库"],["music","点歌台"],["musicroom","一起听"],["cinema","影视"],["english","英语角"],["ansy","爱素文区"]];
   root.innerHTML = `<header><div class="hd">
       <button class="logo" id="logoHome" title="回到首页"><i></i>soyorin</button>
       <button class="ico-btn" id="searchBtn" title="全站搜索（按 / 快速打开）" aria-label="全站搜索">${XZ_ICONS.search}<span class="hd-search-tx">搜索番剧、音乐、成员…</span><kbd class="hd-kbd">/</kbd></button>
@@ -9653,7 +9803,7 @@ renderApp = function(){
   else if (tab === "topics") renderTopics();
   else if (tab === "wall") renderWall();
   else if (tab === "feed") renderFeed();
-  else if (tab === "music") renderMusic();
+  else if (onMusicTab()) renderMusic();
   else if (tab === "cinema") renderCinema();
   else if (tab === "cinelib") renderCinemaLib();
   else if (tab === "cinefav") renderCinemaFav();
@@ -10069,15 +10219,61 @@ let muSongPlays = {}, muStatRowId = 0, muStatLoaded = false, muCurReqId = 0;
 let muStatDirty = {}, muStatInflight = {}, muStatFlushRunning = false, muStatFlushTimer = null;
 let muQueueSeq = 0, muDoneIds = new Set();
 let muPlaySeq = 0, muResolveFails = 0, muSearchSeq = 0;
+let muSearchHist = (() => { try{ const a = JSON.parse(localStorage.getItem("muSearchHist") || "[]"); return Array.isArray(a) ? a.filter(x => typeof x === "string").slice(0, 12) : []; }catch(e){ return []; } })();
+let muSearchCache = (() => { try{ const o = JSON.parse(localStorage.getItem("muSearchCache") || "{}"); return (o && typeof o === "object") ? o : {}; }catch(e){ return {}; } })();
+function muCachePut(q, data, src){
+  muSearchCache[String(q).toLowerCase()] = { data: data, src: src, at: Date.now() };
+  const keys = Object.keys(muSearchCache);
+  if (keys.length > 36){ keys.sort((a,b) => (muSearchCache[a].at || 0) - (muSearchCache[b].at || 0)); keys.slice(0, keys.length - 30).forEach(k => { delete muSearchCache[k]; }); }
+  try{ localStorage.setItem("muSearchCache", JSON.stringify(muSearchCache)); }catch(e){}
+}
+function muHistPush(q){
+  q = String(q || "").trim(); if (!q) return;
+  muSearchHist = [q].concat((muSearchHist || []).filter(x => x.toLowerCase() !== q.toLowerCase())).slice(0, 10);
+  try{ localStorage.setItem("muSearchHist", JSON.stringify(muSearchHist)); }catch(e){}
+}
+function muSugPool(){
+  const seen = new Set(), out = [];
+  const add = (s) => {
+    if (!s || !s.t) return;
+    const n = muSongNorm(s); if (!n || !n.t) return;
+    const k = muSongKey(n); if (seen.has(k)) return;
+    seen.add(k); out.push(n);
+  };
+  (muQ || []).forEach(add); (muLiked || []).forEach(add);
+  (muLib || []).forEach(pl => (pl.songs || []).forEach(add));
+  return out;
+}
+function muSugPaint(){
+  const host = document.getElementById("muSug"), inp = document.getElementById("muQ");
+  if (!host || !inp) return;
+  const q = String(inp.value || "").trim().toLowerCase();
+  const hist = (muSearchHist || []).filter(x => !q || x.toLowerCase().indexOf(q) >= 0).slice(0, 4);
+  const songs = muSugPool().filter(x => !q || ((x.t || "") + " " + (x.a || "")).toLowerCase().indexOf(q) >= 0).slice(0, 8);
+  if (!hist.length && !songs.length){ host.classList.remove("on"); host.innerHTML = ""; return; }
+  host.innerHTML = hist.map(x => `<button type="button" class="mu-sug-row" data-sug-hist="${esc(x)}"><span>🕘</span><b>${esc(x)}</b><i>搜索</i></button>`).join("") +
+    songs.map((x, i) => `<button type="button" class="mu-sug-row" data-sug-song="${i}"><span>♪</span><b>${esc(x.t || "未知歌曲")}</b><i>${esc(x.a || "")} · 直接点歌</i></button>`).join("");
+  host._songs = songs;
+  host.classList.add("on");
+  host.querySelectorAll("[data-sug-hist]").forEach(b => b.onmousedown = (e) => {
+    e.preventDefault(); inp.value = b.dataset.sugHist; host.classList.remove("on"); muSearch(b.dataset.sugHist);
+  });
+  host.querySelectorAll("[data-sug-song]").forEach(b => b.onmousedown = (e) => {
+    e.preventDefault();
+    const s = host._songs && host._songs[+b.dataset.sugSong];
+    if (s){ inp.value = s.t || ""; host.classList.remove("on"); muAdd(s); }
+  });
+}
 const MU_LISTEN_KIND = "mu_listen";
 let muListenDev = "", muListenRowId = 0, muListenTotalMs = 0, muListenPendingMs = 0, muListenSaving = false, muListenLoaded = false, muListenLoading = false, muListenLastTick = 0, muListenTimer = null, muListenHooked = false;
 let muRankData = { songs:[], users:[], loaded:false, loading:false, at:0, error:"" }, muRankT = null;
+let muNowT = null, muRoomT = null;
 let muAudioRole = "idle"; // lead 主持人 | follow 跟随 | idle
 let muLive = null, muLiveRowId = 0, muLivePollT = null, muLivePollBusy = false, muLivePollCoolUntil = 0, muLiveVisHooked = false;
 let muLiveSid = "", muLiveSong = null, muLiveLastBody = "";
 let muLiveClosedSid = "";
 let muLiveAppliedSid = "", muLiveAppliedKey = "";
-let muLiveFollow = true; // v46：音乐区强制全场一起听，不再允许关闭跟随
+let muLiveFollow = (() => { try{ return localStorage.getItem("muLiveFollow") !== "0"; }catch(e){ return true; } })();
 const MU_PRESENCE_KIND = "mu_presence";
 const MU_LIVE_CHANNEL = "xz:listen";
 let muLiveDev = "", muLiveOnline = { count:0, people:[] }, muLivePresenceRows = [];
@@ -10373,8 +10569,9 @@ function muBiliStageClose(){
     muCloseStage();
     if (reqId){ muCurReqId = 0; try{ muFinishRequest(reqId, muLiveSong); }catch(e){} }
     try{ muLiveEndLocal(0); }catch(e){}
-  } else if (muAudioRole === "follow" && sid && sid === muLiveAppliedSid){
-    toast("🎧 正在强制一起听，不能退出跟随；可以静音、调音量、暂停或切歌");
+  } else if (muAudioRole === "follow" && sid && sid === muLiveAppliedSid && muLiveFollow){
+    muLiveLeave();
+    muLiveRenderBanner();
     return;
   } else {
     muCloseStage();
@@ -10435,7 +10632,8 @@ function muAudioPlay(a, live){
   audio.onloadedmetadata = () => {
     if (muAudio !== audio) return;
     if (td) td.textContent = fmtT(audio.duration);
-    if (live && live.pos > 0){
+    const liveStillCurrent = !live || !muLive || (muLive.sid === live.sid && Number(muLive.rev) === Number(live.rev));
+    if (live && live.pos > 0 && liveStillCurrent){
       const d = audio.duration;
       if (follow && isFinite(d) && d > 0 && live.pos >= d - 0.25){
         try{ audio.pause(); audio.currentTime = d; }catch(e){}
@@ -10529,8 +10727,9 @@ function muAudioPlay(a, live){
     }
   };
   document.getElementById("muX").onclick = () => {
-    // v46：音乐区强制全场一起听，任何人都不能关闭/退出当前同步播放
-    toast("🎧 音乐区强制全场一起听，不能退出；可以静音、调音量、暂停或切歌");
+    if (muAudioRole === "follow" && muLiveFollow && muLive && muLive.state !== "stop"){ muLiveLeave(); return; }
+    hideAudioBar();
+    toast("已收起播放栏，音乐继续播放；进音乐厅可重新控制");
   };
   document.getElementById("muNextA").onclick = muNext;
   document.getElementById("muLoopB").onclick = (e) => {
@@ -10852,8 +11051,14 @@ async function muSearch(q){
       return;
     }
   }
+  const ck = q.toLowerCase();
+  const cached = muSearchCache[ck];
+  if (cached && cached.data && Date.now() - (cached.at || 0) < 10 * 60 * 1000){
+    muRenderSearchResults(cached.data, cached.src || "完整", true);
+    return;
+  }
   const seq = ++muSearchSeq;
-  box.innerHTML = `<div class="mu-hint">搜索中…</div>`;
+  box.innerHTML = `<div class="mu-hint">搜索中…<small>（搜索过一次会缓存，下次瞬发）</small></div>`;
   let data = null, src = "";
   try{ data = await muSearchVkeys(q); src = "完整"; }catch(e1){}
   if (seq !== muSearchSeq) return;
@@ -10865,8 +11070,15 @@ async function muSearch(q){
     box.innerHTML = `<div class="mu-hint">没搜到，或者搜索服务暂时不通。换个关键词（日文原名/罗马音）再试，稍后再点一次搜索。</div>`;
     return;
   }
+  muCachePut(q, data, src);
+  muHistPush(q);
+  muRenderSearchResults(data, src, false);
+}
+function muRenderSearchResults(data, src, cached){
+  const box = document.getElementById("muRes");
+  if (!box || !data) return;
   window.__muData = data;
-  box.innerHTML = `<div class="mu3-tip">${src === "完整" ? "点「点歌」直接放<b>整首</b>" : "点歌放 30 秒试听（搜索源降级了）"}</div>` +
+  box.innerHTML = `<div class="mu3-tip">${cached ? "⚡ 缓存结果 · " : ""}${src === "完整" ? "点「点歌」直接放<b>整首</b>" : "点歌放 30 秒试听（搜索源降级了）"}</div>` +
     data.map((x, i) => `<div class="mu-row">
         <div class="mu-art">${x.art ? `<img src="${esc(x.art)}" alt="" loading="lazy">` : "♪"}</div>
         <div class="mu-t"><b>${esc(x.t)}</b><span>${esc(x.a)}${muCountChip(x)}</span></div>
@@ -10885,23 +11097,41 @@ async function muAdd(item, btn){
   if (!me) return toast("请先登录");
   if (btn){ btn.disabled = true; btn.textContent = "…"; }
   const payload = { kind: item.kind, id: item.id, bv: item.bv || "", page: item.page || 1, t: item.t, a: item.a, art: item.art, url: item.url, by: me && me.username };
-  const { data: ins, error } = await sb.from("requests").insert({ user_id: me.id, kind: "song", body: JSON.stringify(payload), status: "open" }).select("id");
-  if (error){
-    toast("点歌失败：" + error.message);
-    if (btn){ btn.disabled = false; btn.textContent = "点歌"; }
-    return;
-  }
-  const rid = (ins && ins[0] && ins[0].id) || 0;
-  toast("已进点歌台，开始播");
-  if (btn){ btn.disabled = false; btn.textContent = btn.id === "muLinkGo" ? "点歌" : "✓ 已点"; }
-  const qItem = Object.assign({}, item, { _reqId: rid, _uid: me && me.id, by: me && me.username });
-  muQ = (muQ || []).filter(x => String(x._reqId) !== String(rid));
+  const tmpId = "tmp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+  const qItem = Object.assign({}, item, { _reqId: tmpId, _uid: me && me.id, by: me && me.username, _pending: true });
+  // v48：先乐观入队并立刻开播，不等数据库往返，手感瞬发
+  muQ = (muQ || []).filter(x => String(x._reqId) !== tmpId);
   muQ.push(qItem);
   muI = muQ.length - 1;
   muQueuePaint();
   muPlayItem(qItem, -1);
-  muQueue();
-  if (tab === "music" && muView === "rank") muRankFetch(false);
+  toast("已进点歌台，开始播");
+  if (btn){ btn.disabled = false; btn.textContent = btn.id === "muLinkGo" ? "点歌" : "✓ 已点"; }
+  try{
+    const r = await muTimeout(sb.from("requests").insert({ user_id: me.id, kind: "song", body: JSON.stringify(payload), status: "open" }).select("id"), 9000);
+    if (r && r.error) throw r.error;
+    const rid = (r && r.data && r.data[0] && r.data[0].id) || 0;
+    if (rid){
+      const cur = (muQ || []).find(x => String(x._reqId) === tmpId);
+      if (cur){ cur._reqId = rid; cur._pending = true; setTimeout(() => { try{ cur._pending = false; }catch(e){} }, 2500); }
+      if (String(muCurReqId) === tmpId) muCurReqId = rid;
+      // 把最新的真实点歌 id 同步进直播状态，避免跟随者拿到临时 id
+      try{
+        if (muLive && muAudioRole === "lead" && String(muLive.uid) === String(me.id) && muLive.state !== "stop"){
+          const pos = (muAudio && muAudio.currentTime && isFinite(muAudio.currentTime)) ? muAudio.currentTime : (typeof muBiliApproxPos === "function" ? muBiliApproxPos() : 0);
+          muLivePublish(muLive.state, pos);
+        }
+      }catch(e){}
+      muQueuePaint();
+    }
+    muQueue();
+  }catch(e){
+    const cur = (muQ || []).find(x => String(x._reqId) === tmpId);
+    if (cur) cur._pending = false;
+    muQueuePaint();
+    toast("点歌已在本机播放，服务器同步稍后重试");
+  }
+  if (onMusicTab() && muView === "rank") muRankFetch(false);
 }
 
 async function muAddLink(btn){
@@ -10981,6 +11211,10 @@ async function muQueue(){
     let o = {}; try{ o = JSON.parse(r.body || "{}"); }catch(e){}
     o._reqId = r.id; o._uid = r.user_id; return o;
   }).filter(o => o && o.t);
+  // 保留尚未写入服务器的乐观点歌项，避免刷新时掉歌
+  (muQ || []).forEach(p => {
+    if (p && p._pending && !parsed.some(x => String(x._reqId) === String(p._reqId))) parsed.push(p);
+  });
   muQ = parsed;
   if (muCurReqId){
     const ci = muQ.findIndex(x => String(x._reqId) === String(muCurReqId));
@@ -10989,7 +11223,7 @@ async function muQueue(){
   muQueuePaint();
 }
 function muMarkDoneServer(rid, cb){
-  if (!rid || !me) return;
+  if (!rid || !me || !/^\d+$/.test(String(rid))) return;
   let tries = 0, told = false;
   const run = async () => {
     tries++;
@@ -11336,7 +11570,7 @@ async function muDoImport(btn){
     muView = "library"; try{ localStorage.setItem("muView", "library"); }catch(e){}
     muOpen = { uid:String(me.id), pid };
     toast("已导入「" + name + "」" + songs.length + " 首");
-    renderMusic();
+    if (tab === "musiclib") renderMusic(); else goTab("musiclib");
   }catch(e){
     if (st){ st.className = "mu-imp-st err"; st.textContent = "导入失败：" + (e.message || "网络或平台接口暂时不可用") + "。可以稍后重试，或换一个歌单链接 / ID。"; }
     if (btn){ btn.disabled = false; btn.textContent = "导入"; }
@@ -11371,29 +11605,305 @@ async function muDeleteOpenPl(){
 function muSourceTag(src){
   return `<span class="mu-src ${esc(src || "")}">${esc(MU_SRC[src] || src || "歌单")}</span>`;
 }
-function muTopHtml(){
-  const sub = muView === "library" ? "每个人的喜欢和歌单，都能互相查看" : (muView === "rank" ? "点歌最多的人气歌曲与每个人的听歌记录" : "搜歌名/歌手，或直接贴 B 站链接");
-  const onlineN = (muLiveOnline && muLiveOnline.count) || (me ? 1 : 0);
-  return `<div class="topbar"><div><h2>动漫音乐</h2><p class="cnt">${sub} · <span class="mu-top-on"><i></i><b data-xz-online-n>${onlineN}</b> 人在线</span></p></div></div>
-    <div class="mu-tabs">
-      <button class="mu-tab ${muView === "radio" ? "on" : ""}" data-muview="radio">🎵 点歌台</button>
-      <button class="mu-tab ${muView === "library" ? "on" : ""}" data-muview="library">❤ 喜欢与歌单</button>
-      <button class="mu-tab ${muView === "rank" ? "on" : ""}" data-muview="rank">🏆 音乐榜单</button>
+function muViewFromTab(){
+  if (tab === "musiclib") muView = "library";
+  else if (tab === "musicrank") muView = "rank";
+  else if (tab === "musicroom") muView = "room";
+  else if (tab === "music") muView = "radio";
+  return muView;
+}
+function muTabForView(v){ return v === "library" ? "musiclib" : (v === "rank" ? "musicrank" : (v === "room" ? "musicroom" : "music")); }
+function muSetView(v){
+  v = (v === "library" || v === "rank" || v === "room") ? v : "radio";
+  muView = v;
+  try{ localStorage.setItem("muView", v); }catch(e){}
+  const t = muTabForView(v);
+  if (tab === t) renderMusic(); else goTab(t);
+}
+function muSetVol(v){
+  v = Math.min(1, Math.max(0, Math.round((Number(v) || 0) * 100) / 100));
+  if (v > 0) muLastVol = v;
+  muVol = v;
+  if (muAudio){ try{ muAudio.volume = v; }catch(e){} }
+  try{ localStorage.setItem("muVol", String(v)); }catch(e){}
+  const ico = document.getElementById("muVolB"); if (ico){ ico.textContent = v > 0 ? "🔊" : "🔇"; ico.title = v > 0 ? "静音" : "取消静音"; }
+  const rg = document.getElementById("muVolR"), pct = document.getElementById("muVolP");
+  if (rg){ rg.value = Math.round(v * 100); rg.style.setProperty("--p", Math.round(v * 100) + "%"); }
+  if (pct) pct.textContent = Math.round(v * 100) + "%";
+  muPaintNowBar(true);
+  const rr = document.getElementById("muRoomVol"); if (rr) rr.value = String(Math.round(v * 100));
+}
+function muNowModel(){
+  const live = (muLive && muLive.state !== "stop") ? muLive : null;
+  let song = live && live.song ? live.song : null;
+  let kind = (song && song.kind === "bili") ? "bili" : "audio";
+  const hasAudio = !!(muAudio && muAudio.src && !muAudio.ended);
+  const biliOn = !!(typeof muBiliStageActive === "function" && muBiliStageActive() && muBiliState);
+  if (!song && !hasAudio && !biliOn) return null;
+  if (!song){
+    if (biliOn) kind = "bili";
+    let lastSong = null;
+    try{ const L = JSON.parse(localStorage.getItem("muLast") || "null"); if (L && L.t) lastSong = L; }catch(e){}
+    song = lastSong || { t: "正在播放", a: "", art: "", kind: kind };
+  }
+  let paused = true, pos = 0, dur = 0;
+  if (kind === "bili" && biliOn){
+    paused = !!muBiliState.paused || (live && live.state === "pause");
+    pos = (typeof muBiliApproxPos === "function") ? muBiliApproxPos() : 0;
+    dur = Math.max(0, Number(song.dur) || 0);
+  } else if (hasAudio){
+    paused = !!muAudio.paused;
+    if (live && live.state === "pause" && muAudioRole === "follow") paused = true;
+    pos = Math.max(0, Number(muAudio.currentTime) || 0);
+    dur = (isFinite(muAudio.duration) && muAudio.duration > 0) ? Number(muAudio.duration) : Math.max(0, Number(song.dur) || 0);
+  } else if (live){
+    paused = live.state === "pause";
+    pos = Math.max(0, Number(live.pos) || 0);
+    dur = Math.max(0, Number(song.dur) || 0);
+  } else return null;
+  if (live && !muLiveFollow && muAudioRole !== "lead") paused = true;
+  return { live: live, song: song, kind: kind, paused: paused, pos: pos, dur: dur,
+    following: muLiveFollow, role: muAudioRole, muted: kind === "bili" ? !!muBiliMuted : muVol <= 0.001, vol: muVol };
+}
+function muNowStatus(md){
+  if (!md || !md.live) return (md && md.kind === "bili") ? "B 站音源" : "自由听";
+  if (md.role === "lead") return "你正在带大家一起听";
+  if (!md.following) return "已退出跟随 · 仅自己静音";
+  return md.paused ? "已暂停 · 全场同步" : (md.kind === "bili" ? "B 站音源 · 同步中" : "同步播放中");
+}
+function muPaintNowBar(updateOnly){
+  const el = document.getElementById("muNowBar");
+  if (!el) return;
+  const md = muNowModel();
+  if (!md){
+    if (el.dataset.key !== "none"){ el.dataset.key = "none"; el.innerHTML = ""; el.classList.remove("on"); }
+    return;
+  }
+  const song = md.song || {};
+  const t = song.t || "正在播放";
+  const a = song.a || (md.kind === "bili" ? "哔哩哔哩" : "");
+  const art = song.art || song.cover || "";
+  const liveKey = md.live ? (md.live.sid + "|" + md.live.state) : "";
+  const key = [md.kind, t, a, art, liveKey, md.paused ? "1" : "0", md.following ? "1" : "0", md.role, md.muted ? "1" : "0"].join("|");
+  if (!updateOnly || el.dataset.key !== key){
+    el.classList.add("on");
+    el.dataset.key = key;
+    el.innerHTML = `<div class="mu-nowbar-in">
+      <div class="mu-nowbar-art">${art ? `<img src="${esc(art)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : "♪"}</div>
+      <div class="mu-nowbar-t"><b>${esc(t)}</b><span>${esc(a)}${a ? " · " : ""}<i id="muNowStatus">${esc(muNowStatus(md))}</i></span></div>
+      <div class="mu-nowbar-prog" id="muNowProgWrap" title="点击跳转进度"><i id="muNowProg"></i></div>
+      <span class="mu-nowbar-time" id="muNowTime"></span>
+      <div class="mu-nowbar-acts">
+        ${md.kind === "audio" ? `<input type="range" id="muNowVol" min="0" max="100" step="1" value="${Math.round(muVol * 100)}" aria-label="音量">` : ""}
+        <button type="button" id="muNowMute" title="静音 / 取消静音">${md.muted ? "🔇" : "🔊"}</button>
+        <button type="button" id="muNowTog" title="暂停 / 继续（全場同步）">${md.paused ? "▶" : "⏸"}</button>
+        <button type="button" id="muNowNext" title="下一首">⏭</button>
+        <button type="button" id="muNowRoom" data-mutab="musicroom" title="进入一起听">🎧 一起听</button>
+      </div>
+    </div>`;
+    const tg = el.querySelector("#muNowTog"); if (tg) tg.onclick = (e) => { e.stopPropagation(); muNowToggle(); };
+    const mt = el.querySelector("#muNowMute"); if (mt) mt.onclick = (e) => {
+      e.stopPropagation();
+      if (md.kind === "bili") muBiliToggleMute(); else muSetVol(muVol > 0 ? 0 : (muLastVol || 0.9));
+      muPaintNowBar();
+    };
+    const nx = el.querySelector("#muNowNext"); if (nx) nx.onclick = (e) => { e.stopPropagation(); muNext(); };
+    const rm = el.querySelector("#muNowRoom"); if (rm) rm.onclick = (e) => { e.stopPropagation(); goTab("musicroom"); };
+    const vr = el.querySelector("#muNowVol"); if (vr){
+      vr.oninput = () => muSetVol((Number(vr.value) || 0) / 100);
+      vr.onchange = () => { try{ vr.blur(); }catch(e){} };
+    }
+    const pw = el.querySelector("#muNowProgWrap");
+    if (pw) pw.onclick = (e) => {
+      const mdNow = muNowModel();
+      if (!mdNow || mdNow.kind !== "audio" || !(mdNow.dur > 0)) return;
+      const r = pw.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / Math.max(1, r.width)));
+      muSeekTo(ratio * mdNow.dur);
+    };
+  }
+  const pEl = el.querySelector("#muNowProg"), tEl = el.querySelector("#muNowTime");
+  const pct = md.dur > 0 ? Math.max(0, Math.min(100, md.pos / md.dur * 100)) : (md.kind === "bili" && !md.paused ? 100 : 0);
+  if (pEl) pEl.style.width = pct.toFixed(2) + "%";
+  if (tEl) tEl.textContent = md.dur > 0 ? (fmtT(md.pos) + " / " + fmtT(md.dur)) : (md.kind === "bili" ? ("B站 " + fmtT(md.pos)) : fmtT(md.pos));
+  const stEl = el.querySelector("#muNowStatus"); if (stEl) stEl.textContent = muNowStatus(md);
+}
+function muSeekTo(pos){
+  const md = muNowModel();
+  if (!md) return;
+  pos = Math.max(0, Number(pos) || 0);
+  if (md.live){
+    if (!muLiveFollow && md.role !== "lead") return toast("你已退出跟随，点「一起听」重新加入");
+    muLiveSeekControl(pos);
+  } else if (muAudio){
+    try{ muAudio.currentTime = pos; }catch(e){}
+  }
+  muPaintNowBar(true);
+  const box = document.getElementById("muRoomBox"); if (box) muRoomTick();
+}
+function muNowToggle(){
+  const md = muNowModel();
+  if (!md) return;
+  if (md.live){
+    if (!muLiveFollow && md.role !== "lead"){ toast("你已退出跟随，点「一起听」重新加入"); return; }
+    if (md.live.state === "pause") muLiveResumeControl(); else muLivePauseControl();
+  } else if (muAudio){
+    if (muAudio.paused){ const p = muAudio.play(); if (p && p.catch) p.catch(() => {}); }
+    else muAudio.pause();
+  }
+  muPaintNowBar();
+}
+function muStartNowTicker(){
+  if (muNowT){ clearInterval(muNowT); muNowT = null; }
+  if (muView === "room") return;
+  muNowT = setInterval(() => {
+    if (onMusicTab()) muPaintNowBar(true);
+    else { clearInterval(muNowT); muNowT = null; }
+  }, 450);
+}
+function muRoomKey(){
+  const live = (muLive && muLive.state !== "stop") ? muLive : null;
+  const md = muNowModel();
+  const on = muLiveOnlineCompute();
+  return [tab, live ? live.sid : "", live ? live.rev : "", live ? live.state : "", muLiveFollow ? "1" : "0", muAudioRole,
+    md ? (md.kind + "|" + (md.song && md.song.t) + "|" + (md.song && md.song.a) + "|" + (md.paused ? "1" : "0")) : "",
+    (muQ || []).length, on.count, (on.people || []).map(p => String(p.uid)).join(","), muBiliViewMode].join("#");
+}
+function muPaintRoom(){
+  const box = document.getElementById("muRoomBox");
+  if (!box) return;
+  const live = (muLive && muLive.state !== "stop") ? muLive : null;
+  const md = muNowModel();
+  const on = muLiveOnlineCompute();
+  const song = md ? md.song : null;
+  const art = song ? (song.art || song.cover || "") : "";
+  const title = song ? esc(song.t || "未知歌曲") : "还没有正在播放的歌";
+  const artist = song ? esc(song.a || (md.kind === "bili" ? "哔哩哔哩" : "未知歌手")) : "去点歌台搜一首，或点开下面的歌单";
+  const by = live ? esc(live.by || userName(live.uid) || "某成员") : "";
+  const paused = md ? md.paused : true;
+  const status = !live ? (muLiveFollow ? "等待点歌 · 自动开启一起听" : "自由听歌") : (!muLiveFollow ? "已退出跟随" : (live.state === "pause" ? "已暂停" : "同步播放中"));
+  const people = (on.people || []).slice(0, 16);
+  const queue = (muQ || []).slice(0, 6);
+  const mode = md ? md.kind : "audio";
+  box.dataset.key = muRoomKey();
+  box.innerHTML = `<div class="mu-room-box${live ? " on" : ""}">
+    <section class="mu-room-stage">
+      <div class="mu-room-cover">${art ? `<img src="${esc(art)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<span class="mu-room-note">♪</span>`}<span class="mu-room-eq${paused ? " paused" : ""}"><i></i><i></i><i></i><i></i></span></div>
+      <div class="mu-room-info">
+        <div class="mu-room-k"><i class="mu-room-dot${paused ? " paused" : ""}"></i>${live ? (live.state === "pause" ? "PAUSED · 一起听" : "LIVE · 一起听") : "NOW PLAYING"}<span>${esc(status)}</span></div>
+        <h2>${title}</h2>
+        <p class="mu-room-artist">${artist}${by ? ` · ${by} 点歌` : ""}</p>
+        <div class="mu-room-progress" id="muRoomProgWrap" title="${md && md.kind === "bili" ? "B站音源不可拖动" : "点击跳转进度，全场同步"}"><i id="muRoomProg"></i></div>
+        <div class="mu-room-time"><span id="muRoomPos">${fmtT(md ? md.pos : 0)}</span><span id="muRoomDur">${md && md.dur > 0 ? fmtT(md.dur) : (md && md.kind === "bili" ? "B站音源" : "--:--")}</span></div>
+        <div class="mu-room-ctl">
+          <button type="button" id="muRoomTog" class="mu-room-big${paused ? "" : " on"}" title="暂停 / 继续（全场同步）">${paused ? "▶" : "⏸"}</button>
+          <button type="button" id="muRoomNext" title="下一首">⏭</button>
+          <button type="button" id="muRoomMute" title="静音 / 取消静音">${md && md.muted ? "🔇" : "🔊"}</button>
+          ${md && md.kind === "audio" ? `<input type="range" id="muRoomVol" min="0" max="100" step="1" value="${Math.round(muVol * 100)}" aria-label="音量">` : ""}
+          ${live ? (muAudioRole === "lead" ? `<button type="button" id="muRoomFollow" class="mu-room-follow on">⏹ 停止一起听</button>` : `<button type="button" id="muRoomFollow" class="mu-room-follow${muLiveFollow ? " on" : ""}">${muLiveFollow ? "退出跟随" : "▶ 重新一起听"}</button>`) : ""}
+        </div>
+        <div class="mu-room-sync">${live ? (muLiveFollow ? (muAudioRole === "lead" ? "你是当前发起人，暂停 / 切歌全员同步；本地可静音调音量" : `已和 ${by} 同步，暂停 / 切歌所有人一起；想安静听可以退出跟随`) : "你已退出跟随，当前仅自己安静听；其他人不受影响") : "一个人点歌，全场自动进入并同步；也可以直接贴 B 站链接开播"}</div>
+        ${md && md.kind === "bili" ? `<div class="mu-room-modes"><span>B站视图</span><button type="button" data-room-mode="audio" class="${muBiliViewMode === "audio" ? "on" : ""}">仅音源</button><button type="button" data-room-mode="video" class="${muBiliViewMode === "video" ? "on" : ""}">视频</button><button type="button" data-room-mode="mini" class="${muBiliViewMode === "mini" ? "on" : ""}">小窗</button></div>` : ""}
+      </div>
+    </section>
+    <div class="mu-room-grid">
+      <section class="mu-room-card">
+        <div class="mu-room-card-hd"><h3>🎧 在线听众</h3><b><span data-xz-online-n>${on.count}</span> 人</b></div>
+        <div class="mu-room-people">${people.length ? people.map(p => `<span class="mu-room-person"><i style="background:${colorOf(p.name || "某")}">${esc(String(p.name || "某").slice(0, 1))}</i>${esc(p.name || "某成员")}${String(p.uid) === String(me && me.id) ? " · 我" : ""}</span>`).join("") : `<span class="mu-room-empty">只有你在线</span>`}</div>
+        <p class="mu-room-tip">在线人数与听众实时更新；退出跟随不会影响其他人。</p>
+      </section>
+      <section class="mu-room-card">
+        <div class="mu-room-card-hd"><h3>📜 接下来</h3><span>${(muQ || []).length} 首</span></div>
+        <div class="mu-room-q">${queue.length ? queue.map((x, i) => `<button type="button" class="mu-room-qrow" data-mu-qi="${i}"><b>${esc(x.t || "未知歌曲")}</b><span>${esc(x.a || "")}${x.by ? ` · ${esc(x.by)}` : ""}</span></button>`).join("") : `<div class="mu-room-empty">点歌台还没有歌，去加一首吧</div>`}</div>
+        <button type="button" class="mu-room-add" data-mutab="music">＋ 去点歌台加歌</button>
+      </section>
     </div>
+  </div>`;
+  const tg = box.querySelector("#muRoomTog"); if (tg) tg.onclick = () => muNowToggle();
+  const nx = box.querySelector("#muRoomNext"); if (nx) nx.onclick = () => muNext();
+  const mt = box.querySelector("#muRoomMute"); if (mt) mt.onclick = () => {
+    if (md && md.kind === "bili") muBiliToggleMute(); else muSetVol(muVol > 0 ? 0 : (muLastVol || 0.9));
+    muPaintRoom();
+  };
+  const vr = box.querySelector("#muRoomVol"); if (vr){
+    vr.oninput = () => muSetVol((Number(vr.value) || 0) / 100);
+    vr.onchange = () => { try{ vr.blur(); }catch(e){} };
+  }
+  const rpw = box.querySelector("#muRoomProgWrap");
+  if (rpw) rpw.onclick = (e) => {
+    const mdNow = muNowModel();
+    if (!mdNow || mdNow.kind !== "audio" || !(mdNow.dur > 0)) return;
+    const r = rpw.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / Math.max(1, r.width)));
+    muSeekTo(ratio * mdNow.dur);
+  };
+  const fl = box.querySelector("#muRoomFollow"); if (fl) fl.onclick = () => {
+    if (live && muAudioRole === "lead") muLiveStopSession();
+    else if (muLiveFollow) muLiveLeave(); else muLiveJoin();
+    muPaintRoom();
+  };
+  box.querySelectorAll("[data-room-mode]").forEach(b => b.onclick = () => { muBiliSetMode(b.dataset.roomMode); muPaintRoom(); });
+  box.querySelectorAll("[data-mu-qi]").forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.muQi) || 0;
+    const it = (muQ || [])[i];
+    if (it) muPlayItem(it, i);
+  });
+  box.querySelectorAll("[data-mutab]").forEach(b => b.onclick = () => goTab(b.dataset.mutab));
+  muRoomTick();
+}
+function muRoomTick(){
+  const box = document.getElementById("muRoomBox");
+  if (!box || !box.dataset.key) return;
+  if (box.dataset.key !== muRoomKey()){ muPaintRoom(); return; }
+  const md = muNowModel();
+  if (!md) return;
+  const prog = box.querySelector("#muRoomProg");
+  const posEl = box.querySelector("#muRoomPos"), durEl = box.querySelector("#muRoomDur");
+  const pct = md.dur > 0 ? Math.max(0, Math.min(100, md.pos / md.dur * 100)) : (md.kind === "bili" && !md.paused ? 100 : 0);
+  if (prog) prog.style.width = pct.toFixed(2) + "%";
+  if (posEl) posEl.textContent = fmtT(md.pos);
+  if (durEl) durEl.textContent = md.dur > 0 ? fmtT(md.dur) : (md.kind === "bili" ? "B站音源" : "--:--");
+}
+function muRoomRefresh(){
+  if (tab !== "musicroom") return;
+  const box = document.getElementById("muRoomBox");
+  if (!box || !box.dataset.key) return;
+  if (box.dataset.key !== muRoomKey()) muPaintRoom();
+}
+function renderMusicRoom(){
+  const m = $("#main");
+  if (!m) return;
+  if (muRoomT){ clearInterval(muRoomT); muRoomT = null; }
+  if (muNowT){ clearInterval(muNowT); muNowT = null; }
+  m.innerHTML = muTopHtml() + `<div id="muRoomBox" class="mu-room-wrap"><div class="mu-hint">正在进入一起听…</div></div>`;
+  bindMuTabs(m);
+  muPaintRoom();
+  muRoomT = setInterval(() => {
+    if (tab === "musicroom") muRoomTick();
+    else { clearInterval(muRoomT); muRoomT = null; }
+  }, 400);
+  muLiveRefreshOnline();
+}
+function muTopHtml(){
+  const metaMap = {
+    radio: ["音乐厅", "搜歌名 / 歌手，或直接贴 B 站链接；点歌即刻开播"],
+    library: ["歌单", "每个人的喜欢和歌单，都能互相查看"],
+    rank: ["音乐榜单", "点歌最多的人气歌曲与每个人的听歌记录"],
+    room: ["一起听", "同一个节拍 · 实时同步播放"]
+  };
+  const meta = metaMap[muView] || metaMap.radio;
+  const onlineN = (muLiveOnline && muLiveOnline.count) || (me ? 1 : 0);
+  return `<div class="topbar mu-topbar"><div><h2>${meta[0]}</h2><p class="cnt">${meta[1]} · <span class="mu-top-on"><i></i><b data-xz-online-n>${onlineN}</b> 人在线</span></p></div>
+    <div class="mu-top-acts">${muView === "room" ? "" : `<button type="button" class="mu-top-join" data-mutab="musicroom">🎧 进一起听</button>`}<button type="button" class="mu-top-hd" id="muTopHd">B站高清</button></div></div>
+    ${muView === "room" ? "" : `<div id="muNowBar" class="mu-nowbar"></div>`}
     <div id="muLiveBanner"></div>`;
 }
 function bindMuTabs(m){
-  m.querySelectorAll("[data-muview]").forEach(b => b.onclick = () => {
-    const v = b.dataset.muview;
-    muView = (v === "library" || v === "rank") ? v : "radio";
-    try{ localStorage.setItem("muView", muView); }catch(e){}
-    if (muView === "radio") muOpen = null;
-    renderMusic();
-    if (muView === "library" && muLibReady){
-      muLibFetch(true).then(() => { if (tab === "music" && muView === "library") renderMusic(); });
-    }
-  });
+  m.querySelectorAll("[data-mutab]").forEach(b => b.onclick = () => goTab(b.dataset.mutab));
+  const hd = m.querySelector("#muTopHd");
+  if (hd) hd.onclick = () => { if (typeof openBiliHdHelp === "function") openBiliHdHelp(); };
   muLiveRenderBanner();
+  muPaintNowBar();
 }
 
 /* ---------- 点歌播完：移出点歌台 + 按歌曲计数 ---------- */
@@ -11611,7 +12121,7 @@ function muListenInit(){
       }catch(e){}
       muListenLoading = false;
       muListenLoaded = true;
-      if (tab === "music" && muView === "rank") muRankRender();
+      if (onMusicTab() && muView === "rank") muRankRender();
     })();
   }
 }
@@ -11624,7 +12134,7 @@ function muListenTick(){
   if (!played) return;
   muListenPendingMs += dt;
   if (muListenPendingMs >= 5000) muListenFlush(false);
-  if (tab === "music" && muView === "rank") muRankRender();
+  if (onMusicTab() && muView === "rank") muRankRender();
 }
 function muListenFlush(force){
   if (!me || !muListenDev || muListenSaving) return;
@@ -11716,7 +12226,7 @@ async function muRankFetch(force){
   if (muRankData.loading && Date.now() - (muRankData.loadingAt || 0) < 15000) return;
   if (!force && muRankData.loaded && Date.now() - (muRankData.at || 0) < 1500) return;
   muRankData.loading = true; muRankData.loadingAt = Date.now();
-  if (tab === "music" && muView === "rank") muRankRender();
+  if (onMusicTab() && muView === "rank") muRankRender();
   let errMsg = "";
   try{
     await Promise.race([ensurePeople().catch(() => {}), new Promise(res => setTimeout(res, 5000))]);
@@ -11783,14 +12293,14 @@ async function muRankFetch(force){
     muRankData.loading = false;
     muRankData.error = errMsg;
   }
-  if (tab === "music" && muView === "rank") muRankRender();
+  if (onMusicTab() && muView === "rank") muRankRender();
 }
 function muRefreshRadioSoon(){
-  if (tab === "music" && muView === "radio" && document.getElementById("muQ2")){
+  if (onMusicTab() && muView === "radio" && document.getElementById("muQ2")){
     muQueue();
     muStatFetch(true);
-  } else if (tab === "music" && muView === "rank" && document.getElementById("muRankBox")){
-    muStatFetch(true).then(() => { if (tab === "music" && muView === "rank") muRankFetch(true); });
+  } else if (onMusicTab() && muView === "rank" && document.getElementById("muRankBox")){
+    muStatFetch(true).then(() => { if (onMusicTab() && muView === "rank") muRankFetch(true); });
   }
 }
 
@@ -11888,22 +12398,23 @@ function muLiveDockPaint(){
   const host = muLiveDockEnsure();
   if (!host) return;
   const live = (me && muLive && muLive.state !== "stop") ? muLive : null;
-  // v46：音乐区强制全场一起听，任何页面都显示同步浮条
-  const show = !!(me && live && tab !== "music");
+  // v48：音乐板块自带直播条/播放器，其它页面才显示同步浮条
+  const show = !!(me && live && !onMusicTab());
   host.classList.toggle("on", show);
-  // v45 fix：内容未变时不重建 DOM，避免 Presence 心跳反复替换按钮导致点击抖动
+  // 内容未变时不重建 DOM，避免 Presence 心跳反复替换按钮导致点击抖动
   if (!show){ if (host.innerHTML){ host.innerHTML = ""; host._xzHtml = ""; } return; }
   const on = muLiveOnlineHtml();
   const by = live.by || userName(live.uid) || "有人";
   const t = (live.song && live.song.t) || "播放中";
   const mine = (muAudioRole === "lead" && live.sid === muLiveSid);
   const isBili = !!(live.song && live.song.kind === "bili");
-  const status = muLivePlayBlocked ? "点任意处播放" : (live.state === "pause" ? "已暂停 · 点击进入" : (isBili ? (mine ? "你正在带大家一起看 B 站" : "正在同步看 B 站") : (mine ? "你正在带大家一起听" : "正在同步播放")));
+  const status = !muLiveFollow ? "已退出跟随" : (muLivePlayBlocked ? "点任意处播放" : (live.state === "pause" ? "已暂停 · 点击进入" : (isBili ? (mine ? "你正在带大家一起看 B 站" : "正在同步看 B 站") : (mine ? "你正在带大家一起听" : "正在同步播放"))));
+  const btnTx = (!muLiveFollow || muLivePlayBlocked) ? "🎧 重新一起听" : "进音乐厅";
   const html = `<div class="mu-dock-live">
       <span class="mu-dock-eq"><i></i><i></i><i></i></span>
       <div class="mu-dock-t"><b>🎧 ${esc(t)}</b><span>${esc(by)} 发起 · ${esc(status)}</span></div>
       <span class="mu-dock-online"><i></i><b>${on.n}</b> 人在线</span>
-      <button type="button" class="mu-dock-go" id="muDockGo">${muLivePlayBlocked ? "▶ 播放" : "进入点歌台"}</button>
+      <button type="button" class="mu-dock-go" id="muDockGo">${btnTx}</button>
     </div>`;
   if (host._xzHtml === html && host.firstChild) return;
   host._xzHtml = html;
@@ -11911,13 +12422,13 @@ function muLiveDockPaint(){
   const go = document.getElementById("muDockGo");
   if (go) go.onclick = (e) => {
     e.stopPropagation();
-    if (muLivePlayBlocked){ muLiveJoin(); return; }
-    goTab("music");
+    if (muLivePlayBlocked || !muLiveFollow){ muLiveJoin(); goTab("musicroom"); return; }
+    goTab("musicroom");
   };
   host.onclick = (e) => {
     if (e.target && e.target.closest && e.target.closest("#muDockGo")) return;
-    if (muLivePlayBlocked){ muLiveJoin(); return; }
-    goTab("music");
+    if (muLivePlayBlocked || !muLiveFollow){ muLiveJoin(); goTab("musicroom"); return; }
+    goTab("musicroom");
   };
 }
 function muLiveTrack(force){
@@ -12210,6 +12721,24 @@ function muLivePauseControl(){
   muLiveRenderBanner(); muLiveDockPaint();
   toast("⏸ 已暂停，全场同步");
 }
+function muLiveSeekControl(pos){
+  const live = muLive;
+  if (!me || !live || live.state === "stop") return;
+  if (!muLiveFollow && muAudioRole !== "lead") return toast("你已退出跟随，点「一起听」重新加入");
+  pos = Math.max(0, Number(pos) || 0);
+  if (live.song && live.song.kind === "bili") return toast("B 站音源暂不支持精确拖动进度");
+  muLiveNewSession(live.song);
+  muLiveAnchor = { sid:muLiveSid, rev:muLiveRev, pos:pos, t:Date.now() };
+  if (muAudio){
+    try{ muAudio.currentTime = pos; }catch(e){}
+    if (live.state !== "pause" && muAudio.paused){ const p = muAudio.play(); if (p && p.catch) p.catch(() => {}); }
+  }
+  if (muLiveFollow || muAudioRole === "lead") muAudioRole = "lead";
+  muLivePublish(live.state === "pause" ? "pause" : "play", pos, { seek:true, forceSync:true });
+  if (muAudio){ try{ muAudio.currentTime = pos; }catch(e){} }
+  muLiveRenderBanner(); muLiveDockPaint();
+  toast("已跳转到 " + fmtT(pos) + "，全场同步");
+}
 function muLiveResumeControl(){
   const live = muLive;
   if (!me || !live || live.state === "stop") return;
@@ -12251,6 +12780,7 @@ function muLiveSetBar(playing, st){
 }
 function muLiveApply(st, userGesture){
   if (!st || !st.song || !me) return;
+  if (!userGesture && !muLiveFollow) return;
   if (!userGesture && typeof ciStageActive === "function" && ciStageActive()) return;
   if (st.state === "stop"){
     if (st.sid) muLiveClosedSid = st.sid;
@@ -12331,7 +12861,7 @@ function muLiveApply(st, userGesture){
   muLiveTrack();
 }
 function muLiveMaybeRefresh(){
-  if (tab !== "music") return;
+  if (!onMusicTab()) return;
   if (muView === "radio" && document.getElementById("muQ2")){
     if (Date.now() - (muLiveLastRefresh || 0) < 6000) return;
     muLiveLastRefresh = Date.now();
@@ -12370,10 +12900,10 @@ function muLiveHandleIncoming(best, source){
   muLiveRenderBanner();
   muRefreshRadioSoon();
   // v43 fix：新会话可能来自尚未拉过队列的成员（例如在别的页直接点歌），这里在音乐页立即按服务端队列校正一次
-  if (tab === "music" && document.getElementById("muQ2")) muQueue();
+  if (onMusicTab() && document.getElementById("muQ2")) muQueue();
   setTimeout(() => {
-    if (tab === "music" && document.getElementById("muQ2")) muQueue();
-    if (tab === "music" && (muView === "radio" || muView === "rank")) muRefreshRadioSoon();
+    if (onMusicTab() && document.getElementById("muQ2")) muQueue();
+    if (onMusicTab() && (muView === "radio" || muView === "rank")) muRefreshRadioSoon();
   }, 1500);
   if (best.state === "stop"){
     muLiveApply(best, false);
@@ -12502,16 +13032,40 @@ function muLiveJoin(){
   muLiveTrack(true);
   muLiveRefreshOnline();
 }
+function muLiveStopSession(){
+  const live = (muLive && muLive.state !== "stop") ? muLive : null;
+  if (!me || !live) return;
+  if (muAudioRole !== "lead" && String(live.uid) !== String(me.id)) return toast("只有发起人可以停止本次一起听");
+  let endPos = 0;
+  try{ endPos = (typeof muBiliApproxPos === "function" && typeof muBiliStageActive === "function" && muBiliStageActive()) ? muBiliApproxPos() : ((muAudio && muAudio.currentTime) || 0); }catch(e){}
+  try{ if (muAudio) muAudio.pause(); }catch(e){}
+  hideAudioBar();
+  try{ if (typeof muBiliStageActive === "function" && muBiliStageActive()) muCloseStage(); }catch(e){}
+  muStopAllMusicAudios(null); muAudio = null;
+  muLiveEndLocal(endPos);
+  muLive = null;
+  muLiveRenderBanner(); muLiveDockPaint(); muLiveRefreshOnline();
+  toast("⏹ 已结束本次一起听，大家转为自由听歌");
+}
 function muLiveLeave(){
-  // v46：音乐区强制全场一起听，不再提供退出跟随；保留函数名兼容旧调用
-  muLiveFollow = true;
-  try{ localStorage.setItem("muLiveFollow", "1"); }catch(e){}
-  if (muLive && muLive.state !== "stop") muLiveApply(muLive, true);
+  if (!muLiveFollow) return muLiveJoin();
+  muLiveFollow = false;
+  try{ localStorage.setItem("muLiveFollow", "0"); }catch(e){}
+  if (muAudioRole === "lead"){
+    muLiveFollow = true; try{ localStorage.setItem("muLiveFollow", "1"); }catch(e){}
+    return toast("你是当前发起人，正在带大家一起听；可点「停止」结束本次一起听");
+  }
+  if (muAudioRole === "follow"){
+    try{ if (muAudio) muAudio.pause(); }catch(e){}
+    try{ if (typeof muBiliStageActive === "function" && muBiliStageActive()) muCloseStage(); }catch(e){}
+    hideAudioBar();
+    muAudioRole = "idle"; muLiveAppliedSid = ""; muLiveAppliedKey = "";
+  }
   muLiveRenderBanner(); muLiveDockPaint(); muLiveTrack(true); muLiveRefreshOnline();
-  toast("🎧 音乐区强制全场一起听，不能退出；可以静音、调音量、暂停或切歌");
+  toast("🎧 已退出跟随，可随时点「重新一起听」；其他人不受影响");
 }
 function muLiveToggleFollow(){
-  muLiveLeave();
+  if (muLiveFollow) muLiveLeave(); else muLiveJoin();
 }
 function muLiveRenderBanner(){
   const host = document.getElementById("muLiveBanner");
@@ -12523,8 +13077,8 @@ function muLiveRenderBanner(){
   if (!live){
     html = `<div class="mu-live on">
       <span class="mu-live-ic">🎧</span>
-      <div class="mu-live-t"><b>强制一起听</b><span>一个人点歌，全站自动进入并同步播放；所有人都能暂停 / 切歌，可本地静音调音量</span></div>
-      <button class="mu-live-btn" id="muLiveToggle" type="button">强制同步 ✓</button>
+      <div class="mu-live-t"><b>一起听 · 自由开合</b><span>有人点歌自动同步全场；想自己安静听也可以随时退出跟随，随时重新加入</span></div>
+      <button class="mu-live-btn" id="muLiveToggle" type="button">${muLiveFollow ? "跟随中 ✓" : "已退出 · 重新跟随"}</button>
     </div>`;
   } else {
     const mineLead = (muAudioRole === "lead" && live.sid === muLiveSid);
@@ -12534,22 +13088,28 @@ function muLiveRenderBanner(){
     const isBili = !!(live.song && live.song.kind === "bili");
     let cls = "mu-live", ic = "🔴", title = "", sub = "", btns = "";
     if (mineLead){
-      cls += " on"; title = isBili ? "你正在带大家一起看 B 站" : "你正在带大家一起听"; sub = "《" + songHtml + "》 · " + (isBili ? "其他人会自动同步打开播放" : "其他人会自动同步");
+      cls += " on"; title = isBili ? "你正在带大家一起看 B 站" : "你正在带大家一起听"; sub = "《" + songHtml + "》 · " + (isBili ? "其他人会自动同步打开播放" : "其他人会自动同步") + " · 可本地静音调音量";
+      btns = `<button class="mu-live-btn danger" id="muLiveStop" type="button">⏹ 停止</button>`;
+    } else if (!muLiveFollow){
+      cls += " off"; ic = "🎧";
+      title = byHtml + " 正在一起听";
+      sub = "《" + songHtml + "》" + (live.state === "pause" ? " · 已暂停" : " · 正在播放") + " · 你已退出跟随";
+      btns = `<button class="mu-live-btn go" id="muLiveJoin" type="button">▶ 重新一起听</button>`;
     } else if (isFollow && !muLivePlayBlocked){
       cls += " on"; ic = live.state === "pause" ? "⏸" : "👥";
       title = "和 " + byHtml + " 一起听";
       sub = "《" + songHtml + "》" + (live.state === "pause" ? " · 已暂停" : (isBili ? " · 同步看 B 站" : " · 同步播放中"));
-      btns = `<span class="mu-live-btn" title="不能退出跟随">🔊 静音/音量可调</span>`;
+      btns = `<button class="mu-live-btn" id="muLiveLeave" type="button">退出跟随</button>`;
     } else if (muLiveFollow && (isFollow || muAudioRole === "follow")){
       cls += " on"; ic = "🔇";
       title = byHtml + " 正在一起听";
       sub = "《" + songHtml + "》 · 浏览器拦了自动播放，点任意处继续";
-      btns = `<button class="mu-live-btn go" id="muLiveJoin">▶ 一起听</button>`;
+      btns = `<button class="mu-live-btn go" id="muLiveJoin" type="button">▶ 一起听</button><button class="mu-live-btn" id="muLiveLeave" type="button">退出跟随</button>`;
     } else {
       cls += " off";
       title = byHtml + " 正在一起听";
       sub = "《" + songHtml + "》" + (live.state === "pause" ? " · 已暂停" : " · 正在同步等待播放");
-      btns = `<button class="mu-live-btn go" id="muLiveJoin">▶ 一起听</button>`;
+      btns = `<button class="mu-live-btn go" id="muLiveJoin" type="button">▶ 一起听</button>`;
     }
     html = `<div class="${cls}">
       <span class="mu-live-ic">${ic}</span>
@@ -12558,10 +13118,12 @@ function muLiveRenderBanner(){
     </div>`;
   }
   host.innerHTML = html + strip;
-  const tg = document.getElementById("muLiveToggle"); if (tg) tg.onclick = () => muLiveLeave();
+  const tg = document.getElementById("muLiveToggle"); if (tg) tg.onclick = () => muLiveToggleFollow();
   const jn = document.getElementById("muLiveJoin"); if (jn) jn.onclick = () => muLiveJoin();
   const lv = document.getElementById("muLiveLeave"); if (lv) lv.onclick = () => muLiveLeave();
+  const stp = document.getElementById("muLiveStop"); if (stp) stp.onclick = () => muLiveStopSession();
   muLiveDockPaint();
+  if (typeof muRoomRefresh === "function") muRoomRefresh();
 }
 
 function muDetailHtml(pl){
@@ -12712,6 +13274,21 @@ const CI_FAV_DEL_KIND = "xz_cinema_favdel";
 const CI_PRESENCE_KIND = "xz_cinema_presence";
 const CI_LIVE_TTL = 6 * 3600 * 1000;
 let ciLive = null, ciRole = "idle", ciSid = "";
+let ciWatchLast = 0, ciLibFilterQ = "", ciFavFilterQ = "", ciKeysHooked = false;
+function ciAutoNextOn(){ try{ return localStorage.getItem("ciAutoNext") === "1"; }catch(e){ return false; } }
+function ciSaveWatch(live, pos){
+  if (!live || !live.bv) return;
+  try{ localStorage.setItem("ciLastWatch", JSON.stringify({ bv:live.bv, page:live.page || 1, t:live.t || ("B站视频 · " + live.bv), cover:live.cover || "", pos:Math.max(0, Number(pos) || 0), at:Date.now() })); }catch(e){}
+}
+function ciClearWatch(bv, page){
+  try{
+    const w = JSON.parse(localStorage.getItem("ciLastWatch") || "null");
+    if (w && String(w.bv) === String(bv) && Number(w.page || 1) === Number(page || 1)) localStorage.removeItem("ciLastWatch");
+  }catch(e){}
+}
+function ciGetWatch(){
+  try{ const w = JSON.parse(localStorage.getItem("ciLastWatch") || "null"); return (w && w.bv && Number(w.pos) > 3) ? w : null; }catch(e){ return null; }
+}
 let ciFollow = true;
 let ciSeenSid = "", ciFinishingSid = "";
 let ciLiveRowId = 0, ciPollT = null, ciPollBusy = false, ciPollCoolUntil = 0;
@@ -13271,17 +13848,25 @@ function ciPaintListSlots(){
     else if (!ciList.length) lobby.innerHTML = `<div class="ci-empty">片单还是空的，贴第一条 B 站链接加入吧（不会自动播放）。</div>`;
     else { lobby.innerHTML = ciList.slice(0, 6).map(ciListCardHtml).join(""); ciBindListActions(lobby); }
   }
+  const lq = String(ciLibFilterQ || "").trim().toLowerCase();
+  const listView = lq ? ciList.filter(x => ((x.t || "") + " " + (x.bv || "") + " " + (x.by || "")).toLowerCase().indexOf(lq) >= 0) : ciList;
+  const lfN = document.getElementById("ciLibFilterN"); if (lfN) lfN.textContent = lq ? (listView.length + " / " + ciList.length + " 条") : "";
   const full = document.getElementById("ciLibList");
   if (full){
     if (ciListBroken && !ciListReady) full.innerHTML = `<div class="ci-empty">片单读取失败，请稍后重新进入本页再试。</div>`;
     else if (!ciList.length) full.innerHTML = `<div class="ci-empty">还没有影片，先贴一条 B 站链接加入片单吧。加入后不会自动播放，点「▶ 开始放映」才开场。</div>`;
-    else { full.innerHTML = ciList.map(ciListCardHtml).join(""); ciBindListActions(full); }
+    else if (!listView.length) full.innerHTML = `<div class="ci-empty">没有匹配「${esc(ciLibFilterQ)}」的影片。</div>`;
+    else { full.innerHTML = listView.map(ciListCardHtml).join(""); ciBindListActions(full); }
   }
+  const fq = String(ciFavFilterQ || "").trim().toLowerCase();
+  const favView = fq ? ciFav.filter(x => ((x.t || "") + " " + (x.bv || "") + " " + (x.by || "")).toLowerCase().indexOf(fq) >= 0) : ciFav;
+  const ffN = document.getElementById("ciFavFilterN"); if (ffN) ffN.textContent = fq ? (favView.length + " / " + ciFav.length + " 条") : "";
   const favGrid = document.getElementById("ciFavGrid");
   if (favGrid){
     if (ciFavBroken && !ciFavReady) favGrid.innerHTML = `<div class="ci-empty">收藏读取失败，请稍后重新进入本页再试。</div>`;
     else if (!ciFav.length) favGrid.innerHTML = `<div class="ci-empty">收藏区还是空的。贴一条 B 站链接收藏，自动抓取封面和标题；之后随时可加入片单。</div>`;
-    else { favGrid.innerHTML = ciFav.map(ciFavCardHtml).join(""); ciBindFavActions(favGrid); }
+    else if (!favView.length) favGrid.innerHTML = `<div class="ci-empty">没有匹配「${esc(ciFavFilterQ)}」的收藏。</div>`;
+    else { favGrid.innerHTML = favView.map(ciFavCardHtml).join(""); ciBindFavActions(favGrid); }
   }
   ciPaintSideList();
 }
@@ -13400,18 +13985,20 @@ function ciStartShow(item, opts){
   ciRev = Math.max(Date.now(), ciRev + 1);
   const page = Math.max(1, parseInt(item.page, 10) || 1);
   const by = me.username || "某成员";
+  const startPos = Math.max(0, Number(opts.pos) || 0);
   const st = {
     sid:ciSid, rev:ciRev, state:"play", bv:item.bv, page:page, rid:item.rid || "",
     t:item.t || ("B站视频 · " + item.bv), a:item.a || "哔哩哔哩", cover:ciNormCover(item.cover || ""), dur:Math.max(0, Number(item.dur) || 0),
-    pos:0, at:Date.now(), by:by, ctrlBy:by, uid:String(me.id), ownerUid:String(me.id), ownerBy:by, ctrlUid:String(me.id)
+    pos:startPos, at:Date.now(), by:by, ctrlBy:by, uid:String(me.id), ownerUid:String(me.id), ownerBy:by, ctrlUid:String(me.id)
   };
   ciLive = st; ciLiveLastBody = st.sid + "|" + st.rev;
-  ciAnchor = { sid:st.sid, rev:st.rev, pos:0, t:Date.now() };
+  ciAnchor = { sid:st.sid, rev:st.rev, pos:startPos, t:Date.now() };
   ciChat = []; ciChatUnread = 0;
+  try{ localStorage.removeItem("ciLastWatch"); }catch(e){}
   ciOpenStage(st, true);
-  ciPublish("play", 0);
+  ciPublish("play", startPos);
   ciPaintNow(); ciTrack(true); ciRefreshOnline();
-  toast("🎬 开始放映：《" + st.t + "》· 全场同步开始");
+  toast((startPos > 0 ? ("▶ 从 " + ciFmtClock(startPos) + " 继续放映：" ) : "🎬 开始放映：") + "《" + st.t + "》" + (startPos > 0 ? "" : " · 全场同步开始"));
   if (!st.dur || !st.cover){
     ciHydrateItem(st, "live").then(() => {
       const lv = ciLiveOf();
@@ -13455,16 +14042,29 @@ function ciEndShow(auto){
   const live = ciLiveOf();
   if (!me || !live) return;
   const sid = live.sid;
+  const endPos = ciEstPos();
   ciSid = sid;
   if (auto) ciRemovePlaylistForLive(live, true).catch(() => {});
+  else ciSaveWatch(live, endPos);
   ciPublish("stop", 0, { auto:!!auto });
   ciClosedSid = sid;
   ciLive = null; ciRole = "idle"; ciSid = "";
   ciAnchor = { sid:"", rev:0, pos:0, t:0 };
   ciStageCloseUi();
   ciPaintNow(); ciTrack(true); ciRefreshOnline();
-  if (auto) ciListRemoveLocalBy(live, null);
+  try{ if (typeof ciPaintResume === "function") ciPaintResume(); }catch(e){}
+  if (auto){
+    ciClearWatch(live.bv, live.page);
+    ciListRemoveLocalBy(live, null);
+  }
   toast(auto ? "🎬 放映结束，已从片单移除" : "放映结束");
+  if (auto && ciAutoNextOn()){
+    setTimeout(() => {
+      if (!me || ciLiveOf() || ciStageActive()) return;
+      const next = (ciList || [])[0];
+      if (next){ toast("⏭ 自动连播下一部：《" + (next.t || next.bv) + "》"); ciStartShow(next, {}); }
+    }, 420);
+  }
 }
 function ciLeaveShow(){
   ciFollow = false;
@@ -13476,6 +14076,7 @@ function ciLeaveShow(){
     ciStageCloseUi();
   }
   ciPaintNow(); ciTrack(true); ciRefreshOnline();
+  try{ if (typeof ciPaintResume === "function") ciPaintResume(); }catch(e){}
   toast("已收起放映厅画面，可随时重新进入；放映仍会继续");
 }
 function ciJoinShow(){
@@ -13504,6 +14105,38 @@ function ciNextItem(){
 }
 
 /* ---------- 放映厅舞台 UI ---------- */
+function ciToggleFullscreen(){
+  const el = document.querySelector("#ciStage .ci-theater") || document.getElementById("ciStage");
+  if (!el) return;
+  try{
+    if (document.fullscreenElement || document.webkitFullscreenElement){
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex) ex.call(document);
+    } else {
+      const rq = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (rq){ const p = rq.call(el); if (p && p.catch) p.catch(() => toast("全屏被浏览器拦截了")); }
+      else toast("当前浏览器不支持全屏");
+    }
+  }catch(e){ toast("全屏切换失败"); }
+}
+function ciHookKeys(){
+  if (ciKeysHooked) return;
+  ciKeysHooked = true;
+  window.addEventListener("keydown", (e) => {
+    if (!ciStageActive() || !me) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target || {};
+    const tag = String(t.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || t.isContentEditable) return;
+    const live = ciLiveOf();
+    if (!live) return;
+    if (e.code === "Space"){ e.preventDefault(); if (live.state === "pause") ciResumeShow(); else ciPauseShow(); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); ciControl("seek", Math.max(0, ciEstPos() - 10)); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); ciControl("seek", ciEstPos() + 10); }
+    else if (e.key === "f" || e.key === "F"){ e.preventDefault(); ciToggleFullscreen(); }
+    else if (e.key === "n" || e.key === "N"){ e.preventDefault(); ciNextItem(); }
+  });
+}
 function ciStageActive(){ const h = document.getElementById("ciStage"); return !!(h && h.classList.contains("on")); }
 function ciStageEl(){ let h = document.getElementById("ciStage"); if (!h){ h = document.createElement("div"); h.id = "ciStage"; h.className = "ci-stage"; document.body.appendChild(h); } return h; }
 function ciFrameBlank(frame){
@@ -13549,6 +14182,10 @@ function ciStageTick(){
     const p = live.page || 1;
     sub.textContent = (live.ownerBy || live.by || "某成员") + " 发起 · 由 " + (live.ctrlBy || live.by || "某成员") + " 控制 · " + (live.state === "pause" ? "暂停中" : "同步放映中") + (p > 1 ? " · P" + p : "");
   }
+  if (live.state === "play" && pos > 1 && Date.now() - ciWatchLast > 1200 && !(live.dur > 0 && pos >= live.dur - 0.6)){
+    ciWatchLast = Date.now();
+    ciSaveWatch(live, pos);
+  }
   if (live.state === "play" && live.dur > 0 && pos >= live.dur - 0.15 && ciFinishingSid !== live.sid){
     ciFinishingSid = live.sid;
     ciEndShow(true);
@@ -13577,15 +14214,22 @@ function ciBindStageControls(host){
       <button type="button" class="ci-btn" id="ciCtlFwd10" title="全场前进 10 秒">⏩ 10s</button>
       <div class="ci-seek"><input type="range" id="ciSeek" min="0" max="${max}" step="1" value="${Math.min(max, pos)}" aria-label="全场进度"><span class="ci-seek-t" id="ciSeekT">${ciFmtClock(pos)} / ${live.dur ? ciFmtClock(live.dur) : "时长未知"}</span></div>
       <button type="button" class="ci-btn" id="ciCtlRecal" title="把所有人重新对齐到当前进度">🔁 校准</button>
-      <button type="button" class="ci-btn" id="ciCtlNext">⏭ 下一部</button>
+      <button type="button" class="ci-btn" id="ciCtlNext" title="下一部（N）">⏭ 下一部</button>
+      <button type="button" class="ci-btn" id="ciCtlFull" title="全屏放映（F）">⛶ 全屏</button>
       <button type="button" class="ci-btn danger" id="ciCtlEnd">■ 结束放映</button>
     </div>
-    <div class="ci-ctl-row"><span class="ci-ctl-tip">👑 ${esc(live.ownerBy || live.by || "某成员")} 发起 · 由 ${esc(live.ctrlBy || live.by || "某成员")} 控制 · 任何人都能暂停 / 调进度，全场实时同步；放完自动移出片单</span></div>`;
+    <div class="ci-ctl-row ci-ctl-tips"><span class="ci-ctl-tip">👑 ${esc(live.ownerBy || live.by || "某成员")} 发起 · 由 ${esc(live.ctrlBy || live.by || "某成员")} 控制 · 任何人都能暂停 / 调进度，全场实时同步；放完自动移出片单</span><label class="ci-auto-ck" title="放完当前视频后自动接着放映片单下一部"><input type="checkbox" id="ciCtlAuto" ${ciAutoNextOn() ? "checked" : ""}> 自动连播</label></div>`;
   const bP = document.getElementById("ciCtlPause"); if (bP) bP.onclick = () => ciPauseShow();
   const bR = document.getElementById("ciCtlResume"); if (bR) bR.onclick = () => ciResumeShow();
   const bC = document.getElementById("ciCtlRecal"); if (bC) bC.onclick = () => ciRecalibrateShow();
   const bN = document.getElementById("ciCtlNext"); if (bN) bN.onclick = () => ciNextItem();
   const bE = document.getElementById("ciCtlEnd"); if (bE) bE.onclick = () => ciEndShow(false);
+  const bFull = document.getElementById("ciCtlFull"); if (bFull) bFull.onclick = () => ciToggleFullscreen();
+  const ack = document.getElementById("ciCtlAuto"); if (ack) ack.onchange = () => {
+    try{ localStorage.setItem("ciAutoNext", ack.checked ? "1" : "0"); }catch(e){}
+    toast(ack.checked ? "▶ 自动连播已开启：放完自动接片单下一部" : "自动连播已关闭");
+    const lk = document.getElementById("ciAutoNext"); if (lk) lk.checked = ack.checked;
+  };
   const bB = document.getElementById("ciCtlBack10"); if (bB) bB.onclick = () => ciControl("seek", Math.max(0, ciEstPos() - 10));
   const bF = document.getElementById("ciCtlFwd10"); if (bF) bF.onclick = () => ciControl("seek", ciEstPos() + 10);
   const sk = document.getElementById("ciSeek");
@@ -13677,6 +14321,7 @@ function ciOpenStage(st, host, opts){
     h.dataset.bv = String(st.bv);
     ciStagePaint(st, host, opts || {});
   }
+  ciHookKeys();
   ciStageTickStart();
   ciStageTick();
 }
@@ -13737,11 +14382,13 @@ function renderCinema(){
       </div>
     </section>
     <section class="ci-now" id="ciNowBox"></section>
+    <div id="ciResumeBox"></div>
     <section class="ci-start">
       <div class="ci-start-hd"><b>🎬 投链接入片单</b><span>先加入片单，不会立即播放；点「开始放映」才开场 · 也可一键收藏</span></div>
       <div class="ci-start-row">
         <input id="ciQ" class="ci-q" placeholder="例如：https://www.bilibili.com/video/BV… 或分享文案【标题】+ 链接" autocomplete="off" spellcheck="false">
         <button type="button" class="ci-add" id="ciAddOnly">＋ 加入片单</button>
+        <button type="button" class="ci-go ci-go-now" id="ciPlayNow" title="加入片单后立即开始全场放映">⚡ 立即放映</button>
         <button type="button" class="ci-go" id="ciFavQuick">☆ 收藏并抓封面</button>
       </div>
       <div class="ci-start-row2">
@@ -13750,7 +14397,7 @@ function renderCinema(){
       </div>
     </section>
     <section class="ci-lobby">
-      <div class="ci-lobby-hd"><b>📼 共享片单</b><span><i data-ci-list-n>0</i> 部 · 点「▶ 开始放映」才开场，放完自动删除</span><button type="button" class="ci-more" id="ciMoreFav">收藏区 →</button><button type="button" class="ci-more" id="ciMoreLib">管理片单 →</button></div>
+      <div class="ci-lobby-hd"><b>📼 共享片单</b><span><i data-ci-list-n>0</i> 部 · 点「▶ 开始放映」才开场，放完自动删除</span><label class="ci-auto-ck ci-auto-lobby" title="放完当前视频后自动接着放映片单下一部"><input type="checkbox" id="ciAutoNext" ${ciAutoNextOn() ? "checked" : ""}> 自动连播</label><button type="button" class="ci-more" id="ciMoreFav">收藏区 →</button><button type="button" class="ci-more" id="ciMoreLib">管理片单 →</button></div>
       <div class="ci-lobby-list" id="ciLobbyList"></div>
     </section>
     <section class="ci-guide">
@@ -13763,10 +14410,28 @@ function renderCinema(){
   if (q){ q.addEventListener("input", () => ciPreviewPaint()); q.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); ciLobbyGo("add"); } }); }
   if (note) note.addEventListener("input", () => ciPreviewPaint());
   const add = document.getElementById("ciAddOnly"); if (add) add.onclick = () => ciLobbyGo("add");
+  const playNow = document.getElementById("ciPlayNow"); if (playNow) playNow.onclick = () => ciLobbyGo("play");
   const fav = document.getElementById("ciFavQuick"); if (fav) fav.onclick = () => ciLobbyGo("fav");
+  const ack = document.getElementById("ciAutoNext"); if (ack) ack.onchange = () => {
+    try{ localStorage.setItem("ciAutoNext", ack.checked ? "1" : "0"); }catch(e){}
+    const ck = document.getElementById("ciCtlAuto"); if (ck) ck.checked = ack.checked;
+    toast(ack.checked ? "▶ 自动连播已开启：放完自动接片单下一部" : "自动连播已关闭");
+  };
   const more = document.getElementById("ciMoreLib"); if (more) more.onclick = () => goTab("cinelib");
   const moreFav = document.getElementById("ciMoreFav"); if (moreFav) moreFav.onclick = () => goTab("cinefav");
-  ciPaintNow(); ciPaintListSlots(); ciPreviewPaint(); ciRenderOnline();
+  ciPaintNow(); ciPaintListSlots(); ciPreviewPaint(); ciRenderOnline(); ciPaintResume();
+}
+function ciPaintResume(){
+  const host = document.getElementById("ciResumeBox"); if (!host) return;
+  const w = ciGetWatch(); const live = ciLiveOf();
+  if (!w || (live && live.bv === w.bv && Number(live.page || 1) === Number(w.page || 1))){ host.innerHTML = ""; return; }
+  const cover = w.cover ? `<img src="${esc(w.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<span>🎞</span>`;
+  host.innerHTML = `<div class="ci-resume"><div class="ci-resume-cover">${cover}</div>
+    <div class="ci-resume-t"><b>继续看《${esc(w.t || w.bv)}》</b><span>上次看到 ${ciFmtClock(w.pos)} · 点一下从上次进度继续，全场同步</span></div>
+    <button type="button" class="ci-resume-go" id="ciResumeGo">▶ 继续放映</button>
+    <button type="button" class="ci-resume-x" id="ciResumeX" title="清除观看记录">✕</button></div>`;
+  const go = document.getElementById("ciResumeGo"); if (go) go.onclick = () => { ciStartShow(w, { pos:w.pos }); ciPaintResume(); };
+  const x = document.getElementById("ciResumeX"); if (x) x.onclick = () => { ciClearWatch(w.bv, w.page); ciPaintResume(); };
 }
 async function ciLobbyGo(mode){
   const q = document.getElementById("ciQ"), note = document.getElementById("ciNote");
@@ -13780,6 +14445,13 @@ async function ciLobbyGo(mode){
     const row = await ciFavAddFromItem(item, { onStatus: (s) => { if (btn) btn.textContent = "抓取封面中…"; } });
     if (btn){ btn.disabled = false; btn.textContent = old || "☆ 收藏并抓封面"; }
     if (row && q){ q.value = ""; if (note) note.value = ""; ciPreviewPaint(); }
+  } else if (mode === "play"){
+    const btn = document.getElementById("ciPlayNow");
+    const old = btn ? btn.textContent : "";
+    if (btn){ btn.disabled = true; btn.textContent = "接入中…"; }
+    const row = await ciAddToList(item, { silent:true });
+    if (btn){ btn.disabled = false; btn.textContent = old || "⚡ 立即放映"; }
+    if (row){ if (q) q.value = ""; if (note) note.value = ""; ciPreviewPaint(); ciStartShow(row, {}); }
   } else {
     const row = await ciAddToList(item, {});
     if (row){ if (q) q.value = ""; if (note) note.value = ""; ciPreviewPaint(); }
@@ -13808,9 +14480,13 @@ function renderCinemaLib(){
         <div class="ci-prev" id="ciPrev2">加入片单后所有人都能看到；不会立即播放，点「开始放映」才开场</div>
       </div>
     </section>
+    <div class="ci-libfilter"><input id="ciLibFilter" placeholder="筛选片单：标题 / BV / 添加人" value="${esc(ciLibFilterQ)}" autocomplete="off"><span id="ciLibFilterN"></span><button type="button" id="ciLibFilterX">清除</button></div>
     <section class="ci-lib-list" id="ciLibList"></section>
   </div>`;
   const back = document.getElementById("ciBackLobby"); if (back) back.onclick = () => goTab("cinema");
+  const lf = document.getElementById("ciLibFilter");
+  if (lf){ lf.oninput = () => { ciLibFilterQ = lf.value || ""; ciPaintListSlots(); }; }
+  const lfx = document.getElementById("ciLibFilterX"); if (lfx) lfx.onclick = () => { ciLibFilterQ = ""; if (lf) lf.value = ""; ciPaintListSlots(); };
   const q2 = document.getElementById("ciQ2"), note2 = document.getElementById("ciNote2"), prev2 = document.getElementById("ciPrev2");
   const paint = () => {
     if (!prev2) return;
@@ -13861,9 +14537,13 @@ function renderCinemaFav(){
         <div class="ci-prev" id="ciFavPrev">收藏时自动抓取 B 站封面、标题与时长；若网络受限抓取失败可点卡片上的 🔄 重试</div>
       </div>
     </section>
+    <div class="ci-libfilter"><input id="ciFavFilter" placeholder="筛选收藏：标题 / BV / 收藏人" value="${esc(ciFavFilterQ)}" autocomplete="off"><span id="ciFavFilterN"></span><button type="button" id="ciFavFilterX">清除</button></div>
     <section class="ci-lib-list ci-fav-list" id="ciFavWrap"><div class="ci-fav-grid" id="ciFavGrid"></div></section>
   </div>`;
   const back = document.getElementById("ciBackLobbyFav"); if (back) back.onclick = () => goTab("cinema");
+  const ff = document.getElementById("ciFavFilter");
+  if (ff){ ff.oninput = () => { ciFavFilterQ = ff.value || ""; ciPaintListSlots(); }; }
+  const ffx = document.getElementById("ciFavFilterX"); if (ffx) ffx.onclick = () => { ciFavFilterQ = ""; if (ff) ff.value = ""; ciPaintListSlots(); };
   const q = document.getElementById("ciFavQ"), note = document.getElementById("ciFavNote"), prev = document.getElementById("ciFavPrev");
   const paint = () => {
     if (!prev) return;
@@ -14051,46 +14731,52 @@ function ciStop(){
 function renderMusic(){
   const m = $("#main");
   if (!m) return;
+  muViewFromTab();
   if (muRankT){ clearInterval(muRankT); muRankT = null; }
+  if (muRoomT){ clearInterval(muRoomT); muRoomT = null; }
   if (me) muListenInit();
+  if (muView === "room"){ renderMusicRoom(); return; }
   if (muView === "rank"){
     m.innerHTML = muTopHtml() + `<div id="muRankBox"><div class="mu-hint">正在读取音乐榜单…</div></div>`;
     bindMuTabs(m);
     muRankRender();
     muRankFetch(true);
-    muRankT = setInterval(() => { if (tab === "music" && muView === "rank") muRankFetch(false); }, 8000);
+    muRankT = setInterval(() => { if (onMusicTab() && muView === "rank") muRankFetch(false); }, 8000);
+    muStartNowTicker();
     return;
   }
   if (muView === "library"){
     if (!muLibReady && !muLibBroken){
       m.innerHTML = muTopHtml() + `<div class="mu-hint">正在读取大家的音乐收藏…</div>`;
       bindMuTabs(m);
-      muLibFetch().then(() => { if (tab === "music" && muView === "library") renderMusic(); });
+      muStartNowTicker();
+      muLibFetch().then(() => { if (onMusicTab() && muView === "library") renderMusic(); });
       return;
     }
     if (muLibBroken && !muLibReady){
       m.innerHTML = muTopHtml() + `<div class="mu-hint">音乐收藏读取失败：它和求片板共用 <b>requests</b> 表，请确认表已启用，或稍后重新进入音乐区再试。</div>`;
       bindMuTabs(m);
+      muStartNowTicker();
       return;
     }
     if (muOpen){
       const pl = muFindPl(muOpen);
       if (pl){
         m.innerHTML = muTopHtml() + muDetailHtml(pl);
-        bindMuTabs(m); bindMuDetail(m, pl);
+        bindMuTabs(m); bindMuDetail(m, pl); muStartNowTicker();
         return;
       }
       muOpen = null;
     }
     m.innerHTML = muTopHtml() + muLibMainHtml();
-    bindMuTabs(m); bindMuLibrary(m);
+    bindMuTabs(m); bindMuLibrary(m); muStartNowTicker();
     return;
   }
 
   const chips = ["LiSA", "Aimer", "YOASOBI", "結束バンド", "MYGO", "米津玄師", "宇多田ヒカル", "Ado"];
   m.innerHTML = muTopHtml() + `
     <div id="muLastBox"></div>
-    <div class="mu-search"><input id="muQ" placeholder="搜歌名或歌手，或直接贴 B 站链接 / BV 号"><button id="muGo">搜索</button></div>
+    <div class="mu-search"><input id="muQ" placeholder="搜歌名或歌手，或直接贴 B 站链接 / BV 号" autocomplete="off"><button id="muGo">搜索</button><div id="muSug" class="mu-sug" role="listbox"></div></div>
     <div class="mu3-chips" id="muChips">${chips.map(x => `<button data-q="${x}">${x}</button>`).join("")}</div>
     <div id="muRes" class="mu-res"><div class="mu-hint">搜歌名/歌手点「点歌」即可整首播放；也可以<b>直接粘贴 B 站链接 / BV 号</b>，识别后直接打开播放；点 ♡ 收藏。</div></div>
     <div class="mu-sec"><div class="mu-hd"><b>点歌台</b><span id="muCnt">加载中…</span></div>
@@ -14113,8 +14799,12 @@ function renderMusic(){
   bindMuTabs(m);
   muLastChip();
   muStatFetch(true);
-  document.getElementById("muGo").onclick = () => muSearch(document.getElementById("muQ").value);
-  document.getElementById("muQ").onkeydown = e => { if (e.key === "Enter") muSearch(e.target.value); };
+  const muQInput = document.getElementById("muQ");
+  document.getElementById("muGo").onclick = () => { const sg = document.getElementById("muSug"); if (sg) sg.classList.remove("on"); muSearch(muQInput.value); };
+  muQInput.onkeydown = e => { if (e.key === "Enter"){ const sg = document.getElementById("muSug"); if (sg) sg.classList.remove("on"); muSearch(e.target.value); } };
+  muQInput.oninput = () => muSugPaint();
+  muQInput.onfocus = () => muSugPaint();
+  muQInput.onblur = () => setTimeout(() => { const sg = document.getElementById("muSug"); if (sg) sg.classList.remove("on"); }, 130);
   document.getElementById("muChips").querySelectorAll("button").forEach(b => b.onclick = () => {
     document.getElementById("muQ").value = b.dataset.q; muSearch(b.dataset.q);
   });
@@ -14122,6 +14812,7 @@ function renderMusic(){
   document.getElementById("muLink").onkeydown = e => { if (e.key === "Enter") muAddLink(document.getElementById("muLinkGo")); };
   document.getElementById("muPlayAll").onclick = () => { if (!muQ.length) return toast("点歌台还是空的"); muI = -1; muNext(); };
   document.getElementById("muAutoCk").onchange = e => { muAuto = e.target.checked; localStorage.setItem("muAuto", muAuto ? "1" : "0"); };
+  muStartNowTicker();
   muQueue();
 }
 /* ===================== 二次元英语学习区 ===================== */
