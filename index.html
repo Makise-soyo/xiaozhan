@@ -4075,6 +4075,57 @@ html.xz-on-music #mu3Bar{display:none!important}
   .mu-vol-deck{padding:0 12px;gap:10px}
 }
 </style>
+<style id="xz-v52-style">
+/* ===== v52：同页内嵌播放 + 可浏览小窗 + 顶部「一起看」横幅（不再全屏模态/不锁页） ===== */
+html.ci-lock, html.ci-lock body{overflow:auto!important}
+.ci-stage{position:fixed!important;inset:auto;z-index:26!important;display:none!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#f3e6d6!important;overflow:visible!important;padding:0!important;border-radius:15px}
+.ci-stage.on{display:block!important;animation:none!important}
+.ci-stage.ci-inline{position:absolute!important;z-index:26!important}
+.ci-stage.ci-dock{z-index:95!important;right:14px!important;bottom:74px!important;width:min(360px,calc(100vw - 24px))}
+.ci-stage.ci-dock .ci-theater{width:100%!important;max-height:none!important;gap:0!important;background:#0b0609;border-radius:15px;border:1px solid rgba(217,178,111,.34);overflow:hidden;box-shadow:0 22px 60px -20px rgba(0,0,0,.96)}
+.ci-stage.ci-dock .ci-theater-bar{padding:6px 8px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:rgba(20,11,16,.97)!important}
+.ci-stage.ci-dock .ci-theater-tt b{font-size:11px!important}
+.ci-stage.ci-dock .ci-theater-tt span{display:none!important}
+.ci-stage.ci-dock .ci-stage-online,.ci-stage.ci-dock .ci-stage-origin,.ci-stage.ci-dock .ci-side,.ci-stage.ci-dock .ci-ctl-tips,.ci-stage.ci-dock #ciCtlRecal,.ci-stage.ci-dock #ciCtlNext{display:none!important}
+.ci-stage.ci-dock .ci-engine-seg{display:inline-flex!important;padding:1px!important;border-radius:7px!important}
+.ci-stage.ci-dock .ci-engine-b{height:20px!important;line-height:20px!important;padding:0 5px!important;font-size:9.5px!important;border-radius:5px!important}
+.ci-stage.ci-dock .ci-engine-b i{display:none!important}
+.ci-stage.ci-dock .ci-theater-body{display:block!important;gap:0!important}
+.ci-stage.ci-dock .ci-screen-wrap{gap:0!important}
+.ci-stage.ci-dock .ci-screen{max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.ci-stage.ci-dock .ci-ctl{padding:5px 6px!important;border:0!important;border-top:1px solid rgba(255,255,255,.07)!important;border-radius:0!important;background:rgba(18,10,14,.97)!important;gap:4px!important}
+.ci-stage.ci-dock .ci-ctl-row{gap:3px!important;flex-wrap:wrap!important}
+.ci-stage.ci-dock .ci-clock{font-size:10px!important;padding:2px 5px!important}
+.ci-stage.ci-dock .ci-btn{font-size:9.5px!important;padding:4px 6px!important;border-radius:7px!important}
+.ci-stage.ci-dock .ci-seek{min-width:100%!important;flex:1 1 100%!important;order:20;margin-top:2px}
+.ci-stage.ci-dock .ci-seek input[type=range]{height:16px!important}
+.ci-stage.ci-dock .ci-seek-t{font-size:9px!important}
+.ci-stage.ci-dock .ci-live-tag{font-size:8px!important;padding:2px 4px!important}
+.ci-stage.ci-dock #ciStageX{width:22px!important;height:22px!important;font-size:10px!important;border-radius:6px!important}
+.ci-stage.ci-inline .ci-theater{width:100%!important;max-height:none!important;gap:8px!important}
+.ci-stage.ci-inline .ci-screen{max-height:min(48vh,440px)!important}
+@media(max-width:900px){
+  .ci-stage.ci-inline .ci-theater-body{flex-direction:column!important}
+  .ci-stage.ci-inline .ci-side{width:100%!important;max-height:none!important}
+  .ci-stage.ci-inline .ci-chat-list{max-height:140px!important}
+  .ci-stage.ci-dock{bottom:68px!important;right:8px!important;width:min(330px,calc(100vw - 16px))!important}
+}
+#ciInlineSlot{display:none;margin:0 0 14px;min-height:8px;scroll-margin-top:110px}
+#ciInlineSlot.on{display:block}
+.ci-inline-empty{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:16px;border:1px dashed rgba(217,178,111,.28);background:rgba(16,9,13,.62);color:#cbb5a5;font-size:12px;line-height:1.6}
+.ci-inline-empty b{display:block;color:#f0e1ce;font-size:13px}
+.ci-inline-empty button{margin-left:auto;border:none;border-radius:10px;background:linear-gradient(120deg,#e8c47f,#c4576d);color:#1a0a10;padding:8px 13px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap;font-family:inherit}
+#ciGlobalBar{position:fixed;left:50%;top:calc(var(--ci-top,54px) + 8px);transform:translateX(-50%);z-index:94;width:min(760px,calc(100vw - 20px));display:none;align-items:center;gap:10px;padding:8px 10px 8px 13px;border-radius:14px;border:1px solid rgba(232,196,127,.42);background:linear-gradient(100deg,rgba(76,20,38,.97),rgba(20,10,16,.97) 62%);box-shadow:0 18px 48px -20px rgba(0,0,0,.9);color:#f7e9d8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#ciGlobalBar.on{display:flex}
+#ciGlobalBar .cig-dot{width:8px;height:8px;border-radius:50%;background:#ff5b7b;box-shadow:0 0 0 4px rgba(255,91,123,.18);animation:xzOnlinePulse 1.5s ease-in-out infinite;flex:none}
+#ciGlobalBar .cig-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.35}
+#ciGlobalBar .cig-tx b{font-size:12.5px;color:#fff3e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+#ciGlobalBar .cig-tx b em{font-style:normal;color:#ffc98c}
+#ciGlobalBar .cig-tx span{font-size:10.5px;color:#d3b9b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ciGlobalBar .cig-go{border:none;border-radius:10px;background:linear-gradient(120deg,#f0cd8c,#e2607b);color:#1c0a11;font-weight:800;font-size:12px;padding:7px 12px;cursor:pointer;white-space:nowrap;flex:none;font-family:inherit;box-shadow:0 8px 18px -10px rgba(232,196,127,.7)}
+#ciGlobalBar .cig-go:hover{filter:brightness(1.07)}
+@media(max-width:560px){#ciGlobalBar{top:calc(var(--ci-top,52px) + 5px);padding:6px 8px;gap:7px}#ciGlobalBar .cig-tx b{font-size:11px}#ciGlobalBar .cig-tx span{font-size:9.5px}#ciGlobalBar .cig-go{font-size:10.5px;padding:6px 8px}}
+</style>
 </head>
 <body>
 
@@ -9870,6 +9921,7 @@ renderApp = function(){
 
   injectBell();
   if (me){ loadXT(); if (tab === "anime") injectWantChip(); muLiveStart(); ciStart(); }
+  try{ if (typeof ciAfterRender === "function") ciAfterRender(); }catch(e){}
 };
 
 /* 动漫页顶部挂「想看 N 部」入口 */
@@ -12923,7 +12975,7 @@ function muLiveSetBar(playing, st){
 function muLiveApply(st, userGesture){
   if (!st || !st.song || !me) return;
   if (!userGesture && !muLiveFollow) return;
-  if (!userGesture && typeof ciStageActive === "function" && ciStageActive()) return;
+  if (!userGesture && st.state !== "stop" && typeof ciLiveOf === "function" && ciLiveOf()) return;
   if (st.state === "stop"){
     if (st.sid) muLiveClosedSid = st.sid;
     if (muAudioRole === "follow" && muAudio){ try{ muAudio.pause(); }catch(e){} hideAudioBar(); }
@@ -13212,6 +13264,7 @@ function muLiveToggleFollow(){
 function muLiveRenderBanner(){
   const host = document.getElementById("muLiveBanner");
   if (!host) return;
+  if (typeof ciLiveOf === "function" && ciLiveOf()){ host.innerHTML = ""; return; }
   const live = (muLive && muLive.state !== "stop") ? muLive : null;
   const on = muLiveOnlineHtml();
   const strip = `<div class="mu-online-strip" id="muOnlineStrip"><i class="mu-on-dot"></i><b><span data-xz-online-n>${on.n}</span> 人在线</b><span data-xz-online-names>${esc(on.names || "只有你在线")}</span></div>`;
@@ -13414,7 +13467,7 @@ const CI_DEL_KIND = "xz_cinema_del";
 const CI_FAV_KIND = "xz_cinema_fav";
 const CI_FAV_DEL_KIND = "xz_cinema_favdel";
 const CI_PRESENCE_KIND = "xz_cinema_presence";
-const CI_LIVE_TTL = 6 * 3600 * 1000;
+const CI_LIVE_TTL = 180 * 1000;
 let ciLive = null, ciRole = "idle", ciSid = "";
 let ciWatchLast = 0, ciLibFilterQ = "", ciFavFilterQ = "", ciKeysHooked = false;
 function ciAutoNextOn(){ try{ return localStorage.getItem("ciAutoNext") === "1"; }catch(e){ return false; } }
@@ -13439,23 +13492,20 @@ let ciRev = 0, ciAnchor = { sid:"", rev:0, pos:0, t:0 }, ciPubChain = Promise.re
 let ciChannel = null, ciChannelReady = false, ciChannelHasCh = false;
 let ciOnline = { count:0, watching:0, people:[], watchers:[] };
 let ciPresenceRows = [], ciPresenceRowId = 0, ciPresenceT = null, ciPresenceBusy = false, ciPresenceFetchBusy = false, ciPresenceLast = 0;
-let ciTrackLast = 0, ciVisHooked = false;
+let ciTrackLast = 0, ciVisHooked = false, ciHbAt = 0, ciHbBusy = false;
 let ciList = [], ciListReady = false, ciListBroken = false, ciListBusy = false, ciListWant = false, ciListAt = 0;
 let ciDelList = [];
 let ciFav = [], ciFavDelList = [], ciFavReady = false, ciFavBroken = false;
 let ciMetaCache = {};
 let ciChat = [], ciChatUnread = 0;
-let ciUiSid = "", ciUiBv = "", ciUiPage = 0, ciUiPaused = false, ciUiHost = false, ciUiLoadTimer = null, ciStageTickT = null;
+let ciUiSid = "", ciUiBv = "", ciUiPage = 0, ciUiPaused = false, ciUiHost = false, ciUiLoadTimer = null, ciStageTickT = null, ciGlobalT = null, ciLayoutHooked = false, ciBarSig = "";
 
 function ciFmtClock(sec){ sec = Math.max(0, Math.floor(Number(sec) || 0)); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return (h ? h + ":" + ("0" + m).slice(-2) : ("0" + m).slice(-2)) + ":" + ("0" + s).slice(-2); }
 function ciDate(v){ if (!v) return ""; const d = new Date(typeof v === "number" ? v : v); if (isNaN(d.getTime())) return ""; return ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
 function ciPosterStyle(bv){ let h = 0; const t = String(bv || "BV"); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360; return "background:linear-gradient(145deg,hsl(" + h + " 44% 27%),hsl(" + ((h + 42) % 360) + " 52% 11%))"; }
 function ciOpenUrl(bv, page){ const p = Math.max(1, parseInt(page, 10) || 1); return "https://www.bilibili.com/video/" + encodeURIComponent(bv) + (p > 1 ? ("?p=" + p) : ""); }
 function ciEmbed(bv, page, pos){
-  let u = biliEmbed(bv, page);
-  const p = Math.max(0, Math.floor(Number(pos) || 0));
-  if (p > 1) u += "&t=" + p;
-  return u;
+  return biliEmbed(bv, page, { start: Math.max(0, Math.floor(Number(pos) || 0)) });
 }
 function ciDecodeEnt(s){ return String(s || "").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&#x27;/g,"'").trim(); }
 function ciParseLink(str, note){
@@ -13483,6 +13533,142 @@ function ciPreviewPaint(errMsg){
 }
 function ciEnsureDev(){ return (typeof muLiveEnsureDev === "function" ? muLiveEnsureDev() : ("c" + String(me && me.id))); }
 function ciLiveOf(){ return (ciLive && ciLive.state !== "stop") ? ciLive : null; }
+/* ---------- v52：音乐让位、同页内嵌/小窗定位、顶部全局横幅 ---------- */
+function ciStopLocalMusic(){
+  try{ if (typeof muBiliStageActive === "function" && muBiliStageActive()) muCloseStage(); else { const mh = document.getElementById("muStage"); if (mh && mh.classList.contains("on")) muCloseStage(); } }catch(e){}
+  try{ if (typeof muStopAllMusicAudios === "function") muStopAllMusicAudios(null); }catch(e){}
+  try{ if (typeof muAudio !== "undefined" && muAudio){ try{ muAudio.pause(); }catch(e){} muAudio = null; } }catch(e){}
+  try{ hideAudioBar(); }catch(e){}
+}
+function ciStopMusicForCinema(videoState){
+  if (!me) return;
+  const wasLead = !!(muLive && muLive.state !== "stop" && (muAudioRole === "lead" || String(muLive.uid) === String(me.id)));
+  const leadSid = wasLead ? (muLiveSid || muLive.sid) : "";
+  const leadSong = wasLead ? (muLiveSong || muLive.song) : null;
+  const anyLive = (muLive && muLive.state !== "stop") ? muLive : null;
+  ciStopLocalMusic();
+  if (wasLead && leadSid && leadSong){
+    try{
+      muLiveSid = leadSid; muLiveSong = leadSong;
+      if (!muLive) muLive = { sid:leadSid, rev:muLiveRev || Date.now(), state:"play", song:leadSong, uid:me.id, by:me.username };
+      muLiveEndLocal(0, { reason:"cinema", cinemaBy:(videoState && videoState.by) || me.username });
+      muLive = null;
+    }catch(e){}
+  } else {
+    try{ if (anyLive && anyLive.sid) muLiveClosedSid = anyLive.sid; }catch(e){}
+    muLive = null; muAudioRole = "idle"; muLiveAppliedSid = ""; muLiveAppliedKey = "";
+  }
+  try{ muLiveRenderBanner(); muLiveDockPaint(); muLiveRefreshOnline(); }catch(e){}
+}
+function ciHeaderBottom(){
+  try{
+    const h = document.querySelector("header");
+    const r = h ? h.getBoundingClientRect() : null;
+    const top = Math.max(0, Math.round((r && r.height) ? r.height : 52));
+    document.documentElement.style.setProperty("--ci-top", top + "px");
+  }catch(e){}
+}
+function ciEnsureGlobalBar(){
+  let b = document.getElementById("ciGlobalBar");
+  if (!b){ b = document.createElement("div"); b.id = "ciGlobalBar"; b.setAttribute("role", "status"); document.body.appendChild(b); }
+  return b;
+}
+function ciRenderGlobalBar(){
+  if (!me) return;
+  const live = ciLiveOf();
+  const bar = ciEnsureGlobalBar();
+  const h = document.getElementById("ciStage");
+  const inlineShown = !!(live && tab === "cinema" && h && h.classList.contains("on") && h.dataset.mode === "inline" && ciUiSid === String(live.sid));
+  if (!live || inlineShown){ bar.classList.remove("on"); bar.innerHTML = ""; ciBarSig = ""; document.documentElement.classList.toggle("ci-has-live", !!live); return; }
+  const on = ciOnlineCompute();
+  const by = live.ownerBy || live.by || userName(live.uid) || "某成员";
+  const watching = on.watching || 1;
+  const sig = [live.sid, live.state, live.t, live.bv, by, String(watching)].join("|");
+  document.documentElement.classList.toggle("ci-has-live", true);
+  if (sig === ciBarSig && bar.classList.contains("on")) return;
+  ciBarSig = sig;
+  bar.innerHTML = `<i class="cig-dot"></i><div class="cig-tx"><b><em>${esc(by)}</em> 正在看视频：《${esc(live.t || live.bv)}》</b><span>${live.state === "pause" ? "⏸ 已暂停" : "● 同步放映中"} · ${watching} 人正在看 · 点右边一起去看，别人的音乐会自动停下</span></div><button type="button" class="cig-go" id="ciGlobalGo">一起去看 →</button>`;
+  bar.classList.add("on");
+  const go = document.getElementById("ciGlobalGo"); if (go) go.onclick = () => ciGoWatch();
+}
+function ciGoWatch(){
+  const live = ciLiveOf();
+  if (!live){ toast("当前没有正在进行的放映"); return; }
+  if (tab === "cinema"){ ciJoinShow(); return; }
+  goTab("cinema");
+  setTimeout(() => { if (ciLiveOf()) ciJoinShow(); }, 70);
+}
+function ciPositionStage(){
+  const h = document.getElementById("ciStage");
+  if (!h || !h.classList.contains("on")) return;
+  const slot = document.getElementById("ciInlineSlot");
+  if (tab === "cinema" && slot){
+    slot.classList.add("on");
+    h.classList.add("ci-inline"); h.classList.remove("ci-dock"); h.dataset.mode = "inline";
+    const r = slot.getBoundingClientRect();
+    const main = document.getElementById("main");
+    const maxW = main ? Math.max(300, Math.min(940, main.clientWidth - 28)) : 940;
+    const w = Math.max(300, Math.min(r.width || maxW, maxW));
+    const left = Math.round((r.left || 0) + Math.max(0, ((r.width || w) - w) / 2));
+    h.style.width = Math.round(w) + "px";
+    h.style.left = Math.round(left + (window.scrollX || 0)) + "px";
+    h.style.top = Math.round((r.top || 0) + (window.scrollY || 0)) + "px";
+    h.style.right = "auto"; h.style.bottom = "auto";
+    const hh = h.offsetHeight;
+    if (hh > 0) slot.style.height = (hh + 10) + "px";
+  } else {
+    h.classList.add("ci-dock"); h.classList.remove("ci-inline"); h.dataset.mode = "dock";
+    h.style.left = ""; h.style.top = ""; h.style.width = ""; h.style.right = ""; h.style.bottom = "";
+    if (slot){ slot.classList.remove("on"); slot.style.height = ""; }
+  }
+}
+function ciAfterRender(){
+  ciHeaderBottom();
+  if (ciStageActive()) ciPositionStage();
+  else { const slot = document.getElementById("ciInlineSlot"); if (slot){ slot.classList.remove("on"); slot.style.height = ""; } }
+  ciRenderGlobalBar();
+}
+function ciHeartbeat(){
+  // 发起人/当前控制者每 20 秒给放映状态续一次心跳；若发起人直接关掉页面，其他人在 TTL 后自动收尾，避免“幽灵放映”
+  const live = ciLiveOf(); if (!live || !me || ciHbBusy) return;
+  const now = Date.now();
+  if (now - (ciHbAt || 0) < 20000) return;
+  const uid = String(me.id);
+  const can = (uid === String(live.ctrlUid || live.uid)) || (uid === String(live.ownerUid || live.uid));
+  if (!can) return;
+  ciHbAt = now; ciHbBusy = true;
+  const lv = ciLiveOf();
+  if (!lv){ ciHbBusy = false; return; }
+  lv.hb = now; ciLive = lv;
+  const snap = JSON.parse(JSON.stringify(lv));
+  ciPubChain = ciPubChain.then(async () => {
+    if (!me) return;
+    try{ await muTimeout(ciWrite(snap), 9000); }catch(e){}
+  }).then(() => { ciHbBusy = false; }, () => { ciHbBusy = false; });
+}
+function ciGlobalTick(){
+  if (!me) return;
+  const live = ciLiveOf();
+  if (!live){
+    const bar = document.getElementById("ciGlobalBar");
+    if (bar && bar.classList.contains("on")){ bar.classList.remove("on"); bar.innerHTML = ""; ciBarSig = ""; }
+    document.documentElement.classList.remove("ci-has-live");
+    return;
+  }
+  try{ ciHeartbeat(); }catch(e){}
+  if (tab === "cinema" && ciStageActive()) ciPositionStage();
+  const pos = ciTargetPos(live);
+  const dur = Math.max(0, Number(live.dur) || 0);
+  if (live.state === "play" && dur > 0 && pos >= dur - 0.25){
+    ciEndShow(true);
+    return;
+  }
+  if (ciStageActive()){
+    // 不重建 DOM，只刷新轻量文本，避免拖动进度条时被轮询打断
+    const so = document.getElementById("ciStageOnline");
+    if (so){ const on = ciOnlineCompute(); so.textContent = (on.watching || 1) + " 人正在看 · " + (on.count || 1) + " 人在线"; }
+  }
+}
 
 /* ---------- B 站元数据：封面 / 标题 / 时长（多策略并行，失败优雅回退） ---------- */
 function ciNormCover(u){
@@ -13839,9 +14025,16 @@ async function ciListSoftDel(row){
   const marker = { rid:String(row.rid || ""), bv:row.bv, page:row.page || 1, by:me.username || "某成员", uid:String(me.id), at:Date.now() };
   ciDelList.unshift(marker);
   ciList = ciList.filter(x => !((marker.rid && String(x.rid) === marker.rid) || (x.bv === marker.bv && (x.page || 1) === (marker.page || 1))));
-  ciSend("list", { action:"del", rid:marker.rid, bv:marker.bv, page:marker.page });
+  // 本地立即消失，但先落库再广播，避免别人收到广播后抢在落库前拉到旧片单又出现
   ciPaintListSlots();
-  try{ await muTimeout(sb.from("requests").insert({ user_id:me.id, kind:CI_DEL_KIND, body:JSON.stringify(marker), status:"open" }), 8000); }catch(e){}
+  let ok = false;
+  for (let attempt = 0; attempt < 2 && !ok; attempt++){
+    try{
+      const r = await muTimeout(sb.from("requests").insert({ user_id:me.id, kind:CI_DEL_KIND, body:JSON.stringify(marker), status:"open" }), 8000);
+      if (!r || !r.error) ok = true;
+    }catch(e){}
+  }
+  ciSend("list", { action:"del", rid:marker.rid, bv:marker.bv, page:marker.page });
   return true;
 }
 async function ciListDel(rid){
@@ -13959,8 +14152,8 @@ function ciListCardHtml(x){
   const dur = ciFmtDur(x.dur);
   return `<div class="ci-card" data-rid="${esc(x.rid)}">
     <div class="ci-cover" style="${x.cover ? "" : ciPosterStyle(x.bv)}">${cover}<span>${x.cover ? "" : "🎬"}</span><b>${dur ? esc(dur) : ((x.page || 1) > 1 ? "P" + (x.page || 1) : "B站")}</b></div>
-    <div class="ci-card-t"><b title="${esc(x.t)}">${esc(x.t)}</b><span>${esc(x.by || "某成员")} 添加${x.at ? " · " + esc(ciDate(x.at)) : ""} · ${esc(String(x.bv).slice(0, 10))}</span></div>
-    <div class="ci-card-act"><button type="button" class="ci-play-item" data-rid="${esc(x.rid)}" title="由你开始放映，全场同步观看">▶ 开始放映</button><button type="button" class="ci-fav-btn" data-fav-add="${esc(x.rid)}" title="收藏（抓取封面标题）">☆</button>${mine ? `<button type="button" class="ci-del-item" data-rid="${esc(x.rid)}" title="从片单删除">✕</button>` : ""}</div>
+    <div class="ci-card-t"><b title="${esc(x.t)}">${esc(x.t)}</b><span>${esc(x.by || "某成员")} 添加${x.at ? " · " + esc(ciDate(x.at)) : ""} · ${esc(String(x.bv))}</span></div>
+    <div class="ci-card-act"><button type="button" class="ci-play-item" data-rid="${esc(x.rid)}" title="由你开始放映，全场同步观看">▶ 开始放映</button><button type="button" class="ci-fav-btn" data-fav-add="${esc(x.rid)}" title="收藏（抓取封面标题）">☆</button><button type="button" class="ci-del-item" data-rid="${esc(x.rid)}" title="从片单删除（所有人可删）">✕</button></div>
   </div>`;
 }
 function ciBindListActions(root){
@@ -14092,7 +14285,8 @@ function ciPublish(state, pos, extra){
   ciLive = st; ciLiveLastBody = st.sid + "|" + st.rev;
   ciAnchor = { sid:st.sid, rev:st.rev, pos:st.pos, t:Date.now() };
   ciBroadcastLive(st); ciTrack(true); ciPaintNow();
-  if (ciStageActive() && st.state !== "stop") ciStagePaint(st, ciRole === "lead", { force: !!(extra && (extra.seek || extra.forceResync)) });
+  try{ ciRenderGlobalBar(); }catch(e){}
+  if (ciStageActive() && st.state !== "stop") ciStagePaint(st, true, { force: !!(extra && (extra.seek || extra.forceResync)) });
   ciPubChain = ciPubChain.then(async () => {
     if (!me) return;
     try{
@@ -14113,14 +14307,6 @@ function ciStartShow(item, opts){
   if (!me) return toast("请先登录");
   if (!item || !item.bv) return;
   opts = opts || {};
-  try{ if (muAudio && !muAudio.paused) muAudio.pause(); }catch(e){}
-  try{
-    const mh = document.getElementById("muStage");
-    if (mh && mh.classList.contains("on")){
-      if (typeof muBiliStageActive === "function" && muBiliStageActive()) muBiliStageClose();
-      else if (typeof muCloseStage === "function") muCloseStage();
-    }
-  }catch(e){}
   ciRole = "lead"; ciFollow = true;
   ciSid = String(me.id) + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
   ciClosedSid = ""; ciBlocked = false; ciNotifiedSid = ciSid; ciSeenSid = ciSid; ciFinishingSid = "";
@@ -14137,10 +14323,13 @@ function ciStartShow(item, opts){
   ciAnchor = { sid:st.sid, rev:st.rev, pos:startPos, t:Date.now() };
   ciChat = []; ciChatUnread = 0;
   try{ localStorage.removeItem("ciLastWatch"); }catch(e){}
-  ciOpenStage(st, true);
+  // 有人开始放视频：本机音乐立刻停；若本机是音乐发起人，同时广播停止，让所有人的音乐一起结束
+  ciStopMusicForCinema(st);
+  ciOpenStage(st, true, { force:true });
   ciPublish("play", startPos);
-  ciPaintNow(); ciTrack(true); ciRefreshOnline();
-  toast((startPos > 0 ? ("▶ 从 " + ciFmtClock(startPos) + " 继续放映：" ) : "🎬 开始放映：") + "《" + st.t + "》" + (startPos > 0 ? "" : " · 全场同步开始"));
+  ciPaintNow(); ciTrack(true); ciRefreshOnline(); ciRenderGlobalBar();
+  setTimeout(() => { try{ const s = document.getElementById("ciInlineSlot"); if (s && s.classList.contains("on")) s.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){} }, 40);
+  toast((startPos > 0 ? ("▶ 从 " + ciFmtClock(startPos) + " 继续放映：" ) : "🎬 开始放映：") + "《" + st.t + "》" + (startPos > 0 ? "" : " · 全场同步开始 · 音乐已自动暂停"));
   if (!st.dur || !st.cover){
     ciHydrateItem(st, "live").then(() => {
       const lv = ciLiveOf();
@@ -14150,7 +14339,8 @@ function ciStartShow(item, opts){
         ciLive = lv;
         try{ ciWrite(lv); }catch(e){}
         ciBroadcastLive(lv);
-        if (ciStageActive()) ciStagePaint(lv, ciRole === "lead", {});
+        if (ciStageActive()) ciStagePaint(lv, true, {});
+        ciGlobalTick();
       }
     }).catch(() => {});
   }
@@ -14184,6 +14374,10 @@ function ciEndShow(auto){
   const live = ciLiveOf();
   if (!me || !live) return;
   const sid = live.sid;
+  if (auto){
+    if (ciFinishingSid === sid) return;
+    ciFinishingSid = sid;
+  }
   const endPos = ciEstPos();
   ciSid = sid;
   if (auto) ciRemovePlaylistForLive(live, true).catch(() => {});
@@ -14193,46 +14387,51 @@ function ciEndShow(auto){
   ciLive = null; ciRole = "idle"; ciSid = "";
   ciAnchor = { sid:"", rev:0, pos:0, t:0 };
   ciStageCloseUi();
-  ciPaintNow(); ciTrack(true); ciRefreshOnline();
+  ciPaintNow(); ciTrack(true); ciRefreshOnline(); ciRenderGlobalBar();
   try{ if (typeof ciPaintResume === "function") ciPaintResume(); }catch(e){}
+  try{ if (typeof muLiveRenderBanner === "function") muLiveRenderBanner(); }catch(e){}
   if (auto){
     ciClearWatch(live.bv, live.page);
     ciListRemoveLocalBy(live, null);
   }
-  toast(auto ? "🎬 放映结束，已从片单移除" : "放映结束");
+  toast(auto ? "🎬 放映结束，已自动从片单移除" : "放映结束");
   if (auto && ciAutoNextOn()){
     setTimeout(() => {
-      if (!me || ciLiveOf() || ciStageActive()) return;
+      if (!me || ciLiveOf()) return;
       const next = (ciList || [])[0];
       if (next){ toast("⏭ 自动连播下一部：《" + (next.t || next.bv) + "》"); ciStartShow(next, {}); }
     }, 420);
   }
 }
 function ciLeaveShow(){
-  ciFollow = false;
   if (ciRole === "follow"){
+    ciFollow = false;
     ciRole = "idle";
-    ciStageCloseUi();
-  } else if (ciRole === "lead"){
-    // 主持人关闭画面不等于结束放映，其他人仍可继续观看 / 控制
-    ciStageCloseUi();
   }
-  ciPaintNow(); ciTrack(true); ciRefreshOnline();
+  // 发起人/观看者收起画面都不结束放映；发起人身份保留，只是把播放器收起来
+  ciStageCloseUi();
+  ciPaintNow(); ciTrack(true); ciRefreshOnline(); ciRenderGlobalBar();
   try{ if (typeof ciPaintResume === "function") ciPaintResume(); }catch(e){}
-  toast("已收起放映厅画面，可随时重新进入；放映仍会继续");
+  toast("已收起播放画面，可在顶部横幅或「现在放映」重新进入；放映仍在继续");
 }
 function ciJoinShow(){
-  ciFollow = true; ciBlocked = false;
   const live = ciLiveOf();
-  if (live && String(live.uid) !== String(me.id)){
-    if (!ciSid) ciSid = live.sid;
-    ciRole = "follow";
-    ciOpenStage(live, false);
-    ciPaintNow(); ciTrack(true);
-  } else {
-    ciPoll();
-    toast("当前没有正在进行的放映");
+  if (!me || !live){ ciPoll(); return toast("当前没有正在进行的放映"); }
+  ciFollow = true; ciBlocked = false;
+  if (!ciSid) ciSid = live.sid;
+  const owner = String(live.ownerUid || live.uid) === String(me.id);
+  ciRole = owner ? "lead" : "follow";
+  if (tab !== "cinema"){
+    goTab("cinema");
+    setTimeout(() => { const l = ciLiveOf(); if (l) ciJoinShow(); else { ciPaintNow(); } }, 70);
+    return;
   }
+  const h = document.getElementById("ciStage");
+  const already = !!(h && h.classList.contains("on") && ciUiSid === String(live.sid));
+  if (already){ ciPositionStage(); }
+  else ciOpenStage(live, owner, { force:true });
+  ciPaintNow(); ciTrack(true); ciRefreshOnline(); ciRenderGlobalBar();
+  setTimeout(() => { try{ const s = document.getElementById("ciInlineSlot"); if (s && s.classList.contains("on")) s.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){} }, 40);
 }
 function ciNextItem(){
   const cur = ciLiveOf();
@@ -14328,8 +14527,7 @@ function ciStageTick(){
     ciWatchLast = Date.now();
     ciSaveWatch(live, pos);
   }
-  if (live.state === "play" && live.dur > 0 && pos >= live.dur - 0.15 && ciFinishingSid !== live.sid){
-    ciFinishingSid = live.sid;
+  if (live.state === "play" && live.dur > 0 && pos >= live.dur - 0.25){
     ciEndShow(true);
   }
 }
@@ -14337,11 +14535,13 @@ function ciStageTickStart(){ if (ciStageTickT) return; ciStageTickT = setInterva
 function ciStageTickStop(){ if (ciStageTickT){ clearInterval(ciStageTickT); ciStageTickT = null; } }
 function ciStageCloseUi(){
   const h = document.getElementById("ciStage");
-  if (h){ h.classList.remove("on"); h.innerHTML = ""; h.removeAttribute("data-sid"); h.removeAttribute("data-bv"); h.removeAttribute("data-page"); }
+  if (h){ h.classList.remove("on", "ci-inline", "ci-dock"); h.innerHTML = ""; h.removeAttribute("data-sid"); h.removeAttribute("data-bv"); h.removeAttribute("data-page"); h.removeAttribute("data-mode"); h.style.left = ""; h.style.top = ""; h.style.width = ""; h.style.right = ""; h.style.bottom = ""; }
   document.documentElement.classList.remove("ci-lock");
+  const slot = document.getElementById("ciInlineSlot"); if (slot){ slot.classList.remove("on"); slot.style.height = ""; }
   ciStageTickStop();
   ciUiSid = ""; ciUiBv = ""; ciUiPage = 0; ciUiPaused = false; ciUiHost = false;
   clearTimeout(ciUiLoadTimer); ciUiLoadTimer = null;
+  try{ ciRenderGlobalBar(); }catch(e){}
 }
 function ciBindStageControls(host){
   const ctl = document.getElementById("ciCtl"); if (!ctl) return;
@@ -14410,7 +14610,7 @@ function ciStagePaint(st, host, opts){
     ciUiPaused = false;
     if (pausedMask) pausedMask.classList.remove("on");
     const srcNow = frame ? (frame.dataset.src || "") : "";
-    const need = wasPaused || changed || opts.force || opts.seek || !srcNow || srcNow === "about:blank" || srcNow.indexOf("paused:") === 0;
+    const need = wasPaused || changed || opts.force || opts.seek || !srcNow || srcNow === "about:blank";
     if (need) ciLoadFrame(ciTargetPos(st), true);
     else if (waitMask) waitMask.classList.remove("on");
   }
@@ -14418,13 +14618,14 @@ function ciStagePaint(st, host, opts){
   ciBindStageControls(host);
   ciPaintChat();
   ciPaintSideList();
+  ciPositionStage();
   ciStageTick();
 }
 function ciOpenStage(st, host, opts){
   if (!st || !st.bv || st.state === "stop" || !me) return;
   const h = ciStageEl();
-  const sameBv = !!(h.classList.contains("on") && h.dataset.bv === String(st.bv) && Number(h.dataset.page || 1) === Math.max(1, parseInt(st.page, 10) || 1));
-  if (!sameBv){
+  const same = !!(h.classList.contains("on") && h.dataset.bv === String(st.bv) && Number(h.dataset.page || 1) === Math.max(1, parseInt(st.page, 10) || 1) && h.dataset.sid === String(st.sid));
+  if (!same){
     ciUiSid = ""; ciUiBv = ""; ciUiPage = 0; ciUiPaused = false;
     ciChat = []; ciChatUnread = 0;
     h.dataset.sid = String(st.sid); h.dataset.bv = String(st.bv);
@@ -14434,7 +14635,7 @@ function ciOpenStage(st, host, opts){
         <div class="ci-theater-tt"><b id="ciStageTitle"></b><span id="ciStageSub"></span></div>
         <span class="ci-stage-online" id="ciStageOnline"></span>
         <a class="ci-stage-origin" id="ciStageOrigin" target="_blank" rel="noopener" title="去 B 站原页看 1080P / 4K（登录账号）">原页高清 ↗</a>
-        <button type="button" class="ci-stage-x" id="ciStageX" title="收起放映画面">✕</button>
+        <button type="button" class="ci-stage-x" id="ciStageX" title="收起播放画面（放映继续，可随时从顶部横幅重新进入）">✕</button>
       </div>
       <div class="ci-theater-body">
         <div class="ci-screen-wrap">
@@ -14453,7 +14654,6 @@ function ciOpenStage(st, host, opts){
         </aside>
       </div>
     </div>`;
-    document.documentElement.classList.add("ci-lock");
     h.classList.add("on");
     const x = document.getElementById("ciStageX");
     if (x) x.onclick = () => ciLeaveShow();
@@ -14468,6 +14668,8 @@ function ciOpenStage(st, host, opts){
   ciHookKeys();
   ciStageTickStart();
   ciStageTick();
+  ciPositionStage();
+  ciRenderGlobalBar();
 }
 function ciPaintSideList(){
   const el = document.getElementById("ciSideList"); if (!el) return;
@@ -14488,7 +14690,8 @@ function ciPaintNow(){
   const on = ciRenderOnline();
   const live = ciLiveOf();
   if (!live){
-    box.innerHTML = `<div class="ci-now-empty"><div class="ci-now-ico">🎞</div><div><b>现在没有正在进行的放映</b><span>先把想看的 B 站视频加入片单（不会自动播放）；片单里有人点「▶ 开始放映」后，全场同步开始。</span></div></div>`;
+    box.innerHTML = `<div class="ci-now-empty"><div class="ci-now-ico">🎞</div><div><b>现在没有正在进行的放映</b><span>先把想看的 B 站视频加入片单（不会自动播放）；片单里有人点「▶ 开始放映」后，全场同步开始，这里会直接内嵌播放，不用离开当前页面。</span></div></div>`;
+    try{ ciRenderGlobalBar(); }catch(err){}
     return;
   }
   const owner = String(live.ownerUid || live.uid) === String(me.id);
@@ -14502,13 +14705,14 @@ function ciPaintNow(){
       <span>${esc(live.bv)}${(live.page || 1) > 1 ? " · P" + (live.page || 1) : ""}${dur ? " · " + esc(dur) : ""} · ${live.state === "pause" ? "已暂停" : "同步播放中"} · <i data-ci-watch-n>${watching}</i> 人正在看</span>
     </div>
     <div class="ci-now-acts">
-      <button type="button" class="ci-now-join" id="ciNowJoin">进入放映厅 · 一起看</button>
+      <button type="button" class="ci-now-join" id="ciNowJoin">${(ciStageActive() && ciUiSid === String(live.sid)) ? "放映画面已展开 ✓" : "进入一起看 · 同页播放"}</button>
       <button type="button" class="ci-now-end" id="ciNowEnd">■ 结束放映</button>
     </div>
   </div>`;
   const j = document.getElementById("ciNowJoin");
-  if (j) j.onclick = () => { ciFollow = true; if (!ciSid) ciSid = live.sid; ciRole = owner ? "lead" : "follow"; ciOpenStage(ciLive, owner); ciPaintNow(); ciTrack(true); };
+  if (j) j.onclick = () => ciJoinShow();
   const e = document.getElementById("ciNowEnd"); if (e) e.onclick = () => ciEndShow(false);
+  try{ ciRenderGlobalBar(); }catch(err){}
 }
 function renderCinema(){
   const m = $("#main"); if (!m) return;
@@ -14520,12 +14724,13 @@ function renderCinema(){
         <div class="ci-hero-k">
           <span class="ci-hero-tag">CINEMA · 假面放映厅</span>
           <h1>一起看 B 站</h1>
-          <p>把链接加入片单（不会自动播放）→ 任何人在片单点「开始放映」全场同步开始 → 任何人暂停 / 调进度都实时同步 → 放完自动从片单删除。</p>
+          <p>把链接加入片单（不会自动播放）→ 任何人在片单点「开始放映」全场同步开始 → 任何人在当前页面直接内嵌一起看（可收起成小窗边看边逛）→ 暂停 / 调进度实时同步 → 放完自动从片单删除；有人开始看视频时，全场正在放的音乐会自动停下。</p>
         </div>
         <div class="ci-hero-on"><span class="ci-pulse"></span><b><span data-ci-online-n>1</span></b> 人在线<span class="ci-hero-sep">·</span><b><span data-ci-watch-n>0</span></b> 人正在看</div>
       </div>
     </section>
     <section class="ci-now" id="ciNowBox"></section>
+    <div id="ciInlineSlot"></div>
     <div id="ciResumeBox"></div>
     <section class="ci-start">
       <div class="ci-start-hd"><b>🎬 投链接入片单</b><span>先加入片单，不会立即播放；点「开始放映」才开场 · 也可一键收藏</span></div>
@@ -14564,6 +14769,7 @@ function renderCinema(){
   const more = document.getElementById("ciMoreLib"); if (more) more.onclick = () => goTab("cinelib");
   const moreFav = document.getElementById("ciMoreFav"); if (moreFav) moreFav.onclick = () => goTab("cinefav");
   ciPaintNow(); ciPaintListSlots(); ciPreviewPaint(); ciRenderOnline(); ciPaintResume();
+  try{ ciHeaderBottom(); if (ciStageActive()) ciPositionStage(); ciRenderGlobalBar(); }catch(e){}
 }
 function ciPaintResume(){
   const host = document.getElementById("ciResumeBox"); if (!host) return;
@@ -14657,6 +14863,7 @@ function renderCinemaLib(){
   const b2 = document.getElementById("ciAdd2"); if (b2) b2.onclick = () => add2(false);
   const f2 = document.getElementById("ciFav2"); if (f2) f2.onclick = () => add2(true);
   ciPaintListSlots(); ciRenderOnline();
+  try{ ciHeaderBottom(); if (ciStageActive()) ciPositionStage(); ciRenderGlobalBar(); }catch(e){}
 }
 function renderCinemaFav(){
   const m = $("#main"); if (!m) return;
@@ -14713,6 +14920,7 @@ function renderCinemaFav(){
   const b1 = document.getElementById("ciFavGo"); if (b1) b1.onclick = () => go(false);
   const b2 = document.getElementById("ciFavGoPl"); if (b2) b2.onclick = () => go(true);
   ciPaintListSlots(); ciRenderOnline();
+  try{ ciHeaderBottom(); if (ciStageActive()) ciPositionStage(); ciRenderGlobalBar(); }catch(e){}
 }
 
 /* ---------- 实时同步：广播 + DB 轮询 ---------- */
@@ -14724,50 +14932,69 @@ function ciHandleIncoming(best, source){
   const key = best.sid + "|" + (Number(best.rev) || 0);
   if (key === ciLiveLastBody){
     ciLive = best;
-    if (best.state !== "stop" && ciStageActive()){
-      if (ciRole === "lead" && best.sid === ciSid) ciStagePaint(best, true, {});
-      else if (ciFollow && ciRole === "follow") ciStagePaint(best, false, {});
+    if (best.state !== "stop"){
+      // 轮询重复拿到同一状态：只更新在线人数/横幅，绝不重绘播放器控件，避免打断拖动和闪退
+      if (typeof ciStopMusicForCinema === "function"){ try{ ciStopMusicForCinema(best); }catch(e){} }
+      ciRefreshOnline();
+      ciRenderGlobalBar();
     }
-    ciRefreshOnline();
     return false;
   }
   ciLiveLastBody = key;
   ciLive = best;
   ciRev = Math.max(ciRev, Number(best.rev) || 0);
   if (best.state === "stop"){
+    const wasSid = String(best.sid);
     ciClosedSid = best.sid;
     ciAnchor = { sid:"", rev:0, pos:0, t:0 };
-    if (best.auto) ciListRemoveLocalBy(best, null);
-    if (ciRole === "follow" || (ciRole === "lead" && best.sid === ciSid)){
+    if (best.auto){
+      ciListRemoveLocalBy(best, null);
+      ciRemovePlaylistForLive(best, true).catch(() => {});
+    }
+    const h = document.getElementById("ciStage");
+    const stageWasThis = !!(h && h.classList.contains("on") && (!ciUiSid || ciUiSid === wasSid));
+    const wasMine = (ciRole === "follow") || (ciRole === "lead" && best.sid === ciSid) || stageWasThis;
+    if (wasMine){
       ciRole = "idle"; ciSid = ""; ciStageCloseUi();
-      try{ toast(best.auto ? "🎬 放映结束，已从片单移除" : "🎬 放映结束"); }catch(e){}
+      try{ toast(best.auto ? "🎬 放映结束，已自动从片单移除" : "🎬 放映结束"); }catch(e){}
     }
     ciLive = null;
-    ciPaintNow(); ciTrack(true); ciRefreshOnline();
+    ciPaintNow(); ciTrack(true); ciRefreshOnline(); ciRenderGlobalBar();
+    try{ if (typeof ciPaintResume === "function") ciPaintResume(); }catch(e){}
+    try{ if (typeof muLiveRenderBanner === "function") muLiveRenderBanner(); }catch(e){}
     return true;
   }
   if (!ciSid || ciRole !== "lead") ciSid = best.sid;
-  ciAnchor = { sid:best.sid, rev:Number(best.rev) || 0, pos:Math.max(0, Number(best.pos) || 0), t:Date.now() };
+  // v52 关键修复：把“收到状态的瞬间”作为锚点，并把主持人 at→现在 的已播放时间算进去；
+  // 之前直接存 best.pos（通常是 0），导致后来加入的人进度条和画面都从 0 开始。
+  const now = Date.now();
+  const basePos = Math.max(0, Number(best.pos) || 0);
+  const elapsed = best.state === "pause" ? 0 : Math.max(0, (now - (Number(best.at) || now)) / 1000);
+  ciAnchor = { sid:best.sid, rev:Number(best.rev) || 0, pos:basePos + elapsed, t:now };
   const isNewSid = best.sid !== ciSeenSid;
-  if (isNewSid){ ciSeenSid = best.sid; ciFollow = true; ciBlocked = false; }
+  if (isNewSid){ ciSeenSid = best.sid; ciFollow = true; ciBlocked = false; ciFinishingSid = ""; }
+  // 有人开始/进行视频放映：任何客户端收到后都立即结束本地音乐；若本机是音乐发起人会把停止广播给所有人
+  try{ ciStopMusicForCinema(best); }catch(e){}
+  const hStage = document.getElementById("ciStage");
+  const watching = !!(hStage && hStage.classList.contains("on"));
   const wasHost = (ciRole === "lead" && best.sid === ciSid);
   if (ciRole === "lead" && best.sid !== ciSid){ ciRole = "idle"; ciStageCloseUi(); ciSid = best.sid; }
   if (wasHost){
-    // 原发起人收到其他成员的控制（暂停 / 继续 / 调进度），保留 lead 身份并立即跟随新状态
+    // 原发起人收到别人的暂停/继续/调进度，保留 lead 身份并立即跟随
     ciLive = best; ciSid = best.sid;
-    if (ciStageActive()) ciStagePaint(best, true, { force: best.state === "play" || best.seek });
-    ciRefreshOnline();
+    if (ciStageActive()) ciStagePaint(best, true, { force: best.state === "play" || !!best.seek, seek:!!best.seek });
   } else if (ciFollow){
     ciRole = "follow";
-    if (ciNotifiedSid !== best.sid){
+    if (watching){
+      // 已经在看（同页内嵌或小窗）：自动切到新状态/新片，不打断页面浏览
+      ciOpenStage(best, false, { force: best.state === "play" || !!best.seek, seek:!!best.seek });
+    } else if (ciNotifiedSid !== best.sid){
       ciNotifiedSid = best.sid;
-      try{ toast("🎬 " + (best.ownerBy || best.by || userName(best.uid) || "有人") + " 开始放映：《" + (best.t || "B站视频") + "》· 已自动进入放映厅"); }catch(e){}
+      try{ toast("🎬 " + (best.ownerBy || best.by || userName(best.uid) || "有人") + " 正在看视频：《" + (best.t || "B站视频") + "》· 点顶部横幅一起去看"); }catch(e){}
     }
-    ciOpenStage(best, false, { force: best.state === "play" || best.seek });
-  } else {
-    if (ciRole === "follow"){ ciRole = "idle"; ciStageCloseUi(); }
   }
-  ciPaintNow(); ciTrack(true); ciRefreshOnline();
+  ciPaintNow(); ciTrack(true); ciRefreshOnline(); ciRenderGlobalBar();
+  ciGlobalTick();
   return true;
 }
 async function ciPoll(){
@@ -14789,7 +15016,7 @@ async function ciPoll(){
     r.data.forEach(row => {
       let o = null; try{ o = JSON.parse(row.body || "{}"); }catch(e){}
       if (!o || !o.sid || !o.bv) return;
-      if (o.state !== "stop" && Date.now() - (Number(o.at) || 0) > CI_LIVE_TTL) o.state = "stop";
+      if (o.state !== "stop" && Date.now() - (Number(o.hb) || Number(o.at) || 0) > CI_LIVE_TTL) o.state = "stop";
       if (!best || (Number(o.rev) || 0) > (Number(best.rev) || 0)){ best = o; bestRowId = row.id; }
     });
     if (!best) return;
@@ -14803,9 +15030,12 @@ async function ciPoll(){
         ciLive = best; ciSid = best.sid; ciRole = "lead";
         ciRev = Math.max(ciRev, Number(best.rev) || 0);
         ciClosedSid = ""; ciNotifiedSid = best.sid; ciSeenSid = best.sid;
-        ciAnchor = { sid:best.sid, rev:Number(best.rev) || 0, pos:Math.max(0, Number(best.pos) || 0), t:Date.now() };
+        const nowR = Date.now();
+        const elR = best.state === "pause" ? 0 : Math.max(0, (nowR - (Number(best.at) || nowR)) / 1000);
+        ciAnchor = { sid:best.sid, rev:Number(best.rev) || 0, pos:Math.max(0, Number(best.pos) || 0) + elR, t:nowR };
         ciPaintNow(); ciTrack(true); ciRefreshOnline();
         if (ciStageActive()) ciStagePaint(best, true, {});
+        ciRenderGlobalBar(); ciGlobalTick();
       }
       return;
     }
@@ -14829,6 +15059,15 @@ function ciStart(){
   if (!ciPollT){
     ciPoll();
     ciPollT = setInterval(ciPoll, 1500);
+  }
+  if (!ciGlobalT){
+    ciGlobalTick();
+    ciGlobalT = setInterval(ciGlobalTick, 1000);
+  }
+  if (!ciLayoutHooked){
+    ciLayoutHooked = true;
+    window.addEventListener("scroll", () => { try{ if (ciStageActive() && tab === "cinema") ciPositionStage(); }catch(e){} }, { passive:true });
+    window.addEventListener("resize", () => { try{ ciHeaderBottom(); if (ciStageActive()) ciPositionStage(); ciRenderGlobalBar(); }catch(e){} });
   }
   if (!ciPresenceT){
     ciPresenceT = setInterval(() => {
@@ -14857,6 +15096,7 @@ function ciStart(){
 }
 function ciStop(){
   try{ if (me) ciPresenceFlush(true); }catch(e){}
+  if (ciGlobalT){ clearInterval(ciGlobalT); ciGlobalT = null; }
   if (ciPollT){ clearInterval(ciPollT); ciPollT = null; }
   if (ciPresenceT){ clearInterval(ciPresenceT); ciPresenceT = null; }
   try{ ciChannelStop(); }catch(e){}
@@ -14869,6 +15109,10 @@ function ciStop(){
   ciChat = []; ciChatUnread = 0; ciOnline = { count:me ? 1 : 0, watching:0, people:[], watchers:[] };
   ciPresenceRows = []; ciPresenceRowId = 0; ciPresenceBusy = false; ciPresenceFetchBusy = false; ciPresenceLast = 0; ciTrackLast = 0;
   ciChannelReady = false; ciChannelHasCh = false;
+  ciGlobalT = null; ciBarSig = "";
+  const gb = document.getElementById("ciGlobalBar"); if (gb){ gb.classList.remove("on"); gb.innerHTML = ""; }
+  document.documentElement.classList.remove("ci-has-live");
+  const sl = document.getElementById("ciInlineSlot"); if (sl){ sl.classList.remove("on"); sl.style.height = ""; }
   try{ ciPaintNow(); ciRenderOnline(); }catch(e){}
 }
 
