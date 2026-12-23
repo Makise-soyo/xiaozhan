@@ -13872,7 +13872,7 @@ let ciChannel = null, ciChannelReady = false, ciChannelHasCh = false, ciChannelR
 let ciOnline = { count:0, watching:0, people:[], watchers:[] };
 let ciPresenceRows = [], ciPresenceRowId = 0, ciPresenceT = null, ciPresenceBusy = false, ciPresenceFetchBusy = false, ciPresenceLast = 0;
 let ciTrackLast = 0, ciVisHooked = false, ciHbAt = 0, ciHbBusy = false;
-let ciList = [], ciListReady = false, ciListBroken = false, ciListBusy = false, ciListWant = false, ciListAt = 0;
+let ciList = [], ciListReady = false, ciListBroken = false, ciListBusy = false, ciListWant = false, ciListAt = 0, ciListMut = 0;
 let ciDelList = [];
 let ciFav = [], ciFavDelList = [], ciFavReady = false, ciFavBroken = false;
 let ciMetaCache = {};
@@ -14348,8 +14348,8 @@ function ciEnsureChannel(){
 }
 
 /* ---------- 共享片单 / 收藏区 ---------- */
-function ciListFind(bv, page){ return (ciList || []).find(x => x.bv === bv && (x.page || 1) === (page || 1)); }
-function ciFavFind(bv, page){ return (ciFav || []).find(x => x.bv === bv && (x.page || 1) === (page || 1)); }
+function ciListFind(bv, page){ return (ciList || []).find(x => x.bv === bv && (x.page || 1) === (page || 1) && !ciIsDeleted(ciDelList, x)); }
+function ciFavFind(bv, page){ return (ciFav || []).find(x => x.bv === bv && (x.page || 1) === (page || 1) && !ciIsDeleted(ciFavDelList, x)); }
 function ciIsDeleted(delList, x){
   return (delList || []).some(d => {
     if (d.rid && x.rid && String(d.rid) === String(x.rid)) return true;
@@ -14365,6 +14365,7 @@ async function ciListFetch(force){
   if (ciListBusy){ ciListWant = true; return; }
   if (!force && Date.now() - ciListAt < 2500) return;
   ciListBusy = true; ciListAt = Date.now();
+  const mutAt = ciListMut;
   try{
     const [rt, dt, rf, df] = await Promise.all([
       muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_ITEM_KIND).order("created_at", { ascending:false }).limit(150), 8000),
@@ -14373,6 +14374,8 @@ async function ciListFetch(force){
       muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_FAV_DEL_KIND).order("created_at", { ascending:false }).limit(150), 8000).catch(() => ({ data:[] }))
     ]);
     if (rt && rt.error) throw rt.error;
+    // 拉取期间本页有新增/删除时丢弃旧快照并立即重拉，避免旧列表回填把刚删的条目又顶回来
+    if (mutAt !== ciListMut){ ciListWant = true; return; }
     const rows = (rt && rt.data) || [];
     const dels = ((dt && dt.data) || []).map(row => { let o = null; try{ o = JSON.parse(row.body || "{}"); }catch(e){} return o && o.bv ? Object.assign({}, o, { rid:String(o.rid || row.id || "") }) : null; }).filter(Boolean);
     ciDelList = dels;
@@ -14457,6 +14460,7 @@ async function ciAddToList(item, opts){
     return null;
   }
   if (!rid) rid = "local-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  ciListMut++;
   const row = Object.assign({ rid }, payload);
   if (!ciListFind(row.bv, row.page)) ciList.unshift(row);
   ciListReady = true; ciListBroken = false;
@@ -14469,6 +14473,7 @@ async function ciAddToList(item, opts){
 async function ciListSoftDel(row){
   if (!me || !row) return false;
   const marker = { rid:String(row.rid || ""), bv:row.bv, page:row.page || 1, by:me.username || "某成员", uid:String(me.id), at:Date.now() };
+  ciListMut++;
   ciDelList.unshift(marker);
   ciList = ciList.filter(x => !((marker.rid && String(x.rid) === marker.rid) || (x.bv === marker.bv && (x.page || 1) === (marker.page || 1))));
   // 本地立即消失，但先落库再广播，避免别人收到广播后抢在落库前拉到旧片单又出现
@@ -14493,6 +14498,7 @@ async function ciListDel(rid){
 function ciListRemoveLocalBy(item, toastMsg){
   if (!item) return;
   const rid = String(item.rid || "");
+  ciListMut++;
   const before = ciList.length;
   ciList = ciList.filter(x => !((rid && String(x.rid) === rid) || (x.bv === item.bv && (x.page || 1) === (Number(item.page) || 1))));
   if (ciList.length !== before) ciPaintListSlots();
@@ -14571,6 +14577,7 @@ async function ciFavAddFromItem(item, opts){
     return null;
   }
   if (!rid) rid = "local-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  ciListMut++;
   const row = Object.assign({ rid }, payload);
   if (!ciFavFind(row.bv, row.page)) ciFav.unshift(row);
   ciFavReady = true; ciFavBroken = false;
@@ -14584,11 +14591,19 @@ async function ciFavDel(rid){
   const row = (ciFav || []).find(x => String(x.rid) === String(rid));
   if (!row) return false;
   const marker = { rid:String(row.rid), bv:row.bv, page:row.page || 1, by:me.username || "某成员", uid:String(me.id), at:Date.now() };
+  ciListMut++;
   ciFavDelList.unshift(marker);
   ciFav = ciFav.filter(x => String(x.rid) !== String(rid));
-  ciSend("fav", { action:"del", rid:marker.rid, bv:marker.bv, page:marker.page });
   ciPaintListSlots();
-  try{ await muTimeout(sb.from("requests").insert({ user_id:me.id, kind:CI_FAV_DEL_KIND, body:JSON.stringify(marker), status:"open" }), 8000); }catch(e){}
+  // 先落库再广播，避免别人收到广播后抢在落库前拉到旧收藏又出现
+  let ok = false;
+  for (let attempt = 0; attempt < 2 && !ok; attempt++){
+    try{
+      const r = await muTimeout(sb.from("requests").insert({ user_id:me.id, kind:CI_FAV_DEL_KIND, body:JSON.stringify(marker), status:"open" }), 8000);
+      if (!r || !r.error) ok = true;
+    }catch(e){}
+  }
+  ciSend("fav", { action:"del", rid:marker.rid, bv:marker.bv, page:marker.page });
   toast("已从收藏移除");
   return true;
 }
@@ -15550,7 +15565,7 @@ function ciStop(){
   ciLive = null; ciRole = "idle"; ciSid = ""; ciLiveRowId = 0; ciPollBusy = false; ciPollCoolUntil = 0;
   ciLiveLastBody = ""; ciClosedSid = ""; ciNotifiedSid = ""; ciBlocked = false; ciBlockedSid = ""; ciSeenSid = ""; ciFinishingSid = "";
   ciRev = 0; ciAnchor = { sid:"", rev:0, pos:0, t:0 }; ciPubChain = Promise.resolve();
-  ciList = []; ciListReady = false; ciListBroken = false; ciListBusy = false; ciListWant = false; ciListAt = 0; ciDelList = [];
+  ciList = []; ciListReady = false; ciListBroken = false; ciListBusy = false; ciListWant = false; ciListAt = 0; ciListMut++; ciDelList = [];
   ciFav = []; ciFavDelList = []; ciFavReady = false; ciFavBroken = false;
   ciChat = []; ciChatUnread = 0; ciOnline = { count:me ? 1 : 0, watching:0, people:[], watchers:[] };
   ciPresenceRows = []; ciPresenceRowId = 0; ciPresenceBusy = false; ciPresenceFetchBusy = false; ciPresenceLast = 0; ciTrackLast = 0;
