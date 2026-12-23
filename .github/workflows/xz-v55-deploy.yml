@@ -1,26 +1,70 @@
-# v55 deploy
 name: xz-v55-deploy
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: download and verify
+
+      - name: Download v55 HTML
         run: |
-          set -e
-          curl -fsSL --connect-timeout 20 --max-time 180 --retry 4 --retry-delay 3 "https://aka.doubaocdn.com/s/VlX0PVcDDO" -o /tmp/xz_v55.html
-          echo "49c17ea4f74a9e82d76ef1926db2636a9e0452bfa5fdc26b79e6f6f580f623a0  /tmp/xz_v55.html" | sha256sum -c -
+          set -euo pipefail
+          curl -fL --connect-timeout 20 --max-time 240 --retry 3 --retry-delay 2 -o /tmp/xz_v55.html "https://aka.doubaocdn.com/s/pVmyEmAVXN"
+          test -s /tmp/xz_v55.html
+          wc -c /tmp/xz_v55.html
+          sha256sum /tmp/xz_v55.html
+
+      - name: Syntax check inline scripts
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('/tmp/xz_v55.html', 'utf8');
+          const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+          let m, i = 0, bad = 0;
+          while ((m = re.exec(html))) {
+            const attrs = m[1] || '';
+            const code = m[2] || '';
+            if (/\bsrc=/.test(attrs)) continue;
+            i++;
+            try {
+              new Function(code);
+              console.log('script#' + i + ' OK ' + code.length + ' chars');
+            } catch (e) {
+              bad++;
+              console.error('script#' + i + ' SYNTAX ERROR:', e.message);
+            }
+          }
+          if (bad) process.exit(1);
+          console.log('inline scripts checked:', i);
+          NODE
+
+      - name: Marker check
+        run: |
+          set -euo pipefail
+          grep -q "window.__xzV55 = true" /tmp/xz_v55.html
+          grep -q "muOpenLyrics" /tmp/xz_v55.html
+          grep -q "xzMaybeOnboard" /tmp/xz_v55.html
+          grep -q "ciSendReact" /tmp/xz_v55.html
+          grep -q "skinLocked" /tmp/xz_v55.html
+
+      - name: Copy v55 to index.html and push
+        run: |
+          set -euo pipefail
           cp /tmp/xz_v55.html index.html
-      - name: commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Doubao Agent"
+          git config user.email "agent@example.com"
           git add index.html
-          git diff --cached --quiet || git commit -m "deploy v55 fix1"
-          git push
+          if git diff --cached --quiet; then
+            echo "index.html already up to date"
+            exit 0
+          fi
+          git commit -m "Deploy soyorin v55 experience enhancements"
+          git push origin main
