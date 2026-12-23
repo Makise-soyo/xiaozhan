@@ -1,0 +1,25 @@
+name: apply-v52d
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/xz-v52d-apply.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.repository == 'Makise-soyo/xiaozhan'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify index.html
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/YegN2kKNtW" -o /tmp/new.html
+          echo "c6346be388c4bd6ca6d82afcdcd39f0daa6ce287355bed464df36d5dc8796bff  /tmp/new.html" | sha256sum -c -
+          cp /tmp/new.html index.html
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "v52d: fix slow Bilibili JSONP timeout and late callback ReferenceError"
+          git push
