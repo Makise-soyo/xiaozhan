@@ -14,19 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download merged v57 HTML
+      - name: Download merged v58 HTML
         run: |
           set -euo pipefail
-          curl -fL --connect-timeout 20 --max-time 240 --retry 3 --retry-delay 2 -o /tmp/xz_v55.html "https://aka.doubaocdn.com/s/VseOwqDrQ5"
-          test -s /tmp/xz_v55.html
-          wc -c /tmp/xz_v55.html
-          sha256sum /tmp/xz_v55.html
+          curl -fL --connect-timeout 20 --max-time 240 --retry 3 --retry-delay 2 -o /tmp/xz_v58.html "https://aka.doubaocdn.com/s/0n9g76aPMM"
+          test -s /tmp/xz_v58.html
+          wc -c /tmp/xz_v58.html
+          sha256sum /tmp/xz_v58.html
 
       - name: Syntax check inline scripts
         run: |
           node - <<'NODE'
           const fs = require('fs');
-          const html = fs.readFileSync('/tmp/xz_v55.html', 'utf8');
+          const html = fs.readFileSync('/tmp/xz_v58.html', 'utf8');
           const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
           let m, i = 0, bad = 0;
           while ((m = re.exec(html))) {
@@ -49,25 +49,28 @@ jobs:
       - name: Marker check
         run: |
           set -euo pipefail
-          grep -q "window.__xzV55 = true" /tmp/xz_v55.html
-          grep -q "muLyricEnsure" /tmp/xz_v55.html
-          grep -q "xzGuideMaybeAuto" /tmp/xz_v55.html
-          grep -q "ciChatEmojiToggle" /tmp/xz_v55.html
-          grep -q "xzToggleSkinLock" /tmp/xz_v55.html
-          grep -q "xzUpdateMediaSession" /tmp/xz_v55.html
-          grep -q "xzMembersLivePaint" /tmp/xz_v55.html
-          grep -q "id=\"xzV56Script\"" /tmp/xz_v55.html
-          grep -q "window.__xzV56" /tmp/xz_v55.html
-          grep -q "homeAnimeCard" /tmp/xz_v55.html
-          grep -q "id=\"xzV57Script\"" /tmp/xz_v55.html
-          grep -q "window.__xzV57" /tmp/xz_v55.html
-          grep -q "XZPatch" /tmp/xz_v55.html
-          grep -q "xzHomeBar" /tmp/xz_v55.html
+          grep -q "window.__xzV55 = true" /tmp/xz_v58.html
+          grep -q "muLyricEnsure" /tmp/xz_v58.html
+          grep -q "xzGuideMaybeAuto" /tmp/xz_v58.html
+          grep -q "ciChatEmojiToggle" /tmp/xz_v58.html
+          grep -q "xzToggleSkinLock" /tmp/xz_v58.html
+          grep -q "xzUpdateMediaSession" /tmp/xz_v58.html
+          grep -q "xzMembersLivePaint" /tmp/xz_v58.html
+          grep -q 'id="xzV56Script"' /tmp/xz_v58.html
+          grep -q "window.__xzV56" /tmp/xz_v58.html
+          grep -q "homeAnimeCard" /tmp/xz_v58.html
+          grep -q 'id="xzV57Script"' /tmp/xz_v58.html
+          grep -q "window.__xzV57" /tmp/xz_v58.html
+          grep -q "XZPatch" /tmp/xz_v58.html
+          grep -q "xzHomeBar" /tmp/xz_v58.html
+          grep -q 'id="xzV58Style"' /tmp/xz_v58.html
+          grep -q 'id="xzV58Script"' /tmp/xz_v58.html
+          grep -q "window.__xzV58" /tmp/xz_v58.html
 
-      - name: Copy v57 to index.html and push
+      - name: Copy v58 to index.html and push
         run: |
           set -euo pipefail
-          cp /tmp/xz_v55.html index.html
+          cp /tmp/xz_v58.html index.html
           git config user.name "Doubao Agent"
           git config user.email "agent@example.com"
           git add index.html
@@ -75,5 +78,5 @@ jobs:
             echo "index.html already up to date"
             exit 0
           fi
-          git commit -m "Deploy soyorin v57: home quick bar & lite/full view, dialog a11y, temp row housekeeping, link-health cloud sync, self-check panel"
+          git commit -m "Deploy soyorin v58: visual polish layer (dark glass surfaces, unified cards/buttons, dark-theme light-residue fixes, mobile bottom-sheet & bottom-nav fixes; no feature changes)"
           git push origin main
