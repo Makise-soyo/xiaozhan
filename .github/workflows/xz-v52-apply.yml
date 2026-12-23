@@ -1,0 +1,23 @@
+name: xz-v52-apply
+on:
+  push:
+    paths:
+      - .github/workflows/xz-v52-trigger
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download v52 artifact
+        run: curl -L -sS 'https://aka.doubaocdn.com/s/aeRX2o0yD9' -o index.html
+      - name: Verify SHA256
+        run: echo 'd590c7bba17403da467b61bc41fd70def6be31025acf634ef25b81cdce18e26b  index.html' | sha256sum -c -
+      - name: Commit deployed file
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git diff --cached --quiet || git commit -m 'deploy: v52 cinema inline and sync fixes'
+          git push
