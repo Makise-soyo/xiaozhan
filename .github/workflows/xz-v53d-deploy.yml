@@ -1,0 +1,30 @@
+name: xz-v53d-deploy
+on:
+  push:
+    paths:
+      - '.github/workflows/xz-v53d-deploy.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify and copy
+        run: |
+          set -e
+          curl -fsSL 'https://aka.doubaocdn.com/s/0spU2BO6ib' -o /tmp/index.html
+          echo '3dbaa573bf46a1522759366705740f81ff6e16ad9591a1aab1923718c4e65440  /tmp/index.html' | sha256sum -c -
+          ls -l /tmp/index.html
+          cp /tmp/index.html index.html
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          if git diff --cached --quiet; then
+            echo 'no change'
+          else
+            git commit -m 'v53d: fix list race and favorite delete sync'
+            git push
+          fi
