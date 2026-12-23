@@ -14,13 +14,13 @@ jobs:
       - name: download and verify
         run: |
           set -e
-          curl -fsSL --connect-timeout 20 --max-time 180 --retry 4 --retry-delay 3 "https://aka.doubaocdn.com/s/Z17cBSjg1m" -o /tmp/xz_v55.html
-          echo "50dcbde996f48d71ceb4297543fd8430d99ac9e7ee5986c3266e1dac2e6814f3  /tmp/xz_v55.html" | sha256sum -c -
+          curl -fsSL --connect-timeout 20 --max-time 180 --retry 4 --retry-delay 3 "https://aka.doubaocdn.com/s/VlX0PVcDDO" -o /tmp/xz_v55.html
+          echo "49c17ea4f74a9e82d76ef1926db2636a9e0452bfa5fdc26b79e6f6f580f623a0  /tmp/xz_v55.html" | sha256sum -c -
           cp /tmp/xz_v55.html index.html
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git diff --cached --quiet || git commit -m "deploy v55"
+          git diff --cached --quiet || git commit -m "deploy v55 fix1"
           git push
