@@ -4019,6 +4019,31 @@ html.xz-on-music #mu3Bar{display:none!important}
 .mu-sug-row b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .mu-sug-row i{flex:0 0 auto;font-style:normal;font-size:11px;color:#b29ca3;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
+<style id="xz-v51-style">
+/* ===== v51：B站双引擎 —— 可调音量（官方外链/NANO，192K音源） vs 720P 高清（html5移动播放器，仅静音） ===== */
+.mu-stage.bili-audio.engine-vol{width:min(calc(100vw - 36px),880px)!important;left:50%!important;overflow:visible!important;transform:translateX(-50%) translateY(112%)!important}
+.mu-stage.bili-audio.engine-vol.on{transform:translateX(-50%) translateY(0)!important}
+.mu-stage.bili-audio.engine-vol .mu-bili-hd{padding:12px 14px;background:linear-gradient(90deg,rgba(226,96,123,.16),rgba(226,160,92,.07));border-radius:16px 16px 0 0}
+.mu-stage.bili-audio.engine-vol .mu-stage-body{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:64px!important;opacity:1!important;pointer-events:auto!important;overflow:hidden!important;z-index:2!important;aspect-ratio:auto!important;background:#000!important;border-radius:0 0 16px 16px;margin:0}
+.mu-stage.bili-audio.engine-vol #muBiliFrame{position:absolute!important;left:0!important;bottom:0!important;width:100%!important;height:480px!important;border:0!important;opacity:1!important;pointer-events:auto!important;background:#000!important}
+.mu-stage.bili-paused.engine-vol.bili-audio .mu-stage-body::after{content:"⏸ 全场已暂停 · 点上方 ▶ 继续播放";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;background:rgba(12,6,10,.94);z-index:6}
+.mu-stage.engine-vol.bili-audio .mu-bili-veil{display:none!important}
+.ci-engine-seg{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:2px;flex:none}
+.ci-engine-b{border:none;background:transparent;color:#b9a6ad;height:26px;padding:0 9px;border-radius:7px;font-size:11px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;line-height:26px}
+.ci-engine-b:hover{color:#fff}
+.ci-engine-b.on{background:linear-gradient(135deg,#e2607b,#e2a05c);color:#fff!important;font-weight:700;box-shadow:0 3px 10px -4px rgba(226,96,123,.7)}
+.ci-engine-b i{font-style:normal}
+.mu-stage.bili-mini .mu-mode-b i{display:none!important}
+.mu-stage.bili-mini .mu-mode-b{padding:0 5px!important}
+@media(max-width:760px){
+  .mu-stage.bili-audio.engine-vol{width:calc(100vw - 16px)!important}
+  .mu-stage.bili-audio.engine-vol .mu-bili-hd{padding:9px 8px;gap:4px}
+  .mu-stage.bili-audio.engine-vol .mu-stage-body{height:auto!important;aspect-ratio:16/9!important}
+  .mu-stage.bili-audio.engine-vol #muBiliFrame{position:static!important;height:100%!important}
+  .ci-engine-b{padding:0 7px!important;font-size:10px!important}
+  .ci-engine-b i{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -10352,6 +10377,32 @@ function biliShareTitle(str){
   return m ? m[1].trim() : "";
 }
 let BILI_HD_REV = 0;
+// v51：B站双引擎。vol = 官方外链播放器（自带音量滑块 + 192K 高码率音源，匿名画面360P）；hd = html5移动播放器（免登录720P画面，仅静音/系统音量）
+let biliEngine = "vol";
+function biliEngineInit(){
+  try{ const e = localStorage.getItem("xzBiliEngine"); if (e === "vol" || e === "hd") biliEngine = e; }catch(e){}
+}
+biliEngineInit();
+function biliEngineSet(eng, silent){
+  if (eng !== "vol" && eng !== "hd") return;
+  if (biliEngine === eng) return;
+  biliEngine = eng;
+  try{ localStorage.setItem("xzBiliEngine", eng); }catch(e){}
+  try{ if (typeof muBiliStageActive === "function" && muBiliStageActive() && typeof muBiliReloadCurrent === "function") muBiliReloadCurrent(); }catch(e){}
+  try{
+    if (typeof ciStageActive === "function" && ciStageActive() && ciUiBv && typeof ciLoadFrame === "function"){
+      const live = ciLiveOf();
+      const pos = ciTargetPos(live);
+      if (ciUiPaused){ try{ if (typeof ciFrameBlank === "function") ciFrameBlank(document.getElementById("ciFrame")); }catch(e){} }
+      else ciLoadFrame(pos, true);
+    }
+  }catch(e){}
+  try{ if (typeof muBiliPaintHeader === "function") muBiliPaintHeader(); }catch(e){}
+  try{ if (typeof ciStageActive === "function" && ciStageActive() && typeof ciBindStageControls === "function") ciBindStageControls(document.getElementById("ciStage")); }catch(e){}
+  if (!silent){
+    toast(eng === "hd" ? "🖼 已切到 720P 高清：免登录 720P 画面；移动源只有静音/系统音量" : "🔊 已切到可调音量：拖播放器右下角 🔊 调音量；音源 192K，画面 360P");
+  }
+}
 let muBiliViewMode = "audio", muBiliMuted = false, muBiliState = null;
 function muBiliInitMode(){
   try{
@@ -10371,7 +10422,7 @@ function biliHdRefreshPlayers(){
       ciLoadFrame(pos, true);
     }
   }catch(e){}
-  toast("🔄 已刷新站内播放器（720P 模式）；要 1080P / 4K 请点「原页看高清」");
+  toast(biliEngine === "hd" ? "🔄 已刷新 720P 站内播放器；要 1080P / 4K 请点「原页看高清」" : "🔄 已刷新可调音量播放器；音量在播放器右下角 🔊");
 }
 function biliCurrentVideo(){
   let bv = "", page = 1;
@@ -10389,7 +10440,8 @@ function biliHdSyncModal(){
   const curEl = m.querySelector("#biliHdCur"), org = m.querySelector("#biliHdOrigin");
   if (org) org.dataset.url = cur ? cur.url : "https://www.bilibili.com/";
   if (org) org.textContent = cur ? ("▶ 原页看高清 " + cur.bv + (cur.page > 1 ? (" P" + cur.page) : "") + " ↗") : "去 B 站首页 ↗";
-  if (curEl) curEl.innerHTML = cur ? ("当前播放：<b>" + esc(cur.bv) + (cur.page > 1 ? (" · P" + cur.page) : "") + "</b> · 站内 720P；要 1080P / 4K 点左侧到原页（登录后手动切清晰度）。") : "当前没有正在播放的 B 站视频；点下方按钮可先去 B 站登录 / 确认账号。";
+  const engTx = biliEngine === "hd" ? "720P 高清（免登录画面，仅静音/系统音量）" : "可调音量（音源 192K / 画面 360P，播放器右下角调音量）";
+  if (curEl) curEl.innerHTML = cur ? ("当前播放：<b>" + esc(cur.bv) + (cur.page > 1 ? (" · P" + cur.page) : "") + "</b> · 当前模式：<b>" + engTx + "</b>；要 1080P / 4K 点左侧到原页。") : "当前没有正在播放的 B 站视频；点下方按钮可先去 B 站登录 / 确认账号。";
 }
 function openBiliHdHelp(){
   let m = document.getElementById("biliHdMask");
@@ -10401,11 +10453,11 @@ function openBiliHdHelp(){
       <button type="button" class="bili-hd-x" id="biliHdX" aria-label="关闭">✕</button>
       <div class="bili-hd-kicker">BILIBILI · HD QUALITY</div>
       <h3>B 站画质与登录说明</h3>
-      <p class="bili-hd-lead">站内播放器已从旧的 <code>player.bilibili.com</code>（已固定 360P、忽略 high_quality）换成 B 站官方 html5 播放器，并明确携带 <code>quality=64</code> + <code>high_quality=1</code>，<b>未登录实测也能拿到 720P</b>。<br>但 B 站登录 Cookie 是 SameSite=Lax，<b>跨站 iframe 不会携带登录态</b>——所以 1080P / 1080P+ / 4K 仍需到 B 站原页用你的账号看；<b>这不是登录失败，是浏览器与 B 站的跨站限制。</b></p>
+      <p class="bili-hd-lead">站内现在有两套 B 站官方播放引擎，在播放器右上角可一键切换：<b>「🔊 可调音量」</b>使用官方外链播放器，自带完整控制条，<b>直接拖播放器右下角 🔊 即可调音量</b>，音源为 B 站高码率 DASH（实测 192K），免登录画面最高 360P（B 站已把 480P 也设为登录即享）。<b>「🖼 720P 高清」</b>使用 B 站官方 html5 移动播放器页并携带 <code>quality=64</code> + <code>high_quality=1</code>，<b>未登录实测也能拿到 720P</b>；但该移动源没有音量滑块，只能静音或用系统音量。<br>B 站登录 Cookie 是 SameSite=Lax，<b>跨站 iframe 不会携带登录态</b>——所以 1080P / 1080P+ / 4K 仍需到 B 站原页用你的账号看；<b>这不是登录失败，是浏览器与 B 站的跨站限制。</b></p>
       <div class="bili-hd-steps">
-        <div><b>1</b><span><b>站内观看（720P）：</b>直接用站内播放器，默认 720P；如果视频源本身最高只有 480P / 360P，会自动降级。若画面仍显示 360P，先点「刷新站内播放器」强制重载。</span></div>
-        <div><b>2</b><span><b>想看 1080P / 1080P+ / 4K：</b>点「原页看高清」打开当前视频的 B 站原页；原页使用你的登录账号，在播放器右下角「清晰度」里手动选 1080P（B 站有时会默认自动 360P）。</span></div>
-        <div><b>3</b><span>为什么不能在本页登录 B 站账号？B 站官方登录页禁止被 iframe 嵌入（X-Frame-Options），且跨站 Cookie 不会携带；本站也不会收集你的 B 站账号密码。</span></div>
+        <div><b>1</b><span><b>🔊 可调音量（默认，推荐听歌 / 一起看）：</b>官方外链播放器自带完整控制条，直接在播放器右下角拖音量滑块；音源是 B 站高码率 DASH（实测 192K）。免登录画面最高 360P，因为 B 站把 480P 也设为登录即享。</span></div>
+        <div><b>2</b><span><b>🖼 720P 高清（推荐看画面）：</b>官方 html5 移动播放器页携带 <code>quality=64</code>，未登录实测 1280×720；但移动源没有音量滑块，只能用右上角静音或系统音量。与「可调音量」切换时会按当前进度自动重载。</span></div>
+        <div><b>3</b><span><b>不能直接在本页登录 B 站账号：</b>B 站官方登录页禁止被 iframe 嵌入（X-Frame-Options），且跨站 iframe 不会携带登录态；1080P / 4K 请点「原页看高清」用账号看。本站不会收集你的 B 站账号密码。</span></div>
       </div>
       <p class="bili-hd-tip" id="biliHdCur"></p>
       <p class="bili-hd-tip">为什么不能直接在本页输入账号？B 站官方登录页禁止被 iframe 嵌入（X-Frame-Options），本站也不会收集你的 B 站账号密码。</p>
@@ -10442,17 +10494,25 @@ function biliEmbed(bv, page, opts){
   const autoplay = opts.autoplay === false ? 0 : 1;
   const muted = !!opts.muted;
   const start = Math.max(0, Math.floor(Number(opts.start) || 0));
-  // v50：B 站旧外链播放器 player.bilibili.com 已忽略 high_quality、固定 360P；
-  // 改用官方 html5 播放器页，quality=64 明确请求 720P（实测匿名可拿到 720P MP4，更高清晰度需到 B 站原页登录）
+  const eng = (opts.engine === "hd" || opts.engine === "vol") ? opts.engine : biliEngine;
+  const isBv = String(bv).indexOf("BV") === 0;
+  const idParam = isBv ? ("bvid=" + encodeURIComponent(bv)) : ("aid=" + encodeURIComponent(String(bv).replace(/^av/i, "")));
+  if (eng === "vol"){
+    // v51：可调音量模式走官方外链播放器（NANO）。完整控制条带音量滑块/清晰度/进度；匿名音源为 B 站 DASH 最高 192K，匿名画面最高 360P（480P 以上 B 站要求登录）。
+    let vq = "&page=" + pg + "&p=" + pg + "&danmaku=0&high_quality=1&as_wide=1";
+    vq += autoplay ? "&autoplay=1" : "&autoplay=0";
+    if (muted) vq += "&muted=1";
+    if (start > 1) vq += "&t=" + start;
+    if (BILI_HD_REV > 0) vq += "&_hdr=" + BILI_HD_REV;
+    return "https://player.bilibili.com/player.html?" + idParam + vq;
+  }
+  // v50：720P 高清模式走官方 html5 移动播放器，quality=64 明确请求 720P（匿名实测 1280×720；无音量滑块）
   let q = "&quality=64&high_quality=1&danmaku=0&as_wide=1&page=" + pg + "&p=" + pg;
   if (autoplay) q += "&autoplay=1";
   if (muted) q += "&muted=1";
   if (start > 1) q += "&t=" + start;
   if (BILI_HD_REV > 0) q += "&_hdr=" + BILI_HD_REV;
-  const base = "https://www.bilibili.com/blackboard/html5mobileplayer.html?";
-  if (String(bv).indexOf("BV") === 0)
-    return base + "bvid=" + encodeURIComponent(bv) + q;
-  return base + "aid=" + encodeURIComponent(String(bv).replace(/^av/i, "")) + q;
+  return "https://www.bilibili.com/blackboard/html5mobileplayer.html?" + idParam + q;
 }
 function muStage(title, sub, inner, cls, meta){
   let host = document.getElementById("muStage");
@@ -10479,8 +10539,8 @@ function muBiliApproxPos(){
 function muBiliPaintHeader(){
   const h = document.getElementById("muStage");
   if (!h || h.dataset.kind !== "bili") return;
-  h.classList.remove("bili-audio", "bili-video", "bili-mini");
-  h.classList.add("bili-" + muBiliViewMode);
+  h.classList.remove("bili-audio", "bili-video", "bili-mini", "engine-vol", "engine-hd");
+  h.classList.add("bili-" + muBiliViewMode, "engine-" + biliEngine);
   const paused = !!(muBiliState && muBiliState.paused);
   h.classList.toggle("bili-paused", paused);
   h.querySelectorAll("[data-bili-mode]").forEach(b => {
@@ -10488,14 +10548,25 @@ function muBiliPaintHeader(){
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
+  h.querySelectorAll("[data-bili-engine]").forEach(b => {
+    const on = b.dataset.biliEngine === biliEngine;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
   const sub = document.getElementById("muBiliSub");
   if (sub && muBiliState){
-    const modeTx = muBiliViewMode === "audio" ? "仅音源 · 音频播放" : (muBiliViewMode === "mini" ? "小窗播放" : "视频播放");
-    sub.textContent = "B 站 · " + modeTx + ((muBiliState.page || 1) > 1 ? (" · P" + muBiliState.page) : "") + (paused ? " · 已暂停" : "");
+    const modeTx = muBiliViewMode === "audio" ? "仅音源" : (muBiliViewMode === "mini" ? "小窗播放" : "视频播放");
+    const engTx = biliEngine === "hd" ? "720P 高清 · 仅静音" : "可调音量 · 高码率音源";
+    sub.textContent = "B 站 · " + modeTx + " · " + engTx + ((muBiliState.page || 1) > 1 ? (" · P" + muBiliState.page) : "") + (paused ? " · 已暂停" : "");
   }
   const tg = document.getElementById("muBiliTog"); if (tg) tg.textContent = paused ? "▶" : "⏸";
   const mt = document.getElementById("muBiliMute");
-  if (mt){ mt.textContent = muBiliMuted ? "🔇" : "🔊"; mt.classList.toggle("on", muBiliMuted); mt.title = muBiliMuted ? "取消静音" : "静音（仅自己）"; }
+  if (mt){
+    mt.style.display = "";
+    mt.textContent = muBiliMuted ? "🔇" : "🔊";
+    mt.classList.toggle("on", muBiliMuted);
+    mt.title = muBiliMuted ? "取消静音（仅自己）" : "静音（仅自己）";
+  }
   const pv = document.getElementById("muBiliPauseVeil");
   if (pv) pv.classList.toggle("on", paused);
 }
@@ -10504,8 +10575,8 @@ function muBiliSetMode(mode){
   muBiliViewMode = mode;
   try{ localStorage.setItem("xzMuBiliMode", mode); }catch(e){}
   muBiliPaintHeader();
-  if (mode === "audio") toast("🎵 音源模式：视频已隐藏，音频继续播放");
-  else if (mode === "video") toast("🎬 已展开视频；登录 B 站可解锁更高画质");
+  if (mode === "audio") toast(biliEngine === "hd" ? "🎵 音源模式：视频已隐藏，音频继续播放（720P 移动源无音量滑块）" : "🎵 音源模式：底部控制条可直接拖音量 / 进度（音源 192K）");
+  else if (mode === "video") toast(biliEngine === "hd" ? "🎬 已展开视频（720P 画面；音量用系统音量或切 🔊 可调音量）" : "🎬 已展开视频（360P 画面 + 可调音量；要 720P 画面切 🖼 720P）");
   else toast("⧉ 已最小化为小窗，可边听边逛");
 }
 function muBiliReloadCurrent(){
@@ -10516,7 +10587,8 @@ function muBiliReloadCurrent(){
   const pos = muBiliApproxPos();
   muBiliState.startPos = pos;
   muBiliState.startedAt = Date.now();
-  try{ fr.src = biliEmbed(muBiliState.bv, muBiliState.page, { start:pos, autoplay:!muBiliState.paused, muted:muBiliMuted }); }catch(e){}
+  if (muBiliState.paused){ try{ fr.src = "about:blank"; }catch(e){} return; }
+  try{ fr.src = biliEmbed(muBiliState.bv, muBiliState.page, { start:pos, autoplay:true, muted:muBiliMuted }); }catch(e){}
 }
 function muBiliSetPaused(paused, pos){
   const h = document.getElementById("muStage");
@@ -10546,7 +10618,7 @@ function muBiliToggleMute(){
     }
   }
   muBiliPaintHeader();
-  toast(muBiliMuted ? "🔇 已静音（仅自己，不影响别人）" : "🔊 已取消静音（仅自己）");
+  toast(muBiliMuted ? "🔇 已静音（仅自己，不影响别人）" : ("🔊 已取消静音（仅自己）" + (biliEngine === "vol" ? "；音量大小可拖播放器右下角 🔊 滑块" : "")));
 }
 function muBiliTogglePlay(){
   const live = muLive;
@@ -10565,17 +10637,22 @@ function muOpenBiliStage(it, liveSt){
   if (liveSt && liveSt.state !== "pause" && typeof muLiveTargetPos === "function"){
     try{ pos = Math.max(0, Math.floor(muLiveTargetPos(liveSt) || 0)); }catch(e){}
   } else if (liveSt && liveSt.pos){ pos = Math.max(0, Math.floor(Number(liveSt.pos) || 0)); }
-  muBiliState = { sid:(liveSt && liveSt.sid) || "", bv, page, startPos:pos, startedAt:Date.now(), paused, muted:muBiliMuted };
-  const initSrc = paused ? "about:blank" : biliEmbed(bv, page, { start:pos, autoplay:true, muted:muBiliMuted });
+  const mutedNow = muBiliMuted;
+  muBiliState = { sid:(liveSt && liveSt.sid) || "", bv, page, startPos:pos, startedAt:Date.now(), paused, muted:mutedNow };
+  const initSrc = paused ? "about:blank" : biliEmbed(bv, page, { start:pos, autoplay:true, muted:mutedNow });
   const inner = `<iframe id="muBiliFrame" src="${esc(initSrc)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen frameborder="0" scrolling="no" referrerpolicy="no-referrer-when-downgrade" title="${esc(title)}"></iframe>
     <div class="mu-bili-veil" id="muBiliPauseVeil"><b>⏸ 全场已暂停</b><span>任何人点 ▶ 继续播放</span></div>`;
-  const extraBtns = `<span class="mu-mode-seg" role="group" aria-label="B站播放视图">
+  const extraBtns = `<span class="mu-mode-seg mu-engine-seg" role="group" aria-label="B站播放引擎">
+      <button type="button" class="mu-mode-b" data-bili-engine="vol" title="可调音量：官方外链播放器（音源 192K，画面 360P）">🔊<i>可调音量</i></button>
+      <button type="button" class="mu-mode-b" data-bili-engine="hd" title="720P 高清：免登录 720P 画面（移动源仅静音/系统音量）">🖼<i>720P</i></button>
+    </span><span class="mu-mode-seg" role="group" aria-label="B站播放视图">
       <button type="button" class="mu-mode-b" data-bili-mode="audio" title="仅音源：隐藏视频，音频继续">🎵<i>音源</i></button>
       <button type="button" class="mu-mode-b" data-bili-mode="video" title="展开视频画面">🎬<i>视频</i></button>
       <button type="button" class="mu-mode-b" data-bili-mode="mini" title="最小化为悬浮小窗">⧉<i>小窗</i></button>
     </span><button type="button" id="muBiliTog" title="暂停 / 继续全场">${paused ? "▶" : "⏸"}</button><button type="button" id="muBiliMute" title="静音（仅自己）">${muBiliMuted ? "🔇" : "🔊"}</button>`;
   const host = muStage(title, "B 站 · 完整播放" + (page > 1 ? (" · P" + page) : ""), inner, "v16", { kind:"bili", sid:(liveSt && liveSt.sid) || "", bv, openUrl, extraBtns });
   host.querySelectorAll("[data-bili-mode]").forEach(b => { b.onclick = () => muBiliSetMode(b.dataset.biliMode); });
+  host.querySelectorAll("[data-bili-engine]").forEach(b => { b.onclick = () => { if (biliEngine !== b.dataset.biliEngine) biliEngineSet(b.dataset.biliEngine); }; });
   const tg = document.getElementById("muBiliTog"); if (tg) tg.onclick = muBiliTogglePlay;
   const mt = document.getElementById("muBiliMute"); if (mt) mt.onclick = muBiliToggleMute;
   muBiliPaintHeader();
@@ -10588,7 +10665,7 @@ function muBiliStageActive(){
 }
 function muCloseStage(){
   const h = document.getElementById("muStage");
-  if (h){ h.classList.remove("on", "bili-audio", "bili-video", "bili-mini", "bili-paused"); h.removeAttribute("data-kind"); h.removeAttribute("data-sid"); h.removeAttribute("data-bv"); h.innerHTML = ""; }
+  if (h){ h.classList.remove("on", "bili-audio", "bili-video", "bili-mini", "bili-paused", "engine-vol", "engine-hd"); h.removeAttribute("data-kind"); h.removeAttribute("data-sid"); h.removeAttribute("data-bv"); h.innerHTML = ""; }
   muBiliState = null;
 }
 function muBiliStageClose(){
@@ -10984,6 +11061,8 @@ async function muPlayItem(it, idx, from){
 
 function muMarkPlaying(){
   document.querySelectorAll("#muQ2 .mu-q").forEach((el, i) => el.classList.toggle("on", i === muI));
+  // v51：起播瞬间立刻刷新全局播放条，不等 450ms ticker（手感瞬发）
+  try{ if (typeof muPaintNowBar === "function") muPaintNowBar(); }catch(e){}
 }
 
 function muNext(){
@@ -14210,7 +14289,7 @@ function ciStageTick(){
   const sub = document.getElementById("ciStageSub");
   if (sub){
     const p = live.page || 1;
-    sub.textContent = (live.ownerBy || live.by || "某成员") + " 发起 · 由 " + (live.ctrlBy || live.by || "某成员") + " 控制 · " + (live.state === "pause" ? "暂停中" : "同步放映中") + (p > 1 ? " · P" + p : "");
+    sub.textContent = (live.ownerBy || live.by || "某成员") + " 发起 · 由 " + (live.ctrlBy || live.by || "某成员") + " 控制 · " + (live.state === "pause" ? "暂停中" : "同步放映中") + (p > 1 ? " · P" + p : "") + " · " + (biliEngine === "hd" ? "720P 画面（仅静音）" : "可调音量（360P）");
   }
   if (live.state === "play" && pos > 1 && Date.now() - ciWatchLast > 1200 && !(live.dur > 0 && pos >= live.dur - 0.6)){
     ciWatchLast = Date.now();
@@ -14246,6 +14325,7 @@ function ciBindStageControls(host){
       <button type="button" class="ci-btn" id="ciCtlRecal" title="把所有人重新对齐到当前进度">🔁 校准</button>
       <button type="button" class="ci-btn" id="ciCtlNext" title="下一部（N）">⏭ 下一部</button>
       <button type="button" class="ci-btn" id="ciCtlFull" title="全屏放映（F）">⛶ 全屏</button>
+      <span class="ci-engine-seg" role="group" aria-label="B站播放引擎"><button type="button" class="ci-engine-b${biliEngine==='vol'?' on':''}" data-ci-engine="vol" title="可调音量：官方外链播放器（音源 192K，画面 360P）">🔊 <i>可调音量</i></button><button type="button" class="ci-engine-b${biliEngine==='hd'?' on':''}" data-ci-engine="hd" title="720P 高清：免登录 720P 画面（移动源仅静音/系统音量）">🖼 <i>720P</i></button></span>
       <button type="button" class="ci-btn danger" id="ciCtlEnd">■ 结束放映</button>
     </div>
     <div class="ci-ctl-row ci-ctl-tips"><span class="ci-ctl-tip">👑 ${esc(live.ownerBy || live.by || "某成员")} 发起 · 由 ${esc(live.ctrlBy || live.by || "某成员")} 控制 · 任何人都能暂停 / 调进度，全场实时同步；放完自动移出片单</span><label class="ci-auto-ck" title="放完当前视频后自动接着放映片单下一部"><input type="checkbox" id="ciCtlAuto" ${ciAutoNextOn() ? "checked" : ""}> 自动连播</label></div>`;
@@ -14255,6 +14335,7 @@ function ciBindStageControls(host){
   const bN = document.getElementById("ciCtlNext"); if (bN) bN.onclick = () => ciNextItem();
   const bE = document.getElementById("ciCtlEnd"); if (bE) bE.onclick = () => ciEndShow(false);
   const bFull = document.getElementById("ciCtlFull"); if (bFull) bFull.onclick = () => ciToggleFullscreen();
+  ctl.querySelectorAll("[data-ci-engine]").forEach(b => b.onclick = () => { if (biliEngine !== b.dataset.ciEngine) biliEngineSet(b.dataset.ciEngine); });
   const ack = document.getElementById("ciCtlAuto"); if (ack) ack.onchange = () => {
     try{ localStorage.setItem("ciAutoNext", ack.checked ? "1" : "0"); }catch(e){}
     toast(ack.checked ? "▶ 自动连播已开启：放完自动接片单下一部" : "自动连播已关闭");
