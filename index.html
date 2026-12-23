@@ -14027,6 +14027,8 @@ function ciHeartbeat(){
 }
 function ciGlobalTick(){
   if (!me) return;
+  // 即使当前没有放映，也要保持影视频道在线：在线人数、共享片单/收藏和弹幕同步都依赖它
+  try{ ciEnsureChannel(); }catch(e){}
   const live = ciLiveOf();
   if (!live){
     const bar = document.getElementById("ciGlobalBar");
@@ -14035,7 +14037,6 @@ function ciGlobalTick(){
     return;
   }
   try{ ciHeartbeat(); }catch(e){}
-  try{ ciEnsureChannel(); }catch(e){}
   if (tab === "cinema" && ciStageActive()) ciPositionStage();
   const pos = ciTargetPos(live);
   const dur = Math.max(0, Number(live.dur) || 0);
@@ -14289,6 +14290,9 @@ function ciTrack(force){
 function ciSend(event, payload){
   if (ciChannelReady && ciChannel && typeof ciChannel.send === "function"){
     try{ ciChannel.send({ type:"broadcast", event:event, payload:payload }); }catch(e){}
+  } else {
+    // 发送时发现频道已掉线：立刻尝试重建，重连后的 hello 会让其他人刷新共享片单/收藏
+    try{ ciChannelRetryAt = 0; ciEnsureChannel(); }catch(e){}
   }
 }
 function ciBroadcastLive(st){ if (st) ciSend("live", st); }
@@ -14305,7 +14309,8 @@ function ciChannelStart(){
         if (p && String(p.uid) === String(me.id)) return;
         if (ciRole === "lead" && ciLiveOf()) ciBroadcastLive(ciLive);
         ciTrack(true);
-        if (tab === "cinema" || tab === "cinelib" || tab === "cinefav") ciListFetch(true);
+        // 有人（重新）连上频道时，无论当前在哪个页都刷新一次共享片单/收藏，补偿断线期间漏掉的广播
+        ciListFetch(true);
       });
       ch.on("broadcast", { event:"list" }, () => { ciListFetch(true); });
       ch.on("broadcast", { event:"fav" }, () => { ciListFetch(true); });
@@ -14318,7 +14323,7 @@ function ciChannelStart(){
     ch.subscribe(status => {
       if (ciChannel !== ch) return;
       if (status === "SUBSCRIBED"){
-        ciChannelReady = true;
+        ciChannelReady = true; ciChannelRetryAt = 0;
         ciTrack(true); ciSendHello(); ciPresenceFetch(); ciRefreshOnline();
       } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED"){
         ciChannelReady = false; ciRefreshOnline();
@@ -15533,6 +15538,7 @@ function ciStart(){
   if (!ciPresenceT){
     ciPresenceT = setInterval(() => {
       if (!me) return;
+      try{ ciEnsureChannel(); }catch(e){}
       if (!document.hidden) ciPresenceFetch();
       const now = Date.now();
       if (now - (ciPresenceLast || 0) >= 12000){ ciPresenceLast = now; ciPresenceFlush(); }
@@ -15543,7 +15549,7 @@ function ciStart(){
     ciVisHooked = true;
     document.addEventListener("visibilitychange", function(){
       if (!me) return;
-      if (!document.hidden){ ciPoll(); ciPresenceFetch(); ciPresenceFlush(); ciTrack(true); if (tab === "cinema" || tab === "cinelib" || tab === "cinefav") ciListFetch(true); }
+      if (!document.hidden){ try{ ciEnsureChannel(); }catch(e){} ciPoll(); ciPresenceFetch(); ciPresenceFlush(); ciTrack(true); if (tab === "cinema" || tab === "cinelib" || tab === "cinefav") ciListFetch(true); }
       else ciPresenceFlush();
     });
     window.addEventListener("pageshow", function(){ if (me) ciStart(); });
