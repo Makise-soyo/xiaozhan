@@ -17,7 +17,7 @@ jobs:
       - name: Download merged v56 HTML
         run: |
           set -euo pipefail
-          curl -fL --connect-timeout 20 --max-time 240 --retry 3 --retry-delay 2 -o /tmp/xz_v55.html "https://aka.doubaocdn.com/s/JY4ukKq6rA"
+          curl -fL --connect-timeout 20 --max-time 240 --retry 3 --retry-delay 2 -o /tmp/xz_v55.html "https://aka.doubaocdn.com/s/S5Rh2rKnDR"
           test -s /tmp/xz_v55.html
           wc -c /tmp/xz_v55.html
           sha256sum /tmp/xz_v55.html
