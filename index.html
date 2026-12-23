@@ -6291,7 +6291,8 @@ function xzHomeLivePaint(){
           goTab("musicroom");
         } else if (kind === "idle" && host._xzWatchC){
           const w = host._xzWatchC;
-          ciStartShow({ bv:w.bv, page:w.page || 1, t:w.t || ("B站视频 · " + w.bv), a:"哔哩哔哩", cover:w.cover || "", dur:0 }, { pos:w.pos || 0 });
+          goTab("cinema");
+          setTimeout(() => { try{ ciStartShow({ bv:w.bv, page:w.page || 1, t:w.t || ("B站视频 · " + w.bv), a:"哔哩哔哩", cover:w.cover || "", dur:0 }, { pos:w.pos || 0 }); }catch(e){} }, 260);
         } else {
           goTab("cinema");
           setTimeout(() => { const q = document.getElementById("ciQ"); if (q) q.focus(); }, 220);
@@ -8249,7 +8250,8 @@ function xzFeedReactsHtml(tid, reactMap, mineSet){
   const map = reactMap && reactMap[tid] ? reactMap[tid] : {};
   return XZ_FEED_EMOJIS.map(([em, label]) => {
     const n = map[em] || 0;
-    const mine = !!(mineSet && mineSet[tid + "|" + em]);
+    const key = tid + "|" + em;
+    const mine = !!(mineSet && (typeof mineSet.has === "function" ? mineSet.has(key) : mineSet[key]));
     return `<button type="button" class="xf-react${mine ? " on" : ""}" data-react="${esc(tid)}" data-e="${em}" title="${label}"${mine ? " disabled" : ""}>${em}<b>${n}</b></button>`;
   }).join("");
 }
@@ -9706,6 +9708,7 @@ function xzTogglePerfLite(){
   }
 }
 xzApplyPerf();
+try{ window.__xzV55 = true; }catch(e){}
 const XZ_GUIDE_STEPS = [
   { ic:"🏠", t:"首页「正在发生」", d:"不用翻菜单：首页直接看到谁在放映、谁在一起听，点一下加入；没人开场时可以一键开一场，还能接着上次的进度继续看。" },
   { ic:"🎬", t:"影视：贴链接就能一起看", d:"影视页贴 B 站链接，可以加入片单、立即放映或收藏；放映中所有人能暂停、拖进度、发弹幕，右上角「分享」把链接发给好友，点开自动加入放映厅。" },
