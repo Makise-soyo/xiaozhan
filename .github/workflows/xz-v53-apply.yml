@@ -1,0 +1,29 @@
+name: xz-v53-apply
+on:
+  push:
+    paths:
+      - '.github/workflows/xz-v53-apply.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify v53
+        run: |
+          set -e
+          curl -fsSL --retry 4 --retry-delay 5 'https://aka.doubaocdn.com/s/KhdkHqAV2Q' -o index.html
+          echo '7fed7ec5dce7f0c18c5ba45905cd14becc70831a507b9f01f4c68fc765789a07  index.html' | sha256sum -c -
+          python3 - <<'PY'
+          s = open('index.html', encoding='utf-8').read()
+          for k in ['id="xz-v53-mygo"', 'id="xz-v53-mygo-js"', 'const SKIN_ORDER = ["mujica", "mygo"];', 'MyGO!!!!!', 'mygoArts', 'mj-intro-mygo']:
+              assert k in s, k
+          print('ok bytes', len(s.encode('utf-8')))
+          PY
+          git config user.name 'xz-bot'
+          git config user.email 'xz-bot@users.noreply.github.com'
+          git add index.html
+          git diff --cached --quiet && exit 0
+          git commit -m 'v53: add MyGO!!!!! dual theme with 20-image gallery, switcher, intro and banners'
+          git push
