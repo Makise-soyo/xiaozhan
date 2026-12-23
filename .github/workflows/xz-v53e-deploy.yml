@@ -1,0 +1,31 @@
+name: xz-v53e-deploy
+on:
+  push:
+    paths:
+      - '.github/workflows/xz-v53e-deploy.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify and copy
+        run: |
+          set -e
+          curl -fsSL --connect-timeout 20 --max-time 180 --retry 4 --retry-delay 3 'https://aka.doubaocdn.com/s/IVpbL3rtCL' -o /tmp/index.html
+          echo '92171b2964a1d8e22ecabdb6eef0c717457b73aa4ca5cb5f2b09c91e8ceab25c  /tmp/index.html' | sha256sum -c -
+          ls -l /tmp/index.html
+          cp /tmp/index.html index.html
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          if git diff --cached --quiet; then
+            echo 'no change'
+          else
+            git commit -m 'v53e: keep cinema channel alive when idle and resync lists on reconnect'
+            git push
+          fi
