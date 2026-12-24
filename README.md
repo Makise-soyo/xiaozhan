@@ -74,6 +74,7 @@
   - **英语手 P0**：①「继续上次」条（`xz62KyPos`{w,p,t}）——翻页 / 标记学会 / 本页全标 / 抽查才记录位置，单纯切周查看不覆盖，回到原位后条自动消失；② 回想模式（工具栏开关，`xzEngKyRecall`，遮住中文释义和两例句，点单张卡的遮罩翻开）；③ 点单词本身用 enSpeak 发音（鼠标手型）；④「未学会」筛选回归确认（199 词 → 9 页、本页 0 张已学会卡）。
   - **社交区空状态 → 一句人话 + 行动按钮**：相册 / 评分榜 / 留言墙 / 成员 / 动态 的真实空状态统一追加 `.xz62-ecta` 按钮组（去动漫挑一部、去相册、上传第一张照片…），每页只挂一组；用 `MutationObserver`（100ms 防抖）等异步渲染完再挂。顺手修了聊动漫的旧竞态：`renderExchange` 异步返回时 `#xBody` 已被切走会抛 TypeError，现在 `drawWallPage / drawReqPage / drawScenePage / drawFilePage` 先判空。
   - **手机端（≤979px）底部 5 格导航 `#xz62MBar`**：首页 / 动漫 / 音乐 / 学习 / 更多；「更多」抽屉 `#xz62More` 5 组 16 个子入口（社交 4 / 动漫 4 / 影视 3 / 音乐 4 / 学习 1），当前页高亮；非主入口页（留言墙、相册、动态、成员、榜单…）高亮「更多」。旧 `.bnav` 手机端隐藏、桌面端保持原侧栏；登录卡不显示底栏。
+  - 例句小修：`appal` 的第②条例句被词典屈折拆成了断词「appal led me」，改回「…children appalled me.」（全量扫过 3845 词，另一条命中的 "department led" 是正常句子）；`tools/en_ex2_cache.json` 与 `data/en-ky-19.js` 已同步。
   - 体积：v62 首屏 1,361,385 B / gzip 379,208 / brotli 292,244（v61 为 1,339,121 / 372,355）；英语角首次仍只拉 `en-meta.js`（gzip 15.8KB）+ `en-ky-00.js`（gzip 24.3KB）。
   - 工程：`src/blocks/24.v62.css` + `25.v62.js`；`src/build.js` 默认输出 `dist/xz_v62.html`；`tools/pw_v62_test.py` 28 项本机回归全过（含 390px 手机底栏与抽屉、空状态、全 tab 冒烟无 pageerror）。
 - **v61（构建期压缩 + 例句高亮，`<style id="xzV61Style">` / `<script id="xzV61Script">`）**：
