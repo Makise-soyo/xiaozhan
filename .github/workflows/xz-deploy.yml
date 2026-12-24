@@ -18,12 +18,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pick source (in-repo dist first, CDN v58 as fallback)
+      - name: Pick source (in-repo dist first: v60 > v59, CDN v58 as last fallback)
         run: |
           set -euo pipefail
-          if [ -s dist/xz_v59.html ]; then
+          if [ -s dist/xz_v60.html ]; then
+            cp dist/xz_v60.html /tmp/xz_new.html
+            echo "XZ_SRC=dist60" >> "$GITHUB_ENV"
+            echo "source: in-repo dist/xz_v60.html"
+          elif [ -s dist/xz_v59.html ]; then
             cp dist/xz_v59.html /tmp/xz_new.html
-            echo "XZ_SRC=dist" >> "$GITHUB_ENV"
+            echo "XZ_SRC=dist59" >> "$GITHUB_ENV"
             echo "source: in-repo dist/xz_v59.html"
           else
             curl -fL --connect-timeout 20 --max-time 240 --retry 3 --retry-delay 2 -o /tmp/xz_new.html "https://aka.doubaocdn.com/s/0n9g76aPMM"
@@ -65,14 +69,21 @@ jobs:
           for m in "window.__xzV55 = true" "muLyricEnsure" "xzGuideMaybeAuto" "ciChatEmojiToggle" "xzToggleSkinLock" "xzUpdateMediaSession" "xzMembersLivePaint" 'id="xzV56Script"' "window.__xzV56" "homeAnimeCard" 'id="xzV57Script"' "window.__xzV57" "XZPatch" "xzHomeBar" 'id="xzV58Style"' 'id="xzV58Script"' "window.__xzV58"; do
             grep -qF -- "$m" "$f" || { echo "MISSING marker: $m"; exit 1; }
           done
-          if [ "$XZ_SRC" = "dist" ]; then
+          if [ "$XZ_SRC" = "dist60" ] || [ "$XZ_SRC" = "dist59" ]; then
             for m in 'id="xzV59Style"' 'id="xzV59Script"' "window.__xzV59" "xzLoadData" "data-xz-ui" "xz-en-loading" "xz-imgfb"; do
               grep -qF -- "$m" "$f" || { echo "MISSING v59 marker: $m"; exit 1; }
             done
-            test -s data/en-banks.js || { echo "MISSING data/en-banks.js"; exit 1; }
             test -s data/anime-desc.js || { echo "MISSING data/anime-desc.js"; exit 1; }
           fi
-          echo "markers ok"
+          if [ "$XZ_SRC" = "dist60" ]; then
+            for m in 'id="xzV60Script"' "window.__xzV60" "enMergeKyWeek" "enRowPack" "data/en-meta.js" "data/en-read.js" "data/en-ky-"; do
+              grep -qF -- "$m" "$f" || { echo "MISSING v60 marker: $m"; exit 1; }
+            done
+            for f2 in data/en-meta.js data/en-read.js data/en-cet4.js data/en-ky-00.js data/en-ky-19.js; do
+              test -s "$f2" || { echo "MISSING $f2"; exit 1; }
+            done
+          fi
+          echo "markers ok ($XZ_SRC)"
 
       - name: Copy to index.html and push (only if changed)
         run: |
@@ -85,9 +96,17 @@ jobs:
             echo "index.html already up to date"
             exit 0
           fi
-          if [ "$XZ_SRC" = "dist" ]; then
-            git commit -m "Deploy soyorin v59 from dist/xz_v59.html: lazy data loading (en banks / anime desc), cover-image + font fallbacks, style-debt cleanup (!important 1354 -> 1173)"
+          if [ "$XZ_SRC" = "dist60" ]; then
+            git commit -m "Deploy soyorin v60 from dist/xz_v60.html: split English banks (meta + 20 weekly chunks + read + cet4 lazy chunks), real second examples for 3845 kaoyan words"
+          elif [ "$XZ_SRC" = "dist59" ]; then
+            git commit -m "Deploy soyorin from dist/xz_v59.html (v60 dist missing)"
           else
-            git commit -m "Deploy soyorin from fallback CDN bundle (dist/xz_v59.html missing)"
+            git commit -m "Deploy soyorin from fallback CDN bundle (dist missing)"
           fi
-          git push origin main
+          for i in 1 2 3; do
+            if git push origin main; then echo "pushed (try $i)"; exit 0; fi
+            echo "push rejected, rebase (try $i)"
+            git pull --rebase origin main || true
+            sleep 3
+          done
+          exit 1
