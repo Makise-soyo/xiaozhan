@@ -68,6 +68,12 @@
 
 ## 版本记录
 
+- **v61（构建期压缩 + 例句高亮，`<style id="xzV61Style">` / `<script id="xzV61Script">`）**：
+  - 首屏 gzip 终于进 400KB：`src/build.js` 默认做「构建期压缩」——12 个内联 `<script>` 用 terser（`toplevel:false`，只压局部变量名、保留全部顶层函数/变量名给补丁层与内联 `onclick`），13 个 `<style>` 做轻量压缩（去注释 / 合并空白 / 去 `{}:;,>` 旁空白），`<html>` 加 `data-xz-min="1"`。未压缩 1,542,352 B / gzip 424,443 → 压缩后 **1,339,121 B / gzip 372,355 / brotli 287,741**（gzip −52KB，−12.2%）。`node src/build.js --raw` 可出未压缩版调试；terser 不在 `node_modules` 时自动降级为未压缩并提示（`cd _v59 && npm i terser`）。
+  - 考研单词本 ② 位真实例句**高亮命中的目标词**：`enHlWord(text, word)` 支持 `s/es/ed/d/ing/ly` 屈折与词干前缀回退，命中包 `<em class="ky-hl">`（金色底 + 加粗，浅色 sakura 皮肤另配色），每句最多高亮 2 处；① 位二次元例句不高亮。
+  - 数据小瑕疵：`recipient` / `overwhelm` 共用同一条例句 → `recipient` 换成 "Every recipient of the scholarship must submit a short report at the end of the term."，3845 条例句全量去重复核（dups=0、empty=0），重生成 `data/en-ky-14.js`。
+  - 文案：hero 副标题改成「每个单词 2 条例句（① 二次元语境 + ② 真实例句）」（原「阅读拓展区保持不变」已过时）；阅读拓展加载占位补上「gzip 约 220KB」。
+  - 工程：`src/blocks/20b.v61.css` + `23.v61.js` 入模板；`dist/xz_v61.html`；`xz-deploy.yml` 源优先 `v61 > v60 > v59 > CDN` 并校验 v61 标记与 `data-xz-min="1"`；`xz-ingest.yml` 同步同样 v61 优先；`tools/pw_v61_test.py` 16 项本机回归（压缩产物 + 全 tab 冒烟 + 高亮 + 去重）全过。
 - **v60（英语题库拆块 + 真实第二例句，`<script id="xzV60Script">` 接管 `window.xzLoadData`）**：
   - 英语词库彻底拆细：旧的 `data/en-banks.js`（2.9MB 单文件，gzip 537KB）拆成——`data/en-meta.js`（39KB / gzip 14KB：考研词表 3845 词索引 + 各块条数）、`data/en-ky-00.js … en-ky-19.js`（考研词库按周 20 块，每块 200 词，单块 gzip 23–31KB）、`data/en-read.js`（659KB 字符 / gzip 218KB：阅读文章 / 番剧文化 / 原话台词 / 专区指南 / 入门词 / 短语，含六级词库 2292 词与 `EN_CET6_MAP/RE` 重算）、`data/en-cet4.js`（gzip 138KB：四级词库 2946 词，仅 cet4 词书测验时才拉）。
   - 打开英语角的首次下载从 **gzip 537KB → ≈ 44.5KB**（en-meta + 当前周 en-ky-00；原 2.9MB 单文件不再请求）；切周只拉那一周（慢网有「正在加载第 N 周词库…」占位 + 失败重试）；切「阅读拓展」才拉 en-read.js（占位「正在加载阅读拓展…」+ 重试）；词书测验选 cet4 才拉 en-cet4.js；考研词库在 `EN_BOOKS.kaoyan.list` 里先放 3845 个占位对象保持周分组 / 计数 / 已学统计，周块到货后 `enMergeKyWeek` 原地填实。`enGetBook()` 把旧「词书测验」的 kaoyan 词书导向 cet6（考研单词本自带周内随机抽查）。
@@ -88,5 +94,5 @@
 ## 本地调试
 
 - 直接用浏览器打开 `index.html` 可看静态界面；登录 / 实时同步依赖线上域名与 Supabase，建议直接访问线上地址并开控制台。
-- 构建：`node src/build.js` → 输出 `dist/xz_v59.html`（会打印 bytes/gzip/brotli 与 `!important` 门禁结果）。本地预览需要把 `data/` 目录放在 `index.html` 同级。
+- 构建：`node src/build.js` → 输出 `dist/xz_v61.html`（v61 起默认 terser + CSS 轻量压缩，会打印压缩前后 bytes/gzip/brotli 与 `!important` 门禁结果；`node src/build.js --raw` 出未压缩版；依赖 `cd _v59 && npm i terser`）。本地预览需要把 `data/` 目录放在 `index.html` 同级。
 - 控制台可用调试入口：`__xzV57._t.diagData()`（自检数据）、`XZPatch.list`（补丁状态，含 `ui58`/`ui59`）、`xzDiagOpen()`（自检面板）、`__xzV56._t`（v56 子模块）、`__xzV58`（v58 视觉层状态）、`__xzV59`（v59 懒加载状态）、`xzLoadData("en"|"desc")`（手动预取懒加载数据）。

@@ -12202,8 +12202,28 @@ function enKyEx2(it){
   const t = templates[enKyHash(w + "|" + cn) % templates.length];
   return { en:t[0], zh:t[1] };
 }
+/* v61: 例句里的目标词高亮（真实例句 ② 位用；词形含 s/es/ed/d/ing/ly 屈折，找不到时退回词干前缀） */
+function enHlWord(text, word){
+  const w = String(word || "").trim().toLowerCase();
+  const src = esc(text || "");
+  if (w.length < 3) return src;
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  let hit = null;
+  try {
+    const base = escRe(w);
+    let re = new RegExp("\\b" + base + "(?:s|es|ed|d|ing|ly)?\\b", "i");
+    let m = src.match(re);
+    if (!m && w.length >= 5) { re = new RegExp("\\b" + escRe(w.slice(0, Math.max(4, w.length - 3))) + "[a-z]*\\b", "i"); m = src.match(re); }
+    if (m) hit = m[0];
+  } catch (e) { hit = null; }
+  if (!hit) return src;
+  let n = 0;
+  const gre = new RegExp("\\b" + escRe(hit) + "\\b", "gi");
+  return src.replace(gre, function (s, off, whole) { n++; return n <= 2 ? '<em class="ky-hl">' + s + "</em>" : s; });
+}
 function enKyExampleHtml(en, zh, word, isFirst){
-  return `<div class="ky-ex"><button type="button" class="ky-ex-say" data-ky-say="${esc(en)}" title="朗读例句">🔊</button><div><b>${isFirst ? "① " : "② "}${esc(en || "")}</b><span>${esc(zh || "")}</span></div></div>`;
+  const enHtml = isFirst ? esc(en || "") : enHlWord(en || "", word);
+  return `<div class="ky-ex"><button type="button" class="ky-ex-say" data-ky-say="${esc(en)}" title="朗读例句">🔊</button><div><b>${isFirst ? "① " : "② "}${enHtml}</b><span>${esc(zh || "")}</span></div></div>`;
 }
 function enKyCardHtml(it){
   const w = it.w || "", learned = enLearned.has(w);
@@ -12357,7 +12377,7 @@ function renderEnglish(){
   if (enZone !== "words" && enZone !== "read") enZone = "words";
   /* v60: 阅读拓展（文章 / 番剧文化 / 原话台词 / 专区指南 + 六级词库）整块按需加载，不进首屏 */
   if (enZone === "read" && !window.__xzEnReadReady && window.xzLoadData){
-    main.innerHTML = '<div class="xz-en-loading" role="status" aria-live="polite"><div class="xz-en-loading-in"><b>正在加载阅读拓展…</b><span>作品专区 · 番剧文化 · 原话台词 · 小测验（首次约 0.9MB，之后走浏览器缓存）</span></div></div>';
+    main.innerHTML = '<div class="xz-en-loading" role="status" aria-live="polite"><div class="xz-en-loading-in"><b>正在加载阅读拓展…</b><span>作品专区 · 番剧文化 · 原话台词 · 小测验（首次约 0.9MB / gzip 约 220KB，之后走浏览器缓存）</span></div></div>';
     window.xzLoadData("en:read").then(function () {
       if (typeof tab === "undefined" || tab === "english") renderEnglish();
     }, function () {
@@ -12381,7 +12401,7 @@ function renderEnglish(){
       <div class="en-glow"></div>
       <div class="en-hero-top"><span class="hh-crest">POSTGRAD ENGLISH</span><span class="en-date">${now.getMonth() + 1}月${now.getDate()}日 · 考研英语单词本</span></div>
       <h2 class="serif">考研英语 · 单词本</h2>
-      <p>每周 200 词一组 · 可浏览、模糊中文、标记学会与筛选 · 每个单词 2 个例句 · 阅读拓展区保持不变</p>
+      <p>每周 200 词一组 · 可浏览、模糊中文、标记学会与筛选 · 每个单词 2 条例句（① 二次元语境 + ② 真实例句）</p>
       <div class="en-stats">
         <div><b>${total}</b><span>考研词库</span></div>
         <div><b>${weeks.length}</b><span>周分组</span></div>
