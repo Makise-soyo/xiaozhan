@@ -1,4 +1,5 @@
 # soyorin v61 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
 # v61 整包：src/ + data/(en-*) + dist/xz_v61.html + README.md + tools/（不含 .github/）
+# retrigger after workflow yaml fix
 https://aka.doubaocdn.com/s/p6GnTLcpRV => @tar
