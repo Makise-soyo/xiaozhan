@@ -72,9 +72,10 @@ jobs:
 
       - name: Marker check
         run: |
+          # 注意：这里的标记必须对 terser 压缩产物友好——别写带空格的赋值（window.__xzV55 = true 会被压成 =!0），只查标识符 / 属性名 / 字符串字面量
           set -euo pipefail
           f=/tmp/xz_new.html
-          for m in "window.__xzV55 = true" "muLyricEnsure" "xzGuideMaybeAuto" "ciChatEmojiToggle" "xzToggleSkinLock" "xzUpdateMediaSession" "xzMembersLivePaint" 'id="xzV56Script"' "window.__xzV56" "homeAnimeCard" 'id="xzV57Script"' "window.__xzV57" "XZPatch" "xzHomeBar" 'id="xzV58Style"' 'id="xzV58Script"' "window.__xzV58"; do
+          for m in "window.__xzV55" "muLyricEnsure" "xzGuideMaybeAuto" "ciChatEmojiToggle" "xzToggleSkinLock" "xzUpdateMediaSession" "xzMembersLivePaint" 'id="xzV56Script"' "window.__xzV56" "homeAnimeCard" 'id="xzV57Script"' "window.__xzV57" "XZPatch" "xzHomeBar" 'id="xzV58Style"' 'id="xzV58Script"' "window.__xzV58"; do
             grep -qF -- "$m" "$f" || { echo "MISSING marker: $m"; exit 1; }
           done
           if [ "$XZ_SRC" = "dist62" ] || [ "$XZ_SRC" = "dist61" ] || [ "$XZ_SRC" = "dist60" ] || [ "$XZ_SRC" = "dist59" ]; then
@@ -115,7 +116,7 @@ jobs:
             exit 0
           fi
           if [ "$XZ_SRC" = "dist62" ]; then
-            git commit -m "Deploy soyorin v62 from dist/xz_v62.html: frequency-sorted kaoyan words, study heatmap + 20-week grid, resume/recall/word-tap speak, empty-state CTAs, mobile 5-tab bottom bar"
+            git commit -m "Deploy soyorin v62 from dist/xz_v62.html: frequency-sorted 3845 kaoyan words, study heatmap + 20-week grid, resume/recall/word-tap speak, empty-state CTAs, mobile 5-tab bottom bar"
           elif [ "$XZ_SRC" = "dist61" ]; then
             git commit -m "Deploy soyorin from dist/xz_v61.html (v62 dist missing)"
           elif [ "$XZ_SRC" = "dist60" ]; then
