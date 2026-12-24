@@ -3,7 +3,8 @@ name: xz-ingest
 # 用途：把上传到 CDN 的大文件（整包 / 数据文件 / 源码包）写进仓库并同步发布，
 #       全程在 Actions 里完成，不需要本地 git 凭据。
 # 触发：push 了 `_ingest/queue.txt`（每行一条：`CDN链接 => 仓库相对路径`，或 `CDN链接 => @tar` 表示整包 tar.gz 解压到仓库根），或手动 workflow_dispatch。
-# 注意：用 GITHUB_TOKEN 的 push 不会再触发 xz-deploy，所以这里下载完会顺手把 dist/xz_v59.html 同步到 index.html。
+# 注意：用 GITHUB_TOKEN 的 push 不会再触发 xz-deploy，所以这里下载完会顺手把最新 dist/xz_v*.html 同步到 index.html（v60 优先）。
+# 注意：tar 包里不要带 .github/workflows/*（GITHUB_TOKEN 没有 workflows 权限，带了会被拒 push；workflow 改动请直接走 GitHub 网页/连接器）。
 
 on:
   push:
@@ -51,12 +52,16 @@ jobs:
             echo "  $dest  $(wc -c < "$dest") bytes"
           done
 
-      - name: Syntax check inline scripts (when dist/xz_v59.html present)
-        if: hashFiles('dist/xz_v59.html') != ''
+      - name: Syntax check inline scripts (latest dist/xz_v60.html, else xz_v59.html)
         run: |
-          node - <<'NODE'
+          set -euo pipefail
+          F=""
+          if [ -s dist/xz_v60.html ]; then F=dist/xz_v60.html; elif [ -s dist/xz_v59.html ]; then F=dist/xz_v59.html; fi
+          if [ -z "$F" ]; then echo "no dist html, skip syntax check"; exit 0; fi
+          echo "checking $F"
+          F="$F" node - <<'NODE'
           const fs = require('fs');
-          const html = fs.readFileSync('dist/xz_v59.html', 'utf8');
+          const html = fs.readFileSync(process.env.F, 'utf8');
           const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
           let m, i = 0, bad = 0;
           while ((m = re.exec(html))) {
@@ -71,10 +76,13 @@ jobs:
           console.log('inline scripts checked:', i);
           NODE
 
-      - name: Sync index.html from dist and push
+      - name: Sync index.html from newest dist and push
         run: |
           set -euo pipefail
-          if [ -s dist/xz_v59.html ]; then
+          if [ -s dist/xz_v60.html ]; then
+            cp dist/xz_v60.html index.html
+            echo "index.html <- dist/xz_v60.html"
+          elif [ -s dist/xz_v59.html ]; then
             cp dist/xz_v59.html index.html
             echo "index.html <- dist/xz_v59.html"
           fi
@@ -86,4 +94,10 @@ jobs:
             exit 0
           fi
           git commit -m "ingest: sync files from CDN queue (src / data / dist / docs)"
-          git push origin main
+          for i in 1 2 3; do
+            if git push origin main; then echo "pushed (try $i)"; exit 0; fi
+            echo "push rejected, rebase on origin/main (try $i)"
+            git pull --rebase origin main || true
+            sleep 3
+          done
+          exit 1
