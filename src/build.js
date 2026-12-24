@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// soyorin 构建：src/template.html + src/blocks/** → dist/xz_v61.html
+// soyorin 构建：src/template.html + src/blocks/** → dist/xz_v62.html
 // v61 起默认做「构建期压缩」：内联 JS 用 terser（toplevel 不混淆，保留全部全局函数/变量名给补丁层与内联 onclick 用），
 // CSS 做轻量压缩（去注释 / 合并空白 / 去分隔符旁空白）。加 `--raw` 可输出未压缩版（调试用）。
 const fs = require('fs'); const path = require('path'); const zlib = require('zlib');
@@ -7,7 +7,7 @@ const SRC = __dirname; const ROOT = path.resolve(SRC, '..');
 const ARGS = process.argv.slice(2);
 const RAW = ARGS.includes('--raw');
 const OUT_ARG = ARGS.find(a => !a.startsWith('--'));
-const OUT = OUT_ARG ? path.resolve(OUT_ARG) : path.join(ROOT, 'dist', 'xz_v61.html');
+const OUT = OUT_ARG ? path.resolve(OUT_ARG) : path.join(ROOT, 'dist', 'xz_v62.html');
 
 const gzipOf = s => zlib.gzipSync(Buffer.from(s, 'utf8'), { level: 9 }).length;
 

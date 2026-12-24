@@ -68,6 +68,14 @@
 
 ## 版本记录
 
+- **v62（词频排序 + 学习足迹 + 英语手 P0 + 手机底栏 + 空状态按钮，`<style id="xzV62Style">` / `<script id="xzV62Script">`）**：
+  - **考研 3845 词按综合词频重排**：用 wordfreq 3.1.1 的 `zipf_frequency(w,'en')` 打分（先试过 OpenSubtitles 字幕词表，top 全是 really/god/guy/hell 口语词，不适合考研词书，弃用），zipf 降序、同分按原字母序；第 1 周前 5 个词 = more / really / being / best / between，末尾 operation / organization。`freq` 标签从一律「考研高频」改成 `核心 #1..500` / `高频 #501..1500` / `常考 #1501..3000` / `进阶 #3001..3845`（名次与顺序一致）。重生成 `data/en-meta.js` + `data/en-ky-00..19.js`（20 周 = 19×200 + 45，例句 3845/3845 全保留）。
+  - **学习页「学习足迹」面板**（插在考研单词本上方）：左「近 18 周打卡热力图」（18 列 × 7 行，颜色分档 l1–l4、今日描边、悬停看日期与词数），右 KPI（连续打卡 / 累计打卡 / 近 18 周活跃天数 / 近 18 周学词 / 今日词数）；下方「20 周词书」网格（虚线空框 = 还没开学，金色描边 = 当前周，青 = 在学，绿 = 学完；每格显示已学/总数 + 进度条），点格子直接跳到那一周并加载对应 `en-ky-NN.js`。日志存 localStorage `xzEngLog`（`{日期:{n:当天学会数,w:{词:1}}}`），只在标记学会时写。
+  - **英语手 P0**：①「继续上次」条（`xz62KyPos`{w,p,t}）——翻页 / 标记学会 / 本页全标 / 抽查才记录位置，单纯切周查看不覆盖，回到原位后条自动消失；② 回想模式（工具栏开关，`xzEngKyRecall`，遮住中文释义和两例句，点单张卡的遮罩翻开）；③ 点单词本身用 enSpeak 发音（鼠标手型）；④「未学会」筛选回归确认（199 词 → 9 页、本页 0 张已学会卡）。
+  - **社交区空状态 → 一句人话 + 行动按钮**：相册 / 评分榜 / 留言墙 / 成员 / 动态 的真实空状态统一追加 `.xz62-ecta` 按钮组（去动漫挑一部、去相册、上传第一张照片…），每页只挂一组；用 `MutationObserver`（100ms 防抖）等异步渲染完再挂。顺手修了聊动漫的旧竞态：`renderExchange` 异步返回时 `#xBody` 已被切走会抛 TypeError，现在 `drawWallPage / drawReqPage / drawScenePage / drawFilePage` 先判空。
+  - **手机端（≤979px）底部 5 格导航 `#xz62MBar`**：首页 / 动漫 / 音乐 / 学习 / 更多；「更多」抽屉 `#xz62More` 5 组 16 个子入口（社交 4 / 动漫 4 / 影视 3 / 音乐 4 / 学习 1），当前页高亮；非主入口页（留言墙、相册、动态、成员、榜单…）高亮「更多」。旧 `.bnav` 手机端隐藏、桌面端保持原侧栏；登录卡不显示底栏。
+  - 体积：v62 首屏 1,361,385 B / gzip 379,208 / brotli 292,244（v61 为 1,339,121 / 372,355）；英语角首次仍只拉 `en-meta.js`（gzip 15.8KB）+ `en-ky-00.js`（gzip 24.3KB）。
+  - 工程：`src/blocks/24.v62.css` + `25.v62.js`；`src/build.js` 默认输出 `dist/xz_v62.html`；`tools/pw_v62_test.py` 28 项本机回归全过（含 390px 手机底栏与抽屉、空状态、全 tab 冒烟无 pageerror）。
 - **v61（构建期压缩 + 例句高亮，`<style id="xzV61Style">` / `<script id="xzV61Script">`）**：
   - 首屏 gzip 终于进 400KB：`src/build.js` 默认做「构建期压缩」——12 个内联 `<script>` 用 terser（`toplevel:false`，只压局部变量名、保留全部顶层函数/变量名给补丁层与内联 `onclick`），13 个 `<style>` 做轻量压缩（去注释 / 合并空白 / 去 `{}:;,>` 旁空白），`<html>` 加 `data-xz-min="1"`。未压缩 1,542,352 B / gzip 424,443 → 压缩后 **1,339,121 B / gzip 372,355 / brotli 287,741**（gzip −52KB，−12.2%）。`node src/build.js --raw` 可出未压缩版调试；terser 不在 `node_modules` 时自动降级为未压缩并提示（`cd _v59 && npm i terser`）。
   - 考研单词本 ② 位真实例句**高亮命中的目标词**：`enHlWord(text, word)` 支持 `s/es/ed/d/ing/ly` 屈折与词干前缀回退，命中包 `<em class="ky-hl">`（金色底 + 加粗，浅色 sakura 皮肤另配色），每句最多高亮 2 处；① 位二次元例句不高亮。
@@ -94,5 +102,5 @@
 ## 本地调试
 
 - 直接用浏览器打开 `index.html` 可看静态界面；登录 / 实时同步依赖线上域名与 Supabase，建议直接访问线上地址并开控制台。
-- 构建：`node src/build.js` → 输出 `dist/xz_v61.html`（v61 起默认 terser + CSS 轻量压缩，会打印压缩前后 bytes/gzip/brotli 与 `!important` 门禁结果；`node src/build.js --raw` 出未压缩版；依赖 `cd _v59 && npm i terser`）。本地预览需要把 `data/` 目录放在 `index.html` 同级。
+- 构建：`node src/build.js` → 输出 `dist/xz_v62.html`（v61 起默认 terser + CSS 轻量压缩，会打印压缩前后 bytes/gzip/brotli 与 `!important` 门禁结果；`node src/build.js --raw` 出未压缩版；依赖 `cd _v59 && npm i terser`）。本地预览需要把 `data/` 目录放在 `index.html` 同级。
 - 控制台可用调试入口：`__xzV57._t.diagData()`（自检数据）、`XZPatch.list`（补丁状态，含 `ui58`/`ui59`）、`xzDiagOpen()`（自检面板）、`__xzV56._t`（v56 子模块）、`__xzV58`（v58 视觉层状态）、`__xzV59`（v59 懒加载状态）、`xzLoadData("en"|"desc")`（手动预取懒加载数据）。

@@ -39,6 +39,25 @@ function main() {
   });
   console.log('ex2 filled:', filled, '/', EN_KAOYAN_NEW.length, 'missing:', missing.length, missing.slice(0, 10).join(','));
 
+  // ---- v62: 考研词按「综合词频」从高到低重排（不再按首字母）----
+  // 词频来源：wordfreq 3.1.1 的 en zipf 值（Wikipedia + OpenSubtitles + Twitter 等多语料加权，越高越高频），
+  // 由 tools/en_freq_wordfreq.py 预计算到 tools/en_freq_wordfreq.txt（每行：word<TAB>zipf，原首字母序）。
+  // 排序：zipf 降序；同分按原字母序（稳定）。同时把原来一律是「考研高频」的 freq 标签改成按排名的真实分档：
+  //   核心(前 500) / 高频(前 1500) / 常考(前 3000) / 进阶(其余) + 名次序号（如「核心 #1」）。
+  const freqPath = path.join(__dirname, 'en_freq_wordfreq.txt');
+  if (!fs.existsSync(freqPath)) { console.error('MISSING tools/en_freq_wordfreq.txt（先跑 node tools/dump_ky_words.cjs && python tools/en_freq_wordfreq.py）'); process.exit(1); }
+  const zipfMap = new Map();
+  fs.readFileSync(freqPath, 'utf8').split('\n').forEach(line => { const p = line.split('\t'); if (p[0]) zipfMap.set(p[0], parseFloat(p[1]) || 0); });
+  const ranked = EN_KAOYAN_NEW.map((it, idx) => ({ it, idx, z: zipfMap.has(it.w) ? zipfMap.get(it.w) : -1 }));
+  const noScore = ranked.filter(x => x.z < 0).length;
+  ranked.sort((a, b) => (b.z - a.z) || (a.idx - b.idx));
+  ranked.forEach((x, i) => {
+    x.it.freq = (i < 500 ? '核心' : i < 1500 ? '高频' : i < 3000 ? '常考' : '进阶') + ' #' + (i + 1);
+    EN_KAOYAN_NEW[i] = x.it;
+  });
+  const topN = 12;
+  console.log('v62 freq sort (wordfreq zipf): scored=' + (ranked.length - noScore) + ' unscored=' + noScore + ' | top' + topN + '=' + EN_KAOYAN_NEW.slice(0, topN).map(x => x.w + '(' + x.freq + ')').join(' ') + ' | last3=' + EN_KAOYAN_NEW.slice(-3).map(x => x.w + '(' + x.freq + ')').join(' '));
+
   const written = [];
   const writeFile = (name, content) => { fs.writeFileSync(path.join(DATA, name), content, 'utf8'); written.push([name, Buffer.byteLength(content, 'utf8'), gz(content)]); };
 

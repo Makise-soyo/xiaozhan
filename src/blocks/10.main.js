@@ -12401,7 +12401,7 @@ function renderEnglish(){
       <div class="en-glow"></div>
       <div class="en-hero-top"><span class="hh-crest">POSTGRAD ENGLISH</span><span class="en-date">${now.getMonth() + 1}月${now.getDate()}日 · 考研英语单词本</span></div>
       <h2 class="serif">考研英语 · 单词本</h2>
-      <p>每周 200 词一组 · 可浏览、模糊中文、标记学会与筛选 · 每个单词 2 条例句（① 二次元语境 + ② 真实例句）</p>
+      <p>按综合词频从高到低排（最高频在第 1 周）· 每周 200 词一组 · 可模糊中文 / 回想模式 / 标记学会与筛选 · 每个单词 2 条例句（① 二次元语境 + ② 真实例句）</p>
       <div class="en-stats">
         <div><b>${total}</b><span>考研词库</span></div>
         <div><b>${weeks.length}</b><span>周分组</span></div>
