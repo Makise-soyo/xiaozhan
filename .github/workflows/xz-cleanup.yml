@@ -1,0 +1,30 @@
+name: xz-cleanup
+
+# 一次性清理：把误提交的 v63/ 暂存目录（上一次 tar 带了一层外层目录）从仓库移除
+on:
+  push:
+    paths:
+      - '.github/workflows/xz-cleanup.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove stray v63/ folder
+        run: |
+          set -euo pipefail
+          if [ ! -d v63 ]; then echo "no v63 dir, nothing to do"; exit 0; fi
+          git rm -r -q v63
+          git config user.name "Doubao Agent"
+          git config user.email "agent@example.com"
+          git commit -m "chore: remove stray v63/ staging folder (tar extracted one level too deep)"
+          for i in 1 2 3; do
+            if git push origin main; then echo "pushed (try $i)"; exit 0; fi
+            git pull --rebase origin main || true
+            sleep 3
+          done
+          exit 1
