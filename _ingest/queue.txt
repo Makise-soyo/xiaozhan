@@ -1,4 +1,5 @@
 # soyorin v63 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
 # v63 整包：dist/xz_v63.html + src/(含 26.v63.css / 27.v63.js) + data/ + README.md + tools/(v63 测试)（不含 .github/，tar 内容直接在包根）
-https://aka.doubaocdn.com/s/R4Ty3W82L2 => @tar
+# 第 2 版：点歌台读取失败（未登录/RLS）时也展示 KTV 规则提示条
+https://aka.doubaocdn.com/s/EYCnU78JbU => @tar
