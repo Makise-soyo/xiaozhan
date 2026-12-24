@@ -52,7 +52,7 @@ jobs:
             echo "  $dest  $(wc -c < "$dest") bytes"
           done
 
-      - name: Syntax check inline scripts (latest dist: v61 > v60 > v59)
+      - name: "Syntax check inline scripts — latest dist (v61 > v60 > v59)"
         run: |
           set -euo pipefail
           F=""
