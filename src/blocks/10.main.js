@@ -12186,6 +12186,8 @@ function enKyWeeks(){ const L = enKyList(), out = []; for (let i = 0; i < L.leng
 function enKyWeekNo(){ const n = enKyWeeks().length; return Math.min(Math.max(0, enKyWeek || 0), Math.max(0, n - 1)); }
 function enKyHash(s){ let h = 2166136261; s = String(s || ""); for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function enKyEx2(it){
+  /* v60: 优先用真实双语例句（词库里的 en2 / zh2，来自词典语料，按考研阅读风格挑选）；只有缺失时才退回模板 */
+  if (it && it.en2) return { en: it.en2, zh: it.zh2 || "", real: true };
   const w = it.w || "", cn = it.cn || "";
   const templates = [
     ["The passage uses the word \"" + w + "\" to support its main argument.", "这篇文章用“" + w + "”一词来支持它的中心论点。"],
@@ -12248,7 +12250,23 @@ function drawEnKyBook(host){
   if (!host) return;
   const weeks = enKyWeeks();
   let wi = enKyWeekNo(); enKyWeek = wi;
-  const week = weeks[wi] || [];
+  /* v60: 考研词库按周拆块懒加载 —— 当前周还没下载时先出占位，load 完 enMergeKyWeek 再重画 */
+  const fullWeek = (EN_KY_WEEKS && EN_KY_WEEKS[wi]) || null;
+  if (!fullWeek){
+    if (!window.xzLoadData){ host.innerHTML = ""; return; }
+    host.innerHTML = '<div class="xz-en-loading" role="status" aria-live="polite"><div class="xz-en-loading-in"><b>正在加载第 ' + (wi + 1) + ' 周词库…</b><span>每周约 200 词（含 2 条例句），下载一次后会缓存在浏览器里</span></div></div>';
+    window.xzLoadData("ky:" + wi).then(function () {
+      if (typeof tab === "undefined" || tab !== "english" || enZone !== "words") return;
+      const h = document.getElementById("enBody"); if (h) drawEnKyBook(h);
+    }, function () {
+      if (typeof tab === "undefined" || tab !== "english" || enZone !== "words") return;
+      const h = document.getElementById("enBody"); if (!h) return;
+      h.innerHTML = '<div class="xz-en-loading" role="status" aria-live="polite"><div class="xz-en-loading-in xz-en-err"><b>第 ' + (wi + 1) + ' 周词库没加载出来</b><span>可能是网络波动，点一下重试</span><button type="button" class="xz-en-retry" id="xzKyRetry">重试</button></div></div>';
+      const b = document.getElementById("xzKyRetry"); if (b) b.onclick = function () { drawEnKyBook(h); };
+    });
+    return;
+  }
+  const week = fullWeek;
   const total = enKyList().length;
   const totalLearned = enKyList().filter(it => enLearned.has(it.w)).length;
   const weekLearned = week.filter(it => enLearned.has(it.w)).length;
@@ -12337,6 +12355,18 @@ function renderEnglish(){
   const main = document.getElementById("main");
   if (!main) return;
   if (enZone !== "words" && enZone !== "read") enZone = "words";
+  /* v60: 阅读拓展（文章 / 番剧文化 / 原话台词 / 专区指南 + 六级词库）整块按需加载，不进首屏 */
+  if (enZone === "read" && !window.__xzEnReadReady && window.xzLoadData){
+    main.innerHTML = '<div class="xz-en-loading" role="status" aria-live="polite"><div class="xz-en-loading-in"><b>正在加载阅读拓展…</b><span>作品专区 · 番剧文化 · 原话台词 · 小测验（首次约 0.9MB，之后走浏览器缓存）</span></div></div>';
+    window.xzLoadData("en:read").then(function () {
+      if (typeof tab === "undefined" || tab === "english") renderEnglish();
+    }, function () {
+      if (typeof tab !== "undefined" && tab !== "english") return;
+      main.innerHTML = '<div class="xz-en-loading" role="status" aria-live="polite"><div class="xz-en-loading-in xz-en-err"><b>阅读拓展没加载出来</b><span>可能是网络波动，点一下重试</span><button type="button" class="xz-en-retry" id="xzEnReadRetry">重试</button></div></div>';
+      var b = document.getElementById("xzEnReadRetry"); if (b) b.onclick = function () { renderEnglish(); };
+    });
+    return;
+  }
   const now = new Date();
   const weeks = enKyWeeks();
   const total = enKyList().length;
@@ -12356,8 +12386,8 @@ function renderEnglish(){
         <div><b>${total}</b><span>考研词库</span></div>
         <div><b>${weeks.length}</b><span>周分组</span></div>
         <div><b id="enLearnedN">${learnedN}</b><span>已学会</span></div>
-        <div><b>${EN_READING.length}</b><span>精读文章</span></div>
-        <div><b>${EN_CULTURE.length}</b><span>番剧档案</span></div>
+        <div><b>${enContentCount("reading", EN_READING)}</b><span>精读文章</span></div>
+        <div><b>${enContentCount("culture", EN_CULTURE)}</b><span>番剧档案</span></div>
       </div>
     </div>
     <div class="en-zones two">
@@ -12759,7 +12789,7 @@ function enWrongGet(){
 function enWrongSave(a){ try{ localStorage.setItem("xzEngQuizWrong", JSON.stringify(a)); }catch(e){} }
 function enFindWord(w){
   const all = EN_WORDS.concat(EN_BOOKS.cet4.list, EN_BOOKS.cet6.list, EN_BOOKS.kaoyan.list);
-  return all.filter(x => x.w === w)[0] || null;
+  return all.filter(x => x.w === w && !x.stub)[0] || null; /* v60: 跳过考研索引占位对象 */
 }
 function enQuizCommitWrong(){
   const Q = enQuiz; if (!Q || Q.wrongCommitted) return;
@@ -12773,6 +12803,12 @@ function enQuizCommitWrong(){
 
 function enQuizStart(mode){
   mode = mode === "basic" ? "basic" : mode === "wrong" ? "wrong" : mode === "listen" ? "listen" : "book";
+  /* v60: 词书数据按块懒加载（cet4 单独一块；cet6 在阅读拓展块里），没到位先补拉再开局 */
+  if (mode !== "basic" && mode !== "wrong" && window.xzLoadData){
+    const bkq = enGetBook();
+    const need = (bkq === "cet4" && !EN_CET4_NEW.length) ? "en:cet4" : (bkq === "cet6" && !EN_CET6.length) ? "en:read" : null;
+    if (need){ window.xzLoadData(need).then(() => enQuizStart(mode), () => toast("词库没加载出来，稍后再试")); return; }
+  }
   let bank;
   if (mode === "wrong"){
     bank = enWrongGet().map(enFindWord).filter(Boolean);
@@ -12813,6 +12849,11 @@ function enQuizStart(mode){
 /* ---- 拼写挑战：听发音 + 看中文 + 例句挖空 → 输入单词 ---- */
 function enSpellStart(bkMode){
   bkMode = bkMode === "basic" ? "basic" : "book";
+  if (bkMode === "book" && window.xzLoadData){
+    const bkq = enGetBook();
+    const need = (bkq === "cet4" && !EN_CET4_NEW.length) ? "en:cet4" : (bkq === "cet6" && !EN_CET6.length) ? "en:read" : null;
+    if (need){ window.xzLoadData(need).then(() => enSpellStart(bkMode), () => toast("词库没加载出来，稍后再试")); return; }
+  }
   const bank = bkMode === "basic" ? EN_WORDS : enBookList(enGetBook());
   const picked = enQuizShuffle(bank).slice(0, 10);
   const list = picked.map(w => ({ type: "spell", w: w.w, ans: w.w, cn: w.cn, pos: w.pos || "", ipa: w.ipa || "", en: w.en || "", zh: w.zh || "" }));
@@ -13016,6 +13057,35 @@ let EN_READING = [];
 let EN_CET4_NEW = [];
 let EN_KAOYAN_NEW = [];
 
+/* ===== v60: 英语词库拆块懒加载（索引 / 周块 / 阅读拓展 / 四级）=====
+   data/en-meta.js    → EN_KY_INDEX(3845 个考研词，按周顺序) + EN_EN_COUNTS(各块条数)；考研词表先以占位对象放进 EN_BOOKS.kaoyan.list
+   data/en-ky-XX.js   → EN_KY_WEEKS[wi]（enRowPack 解包后的 200 个完整词条），onload 后 enMergeKyWeek(wi) 合并进 EN_BOOKS.kaoyan.list
+   data/en-read.js    → 阅读拓展 + 六级词库（EN_CET6 / EN_CET6_MAP / EN_CET6_RE）
+   data/en-cet4.js    → 四级词库（仅 cet4 词书测验时加载） */
+let EN_KY_INDEX = [];
+let EN_KY_STUB = {};
+let EN_KY_BY_WORD = {};
+let EN_KY_WEEKS = [];
+let EN_EN_COUNTS = null;
+/* 紧凑行格式解包：w, ipa, pos, cn, freq, en, zh, frm/src, alt(|分隔), note, book, work, en2, zh2 */
+function enRowPack(rows){
+  return rows.map(function (r) {
+    var o = { w: r[0], ipa: r[1], pos: r[2], cn: r[3], freq: r[4], en: r[5], zh: r[6], frm: r[7], src: r[7], alt: (r[8] ? String(r[8]).split("|").filter(Boolean) : []), note: r[9], book: r[10] };
+    if (r[11]) o.work = r[11];
+    if (r[12]) { o.en2 = r[12]; o.zh2 = r[13] || ""; }
+    return o;
+  });
+}
+function enMergeKyWeek(wi){
+  var wk = EN_KY_WEEKS[wi]; if (!wk) return false;
+  wk.forEach(function (it) { EN_KY_BY_WORD[it.w] = it; });
+  EN_KAOYAN_NEW = EN_KY_INDEX.map(function (w) { return EN_KY_BY_WORD[w] || EN_KY_STUB[w]; });
+  EN_BOOKS.kaoyan.list = EN_KAOYAN_NEW;
+  try { enUpgradeExamples(); } catch (e) {}
+  return true;
+}
+function enContentCount(k, arr){ return (arr && arr.length) ? arr.length : ((EN_EN_COUNTS && EN_EN_COUNTS[k]) || 0); }
+
 
 /* ===== 词库扩充：四六级 / 考研常见重点词（官方原片 · 官方资料 · 同人讨论语境） ===== */
 
@@ -13152,6 +13222,8 @@ function enGetBook(){
     try{ b = localStorage.getItem("xzEngBook") || "cet6"; }catch(e){}
     enBook = EN_BOOKS[b] ? b : "cet6";
   }
+  /* v60: 考研词库按周拆块后，旧「词书测验」路径用 cet6（考研单词本自己有周内抽查 + 模糊释义） */
+  if (enBook === "kaoyan") enBook = "cet6";
   return enBook;
 }
 function enSetBook(b){ if (EN_BOOKS[b]){ enBook = b; try{ localStorage.setItem("xzEngBook", b); }catch(e){} } }

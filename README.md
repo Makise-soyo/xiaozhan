@@ -68,6 +68,12 @@
 
 ## 版本记录
 
+- **v60（英语题库拆块 + 真实第二例句，`<script id="xzV60Script">` 接管 `window.xzLoadData`）**：
+  - 英语词库彻底拆细：旧的 `data/en-banks.js`（2.9MB 单文件，gzip 537KB）拆成——`data/en-meta.js`（39KB / gzip 14KB：考研词表 3845 词索引 + 各块条数）、`data/en-ky-00.js … en-ky-19.js`（考研词库按周 20 块，每块 200 词，单块 gzip 23–31KB）、`data/en-read.js`（659KB 字符 / gzip 218KB：阅读文章 / 番剧文化 / 原话台词 / 专区指南 / 入门词 / 短语，含六级词库 2292 词与 `EN_CET6_MAP/RE` 重算）、`data/en-cet4.js`（gzip 138KB：四级词库 2946 词，仅 cet4 词书测验时才拉）。
+  - 打开英语角的首次下载从 **gzip 537KB → ≈ 44.5KB**（en-meta + 当前周 en-ky-00；原 2.9MB 单文件不再请求）；切周只拉那一周（慢网有「正在加载第 N 周词库…」占位 + 失败重试）；切「阅读拓展」才拉 en-read.js（占位「正在加载阅读拓展…」+ 重试）；词书测验选 cet4 才拉 en-cet4.js；考研词库在 `EN_BOOKS.kaoyan.list` 里先放 3845 个占位对象保持周分组 / 计数 / 已学统计，周块到货后 `enMergeKyWeek` 原地填实。`enGetBook()` 把旧「词书测验」的 kaoyan 词书导向 cet6（考研单词本自带周内随机抽查）。
+  - 代价如实说明：考研词库新增 3845 条**真实**第二例句后，考研整本 gzip 从约 211KB 升到约 436KB（总量 839KB），但首屏只付 44.5KB，其余按周用多少拉多少。
+  - 第二例句：`enKyEx2` 原先是 8 条硬模板（"The passage uses the word …" 之类）按词哈希轮换；v60 改为用词典公开例句（英文 18–160 字符、必须高亮命中词形、过滤敏感/娱乐八卦句、优先 45–105 字符中等句长，去重）预先写入每个考研词的 `en2 / zh2`，卡片 ② 位显示真实双语例句；只有缺失时才回退旧模板。数据由 `tools/build_en_ex2.cjs`、`ex2_dedupe.cjs`、`split_en.cjs` 生成。
+  - 工程：`src/blocks/22.v60.js` + `template.html` 加 `xzV60Script` 块；`src/build.js` 输出 `dist/xz_v60.html`；`xz-deploy.yml` 优先 `dist/xz_v60.html`（> v59 > CDN），并校验 `data/en-meta.js / en-ky-00.js / en-ky-19.js / en-read.js / en-cet4.js` 存在；`xz-ingest.yml` 语法检查与 index 同步同样按 `xz_v60.html` 优先；`tools/pw_v60_test.py` 19 项本机回归全过。
 - **v59（发布与加载治理层，无新功能）**：
   - 首屏：整包 4,527,301 → 1,531,413 字节（gzip 1,016,607 → 421,032；brotli ≈ 320 KB）。英语词库 `data/en-banks.js`（2.9MB）与番剧简介 `data/anime-desc.js`（118KB）改为按需加载：`window.xzLoadData("en"|"desc")` → 进英语角显示「正在加载英语题库…」占位（失败可重试）、进动漫页预取简介、详情弹层异步补上（含重算 `EN_CET6_MAP/RE` 与重跑例句升级 IIFE）。
   - 外部依赖兜底：封面图失败→「封面暂缺」SVG 占位（深/浅两套，接管主脚本的 1×1 透明兜底并清 `display:none`）；字体栈补 CJK 回退；模板补 `preconnect` 到 `miaoda.feishu.cn`。

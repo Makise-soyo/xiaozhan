@@ -31,7 +31,7 @@
     if (!main) return;
     main.innerHTML = '<div class="xz-en-loading" role="status" aria-live="polite"><div class="xz-en-loading-in' + (err ? ' xz-en-err' : '') + '">' +
       (err ? '<b>英语题库暂时没加载出来</b><span>可能是网络波动，点一下重试</span><button type="button" class="xz-en-retry" id="xzEnRetry">重试</button>'
-           : '<b>正在加载英语题库…</b><span>第一次打开需要下载约 2.9MB 词库（考研 / 四级 / 六级 + 阅读 + 台词），之后走浏览器缓存</span>') +
+           : '<b>正在加载英语题库…</b><span>v60 起只先下载「考研词表索引 + 当前这一周」（约 110KB），其余周和阅读拓展用到哪块下哪块</span>') +
       '</div></div>';
     if (err) { var b = document.getElementById("xzEnRetry"); if (b) b.onclick = function () { window.renderEnglish(); }; }
   }

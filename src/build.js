@@ -2,7 +2,7 @@
 // soyorin 构建：src/template.html + src/blocks/** → dist/xz_v59.html
 const fs = require('fs'); const path = require('path'); const zlib = require('zlib');
 const SRC = __dirname; const ROOT = path.resolve(SRC, '..');
-const OUT = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'dist', 'xz_v59.html');
+const OUT = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'dist', 'xz_v60.html');
 let html = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8');
 let miss = [];
 html = html.replace(/\/\*@@XZ:(blocks\/[A-Za-z0-9._\-]+)@@\*\//g, function (_, rel) {
