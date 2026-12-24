@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pick source (in-repo dist first: v61 > v60 > v59, CDN v58 as last fallback)
+      - name: "Pick source — in-repo dist first (v61 > v60 > v59), CDN v58 as last fallback"
         run: |
           set -euo pipefail
           if [ -s dist/xz_v61.html ]; then
