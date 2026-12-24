@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+// soyorin 构建：src/template.html + src/blocks/** → dist/xz_v63.html
+// v61 起默认做「构建期压缩」：内联 JS 用 terser（toplevel 不混淆，保留全部全局函数/变量名给补丁层与内联 onclick 用），
+// CSS 做轻量压缩（去注释 / 合并空白 / 去分隔符旁空白）。加 `--raw` 可输出未压缩版（调试用）。
+const fs = require('fs'); const path = require('path'); const zlib = require('zlib');
+const SRC = __dirname; const ROOT = path.resolve(SRC, '..');
+const ARGS = process.argv.slice(2);
+const RAW = ARGS.includes('--raw');
+const OUT_ARG = ARGS.find(a => !a.startsWith('--'));
+const OUT = OUT_ARG ? path.resolve(OUT_ARG) : path.join(ROOT, 'dist', 'xz_v63.html');
+
+const gzipOf = s => zlib.gzipSync(Buffer.from(s, 'utf8'), { level: 9 }).length;
+
+function cssMin(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,>])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .replace(/@media\s*\(/g, '@media (').trim();
+}
+
+(async function main() {
+  let html = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8');
+  let miss = [];
+  html = html.replace(/\/\*@@XZ:(blocks\/[A-Za-z0-9._\-]+)@@\*\//g, function (_, rel) {
+    const p = path.join(SRC, rel);
+    if (!fs.existsSync(p)) { if (!/v59/.test(rel)) miss.push(rel); return ''; }
+    return fs.readFileSync(p, 'utf8');
+  });
+  if (miss.length) { console.error('MISSING BLOCKS:', miss.join(', ')); process.exit(1); }
+
+  const rawBuf = Buffer.from(html, 'utf8');
+  const rawGz = gzipOf(html);
+
+  /* ===== 门禁（在未压缩的源码上检查） ===== */
+  const IMP_BUDGET = 1200;
+  const impTotal = (html.match(/!important/g) || []).length;
+  console.log('guard: !important=' + impTotal + ' (budget ' + IMP_BUDGET + ')');
+  if (impTotal > IMP_BUDGET) {
+    console.error('BUILD FAILED: !important 超出预算 ' + impTotal + ' > ' + IMP_BUDGET + '，请先在 src/blocks 里收敛样式再用 !important');
+    process.exit(1);
+  }
+
+  /* ===== v61 构建期压缩 ===== */
+  let minified = false;
+  if (!RAW) {
+    let minify = null;
+    try { minify = require(path.join(ROOT, 'node_modules', 'terser')).minify; } catch (e) { console.warn('minify skipped: terser not installed (cd _v59 && npm i terser)'); }
+    if (minify) {
+      const jobs = []; // [start, len, replacement]
+      const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+      let m, jsBlocks = 0, cssBlocks = 0, bad = 0;
+      while ((m = scriptRe.exec(html))) {
+        const attrs = m[1] || '', code = m[2] || '';
+        if (/\bsrc=/.test(attrs)) continue;
+        if (/\btype=/.test(attrs) && !/type=["']?(text\/javascript|application\/javascript)["']?/i.test(attrs)) continue;
+        if (!code.trim()) continue;
+        try {
+          const r = await minify(code, {
+            ecma: 2022,
+            compress: { passes: 2, ecma: 2022, drop_debugger: true, unsafe: false },
+            mangle: { toplevel: false },
+            format: { comments: false, ecma: 2022 },
+          });
+          if (!r || !r.code) throw new Error('empty output');
+          jobs.push([m.index, m[0].length, '<script' + attrs + '>' + r.code + '</script>']); jsBlocks++;
+        } catch (e) { bad++; console.error('minify failed on script block:', String(e.message).slice(0, 140)); }
+      }
+      const styleRe = /<style\b([^>]*)>([\s\S]*?)<\/style>/gi;
+      while ((m = styleRe.exec(html))) {
+        const attrs = m[1] || '', css = m[2] || '';
+        jobs.push([m.index, m[0].length, '<style' + attrs + '>' + cssMin(css) + '</style>']); cssBlocks++;
+      }
+      if (bad) { console.error('BUILD FAILED: ' + bad + ' 个脚本块压缩失败'); process.exit(1); }
+      jobs.sort((a, b) => b[0] - a[0]);
+      for (const [idx, len, rep] of jobs) html = html.slice(0, idx) + rep + html.slice(idx + len);
+      html = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-xz-min="1">');
+      minified = true;
+      console.log('minify: js blocks=' + jsBlocks + ' css blocks=' + cssBlocks + ' (terser toplevel:false + cssMin)');
+    }
+  }
+
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, html, 'utf8');
+  const buf = Buffer.from(html, 'utf8');
+  const gz = gzipOf(html);
+  let br = 0; try { br = zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }).length; } catch (e) {}
+  if (minified) console.log('raw(before minify): bytes=' + rawBuf.length + ' gzip=' + rawGz + ' | minified: bytes=' + buf.length + ' gzip=' + gz + ' (Δ gzip -' + (rawGz - gz) + ')');
+  console.log('built', OUT, 'bytes=' + buf.length, 'gzip=' + gz, 'brotli=' + br, 'minified=' + minified);
+  const styleBlocks = (html.match(/<style\b/g) || []).length;
+  const scriptBlocks = (html.match(/<script\b/g) || []).length;
+  console.log('guard: style blocks=' + styleBlocks + ' script blocks=' + scriptBlocks + ' (全部由 src/blocks 生成)');
+})().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,52 @@
+/* soyorin v63 · KTV 式点歌台 / 放映厅点播 样式 */
+.v63-ktv-hint{margin:0 0 9px;padding:8px 11px;border-radius:11px;border:1px dashed rgba(217,178,111,.32);background:rgba(217,178,111,.06);color:var(--muted);font-size:11.5px;line-height:1.65}
+.v63-ktv-hint b{color:#e8c58c;font-weight:700}
+.v63-tag{display:inline-flex;align-items:center;gap:3px;font-size:10px;line-height:1;padding:3px 7px;border-radius:999px;font-weight:700;letter-spacing:.02em;white-space:nowrap;vertical-align:middle;margin-left:5px}
+.v63-tag.now{background:rgba(226,96,123,.18);color:#ff8aa8;border:1px solid rgba(226,96,123,.46)}
+.v63-tag.pin{background:rgba(217,178,111,.16);color:#edcb92;border:1px solid rgba(217,178,111,.48)}
+.v63-tag.bump{background:rgba(124,200,255,.14);color:#8ed2ff;border:1px solid rgba(124,200,255,.42)}
+.v63-tag.que{background:rgba(255,255,255,.05);color:var(--muted);border:1px dashed rgba(255,255,255,.24)}
+
+/* 点歌台队列行 */
+.mu-q.v63-q{transition:border-color .18s ease,background .18s ease}
+.mu-q.is-pin{border-color:rgba(217,178,111,.5);background:linear-gradient(100deg,rgba(217,178,111,.13),var(--card) 62%)}
+.mu-q.is-bump{border-color:rgba(124,200,255,.42);background:linear-gradient(100deg,rgba(124,200,255,.11),var(--card) 62%)}
+.mu-q.v63-now{border-color:rgba(226,96,123,.5);background:linear-gradient(100deg,var(--accent-soft),var(--card) 60%)}
+.v63-qacts{display:flex;align-items:center;gap:5px;flex:none}
+.v63-qbtn{height:27px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;font-family:inherit;transition:transform .12s ease,filter .12s ease,border-color .12s ease}
+.v63-qbtn:hover{filter:brightness(1.12);border-color:rgba(255,255,255,.28)}
+.v63-qbtn:active{transform:scale(.95)}
+.v63-qbtn.bump{border-color:rgba(124,200,255,.45);color:#8ed2ff;background:rgba(124,200,255,.08)}
+.v63-qbtn.pin{border-color:rgba(217,178,111,.5);color:#edcb92;background:rgba(217,178,111,.08)}
+.v63-qbtn.unpin{color:var(--muted)}
+.v63-qbtn.skip{border-color:rgba(226,96,123,.45);color:#ff8aa8;background:rgba(226,96,123,.08)}
+.v63-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.v63-eq i{display:block;width:2.5px;border-radius:2px;background:#ff8aa8;animation:v63eq .9s ease-in-out infinite}
+.v63-eq i:nth-child(2){animation-delay:.18s}
+.v63-eq i:nth-child(3){animation-delay:.36s}
+@keyframes v63eq{0%,100%{height:4px}50%{height:12px}}
+
+/* 放映厅片单卡片 */
+.ci-card.v63-ci{flex-wrap:wrap;row-gap:6px}
+.ci-card.v63-ci.is-pin{border-color:rgba(217,178,111,.5);background:linear-gradient(100deg,rgba(217,178,111,.1),rgba(255,255,255,.015) 62%)}
+.ci-card.v63-ci.is-bump{border-color:rgba(124,200,255,.45);background:linear-gradient(100deg,rgba(124,200,255,.1),rgba(255,255,255,.015) 62%)}
+.ci-card.v63-ci.is-que{border-color:rgba(255,255,255,.2)}
+.ci-cover .v63-tag{position:absolute;left:5px;top:5px;z-index:3;margin-left:0;font-size:9.5px;padding:3px 6px;backdrop-filter:blur(5px);background:rgba(10,6,8,.78)}
+.v63-ci-row{flex-basis:100%;display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+.v63-cbtn{height:27px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;font-family:inherit;transition:transform .12s ease,filter .12s ease}
+.v63-cbtn:hover{filter:brightness(1.12)}
+.v63-cbtn:active{transform:scale(.95)}
+.v63-cbtn.bump{border-color:rgba(124,200,255,.45);color:#8ed2ff;background:rgba(124,200,255,.08)}
+.v63-cbtn.pin{border-color:rgba(217,178,111,.5);color:#edcb92;background:rgba(217,178,111,.08)}
+.v63-cbtn.unpin{color:var(--muted)}
+.ci-play-item.v63-dis{opacity:.55;cursor:default}
+.ci-play-item.v63-que{background:rgba(255,255,255,.06);color:var(--muted)}
+
+/* 一起听房间的「接下来」行 */
+.mu-room-qrow .v63-tag{margin-left:0;margin-right:5px}
+
+@media (max-width:720px){
+  .mu-q.v63-q{flex-wrap:wrap;row-gap:6px}
+  .mu-q.v63-q .v63-qacts{flex-basis:100%;justify-content:flex-end}
+  .v63-ktv-hint{font-size:11px}
+}
