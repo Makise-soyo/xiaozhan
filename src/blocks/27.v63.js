@@ -187,6 +187,9 @@
     </div>`;
   }
 
+  function musicHintHtml() {
+    return '<div class="v63-ktv-hint">🎤 <b>KTV 点歌规则</b>：点歌只排队，不会打断正在放的歌 · <b>⬆ 顶歌</b> = 下一首就放它（原来在顶歌位的歌会被顶掉清除）· <b>📌 置顶</b> = 排最前、不会被顶掉</div>';
+  }
   function paintQueue() {
     mSortQ();
     var host = document.getElementById("muQ2");
@@ -202,7 +205,7 @@
     var hasNow = curIdx >= 0 || !!(mdNow && mdNow.song && mdNow.song.t);
     if (cnt) cnt.textContent = list.length ? (list.length + " 首排队中") : "还没有人点歌";
 
-    var hint = `<div class="v63-ktv-hint">🎤 <b>KTV 点歌规则</b>：点歌只排队，不会打断正在放的歌 · <b>⬆ 顶歌</b> = 下一首就放它（原来在顶歌位的歌会被顶掉清除）· <b>📌 置顶</b> = 排最前、不会被顶掉</div>`;
+    var hint = musicHintHtml();
     var html = hint;
     if (!list.length && !hasNow) {
       html += `<div class="empty">还没人点歌。上面搜一首点「点歌」——没人在放时会直接开播，有人在放就排在后面等；一局放完自动接下一首。</div>`;
@@ -384,7 +387,10 @@
     try { r = await _muQueue.apply(this, arguments); } catch (e) { return; }
     try {
       var host = document.getElementById("muQ2");
-      if (host && /读取点歌台失败/.test(host.innerHTML || "")) return r;
+      if (host && /读取点歌台失败/.test(host.innerHTML || "")) {
+        try { if (!host.querySelector(".v63-ktv-hint")) host.innerHTML += musicHintHtml(); } catch (e) {}
+        return r;
+      }
       mSortQ(); paintQueue();
     } catch (e) {}
     return r;
