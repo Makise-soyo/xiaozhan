@@ -1,0 +1,89 @@
+name: xz-ingest
+
+# 用途：把上传到 CDN 的大文件（整包 / 数据文件 / 源码包）写进仓库并同步发布，
+#       全程在 Actions 里完成，不需要本地 git 凭据。
+# 触发：push 了 `_ingest/queue.txt`（每行一条：`CDN链接 => 仓库相对路径`，或 `CDN链接 => @tar` 表示整包 tar.gz 解压到仓库根），或手动 workflow_dispatch。
+# 注意：用 GITHUB_TOKEN 的 push 不会再触发 xz-deploy，所以这里下载完会顺手把 dist/xz_v59.html 同步到 index.html。
+
+on:
+  push:
+    paths:
+      - '_ingest/queue.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xz-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download files listed in _ingest/queue.txt
+        run: |
+          set -euo pipefail
+          mapfile -t LINES < <(grep -v '^[[:space:]]*#' _ingest/queue.txt | grep -v '^[[:space:]]*$' || true)
+          echo "entries: ${#LINES[@]}"
+          for line in "${LINES[@]}"; do
+            url="$(printf '%s' "${line%%=>*}" | xargs)"
+            dest="$(printf '%s' "${line##*=>}" | xargs)"
+            if [ "$dest" = "@tar" ]; then
+              # 整包模式：URL 指向一个 .tar.gz（内含 src/ data/ dist/ README.md *.sql），解压铺到仓库根
+              curl -fL --connect-timeout 20 --max-time 300 --retry 3 --retry-delay 2 -o /tmp/ingest.tar.gz "$url"
+              mkdir -p /tmp/ingest_x
+              tar -xzf /tmp/ingest.tar.gz -C /tmp/ingest_x
+              echo "  tar top-level:"; ( cd /tmp/ingest_x && find . -maxdepth 2 | sort | head -40 )
+              cp -a /tmp/ingest_x/. .
+              echo "  extracted tar into repo root"
+              continue
+            fi
+            case "$dest" in
+              src/*|data/*|dist/*|_ingest/*|tools/*|README.md|*.sql) ;;
+              *) echo "refuse dest: $dest"; exit 1 ;;
+            esac
+            mkdir -p "$(dirname "$dest")"
+            curl -fL --connect-timeout 20 --max-time 300 --retry 3 --retry-delay 2 -o "$dest" "$url"
+            echo "  $dest  $(wc -c < "$dest") bytes"
+          done
+
+      - name: Syntax check inline scripts (when dist/xz_v59.html present)
+        if: hashFiles('dist/xz_v59.html') != ''
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('dist/xz_v59.html', 'utf8');
+          const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+          let m, i = 0, bad = 0;
+          while ((m = re.exec(html))) {
+            const attrs = m[1] || '';
+            const code = m[2] || '';
+            if (/\bsrc=/.test(attrs)) continue;
+            i++;
+            try { new Function(code); console.log('script#' + i + ' OK ' + code.length + ' chars'); }
+            catch (e) { bad++; console.error('script#' + i + ' SYNTAX ERROR:', e.message); }
+          }
+          if (bad) process.exit(1);
+          console.log('inline scripts checked:', i);
+          NODE
+
+      - name: Sync index.html from dist and push
+        run: |
+          set -euo pipefail
+          if [ -s dist/xz_v59.html ]; then
+            cp dist/xz_v59.html index.html
+            echo "index.html <- dist/xz_v59.html"
+          fi
+          git config user.name "Doubao Agent"
+          git config user.email "agent@example.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "ingest: sync files from CDN queue (src / data / dist / docs)"
+          git push origin main

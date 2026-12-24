@@ -1,0 +1,93 @@
+name: xz-deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xz-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick source (in-repo dist first, CDN v58 as fallback)
+        run: |
+          set -euo pipefail
+          if [ -s dist/xz_v59.html ]; then
+            cp dist/xz_v59.html /tmp/xz_new.html
+            echo "XZ_SRC=dist" >> "$GITHUB_ENV"
+            echo "source: in-repo dist/xz_v59.html"
+          else
+            curl -fL --connect-timeout 20 --max-time 240 --retry 3 --retry-delay 2 -o /tmp/xz_new.html "https://aka.doubaocdn.com/s/0n9g76aPMM"
+            echo "XZ_SRC=cdn" >> "$GITHUB_ENV"
+            echo "source: fallback CDN (v58 bundle)"
+          fi
+          test -s /tmp/xz_new.html
+          wc -c /tmp/xz_new.html
+          sha256sum /tmp/xz_new.html
+
+      - name: Syntax check inline scripts
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('/tmp/xz_new.html', 'utf8');
+          const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+          let m, i = 0, bad = 0;
+          while ((m = re.exec(html))) {
+            const attrs = m[1] || '';
+            const code = m[2] || '';
+            if (/\bsrc=/.test(attrs)) continue;
+            i++;
+            try {
+              new Function(code);
+              console.log('script#' + i + ' OK ' + code.length + ' chars');
+            } catch (e) {
+              bad++;
+              console.error('script#' + i + ' SYNTAX ERROR:', e.message);
+            }
+          }
+          if (bad) process.exit(1);
+          console.log('inline scripts checked:', i);
+          NODE
+
+      - name: Marker check
+        run: |
+          set -euo pipefail
+          f=/tmp/xz_new.html
+          for m in "window.__xzV55 = true" "muLyricEnsure" "xzGuideMaybeAuto" "ciChatEmojiToggle" "xzToggleSkinLock" "xzUpdateMediaSession" "xzMembersLivePaint" 'id="xzV56Script"' "window.__xzV56" "homeAnimeCard" 'id="xzV57Script"' "window.__xzV57" "XZPatch" "xzHomeBar" 'id="xzV58Style"' 'id="xzV58Script"' "window.__xzV58"; do
+            grep -qF -- "$m" "$f" || { echo "MISSING marker: $m"; exit 1; }
+          done
+          if [ "$XZ_SRC" = "dist" ]; then
+            for m in 'id="xzV59Style"' 'id="xzV59Script"' "window.__xzV59" "xzLoadData" "data-xz-ui" "xz-en-loading" "xz-imgfb"; do
+              grep -qF -- "$m" "$f" || { echo "MISSING v59 marker: $m"; exit 1; }
+            done
+            test -s data/en-banks.js || { echo "MISSING data/en-banks.js"; exit 1; }
+            test -s data/anime-desc.js || { echo "MISSING data/anime-desc.js"; exit 1; }
+          fi
+          echo "markers ok"
+
+      - name: Copy to index.html and push (only if changed)
+        run: |
+          set -euo pipefail
+          cp /tmp/xz_new.html index.html
+          git config user.name "Doubao Agent"
+          git config user.email "agent@example.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "index.html already up to date"
+            exit 0
+          fi
+          if [ "$XZ_SRC" = "dist" ]; then
+            git commit -m "Deploy soyorin v59 from dist/xz_v59.html: lazy data loading (en banks / anime desc), cover-image + font fallbacks, style-debt cleanup (!important 1354 -> 1173)"
+          else
+            git commit -m "Deploy soyorin from fallback CDN bundle (dist/xz_v59.html missing)"
+          fi
+          git push origin main
