@@ -1,9 +1,0 @@
-
-.mu-search{position:relative}
-.mu-sug{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:45;max-height:300px;overflow:auto;border-radius:13px;border:1px solid rgba(232,116,142,.32);background:rgba(21,13,19,.98);box-shadow:0 24px 50px -22px rgba(0,0,0,.9);padding:5px}
-.mu-sug.on{display:block}
-.mu-sug-row{appearance:none;width:100%;border:0;background:transparent;color:#f2e4e8;border-radius:9px;padding:8px 10px;display:flex;align-items:center;gap:9px;cursor:pointer;text-align:left;font-size:13px}
-.mu-sug-row:hover{background:rgba(232,116,142,.18)}
-.mu-sug-row span{flex:0 0 auto;opacity:.8}
-.mu-sug-row b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.mu-sug-row i{flex:0 0 auto;font-style:normal;font-size:11px;color:#b29ca3;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
