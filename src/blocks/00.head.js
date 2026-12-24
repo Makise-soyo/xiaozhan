@@ -1,0 +1,1 @@
+(function(){var sk="mujica";try{sk=localStorage.getItem("xz-skin")==="mygo"?"mygo":"mujica";localStorage.setItem("xz-skin",sk);localStorage.setItem("xz-theme","dark");}catch(e){}document.documentElement.setAttribute("data-skin","mujica");document.documentElement.setAttribute("data-look",sk);document.documentElement.setAttribute("data-theme","dark");})();
