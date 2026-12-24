@@ -3,8 +3,7 @@ name: xz-ingest
 # 用途：把上传到 CDN 的大文件（整包 / 数据文件 / 源码包）写进仓库并同步发布，
 #       全程在 Actions 里完成，不需要本地 git 凭据。
 # 触发：push 了 `_ingest/queue.txt`（每行一条：`CDN链接 => 仓库相对路径`，或 `CDN链接 => @tar` 表示整包 tar.gz 解压到仓库根），或手动 workflow_dispatch。
-# 注意：用 GITHUB_TOKEN 的 push 不会再触发 xz-deploy，所以这里下载完会顺手把最新 dist/xz_v*.html 同步到 index.html（v61 > v60 > v59）。
-# 注意：tar 包里不要带 .github/workflows/*（GITHUB_TOKEN 没有 workflows 权限，带了会被拒 push；workflow 改动请直接走 GitHub 网页/连接器）。
+# 注意：用 GITHUB_TOKEN 的 push 不会再触发 xz-deploy，所以这里下载完会顺手把最新 dist/xz_v*.html 同步到 index.html（v62 优先）。
 
 on:
   push:
@@ -34,7 +33,7 @@ jobs:
             url="$(printf '%s' "${line%%=>*}" | xargs)"
             dest="$(printf '%s' "${line##*=>}" | xargs)"
             if [ "$dest" = "@tar" ]; then
-              # 整包模式：URL 指向一个 .tar.gz（内含 src/ data/ dist/ README.md *.sql），解压铺到仓库根
+              # 整包模式：URL 指向一个 .tar.gz（内含 src/ data/ dist/ tools/ README.md *.sql，不含 .github/），解压铺到仓库根
               curl -fL --connect-timeout 20 --max-time 300 --retry 3 --retry-delay 2 -o /tmp/ingest.tar.gz "$url"
               mkdir -p /tmp/ingest_x
               tar -xzf /tmp/ingest.tar.gz -C /tmp/ingest_x
@@ -52,11 +51,11 @@ jobs:
             echo "  $dest  $(wc -c < "$dest") bytes"
           done
 
-      - name: "Syntax check inline scripts — latest dist (v61 > v60 > v59)"
+      - name: "Syntax check inline scripts — latest dist (v62 > v61 > v60 > v59)"
         run: |
           set -euo pipefail
           F=""
-          if [ -s dist/xz_v61.html ]; then F=dist/xz_v61.html; elif [ -s dist/xz_v60.html ]; then F=dist/xz_v60.html; elif [ -s dist/xz_v59.html ]; then F=dist/xz_v59.html; fi
+          for v in 62 61 60 59; do if [ -s "dist/xz_v$v.html" ]; then F="dist/xz_v$v.html"; break; fi; done
           if [ -z "$F" ]; then echo "no dist html, skip syntax check"; exit 0; fi
           echo "checking $F"
           F="$F" node - <<'NODE'
@@ -79,16 +78,13 @@ jobs:
       - name: Sync index.html from newest dist and push
         run: |
           set -euo pipefail
-          if [ -s dist/xz_v61.html ]; then
-            cp dist/xz_v61.html index.html
-            echo "index.html <- dist/xz_v61.html"
-          elif [ -s dist/xz_v60.html ]; then
-            cp dist/xz_v60.html index.html
-            echo "index.html <- dist/xz_v60.html"
-          elif [ -s dist/xz_v59.html ]; then
-            cp dist/xz_v59.html index.html
-            echo "index.html <- dist/xz_v59.html"
-          fi
+          for v in 62 61 60 59; do
+            if [ -s "dist/xz_v$v.html" ]; then
+              cp "dist/xz_v$v.html" index.html
+              echo "index.html <- dist/xz_v$v.html"
+              break
+            fi
+          done
           git config user.name "Doubao Agent"
           git config user.email "agent@example.com"
           git add -A
@@ -97,6 +93,7 @@ jobs:
             exit 0
           fi
           git commit -m "ingest: sync files from CDN queue (src / data / dist / docs)"
+          # 注意：tar 包内不要带 .github/workflows/*（GITHUB_TOKEN 无 workflows 权限，带了会被拒 push）
           for i in 1 2 3; do
             if git push origin main; then echo "pushed (try $i)"; exit 0; fi
             echo "push rejected, rebase on origin/main (try $i)"
