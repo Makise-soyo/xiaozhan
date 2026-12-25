@@ -1,4 +1,4 @@
-# soyorin v65 ingest queue
+# soyorin v66 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v65 整包（第二版：core65 补登记到 XZPatch + 文档/测试同步）：dist/xz_v65.html + dist/data/tab-*.js + data/(tab-* + en-*) + src/ + tools/ + README.md + v65_supabase_ops.sql + sw.js + manifest.webmanifest + icons（不含 .github/）
-https://aka.doubaocdn.com/s/vka3dEkEPo => @tar
+# v66 整包（MyGO!!!!! 主题「雨后天晴」浅色改版，纯样式+文案）：dist/xz_v65.html + data/(tab-* + en-*) + src/ + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
+https://aka.doubaocdn.com/s/zgn6xqN9QO => @tar
