@@ -1631,14 +1631,14 @@ async function renderHome(){
   ];
   const tileIcon = { "相册":"album", "动漫":"anime", "殿堂":"topics", "音乐":"music", "学习":"english", "爱素":"ansy" };
   const muDolls = [
-    ["https://aka.doubaocdn.com/s/iQDxKnHd24", 1200, 626, "Oblivionis · 忘却", "红丝绒王座与烛火"],
-    ["https://aka.doubaocdn.com/s/2MzV5EhXBb", 1200, 800, "Ave Mujica · 假面舞会", "五幕人偶剧开幕"],
-    ["https://aka.doubaocdn.com/s/b7UMzCStBr", 554, 1200, "Oblivionis × Doloris", "镜前 · 假面妆造"],
-    ["https://aka.doubaocdn.com/s/U0pVDKKw52", 1080, 1920, "Doloris · 星瞳", "假面之下的凝视"],
-    ["https://aka.doubaocdn.com/s/iGvGlExVo4", 2622, 1530, "Oblivionis · 晴空", "假面之外的白昼"],
-    ["https://aka.doubaocdn.com/s/86zQhAOofu", 1241, 1555, "Doloris · 悲湖", "黑礼帽与玫瑰"],
-    ["https://aka.doubaocdn.com/s/XXMTNV0zUE", 895, 1080, "Timoris × Amoris", "提线人偶的夜谈"],
-    ["https://aka.doubaocdn.com/s/OHchMKkUxP", 896, 1152, "Timoris · 恐惧", "红幕前的剑誓"]
+    ["assets/img/mj-oblivionis.webp", 1200, 626, "Oblivionis · 忘却", "红丝绒王座与烛火"],
+    ["assets/img/mj-masquerade.webp", 1200, 800, "Ave Mujica · 假面舞会", "五幕人偶剧开幕"],
+    ["assets/img/mj-mirror.webp", 554, 1200, "Oblivionis × Doloris", "镜前 · 假面妆造"],
+    ["assets/img/mj-doloris-star.webp", 1080, 1920, "Doloris · 星瞳", "假面之下的凝视"],
+    ["assets/img/mj-oblivionis-day.webp", 2622, 1530, "Oblivionis · 晴空", "假面之外的白昼"],
+    ["assets/img/mj-doloris-lake.webp", 1241, 1555, "Doloris · 悲湖", "黑礼帽与玫瑰"],
+    ["assets/img/mj-timoris-amoris.webp", 895, 1080, "Timoris × Amoris", "提线人偶的夜谈"],
+    ["assets/img/mj-timoris-oath.webp", 896, 1152, "Timoris · 恐惧", "红幕前的剑誓"]
   ];
   window.__muDolls = muDolls;
   const mygoArts = [
@@ -1706,7 +1706,7 @@ async function renderHome(){
         <div><b id="hsDay">—</b><span>人已签</span></div>
       </div>
       <div class="home-hero-art">
-        <img class="hero-art-mj" src="https://aka.doubaocdn.com/s/2MzV5EhXBb" width="1200" height="800" alt="Ave Mujica 假面舞会" decoding="async">
+        <img class="hero-art-mj" src="assets/img/mj-masquerade.webp" width="1200" height="800" alt="Ave Mujica 假面舞会" decoding="async">
         <div class="hero-art-mygo" id="mygoHero" aria-label="MyGO!!!!! 春日相册主视觉">
           ${mygoHeroSlides}
           <div class="mygo-hero-dots">${mygoHeroDots}</div>

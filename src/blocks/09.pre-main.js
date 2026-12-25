@@ -17,6 +17,9 @@
   var de=document.documentElement, reduce=false;
   try{ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   if(reduce){ el.remove(); return; }
+  var seen=false;
+  try{ seen = sessionStorage.getItem('xzIntroSeen')==='1'; }catch(e){}
+  if(seen){ el.remove(); return; }
   de.classList.add('mj-intro-lock');
   var done=false, started=false, introStart=0, voiceUsed=false;
   var leaveTimer=null, removeTimer=null, voiceTimer=null;
@@ -98,6 +101,7 @@
   });
   function skip(){
     if(done) return; done=true; clearTimers(); stopVoice();
+    try{ sessionStorage.setItem('xzIntroSeen','1'); }catch(e){}
     el.classList.remove('mj-intro-leaving');
     el.style.transition='opacity .28s ease, transform .28s ease';
     void el.offsetWidth; el.style.opacity='0'; el.style.transform='scale(1.03)';
@@ -112,11 +116,8 @@
       if(done) return;
       introStart=performance.now();
       de.classList.add('mj-intro-play');
+      try{ sessionStorage.setItem('xzIntroSeen','1'); }catch(e){}
       schedule(4300);
-      if (!mygoIntro) voiceTimer=setTimeout(function(){
-        if(done) return;
-        playVoice(false);
-      }, 980);
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start, {once:true});

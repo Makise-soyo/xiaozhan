@@ -61,12 +61,12 @@ def prepare_serve(root):
             if os.path.exists(dst) or os.path.islink(dst):
                 os.remove(dst)
             os.symlink(srcp, dst)
-    link = os.path.join(root, 'data')
-    if os.path.exists(link) or os.path.islink(link):
+    for _name, _src in (('data', DATA_DIR), ('assets', os.path.join(REPO, 'assets'))):
+        link = os.path.join(root, _name)
         if os.path.islink(link):
             os.remove(link)
-    if not os.path.exists(link):
-        os.symlink(DATA_DIR, link)
+        if not os.path.exists(link) and os.path.exists(_src):
+            os.symlink(_src, link)
     make_wav(os.path.join(root, 'audio', 'short.wav'), 1.2)
     make_wav(os.path.join(root, 'audio', 'long.wav'), 90.0)
     make_wav(os.path.join(root, 'audio', 'short2.wav'), 1.2, amp=260)

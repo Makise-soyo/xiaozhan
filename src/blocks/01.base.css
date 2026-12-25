@@ -2754,7 +2754,7 @@ html[data-skin="mujica"]{
   --xz-logo-sub:"Ave Mujica";--xz-logo-subc:#f0d7a4;--xz-logo-subbg:rgba(217,178,111,.10);--xz-logo-subbd:rgba(217,178,111,.32);
   --xz-sym:"❦";--xz-sym2:"❖";--xz-banner-pre:"☾";
   --xz-hero-grad:linear-gradient(180deg,rgba(8,4,7,.97) 0%,rgba(28,9,16,.9) 48%,rgba(9,4,7,.94) 100%);
-  --xz-hero-img:url('https://aka.doubaocdn.com/s/2MzV5EhXBb');--xz-hero-pos:center bottom;
+  --xz-hero-img:url('assets/img/mj-masquerade.webp');--xz-hero-pos:center bottom;
   --xz-crest-c:#f0d7a4;--xz-crest-bg:rgba(217,178,111,.12);--xz-crest-bd:rgba(217,178,111,.4);
   --xz-date-c:#ecd6b4;--xz-date-bg:rgba(217,178,111,.10);--xz-sub-c:#e2cdb9;--xz-stat-c:#f1d392;--xz-glow:radial-gradient(circle,rgba(163,31,60,.46),rgba(217,178,111,.18) 46%,transparent 70%);
 }
@@ -2764,7 +2764,7 @@ html[data-skin="mujica"]{
   background-attachment:fixed!important;
 }
 html[data-skin="mujica"] body::before{
-  background-image:radial-gradient(ellipse at 50% 42%,rgba(8,4,7,0) 8%,rgba(8,4,7,.72) 100%),url('https://aka.doubaocdn.com/s/iQDxKnHd24'),url('https://aka.doubaocdn.com/s/2MzV5EhXBb'),url('https://aka.doubaocdn.com/s/86zQhAOofu'),url('https://aka.doubaocdn.com/s/OHchMKkUxP')!important;
+  background-image:radial-gradient(ellipse at 50% 42%,rgba(8,4,7,0) 8%,rgba(8,4,7,.72) 100%),url('assets/img/mj-oblivionis.webp'),url('assets/img/mj-masquerade.webp'),url('assets/img/mj-doloris-lake.webp'),url('assets/img/mj-timoris-oath.webp')!important;
   background-size:100% 100%,contain,contain,contain,contain!important;
   background-position:center,left 2vw center,center center,right 2vw top 7vh,left 2vw bottom 5vh!important;
   background-repeat:no-repeat!important;
@@ -2813,24 +2813,24 @@ html[data-skin="mujica"] .mu-doll-card figcaption span{display:block;font-size:8
 html[data-skin="mujica"] .ht{background:linear-gradient(150deg,rgba(30,11,19,.94),rgba(14,6,11,.94))!important;border-color:rgba(217,178,111,.2)!important}
 html[data-skin="mujica"] main.xz-view:not(.xz-view-home)::before{
   background-color:#0a0508;
-  background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/2MzV5EhXBb')!important;
+  background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-masquerade.webp')!important;
   background-size:100% 100%,100% 100%,contain!important;
   background-position:center,center,right 10px center!important;
   background-repeat:no-repeat!important;
   box-shadow:0 18px 36px -24px #000,inset 0 0 0 1px rgba(237,210,154,.18)!important;
   text-shadow:0 2px 14px rgba(0,0,0,.85);
 }
-html[data-skin="mujica"] main.xz-view.xz-view-album:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/b7UMzCStBr')!important}
-html[data-skin="mujica"] main.xz-view.xz-view-wall:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/XXMTNV0zUE')!important}
-html[data-skin="mujica"] main.xz-view.xz-view-feed:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/U0pVDKKw52')!important}
-html[data-skin="mujica"] main.xz-view.xz-view-members:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/2MzV5EhXBb')!important}
-html[data-skin="mujica"] main.xz-view.xz-view-anime:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/iQDxKnHd24')!important}
-html[data-skin="mujica"] main.xz-view.xz-view-rating:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/OHchMKkUxP')!important}
-html[data-skin="mujica"] main.xz-view.xz-view-topics:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/2MzV5EhXBb')!important}
-html[data-skin="mujica"] main.xz-view.xz-view-ansy:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/b7UMzCStBr')!important}
-html[data-skin="mujica"] main.xz-view.xz-view-music:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/86zQhAOofu')!important}
-html[data-skin="mujica"] main.xz-view.xz-view-english:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('https://aka.doubaocdn.com/s/iGvGlExVo4')!important}
-.tskin[data-tskin="mujica"] .tskin-pv{background:#0b0508 url('https://aka.doubaocdn.com/s/2MzV5EhXBb') center/contain no-repeat!important}
+html[data-skin="mujica"] main.xz-view.xz-view-album:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-mirror.webp')!important}
+html[data-skin="mujica"] main.xz-view.xz-view-wall:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-timoris-amoris.webp')!important}
+html[data-skin="mujica"] main.xz-view.xz-view-feed:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-doloris-star.webp')!important}
+html[data-skin="mujica"] main.xz-view.xz-view-members:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-masquerade.webp')!important}
+html[data-skin="mujica"] main.xz-view.xz-view-anime:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-oblivionis.webp')!important}
+html[data-skin="mujica"] main.xz-view.xz-view-rating:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-timoris-oath.webp')!important}
+html[data-skin="mujica"] main.xz-view.xz-view-topics:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-masquerade.webp')!important}
+html[data-skin="mujica"] main.xz-view.xz-view-ansy:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-mirror.webp')!important}
+html[data-skin="mujica"] main.xz-view.xz-view-music:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-doloris-lake.webp')!important}
+html[data-skin="mujica"] main.xz-view.xz-view-english:not(.xz-view-home)::before{background-image:linear-gradient(90deg,rgba(7,3,6,.94) 0%,rgba(10,4,8,.82) 24%,rgba(12,5,9,.42) 48%,rgba(10,4,7,.10) 72%,rgba(8,3,6,.22) 100%),radial-gradient(circle at 90% 50%,rgba(217,178,111,.22),transparent 34%),url('assets/img/mj-oblivionis-day.webp')!important}
+.tskin[data-tskin="mujica"] .tskin-pv{background:#0b0508 url('assets/img/mj-masquerade.webp') center/contain no-repeat!important}
 .tskin[data-tskin="mujica"] .tskin-pv::after{background:linear-gradient(90deg,rgba(8,4,7,.72),transparent 68%)!important}
 html[data-skin="mujica"] .mu-tab{background:rgba(24,10,16,.86)!important;border-color:rgba(217,178,111,.22)!important;color:#c3ab99!important}
 html[data-skin="mujica"] .mu-tab.on{background:var(--xz-grad)!important;color:#fff8ee!important;border-color:transparent!important;box-shadow:0 8px 18px -10px rgba(163,31,60,.8)!important}
@@ -3015,7 +3015,7 @@ html[data-skin="kaguya"] .look-skins button.on{color:#04101f}
   html[data-skin="mujica"] .bnav::before{left:0;right:0;top:auto;bottom:0;height:2px;background:linear-gradient(90deg,transparent,rgba(217,178,111,.5),rgba(163,31,60,.75),transparent)!important}
   html[data-skin="mujica"] .bnav::after{content:"❦";position:absolute;right:-16px;bottom:74px;font-size:170px;line-height:1;color:rgba(217,178,111,.04);pointer-events:none;z-index:0}
   html[data-skin="mujica"] .bnav-brand{display:flex;align-items:center;gap:11px;padding:0 8px;margin-bottom:30px;position:relative;z-index:1}
-  html[data-skin="mujica"] .bnav-brand i{width:42px;height:42px;border-radius:13px;flex:none;background:url('https://aka.doubaocdn.com/s/2MzV5EhXBb') center 32%/cover no-repeat;box-shadow:0 0 0 2px #0a0508,0 0 0 3.5px rgba(217,178,111,.5),0 8px 18px -8px rgba(163,31,60,.75)}
+  html[data-skin="mujica"] .bnav-brand i{width:42px;height:42px;border-radius:13px;flex:none;background:url('assets/img/mj-masquerade.webp') center 32%/cover no-repeat;box-shadow:0 0 0 2px #0a0508,0 0 0 3.5px rgba(217,178,111,.5),0 8px 18px -8px rgba(163,31,60,.75)}
   html[data-skin="mujica"] .bnav-brand b{display:block;font-family:"Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","Songti SC",STSong,SimSun,serif;font-size:21px;line-height:1.15;letter-spacing:.12em;color:#f2d8a5}
   html[data-skin="mujica"] .bnav-brand span{display:block;margin-top:2px;font-size:9px;letter-spacing:.18em;color:#b49c8b;text-transform:uppercase}
   html[data-skin="mujica"] .bnav-in{max-width:none;width:100%;margin:0;display:flex;flex-direction:column;gap:7px;position:relative;z-index:1}

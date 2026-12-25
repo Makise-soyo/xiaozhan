@@ -4,7 +4,7 @@
 #themeSheet .theme-box{max-width:620px!important}
 #themeSheet .tskin-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
 #themeSheet .tskin-pv{height:170px!important}
-.tskin[data-tskin="mujica"] .tskin-pv{background:#0b0508 url('https://aka.doubaocdn.com/s/2MzV5EhXBb') center/contain no-repeat!important}
+.tskin[data-tskin="mujica"] .tskin-pv{background:#0b0508 url('assets/img/mj-masquerade.webp') center/contain no-repeat!important}
 .tskin[data-tskin="mygo"] .tskin-pv{background:#e9f5fd url('https://aka.doubaocdn.com/s/xr2TExY50K') center/contain no-repeat!important}
 .tskin[data-tskin="mujica"] .tskin-pv::after{background:linear-gradient(180deg,transparent 58%,rgba(8,4,7,.54))!important;z-index:1}
 .tskin[data-tskin="mygo"] .tskin-pv::after{background:linear-gradient(180deg,transparent 52%,rgba(224,244,255,.6))!important;z-index:1}

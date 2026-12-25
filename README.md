@@ -68,6 +68,11 @@
 
 ## 版本记录
 
+- **v69（性能 P0：开场只播一次 / 不自动播音、字体自托管、首屏图本地 webp）**：
+  - 开场 `#mujicaIntro`（`src/blocks/09.pre-main.js`）：加 `sessionStorage.xzIntroSeen`，同一标签页会话只播一次——刷新/同会话再进直接移除遮罩、不锁滚动；删掉 980ms 自动 `playVoice(false)`（祥子语音只保留按钮手动触发）；4.3s 分镜时长不动；`prefers-reduced-motion` 仍直接移除。
+  - 字体：`src/template.html` 去掉飞书 `fonts/css2`（唯一阻塞样式 + HTTP/1.1），改自托管 `assets/fonts.d529313d.css` + `assets/fonts/*.woff2`（202 个 variable 分片，`font-weight:100 900`，按 unicode-range 懒加载，文件与飞书同源，观感一致；600/800/900 现在走真可变字重；去掉没用到的 300）；`preload as=style onload` 非阻塞 + noscript 兜底；去掉 `miaoda.feishu.cn` preconnect。
+  - 首屏图：Mujica 8 张 hero/gallery 图转存 `assets/img/*.webp`（1200w 级 q85–88，PSNR 39–42dB；1,923KB → 828KB），`body::before` 拼贴、开场图、`hero-art-mj`、`muDolls`/预览图改本地路径；删掉未使用的 kaguya preload（g7RjRJ7BrU）；开场图 preload 加 `fetchpriority="high"`。
+  - 回归：build bytes=1,133,439 / gzip 286,584 / brotli 223,315；`arch_check` ✓（globals 77 / mainTopFns 183）；`pw_v64_smoke` 12/12；intro 实测（首访 4.3s、`audio.paused=true`、二进 0 遮罩）；本地 0 个 aka/feishu 请求。
 - **v68（MyGO 主题「深色电影感 · 玻璃只给入口」大改版，纯样式层，不改功能 / 数据 / 路由）**：
   - 新增样式块 `src/blocks/31.v68.css`（模板 `<style id="xzV68Style">`，排在 `xzV67Style` 之后）；`src/blocks/30.v67.css` 的颜色字面量 + 圆角改成 token（`--glass/--paper/--ink/--ink-2/--ink-3/--accent/--sakura/--ok/--gold` 及 `*-rgb`），只换皮不改结构。
   - 方向：照用户给的 DeepSeek HARNESS 窗口截图「只移植质感」——整屏动漫插画当房间（fixed cover + 上轻下重深色遮罩 `#080A0F` .46→.86），主体脸落在安全区；侧栏改悬浮玻璃块（离边 16 / 宽 `clamp(236px,19.5vw,272px)` / 圆角 20 / `rgba(16,17,23,.55)` + `blur(20px)` + 1px 白 .10 边 / 内部可滚）；顶栏只留低对比图标；主强调色取插画里的浅蓝紫 `#A3B8FF`，状态绿 `#63D39A` 只做小点。
