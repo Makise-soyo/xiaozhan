@@ -1,4 +1,4 @@
-# soyorin v67.3 ingest queue
+# soyorin v67.4 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v67.3 整包（MyGO 纸白编辑版：子页抬头加高到 208px/手机 172px 画作满铺；Mujica 主题保持原样）：dist/xz_v65.html + data/ + src/(30.v67.css) + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
-https://aka.doubaocdn.com/s/oCTl24BnUK => @tar
+# v67.4 整包（MyGO 纸白编辑版：一起听房间 mu-room-* 换成纸白编辑版；Mujica 主题保持原样）：dist/xz_v65.html + data/ + src/(30.v67.css) + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
+https://aka.doubaocdn.com/s/OPUk2H2noK => @tar
