@@ -1,0 +1,167 @@
+name: xz-ci
+
+# soyorin 的 CI 门禁（v65）：
+#   build-gate : 构建 dist/xz_v65.html → 架构门禁（node tools/arch_check.js）→ 产物语法/标记自检 + 首屏 gzip 预算
+#   e2e        : pw_v64_smoke(12) / pw_v64_pwa(25) / pw_v64_mobile(5) / pw_v65_rt(15)
+#   multi-10p  : pw_v65_multi（10 人并发 16 项：Realtime×10 / 并发点歌不打断 / 顶歌清除 10 端收敛 / 通知隔离）
+#   live-check : 仅 workflow_dispatch 勾选 live 时跑（pw_v64_live，线上只读，不写数据）
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: '额外跑线上只读实测（tools/pw_v64_live.py）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xz-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  XZ_CHROME: ''            # 空串 = 用 playwright 自带的 chromium（runner 上没有 /usr/local/bin/chromium）
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  build-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install terser
+        run: npm i terser@5 --no-save --no-audit --no-fund
+      - name: Build
+        run: node src/build.js
+      - name: 产物与体积预算
+        run: |
+          set -euo pipefail
+          test -s dist/xz_v65.html
+          for f in data/tab-music.js data/tab-cinema.js data/tab-v63.js data/tab-english.js sw.js manifest.webmanifest; do
+            test -s "$f" || { echo "MISSING $f"; exit 1; }
+          done
+          GZ=$(gzip -9 -c dist/xz_v65.html | wc -c)
+          echo "index bytes=$(wc -c < dist/xz_v65.html) gzip=$GZ"
+          if [ "$GZ" -gt 337920 ]; then echo "首屏 gzip $GZ B 超过 330KB 预算"; exit 1; fi
+      - name: 架构门禁
+        run: node tools/arch_check.js
+      - name: 语法自检（内联脚本）
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('dist/xz_v65.html', 'utf8');
+          const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+          let m, i = 0, bad = 0;
+          while ((m = re.exec(html))) {
+            if (/\bsrc=/.test(m[1] || '')) continue;
+            i++;
+            try { new Function(m[2] || ''); } catch (e) { bad++; console.error('script#' + i + ' SYNTAX ERROR:', e.message); }
+          }
+          console.log('inline scripts checked:', i);
+          if (bad) process.exit(1);
+          NODE
+      - name: 标记自检（v65）
+        run: |
+          set -euo pipefail
+          f=dist/xz_v65.html
+          for m in 'id="xzV65CoreScript"' "window.__xzV65" "XZ.core.esc" "xz-nt-" "rt65" "core65" "window.__xzV64b" 'id="xzV64Style"' "manifest.webmanifest" "data-xz-min=\"1\""; do
+            grep -qF -- "$m" "$f" || { echo "MISSING marker: $m"; exit 1; }
+          done
+          for pair in "data/tab-v63.js|window.__xzV63" "data/tab-v63.js|v63-ktv-hint" "data/tab-v63.js|ktv_bump" "data/tab-music.js|muLyricEnsure" "data/tab-cinema.js|ciChatEmojiToggle" "data/tab-english.js|enRowPack" "sw.js|xz-sw-v64"; do
+            cf="${pair%%|*}"; cm="${pair##*|}"
+            grep -qF -- "$cm" "$cf" || { echo "MISSING chunk marker: $cm in $cf"; exit 1; }
+          done
+          echo "markers ok"
+
+  e2e:
+    needs: build-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 构建
+        run: |
+          npm i terser@5 --no-save --no-audit --no-fund
+          node src/build.js
+      - name: 装 Playwright + Chromium
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright==1.66.1
+          python -m playwright install --with-deps chromium
+      - name: 结构冒烟 12
+        run: python tools/pw_v64_smoke.py
+      - name: PWA + 通知 25
+        run: python tools/pw_v64_pwa.py
+      - name: 手机端 390px 5
+        run: python tools/pw_v64_mobile.py
+      - name: Realtime 通知链路 15
+        run: python tools/pw_v65_rt.py
+      - name: 失败时上传截图
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-shots
+          path: _shots/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  multi-10p:
+    needs: build-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 构建
+        run: |
+          npm i terser@5 --no-save --no-audit --no-fund
+          node src/build.js
+      - name: 装 Playwright + Chromium
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright==1.66.1
+          python -m playwright install --with-deps chromium
+      - name: 10 人并发 16 项
+        run: python tools/pw_v65_multi.py
+      - name: 失败时上传截图
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multi-shots
+          path: _shots/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  live-check:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.live }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 装 Playwright + Chromium
+        run: |
+          python -m pip install playwright==1.66.1
+          python -m playwright install --with-deps chromium
+      - name: 线上只读实测
+        run: python tools/pw_v64_live.py
