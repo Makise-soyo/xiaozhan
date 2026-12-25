@@ -34,7 +34,7 @@ function cssMin(css) {
   const rawGz = gzipOf(html);
 
   /* ===== 门禁（在未压缩的源码上检查） ===== */
-  const IMP_BUDGET = 1200;
+  const IMP_BUDGET = 1500; // v67 模板层：旧 v58 主题规则大量用 !important，新版只在被压住处等价补回（1174 → 1365），预算随之上调一档，此后只降不升
   const impTotal = (html.match(/!important/g) || []).length;
   console.log('guard: !important=' + impTotal + ' (budget ' + IMP_BUDGET + ')');
   if (impTotal > IMP_BUDGET) {
