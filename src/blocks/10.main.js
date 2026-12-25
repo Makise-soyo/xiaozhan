@@ -5950,6 +5950,7 @@ renderApp = function(){
   if (document.getElementById("adSheet")) closeAnimeSheet();
   const curBoard = boardOf(tab);
   try{ document.documentElement.classList.toggle("xz-on-music", !!(curBoard && curBoard.id === "music")); }catch(e){}
+  try{ document.documentElement.dataset.tab = tab; }catch(e){}
   if (curBoard) BOARD_LAST[curBoard.id] = tab;
   const hero = XZ_VIEW_HERO[tab] || "";
   const crumb = tab === "home" ? "首页 · 舞台大厅" : esc((XZ_VIEW_HERO[tab] || "页面").split(" · ")[0]);
