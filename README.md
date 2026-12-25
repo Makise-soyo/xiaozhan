@@ -68,6 +68,18 @@
 
 ## 版本记录
 
+- **v64（结构拆分懒加载 + PWA + 轻量回流通知，`<style id="xzV64Style">` / `<script id="xzV64Script">` / `<style id="xzV64bStyle">` / `<script id="xzV64bScript">`）**：
+  - **① 按 tab 拆块懒加载（`XZMod`，`src/blocks/28.v64.js`）**：原先全塞在 index.html 里的三大块代码搬到 `data/` 下按需加载——
+    `data/tab-music.js`（音乐点歌台 / 一起听，130KB）、`data/tab-cinema.js`（放映厅 + B 站引擎，90KB）、`data/tab-v63.js`（KTV 顶歌/置顶规则，34KB，与上两块同组 `av` 按序加载）、`data/tab-english.js`（英语学习区 + 爱素文区，174KB）。
+    进入对应 tab（或 `#music` 之类深链）才下载；进块前先显示占位卡，失败给「重试」按钮（`#xz64Retry`）；登录后空闲时后台预取 `av` 组（英语块不预取）。`goTab / renderApp` 只在 loader 层包一次，`!important` 1174 ≤ 1200 门禁不变。
+    新代码统一挂 `window.XZ` 命名空间（`XZ.mod` = 分块加载器 / `XZ.pwa` = 安装入口与 SW 状态 / `XZ.notify` = 通知轮询与权限）。
+    体积：index.html 1,397,444 B → **994,150 B**（gzip 389,130 → **268,553**，brotli 299,330 → 210,257，首屏 -31% gzip）；4 个懒加载块合计 gzip 130.8KB。
+  - **② PWA**：仓库根新增 `manifest.webmanifest`（standalone / 主题色 #080407 / 192·512·maskable 图标 / 4 个快捷方式：首页·一起看·点歌·学习）、`sw.js`（导航请求 network-first + 3.5s 超时回退缓存；`data/*` 与图标等静态资源 stale-while-revalidate；跨域 Supabase / 图床不拦；`notificationclick` 聚焦窗口并通知页面跳 tab）、图标 `icon-192/512.png`、`icon-maskable-512.png`、`apple-touch-icon.png`、`favicon-32.png`（`tools/make_pwa_icons.py` 用 Chromium 渲染生成）。
+    安装入口：宽屏顶栏 📲 按钮 + 首页顶部一条「把 soyorin 装到桌面」（可 × 关掉并记住）；`beforeinstallprompt` 接住原生安装框，没有该事件时给浏览器菜单指引；iOS 给「Safari 分享 → 添加到主屏幕」图文指引。手机窄屏顶栏按钮隐藏（避免挤爆顶栏），入口走首页提示条。
+  - **③ 轻量回流通知（`src/blocks/29.v64b.js`）**：每 40s（页面可见时）拉一次自己的 `notices`，只把**新出现的未读**（本次会话首次只认领旧未读、不弹窗）推系统通知（`SW.showNotification`，tag 去重 `xz64-nt-<id>`），点通知回到窗口并跳到对应页面（`photo:`→相册灯箱 / `req:`→求片板 / `scene:`→名场面 / `wall` / `music` / `cinema` / `english` / `ansy`，统一 `xzOpenNoticeTarget`）。消息中心面板顶部加一行状态/按钮（未授权 → 「🔔 开启桌面通知」；已授权 → 已开启；已禁止/不支持 → 说明）。标题栏未读数 `(n) soyorin` 修复（原来被 keepTitle 抢回原名），铃铛红点不变。
+    触发点补齐：v63 音乐/放映厅的**顶歌被顶掉**（本地 olds、服务端已顶掉的、并发对账输掉的、服务端扫描出的）→ 给原主写 `ktv_bump`「顶歌：你点的《X》被《Y》顶掉，已从点歌台清除」；**置顶** → `ktv_pin`「置顶：你点的《X》被置顶了…」（`target` = music / cinema）；**留言/话题回复** → `reply`「回复了你在「留言墙」的留言：…」（`target` = wall）。都是 `notifyPeer`（不给自己发，失败静默）。
+  - 工程：`src/chunks/*.js`（tab-music / tab-cinema / tab-english，tab-v63 由 `27.v63.js` 移入）由 `src/build.js` 压缩写出到 `dist/data/` 与仓库 `data/`；`data-xz-ui="64"`、`window.__xzV64`、`window.__xzV64b`、`window.__xzV63` 仍在（进块后可用）；`tools/split_v64.py` 是拆分脚本。
+  - 测试：`tools/xz64_fake.py`（假 Supabase 扩成 requests + notices + guestbook 三张表，支持 eq/neq/gt/lt/gte/lte、order、limit、PATCH/DELETE）、`tools/pw_v64_smoke.py`（结构冒烟 12 项全过）、`tools/pw_v64_pwa.py`（PWA + 通知 25 项全过：manifest/图标/SW 注册接管/缓存/断网壳/安装条/iOS 指引/首次不弹窗/新消息系统通知/面板状态条/点消息跳页/SW 点击转发/ktv_pin/ktv_bump/reply/幂等）、`tools/pw_v64_multi.py`（**7 人并发 43 项全过**）、`tools/pw_v64_mobile.py`（390px 手机端 5 项全过）。截图 `_shots/v64_*.png`，详见 `v64_report.md`。
 - **v63（KTV 式点歌台 + 放映厅点播规则，`<style id="xzV63Style">` / `<script id="xzV63Script">`）**：
   - **音乐点歌台 / 一起听**：点歌不再打断正在放的歌（有人在播 / 暂停 / 放映厅在放映 / 服务端有活跃会话时只排队；空闲时才开播）。队列顺序 = **置顶区（新→旧）→ 顶歌位（全局唯一）→ 普通队列（点歌先后）**，正在播的那首单独一行 `.v63-now` 不参与排队。每行按钮：`⬆ 顶歌`（下一首就放它，原顶歌位那首直接被顶掉、`status=done` 从点歌台清除）、`📌 置顶`（排最前、不会被顶掉；`取消置顶` 回到普通队列尾部）、`✕`、`⏭`。切歌 / 放完自动下一首永远取「剩下队列里优先级最高的那首」（整链：置顶 → 顶歌位 → 普通）。
   - **并发仲裁**：点歌时本机看着空闲 → 先问服务端有没有活跃会话（`probeLive`），仍空闲才在写入拿到 id 后等 220ms 让并发点歌落库，再按 KTV 顺序看谁是队首——只有队首那首开播，其余安心排队（7 人同时点歌 → 恰好 1 个主持人、1 个会话）。顶歌前也向服务端要一份「点歌台真相」：被顶的旧顶歌位（哪怕别人刚顶、本机还没轮询到）照样清除；目标已被别人置顶则拒绝并回滚本地乐观清除；写完后再对一次账，并发被更晚的顶歌（bumpAt 更大）顶掉则把自己清掉——最终全端收敛到唯一顶歌位。规则元数据写 `requests.body`（`pinAt`/`bumpAt`），沿用现有 RLS。
@@ -109,5 +121,5 @@
 ## 本地调试
 
 - 直接用浏览器打开 `index.html` 可看静态界面；登录 / 实时同步依赖线上域名与 Supabase，建议直接访问线上地址并开控制台。
-- 构建：`node src/build.js` → 输出 `dist/xz_v63.html`（v61 起默认 terser + CSS 轻量压缩，会打印压缩前后 bytes/gzip/brotli 与 `!important` 门禁结果；`node src/build.js --raw` 出未压缩版；依赖 `cd _v59 && npm i terser`）。本地预览需要把 `data/` 目录放在 `index.html` 同级。
-- 控制台可用调试入口：`__xzV57._t.diagData()`（自检数据）、`XZPatch.list`（补丁状态，含 `ui58`/`ui59`）、`xzDiagOpen()`（自检面板）、`__xzV56._t`（v56 子模块）、`__xzV58`（v58 视觉层状态）、`__xzV59`（v59 懒加载状态）、`xzLoadData("en"|"desc")`（手动预取懒加载数据）。
+- 构建：`node src/build.js` → 输出 `dist/xz_v64.html` + 懒加载块 `dist/data/tab-*.js`（同时写到仓库 `data/`；v61 起默认 terser + CSS 轻量压缩，会打印压缩前后 bytes/gzip/brotli 与 `!important` 门禁结果；`node src/build.js --raw` 出未压缩版；依赖 `cd _v59 && npm i terser`）。本地预览需要把 `data/` 目录放在 `index.html` 同级。
+- 控制台可用调试入口：`__xzV57._t.diagData()`（自检数据）、`XZPatch.list`（补丁状态，含 `ui58`/`ui59`）、`xzDiagOpen()`（自检面板）、`__xzV56._t`（v56 子模块）、`__xzV58`（v58 视觉层状态）、`__xzV59`（v59 懒加载状态）、`__xzV64` / `XZ.mod`（v64 分块加载器，`XZMod.STAT` 看加载次数/耗时）、`XZ.pwa`（SW 注册状态 / 可安装性）、`XZ.notify.state`（通知轮询状态）、`xzLoadData("en"|"desc")`（手动预取懒加载数据）。

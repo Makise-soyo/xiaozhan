@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// soyorin 构建：src/template.html + src/blocks/** → dist/xz_v63.html
+// soyorin 构建：src/template.html + src/blocks/** → dist/xz_v64.html；src/chunks/*.js → dist/data/tab-*.js（懒加载块，同时落到仓库 data/）
 // v61 起默认做「构建期压缩」：内联 JS 用 terser（toplevel 不混淆，保留全部全局函数/变量名给补丁层与内联 onclick 用），
 // CSS 做轻量压缩（去注释 / 合并空白 / 去分隔符旁空白）。加 `--raw` 可输出未压缩版（调试用）。
 const fs = require('fs'); const path = require('path'); const zlib = require('zlib');
@@ -7,7 +7,7 @@ const SRC = __dirname; const ROOT = path.resolve(SRC, '..');
 const ARGS = process.argv.slice(2);
 const RAW = ARGS.includes('--raw');
 const OUT_ARG = ARGS.find(a => !a.startsWith('--'));
-const OUT = OUT_ARG ? path.resolve(OUT_ARG) : path.join(ROOT, 'dist', 'xz_v63.html');
+const OUT = OUT_ARG ? path.resolve(OUT_ARG) : path.join(ROOT, 'dist', 'xz_v64.html');
 
 const gzipOf = s => zlib.gzipSync(Buffer.from(s, 'utf8'), { level: 9 }).length;
 
@@ -79,6 +79,31 @@ function cssMin(css) {
       minified = true;
       console.log('minify: js blocks=' + jsBlocks + ' css blocks=' + cssBlocks + ' (terser toplevel:false + cssMin)');
     }
+  }
+
+  /* ===== v64：懒加载分块 src/chunks/*.js → dist/data/ + data/（terser 同参数；顶层函数名保留） ===== */
+  let minify2 = null;
+  try { minify2 = require(path.join(ROOT, 'node_modules', 'terser')).minify; } catch (e) {}
+  const CH_DIR = path.join(SRC, 'chunks');
+  if (fs.existsSync(CH_DIR)) {
+    const chOut = path.join(ROOT, 'dist', 'data'), chServe = path.join(ROOT, 'data');
+    fs.mkdirSync(chOut, { recursive: true }); fs.mkdirSync(chServe, { recursive: true });
+    const files = fs.readdirSync(CH_DIR).filter(f => f.endsWith('.js')).sort();
+    let totRaw = 0, totGz = 0;
+    for (const f of files) {
+      let code = fs.readFileSync(path.join(CH_DIR, f), 'utf8');
+      const rawLen = Buffer.byteLength(code, 'utf8');
+      if (!RAW && minify2) {
+        const r = await minify2(code, { ecma: 2022, compress: { passes: 2, ecma: 2022, drop_debugger: true, unsafe: false }, mangle: { toplevel: false }, format: { comments: false, ecma: 2022 } });
+        if (!r || !r.code) { console.error('BUILD FAILED: chunk minify failed: ' + f); process.exit(1); }
+        code = r.code;
+      }
+      fs.writeFileSync(path.join(chOut, f), code, 'utf8');
+      fs.writeFileSync(path.join(chServe, f), code, 'utf8');
+      const gz = gzipOf(code); totRaw += rawLen; totGz += gz;
+      console.log('chunk ' + f.padEnd(18) + ' raw=' + rawLen + ' out=' + Buffer.byteLength(code, 'utf8') + ' gzip=' + gz);
+    }
+    console.log('chunks: ' + files.length + ' files, raw=' + totRaw + ' gzip=' + totGz);
   }
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true });

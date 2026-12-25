@@ -285,20 +285,40 @@
       ciReadyPaint();
     };
   }
-  const _ciChannelStart56 = ciChannelStart;
-  ciChannelStart = function(){
-    _ciChannelStart56();
-    try{ if (ciChannel && typeof ciChannel.on === "function") ciReadyHook(ciChannel); }catch(e){}
-  };
-  const _ciStagePaint56 = ciStagePaint;
-  ciStagePaint = function(st, host, opts){
-    _ciStagePaint56(st, host, opts);
-    try{ if (st && st.state !== "stop"){ ciReadyReset(String(st.sid)); ciReadyPaint(); } }catch(e){}
-  };
+  /* v64：放映厅块改为懒加载 → 这些「加载时就要包 ci* 函数」的代码改成可延后安装：
+     内联加载时若 ci* 已存在就立即包；否则登记 window.__xz56BindCinema，等放映厅块加载完成后回调 */
+  function xz56BindCinemaReady(){
+    if (xz56BindCinemaReady.done) return;
+    if (typeof window.ciChannelStart !== "function" || typeof window.ciStagePaint !== "function") return;
+    xz56BindCinemaReady.done = true;
+    const _ciChannelStart56 = window.ciChannelStart;
+    window.ciChannelStart = function(){
+      _ciChannelStart56();
+      try{ if (typeof window.ciChannel !== "undefined" && window.ciChannel && typeof window.ciChannel.on === "function") ciReadyHook(window.ciChannel); }catch(e){}
+    };
+    const _ciStagePaint56 = window.ciStagePaint;
+    window.ciStagePaint = function(st, host, opts){
+      _ciStagePaint56(st, host, opts);
+      try{ if (st && st.state !== "stop"){ ciReadyReset(String(st.sid)); ciReadyPaint(); } }catch(e){}
+    };
+    if (typeof window.ciPaintListSlots === "function" && !xz56BindCinemaReady.listDone){
+      xz56BindCinemaReady.listDone = true;
+      const _ciPaintListSlots56 = window.ciPaintListSlots;
+      window.ciPaintListSlots = function(){
+        _ciPaintListSlots56();
+        try{ xzHealthPaintBadges(); }catch(e){}
+        try{ if (tab === "cinema" || tab === "cinelib" || tab === "cinefav") setTimeout(() => { xzHealthScan(); }, 500); }catch(e){}
+      };
+    }
+    try{ if (typeof window.ciChannel !== "undefined" && window.ciChannel) ciReadyHook(window.ciChannel); }catch(e){}
+  }
+  window.__xz56BindCinema = xz56BindCinemaReady;
+  xz56BindCinemaReady();
 
   let xzHoBusy = false;
   async function xzHandoverTick(){
     if (!me || xzHoBusy) return;
+    if (typeof ciLiveOf !== "function") return;   // v64：放映厅块还没加载
     const live = ciLiveOf(); if (!live) return;
     if (ciRole !== "follow") return; // 只有跟播成员会接管；发起人 / 已接管者跳过
     const ownerUid = String(live.ownerUid || live.uid || "");
@@ -324,7 +344,7 @@
       _toast("👑 发起人已离线，由 " + (me.username || "你") + " 接管放映控制");
     }catch(e){} finally { setTimeout(() => { xzHoBusy = false; }, 4000); }
   }
-  setInterval(() => { try{ if (ciStageActive()) ciReadyPaint(); }catch(e){} }, 3500);
+  setInterval(() => { try{ if (typeof ciStageActive === "function" && ciStageActive()) ciReadyPaint(); }catch(e){} }, 3500);
   setInterval(() => { try{ xzHandoverTick(); }catch(e){} }, 5000);
 
   /* ============ 5) 片单 / 收藏链接失效巡检（Linkwarden 思路：客户端按 7 天 TTL 巡检 B 站稿件存活） ============ */
@@ -401,12 +421,7 @@
       });
     }catch(e){}
   }
-  const _ciPaintListSlots56 = ciPaintListSlots;
-  ciPaintListSlots = function(){
-    _ciPaintListSlots56();
-    try{ xzHealthPaintBadges(); }catch(e){}
-    try{ if (tab === "cinema" || tab === "cinelib" || tab === "cinefav") setTimeout(() => { xzHealthScan(); }, 500); }catch(e){}
-  };
+  /* v64：_ciPaintListSlots56 的包装已并入上面的 xz56BindCinemaReady（等放映厅块加载后再包） */
   window.xzLinkHealth = { get: () => xzHealth, scan: xzHealthScan, repaint: xzHealthPaintBadges, save: xzHealthSave,
     setAll: (obj) => { if (obj && typeof obj === "object"){ xzHealth = obj; try{ localStorage.setItem(HL_KEY, JSON.stringify(xzHealth)); }catch(e){} } },
     load: () => { try{ xzHealth = JSON.parse(localStorage.getItem(HL_KEY) || "{}") || {}; }catch(e){ xzHealth = {}; } return xzHealth; } };

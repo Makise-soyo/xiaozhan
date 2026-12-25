@@ -25,26 +25,7 @@
     return Promise.reject(new Error("unknown data: " + key));
   };
 
-  /* ---- 1. 英语角：第一次进入才拉词库 ---- */
-  var _renderEnglish = renderEnglish;
-  function enLoading(main, err) {
-    if (!main) return;
-    main.innerHTML = '<div class="xz-en-loading" role="status" aria-live="polite"><div class="xz-en-loading-in' + (err ? ' xz-en-err' : '') + '">' +
-      (err ? '<b>英语题库暂时没加载出来</b><span>可能是网络波动，点一下重试</span><button type="button" class="xz-en-retry" id="xzEnRetry">重试</button>'
-           : '<b>正在加载英语题库…</b><span>v60 起只先下载「考研词表索引 + 当前这一周」（约 110KB），其余周和阅读拓展用到哪块下哪块</span>') +
-      '</div></div>';
-    if (err) { var b = document.getElementById("xzEnRetry"); if (b) b.onclick = function () { window.renderEnglish(); }; }
-  }
-  window.renderEnglish = function () {
-    if (window.__xzEnDataReady) return _renderEnglish();
-    var main = document.getElementById("main");
-    if (!main) return _renderEnglish();
-    enLoading(main, false);
-    window.xzLoadData("en").then(function () {
-      if (typeof tab === "undefined" || tab === "english") _renderEnglish();
-    }, function () { if (typeof tab === "undefined" || tab === "english") enLoading(document.getElementById("main"), true); });
-  };
-
+  /* ---- 1. 英语角：renderEnglish 的按需加载包装已随英语块移到 src/chunks/tab-english.js（v64 懒加载） ---- */
   /* ---- 2. 番剧简介：打开详情时按需加载；进入动漫页就预取 ---- */
   var _injectExtras = injectAnimeExtras;
   var descKick = null;

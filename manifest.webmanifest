@@ -1,0 +1,27 @@
+{
+  "name": "soyorin · 二次元私人基地",
+  "short_name": "soyorin",
+  "description": "相册 · 动漫资料库 · 一起看 B 站 · 一起听 · 英语角",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html?src=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#080407",
+  "theme_color": "#080407",
+  "categories": ["entertainment", "social", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "首页", "short_name": "首页", "url": "./index.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "一起看 B 站", "short_name": "一起看", "url": "./index.html#cinema", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "点歌台", "short_name": "点歌", "url": "./index.html#music", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "学习 · 英语角", "short_name": "学习", "url": "./index.html#english", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -233,11 +233,20 @@
     }
   }
 
-  var _drawEnKyBook = window.drawEnKyBook;
-  window.drawEnKyBook = function (host) {
-    try { _drawEnKyBook.apply(this, arguments); } catch (e) { console.warn("xz62 ky render:", e); }
-    try { enhanceKy(host); } catch (e) { console.warn("xz62 ky enhance:", e); }
-  };
+  /* v64：英语块改为懒加载，drawEnKyBook 可能还没随内联脚本定义 → 改成「可延后安装」：
+     内联加载时若已存在就立即包；否则登记 window.__xz62InstallKyBook，等 tab-english.js 加载完回调安装 */
+  function xz62InstallKyBook() {
+    if (xz62InstallKyBook.done) return;
+    if (typeof window.drawEnKyBook !== "function") return;
+    xz62InstallKyBook.done = true;
+    var _drawEnKyBook = window.drawEnKyBook;
+    window.drawEnKyBook = function (host) {
+      try { _drawEnKyBook.apply(this, arguments); } catch (e) { console.warn("xz62 ky render:", e); }
+      try { enhanceKy(host); } catch (e) { console.warn("xz62 ky enhance:", e); }
+    };
+  }
+  window.__xz62InstallKyBook = xz62InstallKyBook;
+  xz62InstallKyBook();
 
   /* ================= 4. 空状态：一句话 + 行动按钮 ================= */
   var EMPTY_ACT = {

@@ -1,0 +1,49 @@
+/* soyorin v64b · PWA 安装入口 / 桌面通知 状态条（全部走主题变量，四套皮肤都能看） */
+.hd .xz64-install-btn span{font-size:15px;line-height:1}
+
+/* 首页顶部「装到桌面」提示条 */
+.xz64-install{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 12px 11px 16px;border-radius:16px;
+  border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.xz64-install:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--accent2,var(--accent)))}
+.xz64-install-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.xz64-install-t b{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.xz64-install-t span{font-size:11.5px;color:var(--muted);line-height:1.5}
+.xz64-install-go{flex:none;padding:8px 18px;border-radius:999px;border:none;cursor:pointer;font-size:12.5px;font-weight:700;color:#fff;
+  background:var(--accent);box-shadow:0 8px 18px -10px var(--accent);transition:transform .12s ease,filter .12s ease}
+.xz64-install-go:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.xz64-install-x{flex:none;width:26px;height:26px;border-radius:50%;border:none;background:transparent;color:var(--faint);font-size:16px;line-height:1;cursor:pointer}
+.xz64-install-x:hover{background:var(--line);color:var(--ink)}
+
+/* iOS「添加到主屏幕」图文指引 */
+.xz64-tip{position:fixed;inset:0;z-index:140;display:none;align-items:flex-end;justify-content:center;padding:16px 14px 22px;
+  background:rgba(0,0,0,.5);backdrop-filter:blur(3px)}
+.xz64-tip.on{display:flex}
+.xz64-tip-box{width:min(420px,100%);border-radius:20px;padding:18px 18px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.xz64-tip-box h4{margin:0 0 10px;font-size:15px;letter-spacing:.02em}
+.xz64-tip-box ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.65;color:var(--ink)}
+.xz64-tip-box ol b{color:var(--accent)}
+.xz64-tip-ico{display:inline-block;padding:0 5px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.xz64-tip-note{margin:12px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.xz64-tip-acts{display:flex;justify-content:flex-end;margin-top:12px}
+.xz64-btn{padding:8px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:12.5px;cursor:pointer}
+.xz64-btn.ghost:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+/* 消息中心：桌面通知状态条 */
+.xz64-ntbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:9px 11px;border-radius:12px;
+  background:var(--accent-soft);border:1px solid var(--line)}
+.xz64-ntbar:empty{display:none}
+.xz64-nt-btn{flex:none;padding:6px 14px;border-radius:999px;border:none;cursor:pointer;font-size:12px;font-weight:700;color:#fff;
+  background:var(--accent);box-shadow:0 6px 14px -8px var(--accent)}
+.xz64-nt-btn:hover{filter:brightness(1.07)}
+.xz64-nt-ok{font-size:12px;color:var(--ink);line-height:1.6}
+.xz64-nt-note{font-size:11.5px;color:var(--muted);line-height:1.6;flex:1;min-width:140px}
+
+/* 从桌面图标（standalone）打开时：底部安全区再让一点，别让内容贴着 home 条 */
+html.xz-standalone body{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (max-width:520px){
+  .xz64-install{padding:10px 10px 10px 13px;gap:8px}
+  .xz64-install-t b{font-size:12.5px}
+  .xz64-install-t span{font-size:11px}
+  .xz64-install-go{padding:7px 14px;font-size:12px}
+}
