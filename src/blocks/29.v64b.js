@@ -11,7 +11,8 @@
 
   var XZ = window.XZ = window.XZ || {};
   var LS = "xz64:";
-  var POLL_MS = 40000;
+  var POLL_MS = 40000;          /* 兜底轮询：realtime 没连上 / 被墙 / 没开表时的节奏 */
+  var RT_BACKUP_MS = 120000;    /* realtime 已订阅：只留一条 2 分钟的慢速对账轮询，防漏事件 */
 
   function lsGet(k, d) { try { var v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} }
@@ -179,9 +180,12 @@
   }
 
   /* ============================================================
-     三、回流通知：轮询 notices → 系统通知 / 站内铃铛 / 点通知跳页
+     三、回流通知：Realtime 秒级推送（notices INSERT）+ 轮询兜底
+     —— v65：连上 Supabase Realtime 后新消息 1 秒内到（系统通知 / 铃铛 / toast），
+        轮询退到 2 分钟一条对账；连不上（表没进 publication、WebSocket 被断、超时）自动回落 40s 轮询，退避重连。
      ============================================================ */
-  var NT = { me: "", seeded: false, seen: [], timer: null, busy: false, fired: 0, lastAt: 0, lastErr: "" };
+  var NT = { me: "", seeded: false, seen: [], timer: null, busy: false, fired: 0, lastAt: 0, lastErr: "", mode: "poll", pollMs: POLL_MS, rtRows: 0 };
+  var RT = { state: "off", uid: "", ch: null, err: "", tries: 0, retry: null, join: null, since: 0, lastAt: 0 };
 
   function notifSupported() { return typeof window.Notification !== "undefined"; }
   function perm() { try { return notifSupported() ? Notification.permission : "unsupported"; } catch (e) { return "unsupported"; } }
@@ -226,11 +230,116 @@
     return n;
   }
 
+  /* ---------- Realtime：Supabase channel('xz-nt-<uid>') 订阅 notices 的 INSERT ---------- */
+  function rtClient() { try { return (typeof sb !== "undefined" && sb && typeof sb.channel === "function") ? sb : null; } catch (e) { return null; } }
+
+  function rtDrop(reason) {
+    try { clearTimeout(RT.join); } catch (e) {}
+    RT.join = null;
+    if (RT.ch) {
+      var ch = RT.ch; RT.ch = null;
+      try { var c = rtClient(); if (c && c.removeChannel) c.removeChannel(ch); } catch (e) {}
+    }
+    if (reason) RT.err = reason;
+  }
+
+  function rtStop() {
+    try { clearTimeout(RT.retry); } catch (e) {}
+    RT.retry = null;
+    rtDrop("");
+    RT.state = "off"; RT.uid = ""; RT.tries = 0; RT.ch = null;
+    NT.mode = "poll"; NT.pollMs = POLL_MS;
+  }
+
+  function rtSchedule(uid, wait) {
+    try { clearTimeout(RT.retry); } catch (e) {}
+    RT.retry = setTimeout(function () {
+      RT.retry = null;
+      try {
+        if (!meObj() || meIdStr() !== uid) return;
+        if (RT.state === "subscribed" || RT.state === "connecting") return;
+        rtConnect(uid);
+      } catch (e) {}
+    }, wait);
+  }
+
+  function rtFallback(err) {
+    if (err) RT.err = String(err);
+    var uid = RT.uid || meIdStr();
+    rtDrop("");
+    RT.state = "error";
+    NT.mode = "poll"; NT.pollMs = POLL_MS; pollLoop();       /* 回到 40s 轮询 */
+    var wait = Math.min(60000, 3000 * Math.pow(2, Math.min(RT.tries, 5)));
+    RT.tries++;
+    if (uid) rtSchedule(uid, wait);                          /* 3s → 6s → 12s → 24s → 48s → 60s 退避重连 */
+  }
+
+  function rtConnect(uid) {
+    var c = rtClient();
+    if (!c) { RT.state = "error"; RT.err = "no-client"; RT.uid = uid || ""; return; }
+    rtDrop("");
+    RT.uid = uid; RT.state = "connecting";
+    var ch;
+    try {
+      ch = c.channel("xz-nt-" + uid).on("postgres_changes",
+        { event: "INSERT", schema: "public", table: "notices", filter: "user_id=eq." + uid },
+        function (payload) { rtOnRow(payload && (payload.new || payload.record)); });
+    } catch (e) { rtFallback("channel: " + String((e && e.message) || e)); return; }
+    RT.ch = ch;
+    RT.join = setTimeout(function () {
+      if (RT.ch !== ch || RT.state !== "connecting") return;
+      rtFallback("join-timeout");                            /* 7s 还没 SUBSCRIBED：当成连不上，回落轮询 */
+    }, 7000);
+    try {
+      ch.subscribe(function (status) {
+        if (RT.ch !== ch) return;
+        if (status === "SUBSCRIBED") {
+          try { clearTimeout(RT.join); } catch (e) {}
+          RT.join = null;
+          RT.state = "subscribed"; RT.tries = 0; RT.since = Date.now(); RT.err = "";
+          NT.mode = "realtime"; NT.pollMs = RT_BACKUP_MS; pollLoop();
+        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          if (RT.state === "connecting" || RT.state === "subscribed") rtFallback(status);
+        }
+      });
+    } catch (e) { rtFallback("subscribe: " + String((e && e.message) || e)); }
+  }
+
+  function rtEnsure(uid) {
+    if (!uid) { if (RT.uid) rtStop(); return; }
+    if (RT.uid !== uid) { rtStop(); rtConnect(uid); return; }
+    if (RT.state === "off") rtConnect(uid);
+  }
+
+  /* 收到一条 notices INSERT（Realtime）：并进消息列表 + 铃铛 + 系统通知（同一条靠 id 去重，轮询/重连都幂等） */
+  function rtOnRow(row) {
+    try {
+      if (!row || row.id == null) return;
+      var uid = meIdStr();
+      if (!uid || String(row.user_id) !== uid) return;
+      if (!NT.seen || !NT.seen.length) NT.seen = lsGet(seenKey(uid), []);
+      RT.lastAt = Date.now(); NT.lastAt = RT.lastAt; NT.rtRows++;
+      var list = [];
+      try { list = (typeof XT !== "undefined" && XT && Array.isArray(XT.notices)) ? XT.notices.slice() : []; } catch (e) { list = []; }
+      var hit = false;
+      for (var i = 0; i < list.length; i++) { if (String(list[i].id) === String(row.id)) { list[i] = row; hit = true; break; } }
+      if (!hit) list.unshift(row);
+      try { list.sort(function (a, b) { return String(b.created_at || "").localeCompare(String(a.created_at || "")); }); } catch (e) {}
+      list = list.slice(0, 40);
+      try { if (typeof XT !== "undefined" && XT) { XT.notices = list; if (typeof paintBell === "function") paintBell(); } } catch (e) {}
+      var id = String(row.id);
+      if (NT.seen.indexOf(id) >= 0) return;
+      NT.seen.push(id); NT.seen = NT.seen.slice(-160); lsSet(seenKey(uid), NT.seen);
+      if (!NT.seeded) return;             /* 登录后第一次拉取之前先只认领（和轮询同一套语义） */
+      if (!row.is_read) fire([row]);
+    } catch (e) {}
+  }
+
   async function tick(manual) {
     var uid = meIdStr();
-    if (!uid) { NT.me = ""; NT.seeded = false; return []; }
+    if (!uid) { NT.me = ""; NT.seeded = false; rtStop(); return []; }
     if (NT.busy) return [];
-    if (NT.me !== uid) { NT.me = uid; NT.seeded = false; NT.seen = lsGet(seenKey(uid), []); }
+    if (NT.me !== uid) { NT.me = uid; NT.seeded = false; NT.seen = lsGet(seenKey(uid), []); rtStop(); rtConnect(uid); }
     NT.busy = true;
     try {
       var rows = await fetchNotices(uid);
@@ -295,19 +404,40 @@
     } catch (e) {}
   }
 
+  /* 轮询循环：按 NT.pollMs 走（realtime 连上 = 120s 对账；回落 = 40s 兜底）；每次顺带看一眼 realtime 状态 */
+  function pollLoop() {
+    try { clearTimeout(NT.timer); } catch (e) {}
+    NT.timer = setTimeout(function () {
+      try {
+        if (document.visibilityState && document.visibilityState !== "visible") { pollLoop(); return; }
+        if (meObj()) {
+          var uid = meIdStr();
+          if (RT.uid && RT.uid !== uid) rtStop();
+          if (RT.state === "off" && uid) rtConnect(uid);
+          tick(false);
+        } else if (RT.uid) rtStop();
+      } catch (e) {}
+      pollLoop();
+    }, NT.pollMs);
+  }
   function startPoll() {
     if (NT.timer) return;
-    NT.timer = setInterval(function () {
-      try {
-        if (document.visibilityState && document.visibilityState !== "visible") return;
-        if (!meObj()) return;
-        tick(false);
-      } catch (e) {}
-    }, POLL_MS);
+    pollLoop();
   }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible" && meObj()) { try { tick(false); } catch (e) {} }
   });
+
+  /* 断线看门狗：supabase-js 自己会重连 socket，但「socket 已经掉了、它还在退避重试」的那段时间里
+     subscribe 回调不会再来新状态 → 每 8s 看一眼连接，掉了就主动回落 40s 轮询并走我们自己的退避重连 */
+  setInterval(function () {
+    try {
+      if (RT.state !== "subscribed") return;
+      var c = rtClient();
+      if (!c || !c.realtime || typeof c.realtime.isConnected !== "function") return;
+      if (!c.realtime.isConnected()) rtFallback("socket-down");
+    } catch (e) {}
+  }, 8000);
 
   /* ============================================================
      四、启动
@@ -321,8 +451,13 @@
     setTimeout(function () { try { tick(false); } catch (e) {} }, 1200);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
-  /* 登录 / 切账号后再看一眼（me 是词法变量，不能在 window 上监听；这里用低频兜底：login 后 40s 内 tick 会自己发现 me 变了） */
-  setInterval(function () { if (meObj() && NT.me !== meIdStr()) { try { tick(false); } catch (e) {} } }, 12000);
+  /* 登录 / 切账号 / 退出后看一眼（me 是访问器，不能 addEventListener；心跳只做字符串比较，2.5s 一次开销可忽略） */
+  setInterval(function () {
+    try {
+      if (meObj()) { if (NT.me !== meIdStr()) tick(false); }
+      else if (RT.uid) rtStop();
+    } catch (e) {}
+  }, 2500);
 
   /* ============================================================
      五、命名空间 & 版本标记
@@ -334,10 +469,28 @@
   };
   XZ.notify = {
     tick: tick, refresh: function () { NT.seeded = true; return tick(false); }, fire: fire,
-    requestPermission: requestPermission, state: NT, perm: perm, decorate: paintPermBar
+    requestPermission: requestPermission, state: NT, perm: perm, decorate: paintPermBar,
+    ensure: function () {
+      /* renderApp 每次切 tab 都会调：同一账号下已经连过 / 正在退避重连就什么都不做（不额外发请求） */
+      try {
+        var m = meObj(); if (!m) { if (RT.uid) rtStop(); return; }
+        var id = String(m.id);
+        if (NT.me === id && RT.uid === id) return;
+        tick(false);
+      } catch (e) {}
+    },
+    mode: function () { return NT.mode; },
+    rt: RT,
+    reconnect: function () { try { var u = meIdStr(); if (!u) return; RT.uid = u; RT.state = "off"; rtConnect(u); } catch (e) {} }
   };
   try { if (INST.standalone) document.documentElement.classList.add("xz-standalone"); } catch (e) {}
-  window.__xzV64b = { ver: 64, pwa: true, notify: true, pollMs: POLL_MS };
+  try { document.documentElement.setAttribute("data-xz-ui", "65"); } catch (e) {}
+  window.__xzV64b = { ver: 65, pwa: true, notify: true, rt: true, pollMs: POLL_MS, backupMs: RT_BACKUP_MS };
+  try {
+    window.__xzV65 = window.__xzV65 || { ver: 65 };
+    window.__xzV65.rt = true; window.__xzV65.notify = true; window.__xzV65.pollMs = POLL_MS; window.__xzV65.rtBackupMs = RT_BACKUP_MS;
+    if (window.XZPatch && XZPatch.list && !XZPatch.list.some(function (p) { return p.name === "rt65"; })) XZPatch.list.push({ name: "rt65", ok: true });
+  } catch (e) {}
   try {
     if (!window.__xzV64) window.__xzV64 = { ver: 64 };
     window.__xzV64.pwa = true; window.__xzV64.notify = true;

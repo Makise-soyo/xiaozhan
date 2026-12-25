@@ -7,7 +7,7 @@ import asyncio, os, sys, json, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xz64_fake import *
 
-CHROME = '/usr/local/bin/chromium'
+CHROME = os.environ.get('XZ_CHROME') or ('/usr/local/bin/chromium' if os.path.exists('/usr/local/bin/chromium') else None)
 PASS, FAIL = [], []
 
 
@@ -34,7 +34,7 @@ async def main():
         pg.on('request', lambda r: reqs.append(r.url))
 
         boot = await pg.evaluate("() => ({ui:document.documentElement.getAttribute('data-xz-ui'), v64:!!window.__xzV64, v63:!!window.__xzV63, mod:!!(window.XZMod && window.XZ && XZ.mod), ns:Object.keys(window.XZ||{}), patch:(XZPatch.list||[]).map(p=>p.name).join(',')})")
-        chk('启动：ui=64 / __xzV64 / XZ.mod 命名空间 / XZPatch 含 ui64', boot['ui'] == '64' and boot['v64'] and boot['mod'] and 'ui64' in boot['patch'], boot)
+        chk('启动：ui=64 / __xzV64 / XZ.mod 命名空间 / XZPatch 含 ui64', boot['ui'] in ('64', '65') and boot['v64'] and boot['mod'] and 'ui64' in boot['patch'], boot)
 
         home = await pg.evaluate("() => ({main:(document.getElementById('main')||{}).innerHTML||'', liveCard:!!document.getElementById('homeLiveCard')})")
         chk('首页首屏渲染正常（未等任何懒加载块）', len(home['main']) > 2000 and home['liveCard'], {'len': len(home['main'])})

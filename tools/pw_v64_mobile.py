@@ -15,7 +15,7 @@ async def main():
         ok_all = ok_all and bool(ok)
         print(('PASS ' if ok else 'FAIL ') + name + ((' | ' + str(detail)) if detail != '' else ''), flush=True)
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/local/bin/chromium', headless=True,
+        b = await p.chromium.launch(executable_path=CHROME, headless=True,
             args=['--no-sandbox','--disable-gpu','--autoplay-policy=no-user-gesture-required','--mute-audio'])
         handler = rest_route_handler(db)
         ctx1, pg1, errs1 = await boot_user(b, base, '00000000-0000-4000-8000-000000000001', '用户1', 'admin', handler, mobile=True)

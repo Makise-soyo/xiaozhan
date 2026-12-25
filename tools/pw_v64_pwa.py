@@ -7,7 +7,7 @@ import asyncio, os, sys, json, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xz64_fake import *
 
-CHROME = '/usr/local/bin/chromium'
+CHROME = os.environ.get('XZ_CHROME') or ('/usr/local/bin/chromium' if os.path.exists('/usr/local/bin/chromium') else None)
 PASS, FAIL = [], []
 
 UA = '00000000-0000-4000-8000-0000000000a1'   # 我（admin）
@@ -77,7 +77,7 @@ async def main():
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         await pg.route('**/rest/v1/**', handler)
         try:
-            await pg.route_web_socket('**/realtime/**', lambda ws: None)
+            await pg.route_web_socket('**/realtime/**', QuietRealtime().handler)
         except Exception:
             pass
         for pat in ['**/bgmimg.sakuraspark.fun/**', '**/api.qijieya.cn/**', '**/miaoda.feishu.cn/**', '**/aka.doubaocdn.com/**', '**/s4.anilist.co/**', '**/dict.youdao.com/**']:
@@ -147,9 +147,9 @@ async def main():
           }
           return { keys, out };
         }""")
-        names = cache['out'].get('xz-sw-v64.1', [])
+        names = cache['out'].get('xz-sw-v64.2', [])
         chk('SW 缓存里有导航壳 + 懒加载块（index.html / tab-music.js / tab-v63.js）',
-            'xz-sw-v64.1' in cache['keys'] and 'index.html' in names and 'tab-music.js' in names and 'tab-v63.js' in names,
+            'xz-sw-v64.2' in cache['keys'] and 'index.html' in names and 'tab-music.js' in names and 'tab-v63.js' in names,
             {'keys': cache['keys'], 'n': len(names), 'names': names[:24]})
 
         # ---------- 3. 离线壳：断网后刷新，页面照样打开 ----------

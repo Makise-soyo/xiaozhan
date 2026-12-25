@@ -68,6 +68,20 @@
 
 ## 版本记录
 
+- **v65（XZ.core 收口 + Realtime 通知 + CI 门禁 + 10 人并发实测，`<script id="xzV65CoreScript">`）**：
+  - **① 命名空间收口（`src/blocks/09b.core.js`）**：原来散在 `10.main.js` 里的工具函数 / 全局状态统一收进 `window.XZ.core`——`$ / $$ / esc / colorOf / fmtBody / when / rarityOf / missingTable / skRow / errBox / toast / compress / notify / notifyPeer`，以及 `state`（`meUser / sbClient / meId / isAdmin / ready`，旧的 `me = …` / `sb = …` 写法通过 `window.me` / `window.sb` 访问器继续工作，懒加载块不受影响）。`10.main.js` 只留薄引用（`var esc = XZ.core.esc, …`），顶层函数 190 → 183。
+    新增架构门禁 `node tools/arch_check.js`（CI 跑）：① 往 `window.xxx =` 挂新的全局名字 → 红（基线 77 个历史遗留只能少不能多；`XZ / XZMod / XZPatch / XZ_* / __xz*` 不计）；② `10.main.js` 顶层函数数超过基线 183 → 红；③ 确认 `XZ.core` 的实现只在 `09b.core.js`、壳里没有第二份。改基线用 `--update`。
+  - **② 通知换 Supabase Realtime（`src/blocks/29.v64b.js`）**：登录后 `sb.channel("xz-nt-<uid>").on("postgres_changes", INSERT, notices, filter=user_id=eq.<uid>)` 订阅自己的通知，**实测推送 55–77ms 到浏览器**（弹系统通知 + 铃铛未读 +1，不靠轮询）。`XZ.notify.state` 增 `mode`（`realtime` / `poll`）/ `pollMs` / `rtRows`；`XZ.notify.rt.state` ∈ `off|connecting|subscribed|error`，`XZ.notify.reconnect()` 手动重连。
+    兜底：订阅被拒 / `CHANNEL_ERROR` / 7s join 超时 → 自动回落 40s 轮询（`NT.pollMs=40000`），并按 3→6→12→24→48→60s 封顶退避重连；8s 看门狗发现 `subscribed` 但 socket 掉了（`sb.realtime.isConnected()===false`）→ 切回轮询；`XZ.notify.ensure()` 在 `renderApp` 时兜底启动。Realtime 生效需要站长跑一次 [`v65_supabase_ops.sql`](./v65_supabase_ops.sql)（把 `public.notices` 加进 `supabase_realtime` 发布 + 确认「只能读自己的」RLS 策略；幂等）；没跑也能用，只是回到 40s 轮询。
+  - **③ GitHub Actions CI（`.github/workflows/xz-ci.yml`）**：push main / PR 自动跑——
+    `build-gate`（`npm i terser` → `node src/build.js` → 首屏 gzip ≤ 330KB 预算 → `node tools/arch_check.js` → dist 内联脚本逐块语法检查 → v65 标记/块标记自检）；
+    `e2e`（playwright + chromium：`pw_v64_smoke` 12 项、`pw_v64_pwa` 25 项、`pw_v64_mobile` 5 项、`pw_v65_rt` 15 项）；
+    `multi-10p`（`pw_v65_multi` 10 人并发 16 项）；失败自动上传 `_shots/`。
+    手动 `workflow_dispatch` 勾 `live` 额外跑 `pw_v64_live`（线上只读 9 项，不写数据）。
+  - **10 人并发实测（`tools/pw_v65_multi.py`，16/16 PASS）**：10 个独立浏览器上下文 = 10 位登录成员同时在线；10 条 `xz-nt-<uid>` Realtime 订阅各不同；1 人开播 + 9 人同时点歌**不打断**（同会话仍在播、服务端 10 首全 open 无重复）；`u3 顶《歌E》` 本地瞬发（<50ms 同步生效）；`u4 顶《歌H》` → 服务端 歌E `status=done`、歌H 带 `bumpAt`；歌E 原主经 **Realtime 秒收** `ktv_bump`（`rtRows=1`、未读 +1、文案含歌名），其他人 0 条；`u8 置顶《歌C》` → 10 端（抽 u1/u3/u6/u10）队列顺序完全一致（歌C 最前、歌H 顶歌位第二、歌E 已消失）；10 人各推一条专属通知互不串（10/10）；10 端系统通知各弹 1 次（被顶者 2 次）；10 人再并发点 10 首全部入队、歌A 不掉；10 端 SW 已注册、全程 0 个未捕获 JS 报错。
+    旧 7 人回归 `pw_v64_multi`（43 项）在 v65 产物上仍全过（放宽了几处过紧的固定等待，顶歌对账链在负载高时约 1.2s 收敛，逻辑正确）。
+  - **数据一致性观察**：10 端并跑时「被顶清除」在其余端的最长收敛时间 ≈ 一个队列轮询周期（2.5s 轻轮询 + 服务端对账链 ~1.2s），最终 10 端一致；触发者本人是本地同步生效（瞬发）。
+  - 工程：`src/build.js` 默认输出 `dist/xz_v65.html`；模板新增 `<script id="xzV65CoreScript">`（插在 `09.pre-main.js` 之后、`10.main.js` 之前）；`tab-v63.js` 的 `data-xz-ui` 守卫改成数值比较（不会把 65 覆盖回 63）；`tools/xz64_fake.py` 自动取最新 dist（`XZ_DIST` 可强制指定做 A/B）、`XZ_CHROME` 空串 = 用 playwright 自带 chromium（CI 用）。
 - **v64（结构拆分懒加载 + PWA + 轻量回流通知，`<style id="xzV64Style">` / `<script id="xzV64Script">` / `<style id="xzV64bStyle">` / `<script id="xzV64bScript">`）**：
   - **① 按 tab 拆块懒加载（`XZMod`，`src/blocks/28.v64.js`）**：原先全塞在 index.html 里的三大块代码搬到 `data/` 下按需加载——
     `data/tab-music.js`（音乐点歌台 / 一起听，130KB）、`data/tab-cinema.js`（放映厅 + B 站引擎，90KB）、`data/tab-v63.js`（KTV 顶歌/置顶规则，34KB，与上两块同组 `av` 按序加载）、`data/tab-english.js`（英语学习区 + 爱素文区，174KB）。
@@ -121,5 +135,6 @@
 ## 本地调试
 
 - 直接用浏览器打开 `index.html` 可看静态界面；登录 / 实时同步依赖线上域名与 Supabase，建议直接访问线上地址并开控制台。
-- 构建：`node src/build.js` → 输出 `dist/xz_v64.html` + 懒加载块 `dist/data/tab-*.js`（同时写到仓库 `data/`；v61 起默认 terser + CSS 轻量压缩，会打印压缩前后 bytes/gzip/brotli 与 `!important` 门禁结果；`node src/build.js --raw` 出未压缩版；依赖 `cd _v59 && npm i terser`）。本地预览需要把 `data/` 目录放在 `index.html` 同级。
-- 控制台可用调试入口：`__xzV57._t.diagData()`（自检数据）、`XZPatch.list`（补丁状态，含 `ui58`/`ui59`）、`xzDiagOpen()`（自检面板）、`__xzV56._t`（v56 子模块）、`__xzV58`（v58 视觉层状态）、`__xzV59`（v59 懒加载状态）、`__xzV64` / `XZ.mod`（v64 分块加载器，`XZMod.STAT` 看加载次数/耗时）、`XZ.pwa`（SW 注册状态 / 可安装性）、`XZ.notify.state`（通知轮询状态）、`xzLoadData("en"|"desc")`（手动预取懒加载数据）。
+- 构建：`node src/build.js` → 输出 `dist/xz_v65.html` + 懒加载块 `dist/data/tab-*.js`（同时写到仓库 `data/`；v61 起默认 terser + CSS 轻量压缩，会打印压缩前后 bytes/gzip/brotli 与 `!important` 门禁结果；`node src/build.js --raw` 出未压缩版；依赖 `cd _v59 && npm i terser`）。本地预览需要把 `data/` 目录放在 `index.html` 同级。
+- 门禁 / 测试（本机或 CI）：`node tools/arch_check.js`（架构门禁）；`/opt/python3.12/bin/python3 tools/pw_v64_smoke.py`（12）、`pw_v64_pwa.py`（25）、`pw_v64_mobile.py`（5）、`pw_v65_rt.py`（15）、`pw_v65_multi.py`（10 人 16 项）、`pw_v64_multi.py`（7 人 43 项，旧回归，负载高时偏慢）、`pw_v64_live.py`（线上只读）。CI 见 `.github/workflows/xz-ci.yml`。
+- 控制台可用调试入口：`__xzV57._t.diagData()`（自检数据）、`XZPatch.list`（补丁状态，含 `ui58`/`ui59`）、`xzDiagOpen()`（自检面板）、`__xzV56._t`（v56 子模块）、`__xzV58`（v58 视觉层状态）、`__xzV59`（v59 懒加载状态）、`__xzV64` / `XZ.mod`（v64 分块加载器，`XZMod.STAT` 看加载次数/耗时）、`XZ.core`（`esc/toast/notify/state` 等核心工具，`__xzV65` 看内核状态）、`XZ.pwa`（SW 注册状态 / 可安装性）、`XZ.notify.state`（通知状态：`mode/rtRows/pollMs/fired`）与 `XZ.notify.rt`（Realtime 连接状态：`state/tries/ch/join`）、`xzLoadData("en"|"desc")`（手动预取懒加载数据）。

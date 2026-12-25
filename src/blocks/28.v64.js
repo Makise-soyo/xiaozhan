@@ -189,6 +189,7 @@
   window.renderApp = function () {
     var r = mark.apply(this, arguments);
     if (typeof me !== "undefined" && me) {
+      try { if (window.XZ && XZ.notify && XZ.notify.ensure) XZ.notify.ensure(); } catch (e) {}
       if (window.requestIdleCallback) { try { requestIdleCallback(function () { prefetchAv(); }, { timeout: 2500 }); } catch (e) { setTimeout(prefetchAv, 600); } }
       else setTimeout(prefetchAv, 600);
     }

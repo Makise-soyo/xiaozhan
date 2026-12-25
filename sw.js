@@ -4,7 +4,6 @@
      —— 先用缓存秒开，后台悄悄拉新版本回填（data/* 都带 ?v= 版本号，发新版会换 URL，不会串版本）
    · 跨域（Supabase / 图床 / 字体 CDN）：完全不拦，交给页面自己处理
    · 通知：点击系统通知 → 聚焦已打开的窗口并让页面跳转；没有窗口就新开
-   · activate 时顺手把 index.html 壳存一份（首访时导航请求还没被 SW 接管，后面断网刷新也能打开）
    · 发版：index.html 变了以后 SW 不用手动清缓存（导航请求网络优先）；静态资源按 URL 换版本 */
 var VER = "xz-sw-v64.2";
 var CORE = ["manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon-32.png"];
@@ -20,6 +19,7 @@ self.addEventListener("activate", function (e) {
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) { return k.indexOf("xz-") === 0 && k !== VER; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
+    /* 顺手把「壳」存一份：首访时导航请求还没被 SW 接管，这里补上 → 之后断网刷新也能打开 */
     .then(function () {
       return caches.open(VER).then(function (c) {
         return fetch("./index.html", { cache: "no-store" }).then(function (res) {

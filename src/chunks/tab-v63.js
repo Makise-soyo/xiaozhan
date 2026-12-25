@@ -1073,7 +1073,7 @@
   };
 
   /* ================= 4. 版本标记 ================= */
-  if (document.documentElement.getAttribute("data-xz-ui") !== "64") document.documentElement.setAttribute("data-xz-ui", "63");
+  if (+(document.documentElement.getAttribute("data-xz-ui") || 0) < 64) document.documentElement.setAttribute("data-xz-ui", "63");
   window.__xzV63 = {
     ver: 63, ktvMusic: true, ktvCinema: true, stats: V63,
     api: {

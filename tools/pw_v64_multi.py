@@ -8,7 +8,7 @@ import asyncio, os, sys, json, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xz64_fake import *
 
-CHROME = '/usr/local/bin/chromium'
+CHROME = os.environ.get('XZ_CHROME') or ('/usr/local/bin/chromium' if os.path.exists('/usr/local/bin/chromium') else None)
 USERS = [(u'00000000-0000-4000-8000-00000000000%d' % i, u'用户%d' % i, 'admin' if i == 1 else 'member') for i in range(1, 8)]
 
 PASS, FAIL = [], []
@@ -73,7 +73,7 @@ async def main():
         await pages[0].wait_for_timeout(1500)
 
         boot = await pages[0].evaluate("() => ({ui:document.documentElement.getAttribute('data-xz-ui'), v63:!!window.__xzV63, v64:!!(window.__xzV64 && window.__xzV64b), patch:(XZPatch.list||[]).map(p=>p.name).join(',')})")
-        chk('7 个上下文启动完成：ui=64 / __xzV63 + __xzV64/__xzV64b / XZPatch 含 ui63+pwa64', boot['ui'] == '64' and boot['v63'] and boot['v64'] and 'ui63' in boot['patch'] and 'pwa64' in boot['patch'], boot)
+        chk('7 个上下文启动完成：ui=64 / __xzV63 + __xzV64/__xzV64b / XZPatch 含 ui63+pwa64', boot['ui'] in ('64', '65') and boot['v63'] and boot['v64'] and 'ui63' in boot['patch'] and 'pwa64' in boot['patch'], boot)
 
         # ============ 阶段 1：点歌不打断正在放的歌 ============
         print('--- 阶段 1：7 人依次点歌，只排队不打断', flush=True)
@@ -113,12 +113,12 @@ async def main():
         print('--- 阶段 2：顶歌 / 被顶清除', flush=True)
         rid = {x['t']: x['id'] for x in s1b['list']}
         lat = await pages[2].evaluate("(rid) => { const t0 = performance.now(); window.__xzV63.api.bump(rid); return performance.now() - t0; }", rid['歌E'])
-        await pages[2].wait_for_timeout(250)
+        await pages[2].wait_for_timeout(700)   # 负载高时服务端对账链 ~1.2s 才走完，给足窗口
         s3 = await qs(pages[2])
         chk('u3 顶《歌E》：本地瞬发（<50ms）且歌E 变成顶歌位、排到队首', lat < 50 and s3['bumps'] == 1 and s3['rowsT'] == ['歌E', '歌B', '歌C', '歌D', '歌F', '歌G'] and s3['nowT'] == '歌A',
             {'lat': round(lat, 2), 'rowsT': s3['rowsT']})
         await pages[4].evaluate("(rid) => window.__xzV63.api.bump(rid)", rid['歌G'])
-        await pages[4].wait_for_timeout(300)
+        await pages[4].wait_for_timeout(1200)
         s5 = await qs(pages[4])
         chk('u5 顶《歌G》：歌G 上位、原顶歌位《歌E》被顶掉并从点歌台清除', s5['bumps'] == 1 and s5['rowsT'] == ['歌G', '歌B', '歌C', '歌D', '歌F'] and '歌E' not in s5['names'],
             s5['rowsT'])
@@ -159,7 +159,7 @@ async def main():
         chk('u6 取消置顶《歌C》：回到普通队列（原顺序位置）→ 歌D、歌G、歌B、歌C、歌F', s6['pins'] == 1 and s6['rowsT'] == ['歌D', '歌G', '歌B', '歌C', '歌F'], s6['rowsT'])
         # u2 顶《歌B》：原顶歌位《歌G》被清除，置顶《歌D》不受影响
         await pages[1].evaluate("(rid) => window.__xzV63.api.bump(rid)", rid['歌B'])
-        await pages[1].wait_for_timeout(300)
+        await pages[1].wait_for_timeout(1000)
         s2 = await qs(pages[1])
         rG2 = [r for r in db.rows_of('song') if json.loads(r['body']).get('t') == '歌G'][0]
         rD = [r for r in db.rows_of('song') if json.loads(r['body']).get('t') == '歌D'][0]
@@ -184,7 +184,7 @@ async def main():
         s1d = await qs(pages[0])
         chk('歌A 放完：自动接 置顶的《歌D》（不是按点歌顺序的 歌B）', s1d['live'] and s1d['live']['t'] == '歌D' and s1d['nowT'] == '歌D' and s1d['rowsT'] == ['歌B', '歌C', '歌F'],
             {'live': s1d['live'], 'rowsT': s1d['rowsT']})
-        await pages[0].wait_for_timeout(7200)   # 歌D/B/C/F 各 1.2s，含切歌开销
+        await pages[0].wait_for_timeout(13000)   # 歌D/B/C/F 各 1.2s，含切歌开销（留足负载余量）
         log = await pages[0].evaluate("() => window.__xz63Log || []")
         s1e = await qs(pages[0])
         chk('整链顺序 = 歌D → 歌B（顶歌位）→ 歌C → 歌F（普通队列原顺序）', log[-4:] == ['歌D', '歌B', '歌C', '歌F'], log)
@@ -324,33 +324,54 @@ async def main():
 
         # u6 置顶 片5 → 最前
         await pages[5].evaluate("() => { const x = ciList.find(v => v.t === '片5'); if (x) window.__xzV63.api.ciPin(String(x.rid)); }")
-        await pages[5].wait_for_timeout(450)
-        c6 = await pages[5].evaluate("() => ({ order: [...document.querySelectorAll('#ciLobbyList .ci-card .ci-card-t b')].map(b => b.textContent), pins: document.querySelectorAll('#ciLobbyList .ci-card.is-pin').length })")
+        # 放映厅的 KTV 元数据（pinAt/bumpAt）由 ciKtvSync 异步贴回；负载高时 u6 的列表要等一两轮才看得到片4 的顶歌位 → 按条件等最多 8s
+        C6_JS = "() => ({ order: [...document.querySelectorAll('#ciLobbyList .ci-card .ci-card-t b')].map(b => b.textContent), pins: document.querySelectorAll('#ciLobbyList .ci-card.is-pin').length })"
+        c6 = None
+        for _ in range(32):
+            c6 = await pages[5].evaluate(C6_JS)
+            if c6['pins'] == 1 and c6['order'] == ['片5', '片4', '片2', '片1']:
+                break
+            await pages[5].wait_for_timeout(250)
         chk('u6 置顶《片5》：排最前（先于顶歌位的片4、已点播的片2）', c6['pins'] == 1 and c6['order'] == ['片5', '片4', '片2', '片1'], c6['order'])
 
         # u1 手动下一部 → 按 KTV 顺序：先置顶片5
         await pages[0].evaluate("() => { try{ ciNextItem(); }catch(e){} }")
-        await pages[0].wait_for_timeout(900)
-        c1b = await pages[0].evaluate("() => { const l = ciLiveOf(); return l ? { t:l.t, sid:String(l.sid) } : null; }")
+        c1b = None
+        for _ in range(32):
+            await pages[0].wait_for_timeout(250)
+            c1b = await pages[0].evaluate("() => { const l = ciLiveOf(); return l ? { t:l.t, sid:String(l.sid) } : null; }")
+            if c1b and c1b['t'] == '片5' and c1b['sid'] != live_sid0:
+                break
         chk('u1 点「下一部」：按 KTV 顺序切到置顶的《片5》（换新会话）', bool(c1b) and c1b['t'] == '片5' and c1b['sid'] != live_sid0, c1b)
+        # ↓ 以下按条件等：v63 的自动接播是异步链（ciKtvSync ≤1.5s + 460ms 后开播 + 写库），负载高时 ~2-3s 才落到新 live，死等 1100ms 会误报
+        async def ci_wait(pg, pred, timeout=10.0):
+            t0 = time.time()
+            last = None
+            while time.time() - t0 < timeout:
+                last = await pg.evaluate("() => { const l = ciLiveOf(); return { t: l ? l.t : null, live: l ? { t: l.t, sid: String(l.sid || '') } : null, list: (ciList || []).map(x => x.t) }; }")
+                if pred(last):
+                    return last
+                await pg.wait_for_timeout(250)
+            return last
+
         # u1 结束片5 → 自动接顶歌位 片4
         await pages[0].evaluate("() => { try{ ciEndShow(true); }catch(e){} }")
-        await pages[0].wait_for_timeout(1100)
-        c1c = await pages[0].evaluate("() => { const l = ciLiveOf(); return l ? { t:l.t, sid:String(l.sid) } : null; }")
-        chk('《片5》放完：自动接顶歌位的《片4》', bool(c1c) and c1c['t'] == '片4', c1c)
+        c1c = await ci_wait(pages[0], lambda st: bool(st['live']) and st['live']['t'] == '片4')
+        chk('《片5》放完：自动接顶歌位的《片4》', bool(c1c['live']) and c1c['live']['t'] == '片4', c1c)
         await pages[0].evaluate("() => { try{ ciEndShow(true); }catch(e){} }")
-        await pages[0].wait_for_timeout(1100)
-        c1d = await pages[0].evaluate("() => { const l = ciLiveOf(); return l ? { t:l.t, sid:String(l.sid) } : null; }")
-        chk('《片4》放完：自动接已点播排队的《片2》', bool(c1d) and c1d['t'] == '片2', c1d)
+        c1d = await ci_wait(pages[0], lambda st: bool(st['live']) and st['live']['t'] == '片2' and st['live']['t'] != '片4')
+        # 注意：c1d 可能正好抓到「片4 刚结束、片2 还没开」的中间态 → 再等到 live=片2 或超时
+        if not (c1d['live'] and c1d['live']['t'] == '片2'):
+            c1d = await ci_wait(pages[0], lambda st: bool(st['live']) and st['live']['t'] == '片2')
+        chk('《片4》放完：自动接已点播排队的《片2》', bool(c1d['live']) and c1d['live']['t'] == '片2', c1d)
         await pages[0].evaluate("() => { try{ ciEndShow(true); }catch(e){} }")
-        await pages[0].wait_for_timeout(1300)
-        c1e = await pages[0].evaluate("() => { const l = ciLiveOf(); return { live: l ? l.t : null, list: (ciList || []).map(x => x.t) }; }")
+        c1e = await ci_wait(pages[0], lambda st: st['live'] is None and st['list'] == ['片1'])
         chk('《片2》放完：没有 KTV 候选 → 不再乱播；片单只剩《片1》', c1e['live'] is None and c1e['list'] == ['片1'], c1e)
         del_bvs2 = [json.loads(r['body']).get('bv') for r in db.rows_of('xz_cinema_del')]
         chk('片单软删标记：片3（被顶掉）+ 片5、片4、片2（放完自动移除）= 4 条',
             all(bv in del_bvs2 for bv in ['BV1xz63f3', 'BV1xz63f5', 'BV1xz63f4', 'BV1xz63f2']), del_bvs2)
-        await pages[3].wait_for_timeout(2600)
-        c4 = await pages[3].evaluate("() => { const l = ciLiveOf(); return { live: l ? l.t : null, list: (ciList || []).map(x => x.t) }; }")
+        c4 = await ci_wait(pages[3], lambda st: st['live'] is None and st['list'] == ['片1'], timeout=15.0)
+        c4 = {'live': c4['t'], 'list': c4['list']}
         chk('跟随者 u4 同步：放映已结束，片单只剩《片1》', c4['live'] is None and c4['list'] == ['片1'], c4)
         await pages[4].screenshot(path=os.path.join(SHOTS, 'v64_ktv_cinema_list.png'))
 

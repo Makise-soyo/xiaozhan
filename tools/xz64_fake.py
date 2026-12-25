@@ -6,9 +6,32 @@
 import json, os, re, time, math, wave, struct, threading, http.server, socketserver, functools, urllib.parse
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-DIST_V64 = os.path.join(REPO, 'dist', 'xz_v64.html')
+def _latest_dist():
+    # 调试/对比用：XZ_DIST=dist/xz_v64.html 可强制指定跑哪个产物
+    env = os.environ.get('XZ_DIST')
+    if env:
+        return env if os.path.isabs(env) else os.path.join(REPO, env)
+    for v in (65, 64):
+        f = os.path.join(REPO, 'dist', 'xz_v%d.html' % v)
+        if os.path.exists(f):
+            return f
+    return os.path.join(REPO, 'dist', 'xz_v64.html')
+
+
+# 总是取 dist 下最新的版本（v65 之后旧 v64 测试也跑在新产物上）
+DIST_V64 = _latest_dist()
 DATA_DIR = os.path.join(REPO, 'data')
 SHOTS = os.path.join(REPO, '_shots')
+
+# Chromium 路径：本机固定 /usr/local/bin/chromium；CI 里用 playwright 自带的（XZ_CHROME 可覆盖；空字符串 = 用自带）
+def _chrome_path():
+    v = os.environ.get('XZ_CHROME')
+    if v is not None:
+        return v or None
+    return '/usr/local/bin/chromium' if os.path.exists('/usr/local/bin/chromium') else None
+
+
+CHROME = _chrome_path()
 
 
 def make_wav(path, seconds=1.2, rate=8000, amp=300):
@@ -297,6 +320,43 @@ HIDE_JS = """() => {
 }"""
 
 
+class QuietRealtime:
+    """最小的假 Supabase Realtime：回 phx_join / heartbeat，让页面订阅成功、不再每 7s 重连（测试里不产生额外流量）。"""
+
+    def __init__(self):
+        self.topics = []
+        self.socks = []
+
+    def handler(self, ws):
+        self.socks.append(ws)
+
+        def on_msg(raw):
+            try:
+                msg = json.loads(raw if isinstance(raw, str) else raw.decode('utf-8'))
+            except Exception:
+                return
+            ev = msg.get('event')
+            if ev == 'phx_join':
+                self.topics.append(msg.get('topic'))
+                cfg = ((msg.get('payload') or {}).get('config') or {}).get('postgres_changes') or []
+                pcs = [{'id': i + 1, 'event': c.get('event'), 'schema': c.get('schema'), 'table': c.get('table'), 'filter': c.get('filter')} for i, c in enumerate(cfg)]
+                try:
+                    ws.send(json.dumps({'topic': msg.get('topic'), 'event': 'phx_reply', 'ref': msg.get('ref'),
+                                        'payload': {'status': 'ok', 'response': {'postgres_changes': pcs}}}))
+                except Exception:
+                    pass
+            elif ev == 'heartbeat':
+                try:
+                    ws.send(json.dumps({'topic': 'phoenix', 'event': 'phx_reply', 'ref': msg.get('ref'), 'payload': {'status': 'ok', 'response': {}}}))
+                except Exception:
+                    pass
+
+        try:
+            ws.on_message(on_msg)
+        except Exception as e:
+            print('QuietRealtime on_message failed:', e)
+
+
 async def boot_user(browser, base, uid, name, role='member', rest_handler=None, mobile=False, block=()):
     """打开一个独立浏览器上下文（= 一个登录成员），注入假 me，返回 (ctx, page, errs)。"""
     ctx = await browser.new_context(viewport=({'width': 390, 'height': 844} if mobile else {'width': 1360, 'height': 880}), locale='zh-CN')
@@ -311,11 +371,13 @@ async def boot_user(browser, base, uid, name, role='member', rest_handler=None, 
         errs.append((str(e)[:120] + (' @@ ' + st[:240] if st else ''))[:400])
     pg.on('pageerror', _onerr)
     await pg.route('**/rest/v1/**', rest_handler)
-    # 关键：页面里写死的 Supabase 是真实项目，realtime 广播会收到线上真实用户的歌 → 测试时掐掉 WebSocket，只走本机假 REST + 轮询
+    # 关键：页面里写死的 Supabase 是真实项目 → 测试时把 WebSocket 换成假的（QuietRealtime 回 join/heartbeat，订阅成功且不重连）
+    hub = QuietRealtime()
     try:
-        await pg.route_web_socket('**/realtime/**', lambda ws: None)
+        await pg.route_web_socket('**/realtime/**', hub.handler)
     except Exception:
         pass
+    ctx._rt = hub
     for pat in list(block) + ['**/bgmimg.sakuraspark.fun/**', '**/api.qijieya.cn/**', '**/miaoda.feishu.cn/**', '**/aka.doubaocdn.com/**', '**/s4.anilist.co/**', '**/dict.youdao.com/**']:
         await pg.route(pat, lambda route: route.abort())
     await pg.goto(base + 'index.html', wait_until='domcontentloaded', timeout=60000)

@@ -1298,7 +1298,8 @@ const CHARS = [
    基础
    ========================================================= */
 const root = document.getElementById("root");
-let sb = null, me = null, photos = [], tab = "home", lbItem = null, sheetResolve = null;
+/* v65：sb / me 不再在这里声明——它们是 window 上的访问器，值存在 XZ.core.state（见 09b.core.js） */
+let photos = [], tab = "home", lbItem = null, sheetResolve = null;
 let animeState = { q:"", type:"all", year:"all", sort:"rank", shown:60, mark:"all" };
 let quizState = { i:-1, right:0, total:0, answered:false, streak:0, best:0, points:0 };
 let people = [], scores = {}, marks = new Map(), markPeople = {}, cmtCount = {}, myCommentCount = 0;
@@ -1308,17 +1309,13 @@ let activeAnime = null, showAllRatings = false, boardMode = "rate";
 let ratings = [], myRatings = new Map(), ratingAgg = new Map(), ratingBroken = false, ratingsReady = false;
 
 
-const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const $ = s => document.querySelector(s);
-const colorOf = name => {
-  const pal = ["#e2607b","#7b8cff","#2f9e6f","#c9822a","#8f7ad6","#3f9fb0","#c46a8a"];
-  let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) % 997;
-  return pal[h % pal.length];
-};
-const missingTable = e => !!e && (e.code === "42P01" || e.code === "PGRST205" || e.code === "42703" || e.code === "PGRST204" || /does not exist|Could not find the table|relation .* not exist/i.test(e.message || ""));
-const skRow = (n = 4) => Array.from({length:n}, () => '<div class="sk-row"></div>').join("");
-const errBox = (title, msg, retry) =>
-  `<div class="err-box"><b>${esc(title)}</b>${esc(msg || "")}${retry ? `<button data-retry="${retry}">重试</button>` : ""}</div>`;
+/* v65：esc/$/colorOf/missingTable/skRow/errBox/toast/when/rarityOf/fmtBody/compress/notify/notifyPeer
+   的实现都已经搬进 XZ.core（src/blocks/09b.core.js）。下面只是同名薄引用：
+   旧代码和 HTML 内联 onclick 继续用原来的名字，新代码请直接写 XZ.core.xxx */
+var esc = XZ.core.esc, $ = XZ.core.$, colorOf = XZ.core.colorOf, missingTable = XZ.core.missingTable,
+    skRow = XZ.core.skRow, errBox = XZ.core.errBox, toast = XZ.core.toast, when = XZ.core.when,
+    rarityOf = XZ.core.rarityOf, fmtBody = XZ.core.fmtBody, compress = XZ.core.compress,
+    notify = XZ.core.notify, notifyPeer = XZ.core.notifyPeer;
 function bindRetry(host){
   if (!host) return;
   host.querySelectorAll("[data-retry]").forEach(b => {
@@ -1326,7 +1323,6 @@ function bindRetry(host){
   });
 }
 
-function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1900); }
 
 (function keepTitle(){
   /* v64：标题跟着未读消息数走（(n) soyorin），没有未读就是原名 */
@@ -2062,25 +2058,6 @@ async function handleFiles(e, topic){
   }
 }
 
-function compress(file, maxSide = 1600, quality = .85){
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const url = URL.createObjectURL(file);
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      let { width:w, height:h } = img;
-      const scale = Math.min(1, maxSide / Math.max(w, h));
-      w = Math.round(w * scale); h = Math.round(h * scale);
-      const cv = document.createElement("canvas");
-      cv.width = w; cv.height = h;
-      cv.getContext("2d").drawImage(img, 0, 0, w, h);
-      cv.toBlob(b => b ? resolve(b) : reject(new Error("压缩失败")), "image/jpeg", quality);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("无法读取图片")); };
-    img.src = url;
-  });
-}
-
 /* =========================================================
    社交数据：看过标记 / 留言 / 积分
    ========================================================= */
@@ -2623,22 +2600,8 @@ async function sendComment(rank){
   toast("留言已发布");
 }
 
-function when(iso){
-  const d = new Date(iso), now = Date.now(), diff = (now - d.getTime()) / 1000;
-  if (diff < 60) return "刚刚";
-  if (diff < 3600) return Math.floor(diff / 60) + " 分钟前";
-  if (diff < 86400) return Math.floor(diff / 3600) + " 小时前";
-  if (diff < 86400 * 7) return Math.floor(diff / 86400) + " 天前";
-  return `${d.getMonth() + 1}/${d.getDate()}`;
-}
 
 /* 抽卡 */
-function rarityOf(s){
-  if (s >= 8.90) return "SSR";
-  if (s >= 8.60) return "SR";
-  if (s >= 8.30) return "R";
-  return "N";
-}
 function drawCards(n){
   const picks = [];
   for (let i = 0; i < n; i++){
@@ -2711,9 +2674,6 @@ async function toggleLike(target){
    ========================================================= */
 let wallShown = 12;
 
-function fmtBody(text){
-  return esc(text).replace(/@([^\s@，。,.!?！？:：]{1,12})/g, '<span class="mention">@$1</span>');
-}
 function threadMarkup(topic, placeholder){
   return `<div class="thread" data-topic="${esc(topic)}">
     <div class="composer">
@@ -4112,19 +4072,7 @@ async function loadXT(force){
   paintBell();
 }
 
-async function notify(uid, kind, body, target){
-  if (!uid || uid === me.id) return;
-  try{ await sb.from("notices").insert({ user_id:uid, actor:me.username, kind, body, target: target || null }); }catch(e){}
-}
-/* v64：给「别人」发一条站内消息（不给自己发；模块里调用前用 typeof notifyPeer === "function" 守一下） */
-function notifyPeer(uid, kind, body, target){
-  try{
-    if (!uid) return;
-    const my = (typeof me !== "undefined" && me) ? me.id : "";
-    if (String(uid) === String(my)) return;
-    notify(String(uid), kind, body, target);
-  }catch(e){}
-}
+/* v65：notify / notifyPeer 的实现已搬到 XZ.core（见 09b.core.js），这里是同名薄引用（var 声明在「基础」段） */
 /* v64：点消息 / 点系统通知统一走这里，按 target 跳到对应页面 */
 function xzOpenNoticeTarget(t){
   t = String(t || "");
