@@ -192,14 +192,20 @@ async def main():
             pass
         dt = int((time.time() - t0) * 1000)
         await pg.wait_for_timeout(350)
-        r1 = await pg.evaluate("""() => ({ calls: window.__notifCalls || [], fired: XZ.notify.state.fired, rtRows: XZ.notify.state.rtRows,
-                                            bell: (document.querySelector('#bellBtn i') || {}).textContent || '', title: document.title,
-                                            top: (XT.notices || [])[0] || null, unread: (XT.notices || []).filter(x => !x.is_read).length })""")
+        r1 = await pg.evaluate("""() => {
+          const dg = { perm: XZ.notify.perm(), nperm: (typeof Notification !== 'undefined' ? Notification.permission : 'nodef'), seeded: XZ.notify.state.seeded,
+                       seen: XZ.notify.state.seen.slice(-6), sw: (typeof navigator.serviceWorker), ctrl: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
+                       vis: document.visibilityState, focus: document.hasFocus(), nErr: '', rt: XZ.notify.rt && XZ.notify.rt.state };
+          try { const n = new Notification('xz-diag'); n.close && n.close(); dg.nErr = 'ok'; } catch (e) { dg.nErr = String((e && e.message) || e); }
+          return { calls: window.__notifCalls || [], fired: XZ.notify.state.fired, rtRows: XZ.notify.state.rtRows,
+                   bell: (document.querySelector('#bellBtn i') || {}).textContent || '', title: document.title,
+                   top: (XT.notices || [])[0] || null, unread: (XT.notices || []).filter(x => !x.is_read).length, dg: dg };
+        }""")
         calls = r1['calls']
         chk('Realtime 推送 → 系统通知秒到（无刷新、无手动 tick，<2s）',
             got and dt < 2000 and len(calls) == 1 and '用户C' in calls[0]['t'] and '顶掉' in (calls[0]['body'] or '')
             and calls[0]['target'] == 'music' and calls[0]['tag'] == 'xz64-nt-%d' % row['id'] and r1['fired'] == 1,
-            {'ms': dt, 'calls': calls, 'fired': r1['fired']})
+            {'ms': dt, 'calls': calls, 'fired': r1['fired'], 'dg': r1['dg']})
         chk('铃铛未读 1→2 / 新消息排在最前 / 标题变 (2) / rtRows=1',
             r1['bell'] == '2' and r1['unread'] == 2 and r1['top'] and r1['top']['id'] == row['id'] and r1['title'].startswith('(2)') and r1['rtRows'] == 1, r1)
         await pg.screenshot(path=os.path.join(SHOTS, 'v65_rt_notified.png'))
