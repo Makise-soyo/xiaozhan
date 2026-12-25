@@ -489,6 +489,7 @@
   try {
     window.__xzV65 = window.__xzV65 || { ver: 65 };
     window.__xzV65.rt = true; window.__xzV65.notify = true; window.__xzV65.pollMs = POLL_MS; window.__xzV65.rtBackupMs = RT_BACKUP_MS;
+    if (window.XZPatch && XZPatch.list && !XZPatch.list.some(function (p) { return p.name === "core65"; })) XZPatch.list.push({ name: "core65", ok: true });   // 09b.core.js 执行时 XZPatch 还没建，补登记到这里（?diag=1 能看到）
     if (window.XZPatch && XZPatch.list && !XZPatch.list.some(function (p) { return p.name === "rt65"; })) XZPatch.list.push({ name: "rt65", ok: true });
   } catch (e) {}
   try {

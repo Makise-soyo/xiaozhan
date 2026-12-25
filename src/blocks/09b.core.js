@@ -136,6 +136,5 @@
   try {
     if (!window.__xzV64) window.__xzV64 = { ver: 64 };
     window.__xzV64.core = true;
-    if (window.XZPatch && XZPatch.list && !XZPatch.list.some(function (p) { return p.name === "core65"; })) XZPatch.list.push({ name: "core65", ok: true });
   } catch (e) {}
 })();
