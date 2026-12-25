@@ -7,6 +7,7 @@ name: xz-ci
 #   live-check  : 线上只读实测（只在手动 workflow_dispatch 勾选 live 时跑，不写任何数据）
 #
 # 触发：push main / PR / 手动。任何一步挂了都会红。
+# 每套测试都经 tools/ci_run.sh 跑：日志落盘 + 失败时把 FAIL/异常关键行写进 error annotation（job 页面不登录可见）。
 
 on:
   push:
@@ -117,36 +118,13 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: 结构冒烟（12 项）
-        run: |
-          set -o pipefail; mkdir -p "$XZLOG"
-          python -u tools/pw_v64_smoke.py 2>&1 | tee "$XZLOG/pw_v64_smoke.log"
+        run: bash tools/ci_run.sh tools/pw_v64_smoke.py smoke
       - name: PWA + 通知（25 项）
-        run: |
-          set -o pipefail; mkdir -p "$XZLOG"
-          python -u tools/pw_v64_pwa.py 2>&1 | tee "$XZLOG/pw_v64_pwa.log"
+        run: bash tools/ci_run.sh tools/pw_v64_pwa.py pwa
       - name: 手机端 390px（5 项）
-        run: |
-          set -o pipefail; mkdir -p "$XZLOG"
-          python -u tools/pw_v64_mobile.py 2>&1 | tee "$XZLOG/pw_v64_mobile.log"
+        run: bash tools/ci_run.sh tools/pw_v64_mobile.py mobile
       - name: Realtime 通知链路（15 项：55–77ms 到达 / 断线回落 40s 轮询 / 退避重连 / join 超时兜底）
-        run: |
-          set -o pipefail; mkdir -p "$XZLOG"
-          python -u tools/pw_v65_rt.py 2>&1 | tee "$XZLOG/pw_v65_rt.log"
-      - name: 失败摘要（写进 job summary，不用登录也能看）
-        if: failure()
-        run: |
-          set +e
-          mkdir -p "$XZLOG"
-          {
-            echo '### xzlog 失败摘要'
-            echo '```'
-            shopt -s nullglob
-            for f in "$XZLOG"/*.log; do
-              echo "== $(basename "$f") =="
-              grep -aE '^(FAIL|==== )|Traceback|Error|Exception|Timeout|assert' "$f" | cut -c1-300 | tail -25
-            done
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+        run: bash tools/ci_run.sh tools/pw_v65_rt.py rt
       - name: 失败时上传截图
         if: failure()
         uses: actions/upload-artifact@v4
@@ -181,24 +159,7 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: 10 人并发（Realtime × 10 / 9 人并发点歌不打断 / 顶歌清除 10 端收敛 / 通知按 user_id 隔离 / 10 端 0 报错）
-        run: |
-          set -o pipefail; mkdir -p "$XZLOG"
-          python -u tools/pw_v65_multi.py 2>&1 | tee "$XZLOG/pw_v65_multi.log"
-      - name: 失败摘要（写进 job summary，不用登录也能看）
-        if: failure()
-        run: |
-          set +e
-          mkdir -p "$XZLOG"
-          {
-            echo '### xzlog 失败摘要'
-            echo '```'
-            shopt -s nullglob
-            for f in "$XZLOG"/*.log; do
-              echo "== $(basename "$f") =="
-              grep -aE '^(FAIL|==== )|Traceback|Error|Exception|Timeout|assert' "$f" | cut -c1-300 | tail -25
-            done
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+        run: bash tools/ci_run.sh tools/pw_v65_multi.py multi
       - name: 失败时上传截图
         if: failure()
         uses: actions/upload-artifact@v4
@@ -222,6 +183,4 @@ jobs:
           python -m pip install playwright==1.66.1
           python -m playwright install --with-deps chromium
       - name: 线上只读实测（https://makise-soyo.github.io/xiaozhan/）
-        run: |
-          set -o pipefail; mkdir -p "$XZLOG"
-          python -u tools/pw_v64_live.py 2>&1 | tee "$XZLOG/pw_v64_live.log"
+        run: bash tools/ci_run.sh tools/pw_v64_live.py live
