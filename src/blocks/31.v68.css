@@ -1,0 +1,358 @@
+/* ============ v68：深色电影感 · 玻璃（仅 MyGO 主题；只换视觉语言，不动业务 / 路由 / 数据） ============
+   方向：整屏插画当舞台 → 深色遮罩（上轻下重）→ 悬浮玻璃侧栏 + 玻璃入口条 + 深色实面板列表。
+   颜色从插画里取：夜蓝黑 #090C12、浅蓝紫强调 #A3B8FF、白/灰字；状态绿只做小点。 */
+
+/* ---------- 1. token（深色） ---------- */
+html[data-skin][data-look="mygo"]{
+  color-scheme:dark;
+  --sbw:clamp(236px,19.5vw,272px);
+  --paper:#090C12;--paper-rgb:9,12,18;
+  --glass:#12151E;--glass-rgb:18,21,30;
+  --surface:rgba(15,18,26,.88);--surface-solid:#12151E;
+  --ink:#F2F5FA;--ink-rgb:226,233,244;--ink-2:#C2CCDA;--ink-3:#8E9BAF;
+  --bg:#090C12;--card:#12151E;--muted:#C2CCDA;--faint:#8E9BAF;--line:rgba(255,255,255,.12);
+  --accent:#A3B8FF;--accent-rgb:163,184,255;--accent-soft:rgba(163,184,255,.14);--accent2:#A3B8FF;
+  --gold:#E6C77A;--gold-rgb:230,199,122;--ok:#63D39A;--ok-rgb:99,211,154;--warn:#E6C77A;
+  --danger:#FF8298;--sakura:#F0A9C4;--sakura-rgb:240,169,196;
+  --sky-1:rgba(163,184,255,.10);--sky-2:rgba(163,184,255,.06);--sak-1:rgba(240,169,196,.12);
+  --shadow:none;--xz-accent-rgb:163,184,255;--xz-grad:linear-gradient(180deg,#F2F5FA,#F2F5FA);
+  --xz-hd:rgba(9,12,18,0);--xz-hd-solid:#090C12;--xz-bnav:rgba(16,17,23,.55);
+  --xz-chipbg:rgba(18,21,30,.78);--xz-card:#12151E;--xz-card-shadow:none;--xz-sheet:#12151E;--xz-daily:#12151E;
+  --xz-ring1:rgba(9,12,18,.9);--xz-ring2:rgba(163,184,255,.6);--xz-ring3:rgba(163,184,255,.4);
+  --xz-logo-subc:#8E9BAF;--xz-logo-subbg:transparent;--xz-logo-subbd:rgba(255,255,255,.16);
+  --xz-hero-grad:none;--xz-hero-img:none;--xz-glow:none;
+  --xz-crest-c:#A3B8FF;--xz-crest-bg:transparent;--xz-crest-bd:transparent;
+  --xz-date-c:#8E9BAF;--xz-date-bg:transparent;--xz-sub-c:#C2CCDA;--xz-stat-c:#F2F5FA;
+  --x-w55:rgba(18,21,30,.58);--x-w45:rgba(18,21,30,.46);--x-w35:rgba(18,21,30,.36);--x-w25:rgba(18,21,30,.26);
+  --x-w7:rgba(18,21,30,.74);--x-w5:rgba(18,21,30,.55);--x-w4:rgba(18,21,30,.45);
+  --x-c1:#12151E;--x-c2:#0F121A;--x-c3:#0C0F16;--x-c4:#12151E;--x-ha:#12151E;--x-solid:#12151E;
+  --x-toast:rgba(18,21,30,.96);--x-ht:#090C12;--x-bar:#090C12;--x-adbox:#12151E;--x-mem:#12151E;
+  --x-diag:#12151E;--x-cibar:#090C12;--x-fade:linear-gradient(180deg,rgba(9,12,18,0),#090C12 92%);
+  --xz58-hair:rgba(255,255,255,.12);--xz58-hair-2:rgba(255,255,255,.22);
+  --xz58-glass:rgba(16,19,28,.72);--xz58-glass-2:rgba(16,19,28,.84);
+  --xz58-shadow:none;--xz58-shadow-lift:none;
+  --xz58-r-lg:20px;--xz58-r:14px;--xz58-r-sm:10px;--r8:14px;
+}
+html[data-skin][data-look="mygo"]:root{background-color:#090C12!important;background-image:linear-gradient(180deg,#0B0F17 0,#090C12 420px)!important}
+
+/* ---------- 2. 整屏壁纸 + 深色遮罩（上轻下重） ---------- */
+html[data-skin][data-look="mygo"][data-tab="home"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1796956510932-hlrdc.jpg');--xz-wall-y:38%}
+html[data-skin][data-look="mygo"][data-tab]:root{
+  background-color:#090C12!important;
+  background-image:
+    linear-gradient(180deg,rgba(8,10,15,.46) 0px,rgba(8,10,15,.56) 150px,rgba(8,10,15,.72) 360px,rgba(8,10,15,.86) 100%),
+    var(--xz-wall)!important;
+  background-size:100% 100%,cover!important;
+  background-position:center top,center var(--xz-wall-y,38%)!important;
+  background-attachment:fixed,fixed!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-width:979px){
+  html[data-skin][data-look="mygo"][data-tab]:root{
+    background-image:linear-gradient(180deg,rgba(8,10,15,.40) 0px,rgba(8,10,15,.58) 180px,rgba(8,10,15,.80) 420px,rgba(8,10,15,.88) 100%),var(--xz-wall)!important;
+    background-size:100% 100%,auto 100vh!important;
+    background-position:center top,58% top!important;
+    background-attachment:scroll,scroll!important;
+  }
+}
+
+/* ---------- 3. 壳：悬浮玻璃侧栏 + 透明顶栏 ---------- */
+html[data-skin][data-look="mygo"] body .bnav{background:var(--xz-bnav)!important;border-right:1px solid rgba(255,255,255,.08)!important;color:var(--ink)}
+@media(min-width:980px){
+  html[data-skin][data-look="mygo"] body .bnav{
+    left:16px!important;top:16px!important;bottom:16px!important;width:var(--sbw)!important;height:auto!important;
+    border-radius:20px!important;border:1px solid rgba(255,255,255,.10)!important;overflow-y:auto;overscroll-behavior:contain;
+    padding:18px 12px 14px!important;
+    box-shadow:0 34px 70px -36px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)!important;
+    backdrop-filter:blur(20px) saturate(1.3)!important;-webkit-backdrop-filter:blur(20px) saturate(1.3)!important;
+    scrollbar-width:none;
+  }
+  html[data-skin][data-look="mygo"] body .bnav::-webkit-scrollbar{display:none}
+  html[data-skin][data-look="mygo"] body header{
+    margin-left:calc(var(--sbw) + 32px)!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    border-bottom:0!important;box-shadow:none!important;
+  }
+  html[data-skin][data-look="mygo"] body main.xz-view{margin-left:calc(var(--sbw) + 32px)!important;padding:2px 30px 76px!important}
+}
+html[data-skin][data-look="mygo"] body .bnav-brand{padding:2px 10px 14px;margin:0 0 8px;border-bottom:1px solid rgba(255,255,255,.08);align-items:center;gap:12px}
+html[data-skin][data-look="mygo"] body .bnav-brand b{color:#fff;font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.01em}
+html[data-skin][data-look="mygo"] body .bnav-brand span{color:rgba(255,255,255,.48);font-size:10.5px;letter-spacing:.16em}
+html[data-skin][data-look="mygo"] body .bnav-brand i{border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+html[data-skin][data-look="mygo"] body .bnav-in{gap:2px}
+html[data-skin][data-look="mygo"] body .bnav .nav-btn{
+  height:40px;min-height:40px!important;padding:0 12px!important;border-radius:12px!important;
+  display:flex;align-items:center;justify-content:flex-start;gap:12px;
+  color:rgba(255,255,255,.72)!important;font-size:14px!important;font-weight:500!important;letter-spacing:.01em;
+  background:transparent!important;box-shadow:none!important;transition:background-color .18s ease-out,color .18s ease-out;
+}
+html[data-skin][data-look="mygo"] body .bnav .nav-btn .bnav-ic{width:22px;height:22px;background:transparent!important;box-shadow:none!important;color:inherit!important;transform:none!important}
+html[data-skin][data-look="mygo"] body .bnav .nav-btn .bnav-ic svg{width:18px;height:18px}
+html[data-skin][data-look="mygo"] body .bnav .nav-btn:hover{background:rgba(255,255,255,.06)!important;color:#fff!important}
+html[data-skin][data-look="mygo"] body .bnav .nav-btn.on{background:rgba(255,255,255,.10)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+html[data-skin][data-look="mygo"] body .bnav .nav-btn.on::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin:-3px 0 0;border-radius:50%;background:var(--accent);box-shadow:none}
+html[data-skin][data-look="mygo"] body .bnav .nav-btn.on .bnav-ic{color:var(--accent)!important}
+html[data-skin][data-look="mygo"] body .bnav .nav-btn.on .bnav-tx{font-weight:600}
+html[data-skin][data-look="mygo"] body .bnav .bnav-tx{font-size:14px;letter-spacing:.01em}
+html[data-skin][data-look="mygo"] body .bnav-quick{padding-top:14px;margin-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+html[data-skin][data-look="mygo"] body .bnav-quick-t{padding:0 10px 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.44);opacity:1}
+html[data-skin][data-look="mygo"] body .bnav-quick-btn{
+  height:36px;padding:0 10px;border-radius:10px;font-size:13px;color:rgba(255,255,255,.66);background:transparent;
+  transition:background-color .18s ease-out,color .18s ease-out;
+}
+html[data-skin][data-look="mygo"] body .bnav-quick-btn:hover{background:rgba(255,255,255,.06);color:#fff}
+
+/* 顶栏：低对比图标，透明底 */
+html[data-skin][data-look="mygo"] body header .hd{background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-skin][data-look="mygo"] body .hd .ico-btn,html[data-skin][data-look="mygo"] body .hd .bell,html[data-skin][data-look="mygo"] body .hd .quit,html[data-skin][data-look="mygo"] body .hd .me-chip{
+  background:transparent!important;border:1px solid transparent!important;color:rgba(255,255,255,.74)!important;border-radius:999px!important;
+  height:36px;min-width:36px;transition:background-color .18s ease-out,color .18s ease-out;
+}
+html[data-skin][data-look="mygo"] body .hd .ico-btn:hover,html[data-skin][data-look="mygo"] body .hd .bell:hover,html[data-skin][data-look="mygo"] body .hd .quit:hover,html[data-skin][data-look="mygo"] body .hd .me-chip:hover{background:rgba(255,255,255,.10)!important;color:#fff!important;border-color:rgba(255,255,255,.12)!important}
+html[data-skin][data-look="mygo"] body .hd .me-chip b{color:rgba(255,255,255,.86)}
+html[data-skin][data-look="mygo"] body .hd .me-chip .dot{box-shadow:0 0 0 1px rgba(255,255,255,.30);background:rgba(255,255,255,.12);color:#fff}
+html[data-skin][data-look="mygo"] body .hd-crumb{color:rgba(255,255,255,.56)!important;font-size:12.5px;letter-spacing:.02em}
+html[data-skin][data-look="mygo"] body #searchBtn{min-width:0!important;width:36px!important;flex:0 0 36px!important;padding:0!important;justify-content:center;color:rgba(255,255,255,.74)!important}
+html[data-skin][data-look="mygo"] body #searchBtn .hd-search-tx,html[data-skin][data-look="mygo"] body #searchBtn .hd-kbd{display:none!important}
+html[data-skin][data-look="mygo"] body .hd .bili-hd-btn .hd-bili-long{display:none}
+
+/* ---------- 4. 子页大标题（舞台大字）+ 二级胶囊 ---------- */
+html[data-skin][data-look="mygo"] body main.xz-view[class]:not(.xz-view-home)::before{
+  height:auto!important;min-height:132px;padding:26px 2px 22px!important;
+  display:flex!important;align-items:flex-end!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:#fff!important;text-shadow:0 2px 24px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4)!important;
+  font-family:var(--serif)!important;font-size:clamp(30px,3.1vw,42px)!important;font-weight:600!important;letter-spacing:.02em!important;line-height:1.24!important;
+  justify-content:flex-start;text-align:left;
+}
+html[data-skin][data-look="mygo"] body .subnav{background:transparent!important;border-bottom:0!important;box-shadow:none!important}
+html[data-skin][data-look="mygo"] body .subnav-in{padding:0 2px 14px;gap:8px}
+html[data-skin][data-look="mygo"] body .sub-btn{
+  height:34px;padding:0 16px;border-radius:999px!important;border:1px solid rgba(255,255,255,.12)!important;
+  background:rgba(14,17,25,.44)!important;color:rgba(255,255,255,.72)!important;font-size:12.5px!important;font-weight:500!important;
+  box-shadow:none!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background-color .18s ease-out,color .18s ease-out;
+}
+html[data-skin][data-look="mygo"] body .sub-btn:hover{background:rgba(255,255,255,.10)!important;color:#fff!important}
+html[data-skin][data-look="mygo"] body .sub-btn.on{background:#F2F5FA!important;color:#0A0E15!important;border-color:transparent!important;font-weight:600!important;box-shadow:none!important}
+
+/* ---------- 5. 玻璃只给入口级：全站默认关掉 backdrop-filter，白名单里再开 ---------- */
+html[data-skin][data-look="mygo"] body *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ---------- 6. 首页：舞台大字 + 深色实面板 ---------- */
+html[data-skin][data-look="mygo"] body .xz-view-home .home-hero{
+  display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;
+  grid-template-columns:minmax(0,1fr)!important;
+  min-height:min(64vh,560px);
+  padding:84px 24px 30px!important;
+  background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-hero-art{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-hero-top{justify-content:center;gap:16px;margin-bottom:14px}
+html[data-skin][data-look="mygo"] body .xz-view-home .hh-crest{color:rgba(255,255,255,.72)!important;font-size:12px;letter-spacing:.2em}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-date{color:rgba(255,255,255,.56)!important;font-size:12px;letter-spacing:.04em}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-hero h2{
+  font-family:var(--serif);font-size:clamp(38px,4.6vw,58px)!important;font-weight:600;line-height:1.18;letter-spacing:.02em;color:#fff!important;
+  margin:0 0 12px!important;text-shadow:0 2px 30px rgba(0,0,0,.55);
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-sub{color:rgba(255,255,255,.72)!important;font-size:14px;line-height:1.7;letter-spacing:.02em;max-width:560px}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-stats{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:center;gap:0}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-stats>div{background:transparent!important;border:0!important;padding:0 26px!important;border-left:1px solid rgba(255,255,255,.14)!important;border-radius:0!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-stats>div:first-child{border-left:0!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-stats b{font-family:var(--serif);font-size:30px!important;color:#fff!important;font-variant-numeric:tabular-nums;line-height:1.2}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-stats span{color:rgba(255,255,255,.56)!important;font-size:11.5px;letter-spacing:.1em}
+
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-home-bar{
+  background:rgba(16,19,27,.86)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:20px!important;
+  padding:12px 16px!important;gap:12px;box-shadow:0 24px 50px -34px rgba(0,0,0,.8)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-intro span{color:rgba(255,255,255,.62);font-size:12px;line-height:1.7}
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-intro button{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.14)}
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-btns button,
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-view{
+  height:34px;border-radius:999px!important;border:1px solid rgba(255,255,255,.10)!important;background:rgba(255,255,255,.05)!important;
+  color:rgba(255,255,255,.82)!important;font-size:12px!important;padding:0 14px!important;box-shadow:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-btns button:hover,
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-view:hover{background:rgba(255,255,255,.10)!important;color:#fff!important}
+
+html[data-skin][data-look="mygo"] body .xz-view-home .home-live-card,
+html[data-skin][data-look="mygo"] body .xz-view-home .ht,
+html[data-skin][data-look="mygo"] body .xz-view-home .home-daily,
+html[data-skin][data-look="mygo"] body .xz-view-home .fortune,
+html[data-skin][data-look="mygo"] body .xz-view-home .ck-wrap,
+html[data-skin][data-look="mygo"] body .xz-view-home .hint,
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-home-more,
+html[data-skin][data-look="mygo"] body .xz-view-home .mygo-gallery{
+  background:rgba(16,19,27,.86)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:20px!important;
+  box-shadow:0 24px 50px -36px rgba(0,0,0,.8)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .ht{border-radius:16px!important;transition:background-color .2s ease-out,border-color .2s ease-out}
+html[data-skin][data-look="mygo"] body .xz-view-home .ht:hover{background:rgba(24,28,38,.92)!important;border-color:rgba(255,255,255,.16)!important;transform:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .ht b{color:#fff;font-family:var(--serif);font-size:18px}
+html[data-skin][data-look="mygo"] body .xz-view-home .ht .ht-d{color:rgba(255,255,255,.52);font-size:12px}
+html[data-skin][data-look="mygo"] body .xz-view-home .ht .ht-ic{color:var(--accent);opacity:.9}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-live-btn.go{background:var(--accent)!important;color:#0B0E15!important;border-color:transparent!important;border-radius:999px!important;font-weight:600!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-live-btn{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.10)!important;color:rgba(255,255,255,.86)!important;border-radius:999px!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-live-sub{color:rgba(255,255,255,.56)!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-live-k{color:rgba(255,255,255,.6)!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-foot{color:rgba(255,255,255,.42)!important}
+
+/* ---------- 7. B 动画资料库：居中标题 + 玻璃搜索条 + 一行胶囊 + 深色玻璃行 ---------- */
+html[data-skin][data-look="mygo"] body main.xz-view-anime::before{
+  justify-content:center!important;text-align:center!important;min-height:0!important;padding:34px 10px 10px!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .sec-hd{flex-direction:column;align-items:center!important;gap:6px;text-align:center;margin:0 0 18px;padding:0}
+html[data-skin][data-look="mygo"] body .xz-view-anime .sec-hd h3{display:none}
+html[data-skin][data-look="mygo"] body .xz-view-anime .sec-hd p{color:rgba(255,255,255,.60)!important;font-size:13px!important;letter-spacing:.02em;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+html[data-skin][data-look="mygo"] body .xz-view-anime .toolbar{
+  width:min(720px,100%);margin:0 auto 22px!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;gap:14px!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .tb-row{
+  padding:16px 18px 14px!important;border-radius:20px!important;
+  background:rgba(14,17,25,.46)!important;border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 30px 70px -36px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  backdrop-filter:blur(20px) saturate(1.3)!important;-webkit-backdrop-filter:blur(20px) saturate(1.3)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .tb-row{gap:10px!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .anime-search input{
+  height:46px!important;border-radius:12px!important;background:transparent!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:none!important;color:#fff!important;font-size:16px!important;padding-left:34px!important;letter-spacing:.01em;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .anime-search input::placeholder{color:rgba(255,255,255,.42)!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .anime-search input:focus{border-bottom-color:var(--accent)!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .anime-search .as-ic{color:rgba(255,255,255,.5)!important;opacity:1!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .anime-filters{display:flex;gap:8px;flex-wrap:wrap}
+html[data-skin][data-look="mygo"] body .xz-view-anime .anime-filters .af{display:flex;align-items:center;gap:6px;margin:0}
+html[data-skin][data-look="mygo"] body .xz-view-anime .anime-filters .af>span{display:none}
+html[data-skin][data-look="mygo"] body .xz-view-anime .anime-filters select{
+  height:32px!important;border-radius:999px!important;padding:0 30px 0 14px!important;
+  background-color:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.10)!important;color:rgba(255,255,255,.86)!important;
+  font-size:12.5px!important;appearance:none!important;-webkit-appearance:none!important;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 12px center!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .ayear-quick{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .chips{justify-content:center!important;gap:8px!important;margin:0 auto 20px;flex-wrap:wrap}
+html[data-skin][data-look="mygo"] body .xz-view-anime .chip{
+  height:32px;border-radius:999px!important;padding:0 15px!important;background:rgba(18,21,30,.72)!important;border:1px solid rgba(255,255,255,.12)!important;
+  color:rgba(255,255,255,.80)!important;font-size:12.5px!important;box-shadow:none!important;
+  transition:background-color .18s ease-out,color .18s ease-out,border-color .18s ease-out;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .chip:hover{background:rgba(255,255,255,.10)!important;color:#fff!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .chip.on{background:#F2F5FA!important;color:#0A0E15!important;border-color:transparent!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .chips .pill{
+  height:32px;margin-left:0!important;border-radius:999px;background:transparent!important;border:0!important;color:rgba(255,255,255,.56)!important;font-size:12px!important;font-variant-numeric:tabular-nums;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-list{display:flex!important;flex-direction:column;gap:8px;max-width:920px;margin:0 auto}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row{
+  height:76px;padding:0 18px 0 16px!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:14px!important;
+  background:rgba(16,19,27,.90)!important;box-shadow:none!important;
+  transition:background-color .2s ease-out,border-color .2s ease-out,box-shadow .2s ease-out;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row::before{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row:hover{
+  background:rgba(22,26,37,.96)!important;border-color:rgba(255,255,255,.14)!important;
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.9),0 0 0 1px rgba(163,184,255,.10)!important;transform:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-no{
+  width:44px;font-size:15px!important;font-weight:600!important;color:rgba(255,255,255,.36)!important;font-variant-numeric:tabular-nums;text-shadow:none!important;letter-spacing:.02em;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row.top1 .rank-no,
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row.top2 .rank-no,
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row.top3 .rank-no{color:var(--accent)!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-thumb{width:46px;height:64px;border-radius:10px!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-cn{font-family:var(--serif);font-size:16.5px!important;font-weight:600!important;color:#fff!important;letter-spacing:.01em;line-height:1.35}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-en{color:rgba(255,255,255,.46)!important;font-size:12px!important;margin-top:3px;letter-spacing:.02em}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-score{font-variant-numeric:tabular-nums;color:#fff!important;font-size:14px!important;font-weight:600!important;letter-spacing:.01em}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-right .fav-b,
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-right .eye{
+  width:32px;height:32px;border-radius:50%!important;border:1px solid rgba(255,255,255,.10)!important;background:rgba(255,255,255,.04)!important;color:rgba(255,255,255,.6)!important;box-shadow:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-right .fav-b:hover,
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-right .eye:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
+
+/* ---------- 8. 修边 ---------- */
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-no,
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row.top1 .rank-no,
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row.top2 .rank-no,
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row.top3 .rank-no{background:transparent!important;border-radius:0!important;box-shadow:none!important;height:auto!important;display:inline-block!important}
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row.top1,
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row.top2,
+html[data-skin][data-look="mygo"] body .xz-view-anime .rank-row.top3{background:rgba(16,19,27,.92)!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-hero>*{align-self:center!important;justify-self:center!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-hero>.home-hero-top{width:auto!important}
+html[data-skin][data-look="mygo"][data-tab="home"]{--xz-wall-y:100%}
+html[data-skin][data-look="mygo"][data-tab="anime"]{--xz-wall-y:100%}
+html[data-skin][data-look="mygo"][data-tab="members"]{--xz-wall-y:100%}
+
+/* ---------- 9. 一起听（musicroom） ---------- */
+html[data-skin][data-look="mygo"] body .xz-view-musicroom::before{align-items:center!important;justify-content:center!important;text-align:center!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-topbar{position:relative;justify-content:center!important;align-items:center!important;text-align:center;background:transparent!important;border:0!important;padding:0 0 10px!important;min-height:0!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-topbar h2{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-topbar p.cnt{margin:0!important;color:rgba(255,255,255,.62)!important;font-size:13.5px!important;letter-spacing:.02em}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-top-acts{position:absolute;right:0;top:2px}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-top-hd{height:32px!important;padding:0 14px!important;border-radius:999px!important;background:rgba(14,17,25,.5)!important;border:1px solid rgba(255,255,255,.14)!important;color:rgba(255,255,255,.78)!important;font-size:12px!important;box-shadow:none!important;backdrop-filter:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-online-strip{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live{
+  padding:14px 18px!important;border-radius:20px!important;margin:0 0 18px!important;
+  background:rgba(14,17,25,.54)!important;border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 26px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live-ic{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live-t b{font-family:var(--serif);font-size:17px!important;font-weight:600!important;color:#F2F5FA!important;letter-spacing:.01em}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live-t span{color:rgba(255,255,255,.56)!important;font-size:12.5px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live-btn{height:36px!important;padding:0 16px!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#F2F5FA!important;font-size:12.5px!important;font-weight:500!important;box-shadow:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live-btn:hover{background:rgba(255,255,255,.14)!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-wrap,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-box{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;backdrop-filter:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-stage{
+  padding:24px!important;border-radius:24px!important;
+  background:rgba(14,17,25,.46)!important;border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 34px 80px -44px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  backdrop-filter:blur(20px) saturate(1.3)!important;-webkit-backdrop-filter:blur(20px) saturate(1.3)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-cover{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:16px!important;box-shadow:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-note{color:rgba(255,255,255,.24)!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-k{color:rgba(255,255,255,.72)!important;font-size:11px!important;letter-spacing:.14em!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-k>span{color:rgba(255,255,255,.46)!important;letter-spacing:.02em}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-conn{color:#63D39A!important;font-size:11px!important;letter-spacing:.04em}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-info h2{font-family:var(--serif)!important;font-size:clamp(26px,2.7vw,36px)!important;font-weight:600!important;color:#F2F5FA!important;line-height:1.25!important;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-artist{color:rgba(255,255,255,.58)!important;font-size:13px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-progress{background:rgba(255,255,255,.14)!important;border-radius:999px!important;overflow:hidden;height:5px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-progress i{background:#A3B8FF!important;border-radius:999px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-time{color:rgba(255,255,255,.5)!important;font-size:11.5px!important;font-variant-numeric:tabular-nums}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-ctl .mu-room-big{width:56px!important;height:56px!important;border-radius:999px!important;background:#A3B8FF!important;color:#0A0E15!important;border:0!important;box-shadow:0 14px 34px -14px rgba(163,184,255,.85)!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-ctl button:not(.mu-room-big){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;color:rgba(255,255,255,.86)!important;box-shadow:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-ctl button:not(.mu-room-big):hover{background:rgba(255,255,255,.14)!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-bg{border-radius:999px!important;padding:0 14px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-sync{color:rgba(255,255,255,.5)!important;font-size:12px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-grid{gap:16px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-card{
+  background:rgba(16,19,27,.9)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:20px!important;
+  box-shadow:0 26px 60px -44px rgba(0,0,0,.95)!important;backdrop-filter:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-card-hd h3{font-family:var(--serif)!important;font-size:17px!important;font-weight:600!important;color:#F2F5FA!important;letter-spacing:.01em}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-card-hd b,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-card-hd>span{color:rgba(255,255,255,.46)!important;font-size:12px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-person{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;color:#F2F5FA!important;border-radius:999px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-tip,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-empty,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-lrc-empty{color:rgba(255,255,255,.5)!important;font-size:12.5px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-add{background:transparent!important;border:1px dashed rgba(163,184,255,.42)!important;border-radius:14px!important;color:#A3B8FF!important;font-size:13px!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-add:hover{background:rgba(163,184,255,.1)!important}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-lyrics{background:rgba(16,19,27,.82)!important}
+
+/* ---------- 10. 子页顶栏：去掉与 hero 重复的小标题，只留一行居中副标题 ---------- */
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime) .topbar{
+  position:relative;justify-content:center!important;align-items:center!important;text-align:center;
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0 0 16px!important;min-height:38px;
+}
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime) .topbar h2{display:none!important}
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime) .topbar>div:first-child{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime) .topbar p,
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime) .topbar p.cnt{
+  margin:0!important;color:rgba(255,255,255,.62)!important;font-size:13.5px!important;line-height:1.5!important;text-shadow:none!important;letter-spacing:.02em;
+}
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime) .topbar>.upload-btn,
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime) .topbar>.mu-top-acts{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+html[data-skin][data-look="mygo"] body #xz62MBar{background:rgba(11,13,19,.88)!important;border-top:1px solid rgba(255,255,255,.10)!important;backdrop-filter:blur(18px) saturate(1.3)!important;-webkit-backdrop-filter:blur(18px) saturate(1.3)!important}
