@@ -1,4 +1,4 @@
-# soyorin v67.4 ingest queue
+# soyorin v67.5 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v67.4 整包（MyGO 纸白编辑版：一起听房间 mu-room-* 换成纸白编辑版；Mujica 主题保持原样）：dist/xz_v65.html + data/ + src/(30.v67.css) + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
-https://aka.doubaocdn.com/s/OPUk2H2noK => @tar
+# v67.5 整包（MyGO 纸白编辑版：一起听页把横屏抬头图直接铺成整页背景；Mujica 主题保持原样）：dist/xz_v65.html + data/ + src/(30.v67.css) + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
+https://aka.doubaocdn.com/s/J3rKVzgOjk => @tar
