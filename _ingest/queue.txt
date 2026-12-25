@@ -1,4 +1,4 @@
-# soyorin v68 ingest queue
+# soyorin v68.1 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v68 整包（MyGO 主题「深色电影感 · 玻璃只给入口」：新增 src/blocks/31.v68.css + xzV68Style，30.v67.css token 化，IMP_BUDGET 1870）：dist/xz_v65.html + data/ + src/ + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
-https://aka.doubaocdn.com/s/svvV85WAht => @tar
+# v68.1 整包（音乐/影视壁纸换图：music/musiclib/musicrank/musicroom → 蓝发白花图,y=32%；cinema/cinelib/cinefav/rating → Feather Heaven,y=40%；只改 30.v67.css 的 --xz-wall）：dist/xz_v65.html + data/ + src/ + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
+https://aka.doubaocdn.com/s/UQUnSArUXd => @tar
