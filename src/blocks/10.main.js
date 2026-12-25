@@ -1571,8 +1571,8 @@ function xzHomeLivePaint(){
     sub = watchC
       ? ("上次看到 " + ((typeof ciFmtClock === "function") ? ciFmtClock(watchC.pos || 0) : "—") + " · 当前 " + (cOn.count || 1) + " 人在线，点一下继续放映")
       : ("当前 " + (cOn.count || 1) + " 人在线 · 可以开一场 B 站放映，或者放首歌大家一起听");
-    goLabel = watchC ? "▶ 继续上次放映" : "🎬 开一场放映";
-    extra = (watchC ? `<button type="button" class="home-live-btn" data-hl-act="openCinema">＋ 新开一场</button>` : "") + `<button type="button" class="home-live-btn" data-hl-act="music">🎧 去点歌/一起听</button>`;
+    goLabel = watchC ? "继续上次放映" : "开一场放映";
+    extra = (watchC ? `<button type="button" class="home-live-btn" data-hl-act="openCinema">＋ 新开一场</button>` : "") + `<button type="button" class="home-live-btn" data-hl-act="music">去点歌/一起听</button>`;
     host._xzWatchC = watchC || null;
   }
   const sig = [kind, cLive && cLive.sid, cLive && cLive.rev, cLive && cLive.state, mLive && mLive.sid, mLive && mLive.state, title, sub, watchC && watchC.bv, watchC && watchC.pos, people.map(p => (p && (p.name || p.username)) || "").join(",")].join("|");
@@ -4328,10 +4328,10 @@ let xReqOpen = {};
 renderWall = function(){ return renderExchange(); };
 
 async function renderExchange(){
-  const xTabs = [["wall", "留言墙"], ["req", "求片板"], ["scene", "名场面"], ["file", "共享文件"], ["lucky", "🎲 幸运番"], ["watch", "🍿 一起看"]];
+  const xTabs = [["wall", "留言墙"], ["req", "求片板"], ["scene", "名场面"], ["file", "共享文件"], ["lucky", "幸运番"], ["watch", "一起看"]];
   $("#main").innerHTML = `
     <div class="topbar"><div><h2>聊动漫</h2><p class="cnt" id="xcnt">留言 · 求片 · 名场面 · 文件 · 幸运番 · 一起看</p></div>
-      <button class="copy-btn" id="xRefresh">刷新</button></div>
+      <button class="copy-btn" id="xRefresh" type="button" aria-label="刷新" title="刷新">刷新</button></div>
     <div class="x-tabs" id="xTabs">
       ${xTabs.map(([k, t]) => `<button class="x-tab ${xTab === k ? "on" : ""}" data-xtab="${k}">${t}</button>`).join("")}
     </div>

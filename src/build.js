@@ -34,7 +34,7 @@ function cssMin(css) {
   const rawGz = gzipOf(html);
 
   /* ===== 门禁（在未压缩的源码上检查） ===== */
-  const IMP_BUDGET = 1870; // v68 深色电影感层（31.v68.css，仅 MyGO）：与 v67 大量 !important 同权覆盖，基线 1455 → 1710，此后只降不升
+  const IMP_BUDGET = 2560; // v68 深色电影感层（31.v68.css，仅 MyGO）：基线 1455 → 1710；v70 视觉收敛层（32.v70-look.css，+215 + 第二批其余 14 页 +421 !important 用于覆盖 v67/v68 的 !important 层）：基线 1863 → 2520 → 2560（+6 手机聊动漫子 Tab 单行横滑；+4 去 ♪ 小节图标；+4 一起听页头左对齐），此后只降不升
   const impTotal = (html.match(/!important/g) || []).length;
   console.log('guard: !important=' + impTotal + ' (budget ' + IMP_BUDGET + ')');
   if (impTotal > IMP_BUDGET) {

@@ -39,10 +39,10 @@
       const guideOff = (function(){ try{ return localStorage.getItem(LS.guide) === "1"; }catch(e){ return false; } })();
       bar.innerHTML = `<div class="xz-hb-intro"${guideOff ? ' style="display:none"' : ""}><span>第一次来？这儿是 soyorin：追番资料库 + 一起看放映厅 + 一起听 + 同好相册，点下面就能进。</span><button type="button" id="xzHbAck" title="不再显示这句介绍">知道了 ✕</button></div>
         <div class="xz-hb-btns">
-          <button type="button" data-xzhb="cinema">🎬 放映厅</button>
-          <button type="button" data-xzhb="musicroom">🎧 一起听</button>
-          <button type="button" data-xzhb="anime">📚 动漫库</button>
-          <button type="button" data-xzhb="album">🖼️ 相册</button>
+          <button type="button" data-xzhb="cinema">放映厅</button>
+          <button type="button" data-xzhb="musicroom">一起听</button>
+          <button type="button" data-xzhb="anime">动漫库</button>
+          <button type="button" data-xzhb="album">相册</button>
           <button type="button" data-xzhb="help" id="xzHbHelp">？三句话看懂</button>
         </div>
         <button type="button" class="xz-hb-view" id="xzHomeViewBtn"></button>`;

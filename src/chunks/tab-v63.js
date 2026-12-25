@@ -1,15 +1,15 @@
 /* soyorin v63 · KTV 式点歌台 + 放映厅点播规则（在 v62 之后加载）
    音乐（点歌台 / 一起听）：
      · 点歌不再打断正在放的歌：有人在播 / 暂停 / 放映厅在放映时，点歌只进队列；空闲时点歌才直接开播
-     · ⬆ 顶歌：被顶的歌挪到「顶歌位」= 下一首就放它；原来在顶歌位的那首直接被顶掉、从点歌台清除（不会播）
-     · 📌 置顶：排到最前（可多首，最新置顶的最前），不会被别人顶歌顶掉；可取消置顶（回到普通队列尾部）
+     · 顶歌：被顶的歌挪到「顶歌位」= 下一首就放它；原来在顶歌位的那首直接被顶掉、从点歌台清除（不会播）
+     · 置顶：排到最前（可多首，最新置顶的最前），不会被别人顶歌顶掉；可取消置顶（回到普通队列尾部）
      · 顺序：置顶区 → 顶歌位 → 普通队列（按点歌先后）；当前正在放的那首单独置顶展示，不参与排队
      · 切歌 / 放完自动下一首：永远取「剩下队列里优先级最高的那首」
      · 规则元数据写在 requests.body（pinAt / bumpAt），和 status=done 一样沿用现有 RLS（任何登录成员可改）
    放映厅（片单 / 放映）：
      · ▶ 点播：有人在放映时只排队（queueAt），不打断当前放映；空闲时点播才开场（有置顶/顶歌/已点播等待时先放队首）
-     · ⬆ 顶歌：下一部放它，原顶歌位那部被顶掉并直接从片单清除（软删标记）
-     · 📌 置顶：排最前、不会被顶掉；取消置顶回到点播队列尾部
+     · 顶歌：下一部放它，原顶歌位那部被顶掉并直接从片单清除（软删标记）
+     · 置顶：排最前、不会被顶掉；取消置顶回到点播队列尾部
      · 放映自然结束：主持人按 KTV 顺序自动接播下一部（置顶 → 顶歌位 → 已点播 → 原来的自动连播偏好）
      · 手动「下一部」：同样按 KTV 顺序
    版本标记：data-xz-ui=63 / window.__xzV63 / XZPatch.list 追加 ui63 */
@@ -164,8 +164,8 @@
     var byTxt = esc(x.by || (typeof userName === "function" ? userName(x._uid) : "") || "某成员");
     var badge = "";
     if (mode === "now") badge = `<span class="v63-tag now">▶ 正在播放</span>`;
-    else if (mode === "pin") badge = `<span class="v63-tag pin">📌 置顶</span>`;
-    else if (mode === "bump") badge = `<span class="v63-tag bump">⬆ 顶歌位 · 下一首</span>`;
+    else if (mode === "pin") badge = `<span class="v63-tag pin">置顶</span>`;
+    else if (mode === "bump") badge = `<span class="v63-tag bump">顶歌位 · 下一首</span>`;
     var cls = "mu-q v63-q" + (mode === "now" ? " on v63-now" : mode === "pin" ? " is-pin" : mode === "bump" ? " is-bump" : "");
     var noHtml = mode === "now" ? `<span class="v63-eq"><i></i><i></i><i></i></span>` : String(no);
     var acts = "";
@@ -175,8 +175,8 @@
     } else if (mode === "pin") {
       acts = `<button type="button" class="v63-qbtn unpin" data-xz63-unpin="${rid}" title="取消置顶：回到普通队列">取消置顶</button>`;
     } else {
-      acts = `<button type="button" class="v63-qbtn bump" data-xz63-bump="${rid}" title="顶歌：下一首就放它，原来顶歌位那首会被顶掉清除">⬆ 顶歌</button>` +
-             `<button type="button" class="v63-qbtn pin" data-xz63-pin="${rid}" title="置顶：排到最前，不会被别人顶掉">📌 置顶</button>`;
+      acts = `<button type="button" class="v63-qbtn bump" data-xz63-bump="${rid}" title="顶歌：下一首就放它，原来顶歌位那首会被顶掉清除">顶歌</button>` +
+             `<button type="button" class="v63-qbtn pin" data-xz63-pin="${rid}" title="置顶：排到最前，不会被别人顶掉">置顶</button>`;
     }
     var mine = false;
     try { mine = !!(me && (String(x._uid) === meId() || isAdmin())); } catch (e) {}
@@ -196,7 +196,7 @@
   }
 
   function musicHintHtml() {
-    return '<div class="v63-ktv-hint">🎤 <b>KTV 点歌规则</b>：点歌只排队，不会打断正在放的歌 · <b>⬆ 顶歌</b> = 下一首就放它（原来在顶歌位的歌会被顶掉清除）· <b>📌 置顶</b> = 排最前、不会被顶掉</div>';
+    return '<div class="v63-ktv-hint"><b>KTV 点歌规则</b>：点歌只排队，不会打断正在放的歌 · <b>顶歌</b> = 下一首就放它（原来在顶歌位的歌会被顶掉清除）· <b>置顶</b> = 排最前、不会被顶掉</div>';
   }
   function paintQueue() {
     mSortQ();
@@ -267,7 +267,7 @@
     return before - muQ.length;
   }
 
-  /* ⬆ 顶歌（音乐）：本地先瞬发到顶歌位；同时向服务端确认——别人刚顶的歌（本机还没同步到）也要被顶掉清除 */
+  /* 顶歌（音乐）：本地先瞬发到顶歌位；同时向服务端确认——别人刚顶的歌（本机还没同步到）也要被顶掉清除 */
   function ktvBump(rid) {
     rid = String(rid || "");
     if (!rid) return;
@@ -350,7 +350,7 @@
     })();
   }
 
-  /* 📌 置顶（音乐） */
+  /* 置顶（音乐） */
   function ktvPin(rid) {
     rid = String(rid || "");
     if (!rid) return;
@@ -563,7 +563,7 @@
       if ((it.pinAt || it.bumpAt) && !b.querySelector(".v63-tag")) {
         var tg = document.createElement("span");
         tg.className = "v63-tag " + (it.pinAt ? "pin" : "bump");
-        tg.textContent = it.pinAt ? "📌 置顶" : "⬆ 顶歌位";
+        tg.textContent = it.pinAt ? "置顶" : "顶歌位";
         b.insertBefore(tg, b.firstChild);
       }
       b.onclick = function () {
@@ -730,7 +730,7 @@
       if (lobby && lobby.parentNode && !document.getElementById("xz63CiHint")) {
         var d = document.createElement("div");
         d.id = "xz63CiHint"; d.className = "v63-ktv-hint";
-        d.innerHTML = '🎬 <b>KTV 点播规则</b>：点播只排队，不会打断正在放映的 · <b>⬆ 顶歌</b> = 下一部放它（原来在顶歌位的会被顶掉、直接从片单清除）· <b>📌 置顶</b> = 排最前、不会被顶掉 · 放完自动按顺序接播下一部';
+        d.innerHTML = '<b>KTV 点播规则</b>：点播只排队，不会打断正在放映的 · <b>顶歌</b> = 下一部放它（原来在顶歌位的会被顶掉、直接从片单清除）· <b>置顶</b> = 排最前、不会被顶掉 · 放完自动按顺序接播下一部';
         lobby.parentNode.insertBefore(d, lobby);
       }
     } catch (e) {}
@@ -745,8 +745,8 @@
     var pinned = !!x.pinAt, bumped = !!x.bumpAt && !pinned, queued = !!x.queueAt && !pinned && !bumped;
     var badge = "";
     if (showing) badge = `<span class="v63-tag now">▶ 正在放映</span>`;
-    else if (pinned) badge = `<span class="v63-tag pin">📌 置顶</span>`;
-    else if (bumped) badge = `<span class="v63-tag bump">⬆ 顶歌位 · 下一部</span>`;
+    else if (pinned) badge = `<span class="v63-tag pin">置顶</span>`;
+    else if (bumped) badge = `<span class="v63-tag bump">顶歌位 · 下一部</span>`;
     else if (queued) badge = `<span class="v63-tag que">⏳ 已点播 · 等待</span>`;
     var mainBtn;
     if (showing) mainBtn = `<button type="button" class="ci-play-item v63-dis" disabled title="正在放映">放映中…</button>`;
@@ -756,8 +756,8 @@
     if (!showing) {
       if (pinned) ktvRow += `<button type="button" class="v63-cbtn unpin" data-xz63-ci-unpin="${rid}" title="取消置顶：回到点播队列尾部">取消置顶</button>`;
       else {
-        ktvRow += `<button type="button" class="v63-cbtn bump" data-xz63-ci-bump="${rid}" title="顶歌：下一部放它，原来顶歌位那部会被顶掉并从片单清除">⬆ 顶歌</button>`;
-        ktvRow += `<button type="button" class="v63-cbtn pin" data-xz63-ci-pin="${rid}" title="置顶：排最前，不会被别人顶掉">📌 置顶</button>`;
+        ktvRow += `<button type="button" class="v63-cbtn bump" data-xz63-ci-bump="${rid}" title="顶歌：下一部放它，原来顶歌位那部会被顶掉并从片单清除">顶歌</button>`;
+        ktvRow += `<button type="button" class="v63-cbtn pin" data-xz63-ci-pin="${rid}" title="置顶：排最前，不会被别人顶掉">置顶</button>`;
       }
     }
     var cls = "ci-card v63-ci" + (pinned ? " is-pin" : bumped ? " is-bump" : queued ? " is-que" : "");
@@ -856,7 +856,7 @@
     });
   }
 
-  /* ⬆ 顶歌（放映厅）：顶到顶歌位，原来顶歌位那部被顶掉 + 从片单清除（以服务端为准，别人刚顶的也认） */
+  /* 顶歌（放映厅）：顶到顶歌位，原来顶歌位那部被顶掉 + 从片单清除（以服务端为准，别人刚顶的也认） */
   function kCiBump(rid) {
     rid = String(rid || "");
     var x = findCi(rid);
@@ -928,7 +928,7 @@
       try { await ciKtvSync(true); try { ciListFetch(true); } catch (e) {} kSortCi(); _ciPaintSlots.call(window); ensureCiHint(); } catch (e) {}
     })();
   }
-  /* 📌 置顶（放映厅） */
+  /* 置顶（放映厅） */
   function kCiPin(rid) {
     var x = findCi(rid);
     if (!x) return;

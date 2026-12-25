@@ -446,8 +446,8 @@ function renderEnglish(){
       </div>
     </div>
     <div class="en-zones two">
-      <button class="en-zone${enZone === "words" ? " on" : ""}" data-ezone="words"><b>📚 考研单词本</b><span>每周 200 词 · 模糊释义 · 两条例句 · 学会筛选</span></button>
-      <button class="en-zone${enZone === "read" ? " on" : ""}" data-ezone="read"><b>📖 阅读拓展</b><span>作品专区 · 番剧文化 · 原话台词 · 小测验</span></button>
+      <button class="en-zone${enZone === "words" ? " on" : ""}" data-ezone="words"><b>考研单词本</b><span>每周 200 词 · 模糊释义 · 两条例句 · 学会筛选</span></button>
+      <button class="en-zone${enZone === "read" ? " on" : ""}" data-ezone="read"><b>阅读拓展</b><span>作品专区 · 番剧文化 · 原话台词 · 小测验</span></button>
     </div>
     ${enZone === "read" ? `<div class="en-navgroups">${subGroups.map(([label, arr]) => `<div class="en-navgroup"><span>${label}</span><div class="en-tabs en-subtabs">${arr.map(([k, t, c]) => `<button data-er="${k}" class="${c} ${enReadSub === k ? "on" : ""}">${t}</button>`).join("")}</div></div>`).join("")}</div>` : ""}
     <div class="en-flow">
@@ -810,7 +810,7 @@ function drawEnMygo(host){
     <div class="en-m-hd"><b>⑧ 官方原文精读</b><span>点高亮的词 → 查词卡</span></div>
     <div class="en-c6-reads">${EN_CET6_READ.map(r => `<div class="en-c6-read"><div class="en-c6-src">${esc(r.src)}</div><div class="en-c6-txt">${enC6Mark(r.txt)}</div></div>`).join("")}</div>
 
-    <div class="en-m-hd"><b>📚 专区精读 · ${arts.length} 篇</b><span>角色介绍 · 评价 · 粉丝看法</span></div>
+    <div class="en-m-hd"><b>专区精读 · ${arts.length} 篇</b><span>角色介绍 · 评价 · 粉丝看法</span></div>
     <div class="en-rd-list">${arts.map(enRdCardHtml).join("")}</div>
 
     <div class="en-m-note">${esc(M.wordnote)}</div>`;
@@ -1326,7 +1326,7 @@ function drawEnGuide(host, work){
     </div>
     <div class="en-m-hd"><b>📁 官方档案</b><span>${esc(G.profileSrc)}</span></div>
     <div class="en-prof">${G.profile.map(p => `<div><i>${esc(p[0])}</i><b>${esc(p[1])}</b></div>`).join("")}</div>
-    <div class="en-m-hd"><b>📖 官方英文资料</b><span>逐句读 · 点 🔊 听读</span></div>
+    <div class="en-m-hd"><b>官方英文资料</b><span>逐句读 · 点 🔊 听读</span></div>
     <div class="en-sents">${G.intro.map(s => `
       <div class="en-sent">
         <div class="en-s-en"><span>${esc(s.en)}</span><button class="en-say" data-gsay="${esc(s.en)}" title="朗读">🔊</button></div>
@@ -1342,7 +1342,7 @@ function drawEnGuide(host, work){
       </div>`).join("")}</div>
     <div class="en-m-hd"><b>👥 主要角色</b><span>点角色卡 → 直达角色介绍与评价</span></div>
     <div class="en-g-chars">${G.chars.map(c => `<button class="en-g-char"${c[3] ? ` data-gchar="${c[3]}"` : " disabled"}><b>${esc(c[0])}</b><i>${esc(c[1])}</i><span>${esc(c[2])}</span></button>`).join("")}</div>
-    <div class="en-m-hd"><b>📚 专区精读 · ${arts.length} 篇</b><span>角色介绍 · 评价 · 粉丝看法</span></div>
+    <div class="en-m-hd"><b>专区精读 · ${arts.length} 篇</b><span>角色介绍 · 评价 · 粉丝看法</span></div>
     <div class="en-rd-list">${arts.map(enRdCardHtml).join("")}</div>`;
   host.querySelectorAll("[data-gsay]").forEach(b => b.onclick = () => enSpeak(b.dataset.gsay));
   host.querySelectorAll("[data-gchar]").forEach(b => b.onclick = () => { if (b.dataset.gchar) enOpenArticle(b.dataset.gchar, work); });
@@ -2985,7 +2985,7 @@ function drawAnsyComics(host){
     <div class="ansy-comic-tip"><b>💡 读漫提示</b><span>NGA 原帖若提示风控/验证，用浏览器打开或换网络即可；Dynasty / Pixiv 为海外站点，国内可能需要代理；标注「需代理」或「NSFW」的条目请按自己情况选择。</span></div>
     <div class="ansy-tools"><input class="ansy-search" id="ansyCQ" placeholder="搜标题 / 作者 / 标签，如：Lyy、汉化、全彩…" value="${esc(ansyComicQ)}"><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" id="ansyComicFavChip">♥ 收藏 ${ANSY_FAV.size}</button></div>
     <div class="ansy-chips" id="ansyCPlats">${plats.map(([k, t]) => { const n = k === "all" ? ANSY_COMICS.length : k === "art" ? ANSY_COMICS.filter(c => c.art).length : ANSY_COMICS.filter(c => c.plat === k).length; return `<button class="ansy-chip ${ansyComicPlat === k ? "on" : ""}" data-ansycplat="${k}">${esc(t)} ${n}</button>`; }).join("")}</div>
-    <div class="ansy-subhd"><b>📖 爱素漫画图鉴</b><span id="ansyComicCount"></span><button class="ansy-random" id="ansyRandomComic">🎲 随机翻一部</button></div>
+    <div class="ansy-subhd"><b>爱素漫画图鉴</b><span id="ansyComicCount"></span><button class="ansy-random" id="ansyRandomComic">随机翻一部</button></div>
     <div id="ansyComicsList"></div>`;
   const inp = host.querySelector("#ansyCQ");
   inp.oninput = () => { ansyComicQ = inp.value; drawAnsyComicsList(); };
@@ -3032,7 +3032,7 @@ function renderAnsy(){
       </div>
     </div>
     <div class="ansy-tabs">
-      ${[["orig","📚 原创短篇"],["comics","📖 爱素漫画"],["works","✨ 精选文单"],["profile","♡ CP 档案"],["videos","🎬 二创视频"]].map(([k,t]) => `<button class="ansy-tab ${ansySub === k ? "on" : ""}" data-ansy-sub="${k}">${t}</button>`).join("")}
+      ${[["orig","原创短篇"],["comics","爱素漫画"],["works","精选文单"],["profile","CP 档案"],["videos","二创视频"]].map(([k,t]) => `<button class="ansy-tab ${ansySub === k ? "on" : ""}" data-ansy-sub="${k}">${t}</button>`).join("")}
     </div>
     <div id="ansyBody"></div>
   </div>`;
@@ -3066,8 +3066,8 @@ function drawAnsyOrig(host){
   const list = ANSY_ORIGINALS.filter(o => !ansyFavOnly || ANSY_FAV.has("orig:" + o.id));
   const readN = ANSY_ORIGINALS.filter(o => ANSY_READ.has(o.id)).length;
   host.innerHTML = `
-    <div class="ansy-note">✍️ 站内原创 · soyorin 编辑部写给你的五篇爱素小短篇，点开就能读；全年龄甜饼，无虐心刀。收藏与已读记录保存在本机。</div>
-    <div class="ansy-subhd"><b>📚 站内原创短篇</b><span>${ANSY_ORIGINALS.length} 篇 · 已读 ${readN} 篇</span></div>
+    <div class="ansy-note">站内原创 · soyorin 编辑部写给你的五篇爱素小短篇，点开就能读；全年龄甜饼，无虐心刀。收藏与已读记录保存在本机。</div>
+    <div class="ansy-subhd"><b>站内原创短篇</b><span>${ANSY_ORIGINALS.length} 篇 · 已读 ${readN} 篇</span></div>
     <div class="ansy-chips"><button class="ansy-chip ${!ansyFavOnly ? "on" : ""}" data-origfav="all">全部 ${ANSY_ORIGINALS.length}</button><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" data-origfav="fav">♥ 我的收藏</button></div>
     <div id="ansyOrigList">${list.length ? list.map(ansyStoryCard).join("") : `<div class="ansy-empty">还没有收藏原创短篇～<br>点开任意一篇，点右上角「♡ 收藏」就会出现在这里。</div>`}</div>`;
   host.querySelectorAll("[data-origfav]").forEach(b => b.onclick = () => { ansyFavOnly = b.dataset.origfav === "fav"; drawAnsyOrig(host); });
@@ -3140,7 +3140,7 @@ function drawAnsyWorks(host){
     <div class="ansy-note">✨ 精选文单 · 链接均来自公开同人社区（NGA / LOFTER / 晋江 / 番茄 / B站等），版权归原作者所有；soyorin只做推荐索引，点「去原文」跳转阅读。喜欢的话记得给原作者点赞评论支持～</div>
     <div class="ansy-tools"><input class="ansy-search" id="ansyQ" placeholder="搜标题 / 作者 / 标签，如：甜、NGA、猫化…" value="${esc(ansySearch)}"><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" id="ansyWorkFavChip">♥ 收藏 ${ANSY_FAV.size}</button></div>
     <div class="ansy-chips" id="ansyPlats">${plats.map(([k, t]) => { const n = k === "all" ? ANSY_WORKS.length : ANSY_WORKS.filter(w => w.plat === k).length; return `<button class="ansy-chip ${ansyPlat === k ? "on" : ""}" data-ansyplat="${k}">${esc(t)} ${n}</button>`; }).join("")}</div>
-    <div class="ansy-subhd"><b>📖 精选文单</b><span id="ansyWorkCount"></span></div>
+    <div class="ansy-subhd"><b>精选文单</b><span id="ansyWorkCount"></span></div>
     <div id="ansyWorksList"></div>`;
   const inp = host.querySelector("#ansyQ");
   inp.oninput = () => { ansySearch = inp.value; drawAnsyWorksList(); };
@@ -3175,7 +3175,7 @@ function drawAnsyVideos(host){
   const list = ANSY_VIDEOS.filter(v => !ansyFavOnly || ANSY_FAV.has("video:" + v.id));
   host.innerHTML = `
     <div class="ansy-note">🎬 二创视频 · 收集自 Bilibili 公开投稿的爱素二创（手书、剧情、MMD、AI 配音等），点卡片右下角跳转 B 站观看，记得给 UP 主三连支持～</div>
-    <div class="ansy-subhd"><b>🎬 爱素二创视频</b><span>${ANSY_VIDEOS.length} 个视频</span></div>
+    <div class="ansy-subhd"><b>爱素二创视频</b><span>${ANSY_VIDEOS.length} 个视频</span></div>
     <div class="ansy-chips"><button class="ansy-chip ${!ansyFavOnly ? "on" : ""}" data-vidfav="all">全部 ${ANSY_VIDEOS.length}</button><button class="ansy-chip ${ansyFavOnly ? "on" : ""}" data-vidfav="fav">♥ 我的收藏</button></div>
     <div>${list.length ? list.map(ansyVideoCard).join("") : `<div class="ansy-empty">还没有收藏视频～<br>点视频卡片上的「♡ 收藏」就会出现在这里。</div>`}</div>`;
   host.querySelectorAll("[data-vidfav]").forEach(b => b.onclick = () => { ansyFavOnly = b.dataset.vidfav === "fav"; drawAnsyVideos(host); });
@@ -3208,7 +3208,7 @@ function drawAnsyProfile(host){
       <div class="ansy-prof-tags" style="margin-top:0"><span class="ansy-tag">AnSy / 爱素</span><span class="ansy-tag">Soyorin</span><span class="ansy-tag">粉毛小狗 × 大小姐</span><span class="ansy-tag blue">假笑与假面</span><span class="ansy-tag blue">互怼日常</span><span class="ansy-tag gold">红茶与甜点</span><span class="ansy-tag gold">迷路的孩子互相牵住</span></div>
       <p>🔗 延伸阅读：<a href="https://anon-soyo.love/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700">素年锦音 · 爱素同人爱好者网站</a>（民间考据站，非官方）</p>
     </div>
-    <div class="ansy-subhd"><b>🎬 入坑指南</b><span>轻度剧透 · 补番顺序</span></div>
+    <div class="ansy-subhd"><b>入坑指南</b><span>轻度剧透 · 补番顺序</span></div>
     <div class="ansy-prof-card">
       <p style="margin-top:0">先看《BanG Dream! It's MyGO!!!!!》TV 动画第 1 季：重点留意爱音与素世的初遇、第 7 话《春日影》的舞台变局、第 9 话乐队动荡，以及第 10 话《诗超绊》前后的追回与和解。看完再回来看文单，会更容易懂那些“没说出口”的糖和刀。动画可在站内「资源导航」的 B 站入口观看。</p>
     </div>`;

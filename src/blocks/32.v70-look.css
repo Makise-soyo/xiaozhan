@@ -1,0 +1,634 @@
+/* ============ v70 视觉收敛层：深夜放映厅 × 动漫杂志 ============
+   只做视觉：全站 token + 3 个样板页（首页 / 相册 / 聊动漫）。
+   选择器统一以 html[data-skin][data-look="mygo"] 开头（当前深色放映厅皮肤），
+   Mujica 皮肤复用同一套 --xz70-* 刻度（颜色走各自皮肤变量），页级规则后续按同名选择器替换。 */
+
+/* ---------- 1. Token：字号 6 档 / 行高 / 间距 4 基数 / 圆角 2 档 + 药丸 / 玻璃 64% ---------- */
+html[data-skin]{
+  --xz70-fs-display:34px; --xz70-fs-sec:23px; --xz70-fs-lead:17px;
+  --xz70-fs-body:15px; --xz70-fs-meta:13px; --xz70-fs-cap:12px;
+  --xz70-lh-tight:1.22; --xz70-lh:1.6; --xz70-lh-read:1.72;
+  --xz70-sp-1:4px; --xz70-sp-2:8px; --xz70-sp-3:12px; --xz70-sp-4:16px; --xz70-sp-5:24px; --xz70-sp-6:32px;
+  --xz70-r-panel:16px; --xz70-r-ctl:10px; --xz70-r-pill:999px;
+  --xz70-tap:44px;
+}
+html[data-skin][data-look="mygo"]{
+  --xz70-ink-1:#F2F5FA;
+  --xz70-ink-2:rgba(255,255,255,.70);
+  --xz70-ink-3:rgba(255,255,255,.56);
+  --xz70-hair:rgba(255,255,255,.11);
+  --xz70-panel:rgba(14,17,26,.64);
+  --xz70-panel-line:rgba(255,255,255,.10);
+  --xz70-solid-bg:#F2F5FA; --xz70-solid-fg:#0A0E15;
+  --xz70-veil:linear-gradient(180deg,rgba(8,10,15,.40) 0px,rgba(8,10,15,.54) 170px,rgba(8,10,15,.76) 420px,rgba(8,10,15,.86) 100%);
+}
+
+/* ---------- 2. 统一遮罩：上浅下深（内容区压暗，插画只当银幕） ---------- */
+html[data-skin][data-look="mygo"][data-tab]:root{
+  background-image:var(--xz70-veil),var(--xz-wall)!important;
+}
+
+/* ---------- 3. 样板页 A：首页 ---------- */
+/* 3.1 居中页头保留：大标题 32–36，去英文 kicker，只留一行日期 */
+html[data-skin][data-look="mygo"] body .xz-view-home .home-hero h2{
+  font-size:var(--xz70-fs-display)!important;line-height:var(--xz70-lh-tight)!important;
+  letter-spacing:.06em!important;margin:0 0 10px!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .hh-crest{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-hero-top{margin-bottom:10px!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-date{color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-cap);letter-spacing:.06em}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-sub{color:var(--xz70-ink-2)!important;font-size:var(--xz70-fs-body);line-height:var(--xz70-lh)}
+/* 统计数字直接排：不装盒，只留发丝线分栏，等宽数字 */
+html[data-skin][data-look="mygo"] body .xz-view-home .home-stats{border-top:1px solid var(--xz70-hair)}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-stats>div{border-left:1px solid var(--xz70-hair)!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-stats b{font-size:28px!important;font-variant-numeric:tabular-nums}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-stats span{color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-cap);letter-spacing:.06em}
+
+/* 3.2 导览条：去容器、去介绍句，全部降为文字链（全页唯一实底主操作留给 live 卡） */
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-home-bar{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:0!important;margin:0 auto 22px;justify-content:center;flex-wrap:wrap;gap:0 16px;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-intro{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-btns{gap:0 14px;justify-content:center;flex-wrap:wrap;flex:0 0 auto}
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-btns button,
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-view{
+  height:auto;min-height:32px;padding:6px 2px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:var(--xz70-ink-2)!important;font-size:var(--xz70-fs-meta)!important;font-weight:400;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.24);text-decoration-thickness:1px;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-btns button:hover,
+html[data-skin][data-look="mygo"] body .xz-view-home .xz-hb-view:hover{background:transparent!important;color:var(--xz70-ink-1)!important;text-decoration-color:currentColor}
+
+/* 3.3 live 卡：全页唯一主容器（玻璃 64% + 1px 发丝线） */
+html[data-skin][data-look="mygo"] body .xz-view-home .home-live-card{
+  background:var(--xz70-panel)!important;border:1px solid var(--xz70-panel-line)!important;
+  border-radius:var(--xz70-r-panel)!important;box-shadow:none!important;
+  backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-live-btn.go{
+  background:var(--xz70-solid-bg)!important;color:var(--xz70-solid-fg)!important;
+  border-radius:var(--xz70-r-ctl)!important;min-height:38px;padding:0 18px;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-live-btn{
+  background:transparent!important;border:1px solid var(--xz70-panel-line)!important;
+  border-radius:var(--xz70-r-ctl)!important;color:var(--xz70-ink-2)!important;
+}
+
+/* 3.4 入口瓦片：去卡片，用 1px 发丝线分组（开放） */
+html[data-skin][data-look="mygo"] body .xz-view-home .ht{
+  background:transparent!important;border:0!important;border-top:1px solid var(--xz70-hair)!important;
+  border-radius:0!important;box-shadow:none!important;padding:14px 2px!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .ht:hover{background:rgba(255,255,255,.05)!important;border-color:var(--xz70-hair)!important}
+html[data-skin][data-look="mygo"] body .xz-view-home .ht b{font-size:var(--xz70-fs-lead)}
+html[data-skin][data-look="mygo"] body .xz-view-home .ht .ht-d{color:var(--xz70-ink-3);font-size:var(--xz70-fs-cap)}
+
+/* ---------- 4. 样板页 B：相册 ---------- */
+/* 4.1 页头：左对齐标题 32–36 + 一行副标题；右侧只留「上传照片」= 全页唯一实底主按钮 */
+html[data-skin][data-look="mygo"] body main.xz-view-album::before{font-size:var(--xz70-fs-display)!important;letter-spacing:.04em!important;height:124px}
+html[data-skin][data-look="mygo"] body main.xz-view-album .topbar{
+  justify-content:flex-start!important;align-items:center!important;text-align:left!important;gap:12px;
+  padding:2px 0 18px!important;min-height:0;
+}
+html[data-skin][data-look="mygo"] body main.xz-view-album .topbar>div:first-child{align-items:flex-start!important;text-align:left!important}
+html[data-skin][data-look="mygo"] body main.xz-view-album .topbar p,
+html[data-skin][data-look="mygo"] body main.xz-view-album .topbar p.cnt{font-size:var(--xz70-fs-meta)!important;color:var(--xz70-ink-2)!important;margin:0!important}
+html[data-skin][data-look="mygo"] body main.xz-view-album .topbar>.upload-btn{
+  position:static!important;transform:none!important;margin-left:auto;height:40px;padding:0 18px!important;
+  border-radius:var(--xz70-r-ctl)!important;background:var(--xz70-solid-bg)!important;color:var(--xz70-solid-fg)!important;font-weight:500!important;
+}
+/* 4.2 签到 + 热力图：合成一个窄卡；签到降为描边次按钮 */
+html[data-skin][data-look="mygo"] body .xz-view-album .ck-wrap{
+  padding:12px 16px!important;border-radius:var(--xz70-r-panel)!important;
+  background:var(--xz70-panel)!important;border:1px solid var(--xz70-panel-line)!important;box-shadow:none!important;
+  margin-bottom:20px!important;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);
+}
+html[data-skin][data-look="mygo"] body .xz-view-album .ck-top b{font-size:var(--xz70-fs-body);color:var(--xz70-ink-1)}
+html[data-skin][data-look="mygo"] body .xz-view-album .ck-l span{font-size:var(--xz70-fs-cap);color:var(--xz70-ink-3)}
+html[data-skin][data-look="mygo"] body .xz-view-album .ck-b{
+  background:transparent!important;color:var(--xz70-ink-1)!important;border:1px solid var(--xz70-panel-line)!important;
+  border-radius:var(--xz70-r-ctl)!important;height:36px;padding:0 14px;font-size:var(--xz70-fs-meta);font-weight:400!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-album .ck-b:hover{background:rgba(255,255,255,.08)!important}
+html[data-skin][data-look="mygo"] body .xz-view-album .ck-heat i{width:8px;height:8px;border-radius:2px}
+html[data-skin][data-look="mygo"] body .xz-view-album .ck-legend,
+html[data-skin][data-look="mygo"] body .xz-view-album .ck-scroll-hint{font-size:11.5px!important;color:var(--xz70-ink-3)!important}
+html[data-skin][data-look="mygo"] body .xz-view-album .ck-legend b{font-variant-numeric:tabular-nums}
+
+/* 4.3 空状态（人气榜 / 画廊）：一行主句 + 一行解释 + 文字链，不装盒、不高亮 */
+html[data-skin][data-look="mygo"] body .xz-view-album .hint{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:0 0 4px!important;margin:0 0 18px!important;color:var(--xz70-ink-2)!important;
+  font-size:var(--xz70-fs-meta)!important;line-height:var(--xz70-lh-read)!important;text-align:left;
+}
+html[data-skin][data-look="mygo"] body .xz-view-album .hint b{color:var(--xz70-ink-1)!important;font-weight:500}
+html[data-skin][data-look="mygo"] body .xz-view-album .xz62-ecta{justify-content:flex-start!important;margin-top:6px!important;gap:14px!important}
+html[data-skin][data-look="mygo"] body .xz-view-album .xz62-ecta button{
+  border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;height:auto!important;
+  color:var(--xz70-ink-2)!important;font-size:var(--xz70-fs-meta)!important;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.24);
+}
+html[data-skin][data-look="mygo"] body .xz-view-album #albumBody > .empty{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:22px 0!important;text-align:left!important;color:var(--xz70-ink-3)!important;
+  font-size:var(--xz70-fs-meta)!important;line-height:var(--xz70-lh-read)!important;
+}
+/* 4.4 筛选一行：文字 Tab（选中下划线），搜索只留底线 */
+html[data-skin][data-look="mygo"] body .xz-view-album .album-bar{gap:0 18px;border-bottom:1px solid var(--xz70-hair);padding:0 0 6px!important;margin-bottom:14px}
+html[data-skin][data-look="mygo"] body .xz-view-album .album-bar .chip{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:4px 0!important;color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-meta)!important;font-weight:400;
+}
+html[data-skin][data-look="mygo"] body .xz-view-album .album-bar .chip.on{color:var(--xz70-ink-1)!important;font-weight:500;box-shadow:inset 0 -2px 0 var(--accent)!important}
+html[data-skin][data-look="mygo"] body .xz-view-album .album-search{
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  height:32px;padding:0 2px!important;margin-left:auto;color:var(--xz70-ink-1)!important;font-size:var(--xz70-fs-meta)!important;
+}
+
+/* ---------- 5. 样板页 C：聊动漫 ---------- */
+/* 5.1 页头：左对齐 32–36；刷新降为图标按钮（文字由 CSS 收起，::-before 画 ↻） */
+html[data-skin][data-look="mygo"] body main.xz-view-wall::before{font-size:var(--xz70-fs-display)!important;letter-spacing:.04em!important;height:124px}
+html[data-skin][data-look="mygo"] body main.xz-view-wall .topbar{justify-content:flex-start!important;text-align:left!important;align-items:center!important;padding:2px 0 14px!important;min-height:0}
+html[data-skin][data-look="mygo"] body main.xz-view-wall .topbar>div:first-child{align-items:flex-start!important;text-align:left!important}
+html[data-skin][data-look="mygo"] body main.xz-view-wall .topbar p,
+html[data-skin][data-look="mygo"] body main.xz-view-wall .topbar p.cnt{font-size:var(--xz70-fs-meta)!important;color:var(--xz70-ink-2)!important;margin:0!important}
+html[data-skin][data-look="mygo"] body main.xz-view-wall .topbar>.copy-btn{
+  position:static;margin-left:auto;width:36px;height:36px;padding:0!important;border-radius:var(--xz70-r-ctl)!important;
+  background:transparent!important;border:1px solid var(--xz70-panel-line)!important;color:var(--xz70-ink-2)!important;
+  font-size:0!important;display:inline-flex;align-items:center;justify-content:center;
+}
+html[data-skin][data-look="mygo"] body main.xz-view-wall .topbar>.copy-btn::before{content:"↻";font-size:18px;line-height:1}
+html[data-skin][data-look="mygo"] body main.xz-view-wall .topbar>.copy-btn:hover{background:rgba(255,255,255,.08)!important;color:var(--xz70-ink-1)!important}
+
+/* 5.2 子 Tab：文字 + 选中下划线，去白药丸（emoji 已在模板去除） */
+html[data-skin][data-look="mygo"] body main.xz-view-wall .x-tabs{
+  gap:22px!important;border-bottom:1px solid var(--xz70-hair);padding:0!important;margin:0 0 18px;align-items:center;
+}
+html[data-skin][data-look="mygo"] body main.xz-view-wall .x-tab{
+  background:transparent!important;border:0!important;border-radius:0!important;padding:8px 0 10px!important;
+  color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-body)!important;font-weight:400!important;
+  position:relative;letter-spacing:.02em;
+}
+html[data-skin][data-look="mygo"] body main.xz-view-wall .x-tab:hover{background:transparent!important;color:var(--xz70-ink-2)!important}
+html[data-skin][data-look="mygo"] body main.xz-view-wall .x-tab.on{
+  background:transparent!important;color:var(--xz70-ink-1)!important;box-shadow:none!important;font-weight:500!important;
+}
+html[data-skin][data-look="mygo"] body main.xz-view-wall .x-tab.on::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);
+}
+
+/* 5.3 输入卡：本页唯一容器；「发布」为唯一实底主按钮 */
+html[data-skin][data-look="mygo"] body .xz-view-wall .composer{
+  background:var(--xz70-panel)!important;border:1px solid var(--xz70-panel-line)!important;
+  border-radius:var(--xz70-r-panel)!important;box-shadow:none!important;padding:14px 16px!important;margin-bottom:6px!important;
+  backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);
+}
+html[data-skin][data-look="mygo"] body .xz-view-wall .composer textarea,
+html[data-skin][data-look="mygo"] body .xz-view-wall .composer textarea:focus{
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--xz70-hair)!important;
+  border-radius:0!important;padding:2px 0 10px!important;box-shadow:none!important;outline:none;
+  color:var(--xz70-ink-1)!important;font-size:var(--xz70-fs-body)!important;line-height:var(--xz70-lh-read);min-height:68px;
+}
+html[data-skin][data-look="mygo"] body .xz-view-wall .composer-foot{margin-top:10px}
+html[data-skin][data-look="mygo"] body .xz-view-wall .composer .counter{font-size:var(--xz70-fs-cap);color:var(--xz70-ink-3);font-variant-numeric:tabular-nums}
+html[data-skin][data-look="mygo"] body .xz-view-wall .composer .cmt-send{
+  height:38px;padding:0 20px!important;border-radius:var(--xz70-r-ctl)!important;
+  background:var(--xz70-solid-bg)!important;color:var(--xz70-solid-fg)!important;font-size:var(--xz70-fs-meta)!important;font-weight:500!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-wall .composer .cmt-send:disabled{background:rgba(255,255,255,.12)!important;color:rgba(255,255,255,.45)!important}
+
+/* 5.4 空状态：安静一行，不装盒、不虚线圈 */
+html[data-skin][data-look="mygo"] body .xz-view-wall .hint{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:10px 2px!important;margin:0!important;color:var(--xz70-ink-2)!important;
+  font-size:var(--xz70-fs-meta)!important;line-height:var(--xz70-lh-read)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-wall .xz62-ecta{justify-content:flex-start!important;margin-top:6px!important;gap:14px!important}
+html[data-skin][data-look="mygo"] body .xz-view-wall .xz62-ecta button{
+  border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;height:auto!important;
+  color:var(--xz70-ink-2)!important;font-size:var(--xz70-fs-meta)!important;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.24);
+}
+
+/* ---------- 5.5 板块二级 Tab（.subnav .sub-btn）全站统一：文字 + 选中下划线，不用白药丸 ---------- */
+html[data-skin][data-look="mygo"] body .subnav-in{gap:20px!important;border-bottom:1px solid var(--xz70-hair);padding:0 2px 0!important}
+html[data-skin][data-look="mygo"] body .sub-btn{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:10px 0!important;color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-body)!important;font-weight:400!important;position:relative;
+}
+html[data-skin][data-look="mygo"] body .sub-btn:hover{background:transparent!important;color:var(--xz70-ink-2)!important}
+html[data-skin][data-look="mygo"] body .sub-btn.on{background:transparent!important;color:var(--xz70-ink-1)!important;font-weight:500!important}
+html[data-skin][data-look="mygo"] body .sub-btn.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+
+/* ---------- 6. 手机 390：标题收一档，触控不低于 36（次要）/ 40（主操作） ---------- */
+@media(max-width:520px){
+  html[data-skin][data-look="mygo"] body .xz-view-home .home-hero h2{font-size:31px!important}
+  html[data-skin][data-look="mygo"] body main.xz-view-album::before,
+  html[data-skin][data-look="mygo"] body main.xz-view-wall::before{font-size:30px!important}
+  html[data-skin][data-look="mygo"] body main.xz-view-wall .topbar>.copy-btn{width:40px;height:40px}
+  html[data-skin][data-look="mygo"] body main.xz-view-album .topbar>.upload-btn{height:40px;min-width:44px}
+}
+/* ============ v70 第二批：其余 14 页同规则收敛（MyGO look） ============ */
+
+/* ---------- 7. 所有 topbar 式子页（动态 / 成员 / 榜单 / 音乐四页）：标题左对齐 32–36，右侧 ≤1 操作 ---------- */
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime):not(.xz-view-topics):not(.xz-view-english) .topbar{
+  justify-content:flex-start!important;align-items:center!important;text-align:left!important;gap:12px;
+  padding:2px 0 18px!important;min-height:0;
+}
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime):not(.xz-view-topics):not(.xz-view-english) .topbar>div:first-child{align-items:flex-start!important;text-align:left!important}
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime):not(.xz-view-topics):not(.xz-view-english) .topbar p,
+html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime):not(.xz-view-topics):not(.xz-view-english) .topbar p.cnt{
+  font-size:var(--xz70-fs-meta)!important;color:var(--xz70-ink-2)!important;margin:0!important;
+}
+html[data-skin][data-look="mygo"] body main.xz-view[class]:not(.xz-view-home):not(.xz-view-anime):not(.xz-view-topics):not(.xz-view-english):not(.xz-view-cinema):not(.xz-view-cinelib):not(.xz-view-cinefav):not(.xz-view-ansy)::before{
+  font-size:var(--xz70-fs-display)!important;letter-spacing:.04em!important;height:124px;
+}
+/* 自带 hero 的页面（殿堂 / 学习 / 放映厅 / 片单 / 收藏 / 爱素文区）：不再重复一层 data-hero 横幅 */
+html[data-skin][data-look="mygo"] body main.xz-view.xz-view-topics:not(.xz-view-home)::before,
+html[data-skin][data-look="mygo"] body main.xz-view.xz-view-english:not(.xz-view-home)::before,
+html[data-skin][data-look="mygo"] body main.xz-view.xz-view-cinema:not(.xz-view-home)::before,
+html[data-skin][data-look="mygo"] body main.xz-view.xz-view-cinelib:not(.xz-view-home)::before,
+html[data-skin][data-look="mygo"] body main.xz-view.xz-view-cinefav:not(.xz-view-home)::before,
+html[data-skin][data-look="mygo"] body main.xz-view.xz-view-ansy:not(.xz-view-home)::before{content:none!important;display:none!important;height:0!important;padding:0!important;border:0!important}
+
+/* ---------- 8. 通用：空状态 / hint / 文字链按钮 / 区块标题（全子页一次收口） ---------- */
+html[data-skin][data-look="mygo"] body .xz-view .empty{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:14px 0!important;text-align:left!important;color:var(--xz70-ink-3)!important;
+  font-size:var(--xz70-fs-meta)!important;line-height:var(--xz70-lh-read)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view .hint{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:10px 2px!important;margin:0!important;color:var(--xz70-ink-2)!important;
+  font-size:var(--xz70-fs-meta)!important;line-height:var(--xz70-lh-read)!important;text-align:left;
+}
+html[data-skin][data-look="mygo"] body .xz-view .xz62-ecta{justify-content:flex-start!important;margin-top:6px!important;gap:14px!important}
+html[data-skin][data-look="mygo"] body .xz-view .xz62-ecta button{
+  border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;height:auto!important;
+  color:var(--xz70-ink-2)!important;font-size:var(--xz70-fs-meta)!important;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.24);
+}
+html[data-skin][data-look="mygo"] body .xz-view .sec-hd{padding:0!important;margin:0 0 8px!important;gap:10px;align-items:baseline}
+html[data-skin][data-look="mygo"] body .xz-view .sec-hd h3{font-family:var(--serif);font-size:var(--xz70-fs-sec)!important;font-weight:600!important;letter-spacing:.02em;color:var(--xz70-ink-1)}
+html[data-skin][data-look="mygo"] body .xz-view .sec-hd p{font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important}
+html[data-skin][data-look="mygo"] body .xz-view .sec{margin-bottom:26px}
+
+/* ---------- 9. 动态 / 榜单（长空态）：顶部两枚 x-chip 降为描边小按钮 ---------- */
+html[data-skin][data-look="mygo"] body .xz-view-feed .topbar .x-chip{
+  height:32px;padding:0 12px;border-radius:var(--xz70-r-ctl)!important;
+  background:transparent!important;border:1px solid var(--xz70-panel-line)!important;color:var(--xz70-ink-2)!important;font-size:var(--xz70-fs-meta)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-feed .topbar .x-chip:hover{background:rgba(255,255,255,.08)!important}
+html[data-skin][data-look="mygo"] body .xz-view-feed .empty,html[data-skin][data-look="mygo"] body .xz-view-rating .empty{padding:22px 0!important}
+
+/* ---------- 10. 成员：主题装扮降为次级设置条；评分/看番改文字下划线 Tab ---------- */
+html[data-skin][data-look="mygo"] body .xz-view-members .look-wrap{
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  box-shadow:none!important;padding:0 0 10px!important;margin:0 0 14px!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;
+}
+html[data-skin][data-look="mygo"] body .xz-view-members .look-wrap .dy-hd{margin:0;gap:8px}
+html[data-skin][data-look="mygo"] body .xz-view-members .look-wrap .dy-hd b{font-size:var(--xz70-fs-meta);color:var(--xz70-ink-2);font-family:inherit;font-weight:500}
+html[data-skin][data-look="mygo"] body .xz-view-members .look-wrap .dy-hd span{font-size:var(--xz70-fs-cap);color:var(--xz70-ink-3)}
+html[data-skin][data-look="mygo"] body .xz-view-members .look-skins{gap:6px;display:flex}
+html[data-skin][data-look="mygo"] body .xz-view-members .look-skins i{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-members .look-skins button{
+  height:32px;padding:0 12px;border-radius:var(--xz70-r-ctl)!important;background:transparent!important;
+  border:1px solid var(--xz70-panel-line)!important;color:var(--xz70-ink-2)!important;font-size:var(--xz70-fs-meta)!important;box-shadow:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-members .look-skins button.on{background:rgba(255,255,255,.10)!important;color:var(--xz70-ink-1)!important;border-color:var(--xz70-hair)!important}
+html[data-skin][data-look="mygo"] body .xz-view-members .look-note{flex:1 0 100%;font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important;margin:0;line-height:var(--xz70-lh)}
+html[data-skin][data-look="mygo"] body .xz-view-members .chips{gap:22px!important;border-bottom:1px solid var(--xz70-hair);padding:0!important;margin:0 0 10px}
+html[data-skin][data-look="mygo"] body .xz-view-members .chips .chip{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:6px 0 8px!important;color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-body)!important;font-weight:400;
+}
+html[data-skin][data-look="mygo"] body .xz-view-members .chips .chip.on{color:var(--xz70-ink-1)!important;font-weight:500;box-shadow:inset 0 -2px 0 var(--accent)!important}
+html[data-skin][data-look="mygo"] body .xz-view-members .copy-btn,
+html[data-skin][data-look="mygo"] body .xz-view-members .look-note{letter-spacing:0}
+
+/* ---------- 11. 音乐四页（点歌台 / 歌单 / 榜单 / 一起听）：live 条与在线合成一条窄条；播放器只留 1 张主卡 ---------- */
+html[data-skin][data-look="mygo"] body .xz-view-music #muLiveBanner,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib #muLiveBanner,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank #muLiveBanner,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom #muLiveBanner{
+  display:flex!important;align-items:center;gap:14px;flex-wrap:wrap;
+  border-bottom:1px solid var(--xz70-hair);padding:0 0 8px;margin:0 0 16px;
+}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-live,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-live,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-live,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live{
+  flex:1 1 320px;min-width:0;background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:0!important;margin:0!important;gap:10px;
+}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-live-ic,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-live-ic,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-live-ic,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live-ic{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-live-t b,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-live-t b,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-live-t b,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live-t b{font-size:var(--xz70-fs-body)!important;color:var(--xz70-ink-1)!important}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-live-t span,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-live-t span,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-live-t span,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live-t span{font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-live-btn,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-live-btn,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-live-btn,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-live-btn{
+  height:32px!important;padding:0 12px!important;border-radius:var(--xz70-r-ctl)!important;background:transparent!important;
+  border:1px solid var(--xz70-panel-line)!important;color:var(--xz70-ink-2)!important;font-size:var(--xz70-fs-meta)!important;box-shadow:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-online-strip,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-online-strip,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-online-strip,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-online-strip{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:0!important;margin:0!important;font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-top-acts button,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-top-acts button,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-top-acts button,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-top-acts button{
+  height:32px;border-radius:var(--xz70-r-ctl)!important;background:transparent!important;border:1px solid var(--xz70-panel-line)!important;
+  color:var(--xz70-ink-2)!important;font-size:var(--xz70-fs-meta)!important;
+}
+/* 点歌台：搜索是唯一实底主操作；规则/空态不装盒 */
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-search{gap:8px;margin-bottom:12px}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-search input{
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  height:40px;color:var(--xz70-ink-1)!important;font-size:var(--xz70-fs-body)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-search button#muGo{
+  height:40px;padding:0 20px;border-radius:var(--xz70-r-ctl)!important;background:var(--xz70-solid-bg)!important;color:var(--xz70-solid-fg)!important;
+  font-size:var(--xz70-fs-meta)!important;font-weight:500!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu3-chips{gap:6px!important;margin-bottom:10px}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu3-chips button{height:28px!important;padding:0 12px!important;border-radius:var(--xz70-r-pill)!important;font-size:var(--xz70-fs-cap)!important}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu3-qbar button,
+html[data-skin][data-look="mygo"] body .xz-view-music .mu3-qbar #muPlayAll{
+  background:transparent!important;border:1px solid var(--xz70-panel-line)!important;border-radius:var(--xz70-r-ctl)!important;
+  color:var(--xz70-ink-2)!important;height:32px;padding:0 14px;font-size:var(--xz70-fs-meta)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view .v63-ktv-hint{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:6px 0!important;margin:0 0 8px!important;color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-cap)!important;line-height:var(--xz70-lh-read)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view .v63-ktv-hint b{color:var(--xz70-ink-2)!important;font-weight:500}
+html[data-skin][data-look="mygo"] body .xz-view .mu-hint,
+html[data-skin][data-look="mygo"] body .xz-view .mu-imp-st,
+html[data-skin][data-look="mygo"] body .xz-view .mu-rk-note{
+  background:transparent!important;border:0!important;border-radius:0!important;padding:6px 0!important;margin:0!important;
+  color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-meta)!important;line-height:var(--xz70-lh-read)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-sec .mu-hd b,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-box .mu-lib-hd b,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-lib-hd b{font-family:var(--serif);font-size:var(--xz70-fs-sec)!important;font-weight:600!important;color:var(--xz70-ink-1)!important}
+html[data-skin][data-look="mygo"] body .xz-view-music .mu-hd span,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-lib-hd span,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-lib-hd span{font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important}
+/* 歌单 / 音乐榜单：.mu-box 去盒改发丝线分节 */
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-box,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-box{
+  background:transparent!important;border:0!important;border-top:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  box-shadow:none!important;padding:16px 2px!important;margin:0!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-src-chip{height:28px!important;padding:0 12px!important;border-radius:var(--xz70-r-pill)!important;font-size:var(--xz70-fs-cap)!important}
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-imp-row input,
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-import-in{
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--xz70-hair)!important;border-radius:0!important;height:40px;
+}
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-imp-row #muImportGo{
+  height:40px;padding:0 18px;border-radius:var(--xz70-r-ctl)!important;background:var(--xz70-solid-bg)!important;color:var(--xz70-solid-fg)!important;
+  font-size:var(--xz70-fs-meta)!important;font-weight:500!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-musiclib .mu-ucard,
+html[data-skin][data-look="mygo"] body .xz-view-musicrank .mu-rk-u{background:transparent!important;border:0!important;border-bottom:1px solid var(--xz70-hair)!important;border-radius:0!important;box-shadow:none!important}
+/* 一起听：播放器唯一主卡；在线听众/接下来开放 */
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-box,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-stage{
+  background:var(--xz70-panel)!important;border:1px solid var(--xz70-panel-line)!important;border-radius:var(--xz70-r-panel)!important;
+  box-shadow:none!important;backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
+}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-card{
+  background:transparent!important;border:0!important;border-top:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  box-shadow:none!important;padding:14px 2px!important;backdrop-filter:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .mu-room-big{
+  background:var(--xz70-solid-bg)!important;color:var(--xz70-solid-fg)!important;border-radius:50%!important;border:0!important;
+}
+
+/* ---------- 12. 放映厅 / 片单 / 收藏：自带 hero 当页头；输入区 1 张卡；列表开放 ---------- */
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-hero,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-lib-top,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-lib-top,
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-hero,
+html[data-skin][data-look="mygo"] body .xz-view-topics .hall-hero,
+html[data-skin][data-look="mygo"] body .xz-view-english .en-hero{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:6px 0 18px!important;margin:0!important;text-align:left!important;min-height:0!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-hero-deco,
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-hero-k>span:first-child,
+html[data-skin][data-look="mygo"] body .xz-view-topics .hh-crest,
+html[data-skin][data-look="mygo"] body .xz-view-english .hh-crest,
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-hero-top{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-hero h1,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-lib-top h1,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-lib-top h1,
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-hero h2,
+html[data-skin][data-look="mygo"] body .xz-view-topics .hall-hero h2,
+html[data-skin][data-look="mygo"] body .xz-view-english .en-hero h2{
+  font-family:var(--serif)!important;font-size:var(--xz70-fs-display)!important;font-weight:600!important;line-height:var(--xz70-lh-tight)!important;
+  letter-spacing:.04em!important;color:var(--xz70-ink-1)!important;margin:0 0 8px!important;text-shadow:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-hero p,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-lib-top p,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-lib-top p,
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-sub,
+html[data-skin][data-look="mygo"] body .xz-view-topics .hall-hero p,
+html[data-skin][data-look="mygo"] body .xz-view-english .en-hero p{
+  font-size:var(--xz70-fs-body)!important;line-height:var(--xz70-lh-read)!important;color:var(--xz70-ink-2)!important;max-width:64ch;margin:0!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-hero-tag,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-hero-tag{font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important;letter-spacing:.08em;background:transparent!important;border:0!important;padding:0!important;margin-bottom:6px;display:block}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-hero-in{text-align:left!important;align-items:flex-start!important}
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-lib-top,html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-lib-top{align-items:flex-start!important;display:flex!important;gap:16px}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-back-lobby,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-back-lobby,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-back-lobby{
+  margin-left:auto;background:transparent!important;border:0!important;padding:0!important;color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-meta)!important;text-decoration:underline;text-underline-offset:4px;flex:none;
+}
+/* 放映厅空态行 + 输入卡 + 按钮层级 */
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-now,
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-now-empty,
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-guide,
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-guide-item,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-now,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-now{
+  background:transparent!important;border:0!important;border-top:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  box-shadow:none!important;padding:14px 2px!important;margin:0 0 8px!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-now-ico{display:none!important}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-now-empty b{font-family:var(--serif);font-size:var(--xz70-fs-lead);color:var(--xz70-ink-1)}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-now-empty span{font-size:var(--xz70-fs-meta)!important;color:var(--xz70-ink-3)!important;line-height:var(--xz70-lh-read)}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-start,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-libadd,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-libadd{
+  background:var(--xz70-panel)!important;border:1px solid var(--xz70-panel-line)!important;border-radius:var(--xz70-r-panel)!important;
+  box-shadow:none!important;padding:16px!important;margin-bottom:16px!important;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);
+}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-start-hd b,
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-lobby-hd b{font-family:var(--serif);font-size:var(--xz70-fs-sec)!important;color:var(--xz70-ink-1);font-weight:600}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-start-hd span,
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-lobby-hd>span{font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-q,
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-note,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-q,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-note,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-q,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-note{
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  height:40px;font-size:var(--xz70-fs-body)!important;color:var(--xz70-ink-1)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-go-now,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-go#ciFavGo{
+  background:var(--xz70-solid-bg)!important;color:var(--xz70-solid-fg)!important;border:0!important;
+  border-radius:var(--xz70-r-ctl)!important;height:40px;padding:0 18px;font-size:var(--xz70-fs-meta)!important;font-weight:500!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-paste,
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-add,
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-go:not(.ci-go-now),
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-add,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-go,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-add,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav #ciFavGoPl{
+  background:transparent!important;border:1px solid var(--xz70-panel-line)!important;color:var(--xz70-ink-2)!important;
+  border-radius:var(--xz70-r-ctl)!important;height:40px;padding:0 14px;font-size:var(--xz70-fs-meta)!important;box-shadow:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-lobby{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-lobby-list,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-lib-list,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-lib-list{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-empty,
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-empty,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-empty,
+html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-guide-item{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:10px 0!important;text-align:left!important;color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-meta)!important;line-height:var(--xz70-lh-read)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-libfilter,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-libfilter{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 0 6px!important;border-bottom:1px solid var(--xz70-hair)!important;margin-bottom:10px}
+html[data-skin][data-look="mygo"] body .xz-view-cinelib .ci-libfilter input,
+html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-libfilter input{background:transparent!important;border:0!important;color:var(--xz70-ink-1)!important;font-size:var(--xz70-fs-meta)!important}
+
+/* ---------- 13. 殿堂：自带 hero 左对齐；金银铜只染名次数字；统计不装盒 ---------- */
+html[data-skin][data-look="mygo"] body .xz-view-topics .hh-top{justify-content:flex-start!important;gap:12px}
+html[data-skin][data-look="mygo"] body .xz-view-topics .hh-year{font-size:var(--xz70-fs-cap);color:var(--xz70-ink-3);letter-spacing:.08em}
+html[data-skin][data-look="mygo"] body .xz-view-topics .hh-stats,
+html[data-skin][data-look="mygo"] body .xz-view-english .en-stats,
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-stats{
+  display:flex!important;justify-content:flex-start!important;gap:0!important;margin-top:14px;border-top:1px solid var(--xz70-hair);padding-top:12px;
+}
+html[data-skin][data-look="mygo"] body .xz-view-topics .hh-stats>div,
+html[data-skin][data-look="mygo"] body .xz-view-english .en-stats>div,
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-stats>div{
+  background:transparent!important;border:0!important;border-left:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  box-shadow:none!important;padding:0 20px!important;text-align:left;
+}
+html[data-skin][data-look="mygo"] body .xz-view-topics .hh-stats>div:first-child,
+html[data-skin][data-look="mygo"] body .xz-view-english .en-stats>div:first-child,
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-stats>div:first-child{border-left:0!important;padding-left:0!important}
+html[data-skin][data-look="mygo"] body .xz-view-topics .hh-stats b,
+html[data-skin][data-look="mygo"] body .xz-view-english .en-stats b,
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-stats b{font-family:var(--serif);font-size:26px!important;color:var(--xz70-ink-1)!important;font-variant-numeric:tabular-nums}
+html[data-skin][data-look="mygo"] body .xz-view-topics .hh-stats span,
+html[data-skin][data-look="mygo"] body .xz-view-english .en-stats span,
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-stats span{font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important;letter-spacing:.04em}
+html[data-skin][data-look="mygo"] body .xz-view-topics .t10-i{
+  background:transparent!important;border:0!important;border-top:1px solid var(--xz70-hair)!important;border-radius:0!important;box-shadow:none!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-topics .t10-i.m0,html[data-skin][data-look="mygo"] body .xz-view-topics .t10-i.m1,html[data-skin][data-look="mygo"] body .xz-view-topics .t10-i.m2{
+  background:transparent!important;border-top-color:var(--xz70-hair)!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-topics .t10-no{background:transparent!important;border:0!important;box-shadow:none!important;font-family:var(--serif);font-variant-numeric:tabular-nums}
+html[data-skin][data-look="mygo"] body .xz-view-topics .t10-i.m0 .t10-no{color:var(--gold)!important}
+html[data-skin][data-look="mygo"] body .xz-view-topics .t10-i.m1 .t10-no{color:#C9D2E3!important}
+html[data-skin][data-look="mygo"] body .xz-view-topics .t10-i.m2 .t10-no{color:#C99A7A!important}
+
+/* ---------- 14. 爱素文区：亮纸卡保留；hero 左对齐；Tab / 筛选改文字下划线 ---------- */
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-hero{text-align:left!important}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-hero em{color:var(--accent);font-style:normal}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-hero-tags{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-hero-tags span{background:transparent!important;border:0!important;padding:0!important;font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-tabs{
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  box-shadow:none!important;padding:0!important;gap:22px!important;margin:0 0 16px!important;display:flex;flex-wrap:wrap;
+}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-tab{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:8px 0 10px!important;color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-body)!important;font-weight:400!important;position:relative;
+}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-tab.on{color:var(--xz70-ink-1)!important;font-weight:500!important;background:transparent!important}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-note{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:0 0 10px!important;margin:0 0 8px!important;color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-meta)!important;line-height:var(--xz70-lh-read)!important;text-align:left;
+}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-subhd b{font-family:var(--serif);font-size:var(--xz70-fs-sec)!important;color:var(--xz70-ink-1)}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-subhd span{font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-chips{gap:18px!important;margin-bottom:12px}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-chip{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:4px 0!important;color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-meta)!important;font-weight:400;
+}
+html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-chip.on{color:var(--xz70-ink-1)!important;font-weight:500;box-shadow:inset 0 -2px 0 var(--accent)!important}
+
+/* ---------- 15. 学习：主卡只留单词本；统计/入口/足迹开放，最多 2 个容器 ---------- */
+html[data-skin][data-look="mygo"] body .xz-view-english .en-hero{text-align:left!important}
+html[data-skin][data-look="mygo"] body .xz-view-english .en-hero p{max-width:66ch}
+html[data-skin][data-look="mygo"] body .xz-view-english .en-zones{
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  box-shadow:none!important;padding:0!important;gap:22px!important;margin:0 0 16px!important;display:flex!important;flex-wrap:wrap;
+}
+html[data-skin][data-look="mygo"] body .xz-view-english .en-zone{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:8px 0 10px!important;color:var(--xz70-ink-3)!important;text-align:left;position:relative;min-width:0;
+}
+html[data-skin][data-look="mygo"] body .xz-view-english .en-zone b{font-family:var(--serif);font-size:var(--xz70-fs-lead)!important;color:inherit!important;font-weight:600}
+html[data-skin][data-look="mygo"] body .xz-view-english .en-zone span{display:block;font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important;margin-top:2px}
+html[data-skin][data-look="mygo"] body .xz-view-english .en-zone.on{color:var(--xz70-ink-1)!important}
+html[data-skin][data-look="mygo"] body .xz-view-english .en-zone.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+html[data-skin][data-look="mygo"] body .xz-view-english .xz62-dash{
+  background:transparent!important;border:0!important;border-top:1px solid var(--xz70-hair)!important;border-radius:0!important;
+  box-shadow:none!important;padding:14px 2px!important;margin:0 0 12px!important;
+}
+html[data-skin][data-look="mygo"] body .xz-view-english .xz62-dash-hd b{font-family:var(--serif);font-size:var(--xz70-fs-sec)!important;color:var(--xz70-ink-1)}
+html[data-skin][data-look="mygo"] body .xz-view-english .xz62-dash-hd span{font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important}
+html[data-skin][data-look="mygo"] body .xz-view-english .xz62-kpi span{font-size:var(--xz70-fs-cap)!important;color:var(--xz70-ink-3)!important}
+html[data-skin][data-look="mygo"] body .xz-view-english .xz62-kpi b{color:var(--xz70-ink-1)!important;font-variant-numeric:tabular-nums}
+
+/* ---------- 16. 侧栏 / 顶栏小收口：常去舞台降一档；二级选中细线 ---------- */
+html[data-skin][data-look="mygo"] body .bnav .bnav-quick-t{font-size:11px!important;letter-spacing:.12em;color:rgba(255,255,255,.46)!important}
+html[data-skin][data-look="mygo"] body .bnav .bnav-quick-btn{color:rgba(255,255,255,.62)!important;background:transparent!important;border-radius:0!important;padding-left:0!important}
+html[data-skin][data-look="mygo"] body .bnav .bnav-quick-btn.on{color:#fff!important;box-shadow:inset 2px 0 0 var(--accent)!important;padding-left:8px!important;background:transparent!important}
+
+/* ---------- 17. 修正：一起听页头回左对齐（覆盖 v68 的居中） ---------- */
+html[data-skin][data-look="mygo"] body main.xz-view.xz-view-musicroom::before,
+html[data-skin][data-look="mygo"] body .xz-view-musicroom .topbar.mu-topbar{
+  align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;
+}
+
+/* ---------- 18. 去掉小节标题前的 ♪ 装饰图标（成员 / 学习足迹等 .sec-hd） ---------- */
+html[data-skin][data-look="mygo"] body .xz-view .sec-hd h3::before,
+html[data-skin][data-look="mygo"] body .xz-view .dy-hd b::before{display:none!important;content:none!important}
+
+/* ---------- 19. 手机：聊动漫子 Tab 单行横滑，不换行 ---------- */
+@media(max-width:640px){
+  html[data-skin][data-look="mygo"] body .x-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  html[data-skin][data-look="mygo"] body .x-tabs::-webkit-scrollbar{display:none}
+  html[data-skin][data-look="mygo"] body .x-tab{flex:0 0 auto!important;white-space:nowrap!important}
+  html[data-skin][data-look="mygo"] body .subnav,.xz62-sub,.en-zones,.ansy-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}
+}

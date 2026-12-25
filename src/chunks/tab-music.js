@@ -1579,7 +1579,7 @@ function muPaintNowBar(updateOnly){
         <button type="button" id="muNowMute" title="静音 / 取消静音">${md.muted ? "🔇" : "🔊"}</button>
         <button type="button" id="muNowTog" title="暂停 / 继续（全場同步）">${md.paused ? "▶" : "⏸"}</button>
         <button type="button" id="muNowNext" title="下一首">⏭</button>
-        <button type="button" id="muNowRoom" data-mutab="musicroom" title="进入一起听">🎧 一起听</button>
+        <button type="button" id="muNowRoom" data-mutab="musicroom" title="进入一起听">一起听</button>
       </div>
     </div>`;
     const tg = el.querySelector("#muNowTog"); if (tg) tg.onclick = (e) => { e.stopPropagation(); muNowToggle(); };
@@ -1944,7 +1944,7 @@ function muPaintRoom(){
           ${live ? (muAudioRole === "lead" ? `<button type="button" id="muRoomFollow" class="mu-room-follow on">⏹ 停止一起听</button>` : `<button type="button" id="muRoomFollow" class="mu-room-follow${muLiveFollow ? " on" : ""}">${muLiveFollow ? "退出跟随" : "▶ 重新一起听"}</button>`) : ""}
           ${live ? `<button type="button" id="muRoomShare" class="mu-room-share" title="复制房间链接，好友点开自动加入一起听">🔗 分享房间</button>` : ""}
           ${live && muAudioRole !== "lead" ? `<button type="button" id="muRoomVote" class="mu-room-vote" title="投一票切歌，人数够了自动下一首">🗳 投票切歌</button>` : ""}
-          <button type="button" id="muRoomBg" class="mu-room-bg${muBgOff ? " off" : ""}" title="切到别的页面时是否继续一起听">${muBgOff ? "🎧 后台：关" : "🎧 后台：开"}</button>
+          <button type="button" id="muRoomBg" class="mu-room-bg${muBgOff ? " off" : ""}" title="切到别的页面时是否继续一起听">${muBgOff ? "后台：关" : "后台：开"}</button>
         </div>
         <div class="mu-room-sync">${live ? (muLiveFollow ? (muAudioRole === "lead" ? "你是当前发起人，暂停 / 切歌全员同步；本地可静音调音量" : `已和 ${by} 同步，暂停 / 切歌所有人一起；想安静听可以退出跟随`) : "你已退出跟随，当前仅自己安静听；其他人不受影响") : "一个人点歌，全场自动进入并同步；也可以直接贴 B 站链接开播"}</div>
         <div class="mu-vote-info" id="muVoteInfo"></div>
@@ -1953,7 +1953,7 @@ function muPaintRoom(){
     </section>
     <div class="mu-room-grid">
       <section class="mu-room-card">
-        <div class="mu-room-card-hd"><h3>🎧 在线听众</h3><b><span data-xz-online-n>${on.count}</span> 人</b></div>
+        <div class="mu-room-card-hd"><h3>在线听众</h3><b><span data-xz-online-n>${on.count}</span> 人</b></div>
         <div class="mu-room-people">${people.length ? people.map(p => `<button type="button" class="mu-room-person" data-mu-uid="${esc(p.uid || "")}" data-mu-name="${esc(p.name || "某成员")}" title="查看 ${esc(p.name || "某成员")} 的主页"><i style="background:${colorOf(p.name || "某")}">${esc(String(p.name || "某").slice(0, 1))}</i>${esc(p.name || "某成员")}${String(p.uid) === String(me && me.id) ? " · 我" : ""}</button>`).join("") : `<span class="mu-room-empty">只有你在线</span>`}</div>
         <p class="mu-room-tip">在线人数与听众实时更新；退出跟随不会影响其他人。</p>
       </section>
@@ -1963,7 +1963,7 @@ function muPaintRoom(){
         <button type="button" class="mu-room-add" data-mutab="music">＋ 去点歌台加歌</button>
       </section>
       <section class="mu-room-card mu-room-lyrics">
-        <div class="mu-room-card-hd"><h3>🎤 歌词</h3><span>随进度同步</span></div>
+        <div class="mu-room-card-hd"><h3>歌词</h3><span>随进度同步</span></div>
         <div class="mu-room-lyric" id="muRoomLyric"><div class="mu-lrc-empty">歌词加载中…</div></div>
       </section>
     </div>
@@ -2060,7 +2060,7 @@ function muTopHtml(){
   const meta = metaMap[muView] || metaMap.radio;
   const onlineN = (muLiveOnline && muLiveOnline.count) || (me ? 1 : 0);
   return `<div class="topbar mu-topbar"><div><h2>${meta[0]}</h2><p class="cnt">${meta[1]} · <span class="mu-top-on"><i></i><b data-xz-online-n>${onlineN}</b> 人在线</span></p></div>
-    <div class="mu-top-acts">${muView === "room" ? "" : `<button type="button" class="mu-top-join" data-mutab="musicroom">🎧 进一起听</button>`}<button type="button" class="mu-top-hd" id="muTopHd">B站高清</button></div></div>
+    <div class="mu-top-acts">${muView === "room" ? "" : `<button type="button" class="mu-top-join" data-mutab="musicroom">进一起听</button>`}<button type="button" class="mu-top-hd" id="muTopHd">B站高清</button></div></div>
     ${muView === "room" ? "" : `<div id="muNowBar" class="mu-nowbar"></div>`}
     <div id="muLiveBanner"></div>`;
 }
@@ -2369,7 +2369,7 @@ function muRankRender(){
   users.sort((a, b) => (b.listenMs || 0) - (a.listenMs || 0) || (b.reqs || 0) - (a.reqs || 0) || String(a.name).localeCompare(String(b.name), "zh"));
   host.innerHTML = `<div class="mu-rk">
     <div class="mu-box mu-rk-sec">
-      <div class="mu-lib-hd"><b>🏆 点歌最多的 10 首</b><span>按被点次数排行</span></div>
+      <div class="mu-lib-hd"><b>点歌最多的 10 首</b><span>按被点次数排行</span></div>
       ${songs.length ? `<div class="mu-rk-list">${songs.map((x, i) => `<div class="mu-rk-row">
         <span class="mu-rk-no${i < 3 ? " top" : ""}">${i + 1}</span>
         <div class="mu-rk-t"><b>${esc(x.t || "未知歌曲")}</b><span>${esc(x.a || "")}</span></div>
@@ -2377,7 +2377,7 @@ function muRankRender(){
       </div>`).join("")}</div>` : `<div class="mu-imp-st">还没有人点歌，去点歌台点一首就能上榜。</div>`}
     </div>
     <div class="mu-box mu-rk-sec">
-      <div class="mu-lib-hd"><b>🎤 每个人的点歌与听歌</b><span>${users.length} 位成员</span></div>
+      <div class="mu-lib-hd"><b>每个人的点歌与听歌</b><span>${users.length} 位成员</span></div>
       ${users.length ? `<div class="mu-rk-users">${users.map(u => `<div class="mu-rk-u">
         <span class="mu-ava" style="background:${colorOf(u.name)}">${esc((u.name || "某").slice(0, 1))}</span>
         <div class="mu-rk-t"><b>${esc(u.name || "某成员")}${muIsMe(u.uid) ? "（我）" : ""}</b><span>点歌 ${Number(u.reqs) || 0} 次</span></div>

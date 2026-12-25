@@ -1499,13 +1499,13 @@ function renderCinema(){
     <div id="ciInlineSlot"></div>
     <div id="ciResumeBox"></div>
     <section class="ci-start">
-      <div class="ci-start-hd"><b>🎬 投链接入片单</b><span>先加入片单，不会立即播放；点「开始放映」才开场 · 也可一键收藏</span></div>
+      <div class="ci-start-hd"><b>投链接入片单</b><span>先加入片单，不会立即播放；点「开始放映」才开场 · 也可一键收藏</span></div>
       <div class="ci-start-row">
         <input id="ciQ" class="ci-q" placeholder="例如：https://www.bilibili.com/video/BV… 或分享文案【标题】+ 链接" autocomplete="off" spellcheck="false">
-        <button type="button" class="ci-paste" id="ciPasteBtn" title="从剪贴板读取 B 站链接">📋 粘贴</button>
+        <button type="button" class="ci-paste" id="ciPasteBtn" title="从剪贴板读取 B 站链接">粘贴</button>
         <button type="button" class="ci-add" id="ciAddOnly">＋ 加入片单</button>
-        <button type="button" class="ci-go ci-go-now" id="ciPlayNow" title="加入片单后立即开始全场放映">⚡ 立即放映</button>
-        <button type="button" class="ci-go" id="ciFavQuick">☆ 收藏并抓封面</button>
+        <button type="button" class="ci-go ci-go-now" id="ciPlayNow" title="加入片单后立即开始全场放映">立即放映</button>
+        <button type="button" class="ci-go" id="ciFavQuick">收藏并抓封面</button>
       </div>
       <div class="ci-start-row2">
         <input id="ciNote" class="ci-note" placeholder="给这部起个名字（可选）" maxlength="60" autocomplete="off">
@@ -1513,7 +1513,7 @@ function renderCinema(){
       </div>
     </section>
     <section class="ci-lobby">
-      <div class="ci-lobby-hd"><b>📼 共享片单</b><span><i data-ci-list-n>0</i> 部 · 点「▶ 开始放映」才开场，放完自动删除</span><label class="ci-auto-ck ci-auto-lobby" title="放完当前视频后自动接着放映片单下一部"><input type="checkbox" id="ciAutoNext" ${ciAutoNextOn() ? "checked" : ""}> 自动连播</label><button type="button" class="ci-more" id="ciMoreFav">收藏区 →</button><button type="button" class="ci-more" id="ciMoreLib">管理片单 →</button></div>
+      <div class="ci-lobby-hd"><b>共享片单</b><span><i data-ci-list-n>0</i> 部 · 点「▶ 开始放映」才开场，放完自动删除</span><label class="ci-auto-ck ci-auto-lobby" title="放完当前视频后自动接着放映片单下一部"><input type="checkbox" id="ciAutoNext" ${ciAutoNextOn() ? "checked" : ""}> 自动连播</label><button type="button" class="ci-more" id="ciMoreFav">收藏区 →</button><button type="button" class="ci-more" id="ciMoreLib">管理片单 →</button></div>
       <div class="ci-lobby-list" id="ciLobbyList"></div>
     </section>
     <section class="ci-guide">
@@ -1572,14 +1572,14 @@ async function ciLobbyGo(mode){
     const old = btn ? btn.textContent : "";
     if (btn){ btn.disabled = true; btn.textContent = "抓取封面中…"; }
     const row = await ciFavAddFromItem(item, { onStatus: (s) => { if (btn) btn.textContent = "抓取封面中…"; } });
-    if (btn){ btn.disabled = false; btn.textContent = old || "☆ 收藏并抓封面"; }
+    if (btn){ btn.disabled = false; btn.textContent = old || "收藏并抓封面"; }
     if (row && q){ q.value = ""; if (note) note.value = ""; ciPreviewPaint(); }
   } else if (mode === "play"){
     const btn = document.getElementById("ciPlayNow");
     const old = btn ? btn.textContent : "";
     if (btn){ btn.disabled = true; btn.textContent = "接入中…"; }
     const row = await ciAddToList(item, { silent:true });
-    if (btn){ btn.disabled = false; btn.textContent = old || "⚡ 立即放映"; }
+    if (btn){ btn.disabled = false; btn.textContent = old || "立即放映"; }
     if (row){ if (q) q.value = ""; if (note) note.value = ""; ciPreviewPaint(); ciStartShow(row, {}); }
   } else {
     const row = await ciAddToList(item, {});
@@ -1602,7 +1602,7 @@ function renderCinemaLib(){
       <div class="ci-start-row">
         <input id="ciQ2" class="ci-q" placeholder="粘贴 B 站链接 / BV 号 / 分享文案，加入共享片单（不自动播放）" autocomplete="off" spellcheck="false">
         <button type="button" class="ci-add" id="ciAdd2">＋ 加入片单</button>
-        <button type="button" class="ci-go" id="ciFav2">☆ 收藏</button>
+        <button type="button" class="ci-go" id="ciFav2">收藏</button>
       </div>
       <div class="ci-start-row2">
         <input id="ciNote2" class="ci-note" placeholder="给这部起个名字（可选）" maxlength="60" autocomplete="off">
@@ -1659,7 +1659,7 @@ function renderCinemaFav(){
     <section class="ci-start ci-libadd">
       <div class="ci-start-row">
         <input id="ciFavQ" class="ci-q" placeholder="粘贴 B 站链接 / BV 号 / 分享文案，收藏并抓取封面标题" autocomplete="off" spellcheck="false">
-        <button type="button" class="ci-go" id="ciFavGo">☆ 收藏</button>
+        <button type="button" class="ci-go" id="ciFavGo">收藏</button>
         <button type="button" class="ci-add" id="ciFavGoPl">＋ 收藏并加入片单</button>
       </div>
       <div class="ci-start-row2">

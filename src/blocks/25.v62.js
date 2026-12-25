@@ -67,8 +67,8 @@
       wg += '<button type="button" class="xz62-wg' + cls + '" data-xz62-w="' + i + '" title="第 ' + (i + 1) + " 周：已学 " + l + " / " + arr.length + " 词" + (l === 0 ? "（还是空的，点一下去学）" : "") + '"><b>第 ' + (i + 1) + " 周</b><em>" + tag + "</em><span>" + l + "/" + arr.length + '</span><i><s style="width:' + pct + '%"></s></i></button>';
     }
     return '<div class="xz62-dash" id="xz62Dash">' +
-      '<div class="xz62-dash-hd"><div><b>📊 学习足迹</b><span>近 18 周打卡热力图 · 20 周词书进度（虚线空框 = 还没开始学的周，点格子直接跳过去）</span></div>' +
-      '<div class="xz62-kpi"><span>🔥 连续 <b>' + streak + "</b> 天</span><span>累计打卡 <b>" + totalDays + "</b> 天</span><span>近 18 周活跃 <b>" + active + "</b> 天</span><span>近 18 周学词 <b>" + totalWords + '</b></span><span>今日 <b>' + todayN + "</b> 词</span></div></div>" +
+      '<div class="xz62-dash-hd"><div><b>学习足迹</b><span>近 18 周打卡热力图 · 20 周词书进度（虚线空框 = 还没开始学的周，点格子直接跳过去）</span></div>' +
+      '<div class="xz62-kpi"><span>连续 <b>' + streak + "</b> 天</span><span>累计打卡 <b>" + totalDays + "</b> 天</span><span>近 18 周活跃 <b>" + active + "</b> 天</span><span>近 18 周学词 <b>" + totalWords + '</b></span><span>今日 <b>' + todayN + "</b> 词</span></div></div>" +
       '<div class="xz62-heat" role="img" aria-label="近 18 周学习热力图">' + cols + "</div>" +
       '<div class="xz62-heat-lg">少<i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>多 · 每格一天（悬停看日期与词数）</div>' +
       '<div class="xz62-wgrid">' + wg + "</div>" +
