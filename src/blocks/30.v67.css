@@ -302,28 +302,28 @@ html[data-skin][data-look="mygo"] body .mu-lrc-line.on{color:var(--accent);text-
 html[data-skin][data-look="mygo"] body .mu-lrc-empty{color:var(--ink-3)}
 
 /* ============ v67.7：所有子页——各自横幅图做整屏壁纸（fixed cover）+ 卡片透视（毛玻璃） ============ */
-/* v67.8：壁纸换成相册里的 MyGO 高清图（16:9 横屏 2048×1152，来自相册原画横向延展） */
-html[data-skin][data-look="mygo"][data-tab="album"]{--xz-wall:url('https://aka.doubaocdn.com/s/ItRSYqfFoy')}
-html[data-skin][data-look="mygo"][data-tab="wall"]{--xz-wall:url('https://aka.doubaocdn.com/s/QdFC9vJCm5')}
-html[data-skin][data-look="mygo"][data-tab="feed"]{--xz-wall:url('https://aka.doubaocdn.com/s/c8Thqcr3VW')}
-html[data-skin][data-look="mygo"][data-tab="members"]{--xz-wall:url('https://aka.doubaocdn.com/s/MN4J7S3eJY')}
-html[data-skin][data-look="mygo"][data-tab="anime"]{--xz-wall:url('https://aka.doubaocdn.com/s/MN4J7S3eJY')}
-html[data-skin][data-look="mygo"][data-tab="rating"]{--xz-wall:url('https://aka.doubaocdn.com/s/UZYwxYFjlZ')}
-html[data-skin][data-look="mygo"][data-tab="topics"]{--xz-wall:url('https://aka.doubaocdn.com/s/QdFC9vJCm5')}
-html[data-skin][data-look="mygo"][data-tab="ansy"]{--xz-wall:url('https://aka.doubaocdn.com/s/QdFC9vJCm5')}
-html[data-skin][data-look="mygo"][data-tab="cinema"]{--xz-wall:url('https://aka.doubaocdn.com/s/UZYwxYFjlZ')}
-html[data-skin][data-look="mygo"][data-tab="cinelib"]{--xz-wall:url('https://aka.doubaocdn.com/s/UZYwxYFjlZ')}
-html[data-skin][data-look="mygo"][data-tab="cinefav"]{--xz-wall:url('https://aka.doubaocdn.com/s/UZYwxYFjlZ')}
-html[data-skin][data-look="mygo"][data-tab="music"]{--xz-wall:url('https://aka.doubaocdn.com/s/b1kTVoRUJZ')}
-html[data-skin][data-look="mygo"][data-tab="musiclib"]{--xz-wall:url('https://aka.doubaocdn.com/s/b1kTVoRUJZ')}
-html[data-skin][data-look="mygo"][data-tab="musicrank"]{--xz-wall:url('https://aka.doubaocdn.com/s/b1kTVoRUJZ')}
-html[data-skin][data-look="mygo"][data-tab="musicroom"]{--xz-wall:url('https://aka.doubaocdn.com/s/QdFC9vJCm5')}
-html[data-skin][data-look="mygo"][data-tab="english"]{--xz-wall:url('https://aka.doubaocdn.com/s/ItRSYqfFoy')}
+/* v67.8：壁纸换成相册里的 MyGO 高清原图（整屏 cover 满铺、不留白，裁边；按图给 --xz-wall-y 定取景） */
+html[data-skin][data-look="mygo"][data-tab="album"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814071148-82lu2.jpg');--xz-wall-y:55%}
+html[data-skin][data-look="mygo"][data-tab="wall"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814146118-frapz.jpg');--xz-wall-y:50%}
+html[data-skin][data-look="mygo"][data-tab="feed"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814154163-kawpd.jpg');--xz-wall-y:30%}
+html[data-skin][data-look="mygo"][data-tab="members"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1796956510932-hlrdc.jpg');--xz-wall-y:85%}
+html[data-skin][data-look="mygo"][data-tab="anime"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1796956510932-hlrdc.jpg');--xz-wall-y:85%}
+html[data-skin][data-look="mygo"][data-tab="rating"]{--xz-wall:url('https://aka.doubaocdn.com/s/EVbzSLmVeC');--xz-wall-y:30%}
+html[data-skin][data-look="mygo"][data-tab="topics"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814146118-frapz.jpg');--xz-wall-y:50%}
+html[data-skin][data-look="mygo"][data-tab="ansy"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814146118-frapz.jpg');--xz-wall-y:50%}
+html[data-skin][data-look="mygo"][data-tab="cinema"]{--xz-wall:url('https://aka.doubaocdn.com/s/EVbzSLmVeC');--xz-wall-y:30%}
+html[data-skin][data-look="mygo"][data-tab="cinelib"]{--xz-wall:url('https://aka.doubaocdn.com/s/EVbzSLmVeC');--xz-wall-y:30%}
+html[data-skin][data-look="mygo"][data-tab="cinefav"]{--xz-wall:url('https://aka.doubaocdn.com/s/EVbzSLmVeC');--xz-wall-y:30%}
+html[data-skin][data-look="mygo"][data-tab="music"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814155703-9cv27.jpg');--xz-wall-y:15%}
+html[data-skin][data-look="mygo"][data-tab="musiclib"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814155703-9cv27.jpg');--xz-wall-y:15%}
+html[data-skin][data-look="mygo"][data-tab="musicrank"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814155703-9cv27.jpg');--xz-wall-y:15%}
+html[data-skin][data-look="mygo"][data-tab="musicroom"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814146118-frapz.jpg');--xz-wall-y:50%}
+html[data-skin][data-look="mygo"][data-tab="english"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814071148-82lu2.jpg');--xz-wall-y:55%}
 html[data-skin][data-look="mygo"][data-tab="album"]:root,html[data-skin][data-look="mygo"][data-tab="wall"]:root,html[data-skin][data-look="mygo"][data-tab="feed"]:root,html[data-skin][data-look="mygo"][data-tab="members"]:root,html[data-skin][data-look="mygo"][data-tab="anime"]:root,html[data-skin][data-look="mygo"][data-tab="rating"]:root,html[data-skin][data-look="mygo"][data-tab="topics"]:root,html[data-skin][data-look="mygo"][data-tab="ansy"]:root,html[data-skin][data-look="mygo"][data-tab="cinema"]:root,html[data-skin][data-look="mygo"][data-tab="cinelib"]:root,html[data-skin][data-look="mygo"][data-tab="cinefav"]:root,html[data-skin][data-look="mygo"][data-tab="music"]:root,html[data-skin][data-look="mygo"][data-tab="musiclib"]:root,html[data-skin][data-look="mygo"][data-tab="musicrank"]:root,html[data-skin][data-look="mygo"][data-tab="musicroom"]:root,html[data-skin][data-look="mygo"][data-tab="english"]:root{
   background-color:#F3F7FA!important;
   background-image:linear-gradient(180deg,rgba(243,247,250,.86) 0px,rgba(243,247,250,.68) 96px,rgba(243,247,250,.36) 190px,rgba(243,247,250,.10) 320px,rgba(243,247,250,.04) 100%),linear-gradient(90deg,rgba(243,247,250,.88) 0px,rgba(243,247,250,.74) 300px,rgba(243,247,250,.26) 560px,rgba(243,247,250,0) 720px),var(--xz-wall)!important;
   background-size:100% 100%,100% 100%,cover!important;
-  background-position:center top,center top,center 30%!important;
+  background-position:center top,center top,center var(--xz-wall-y,30%)!important;
   background-attachment:scroll,scroll,fixed!important;
   background-repeat:no-repeat!important;
 }
