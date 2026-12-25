@@ -317,3 +317,15 @@ html[data-skin][data-look="mygo"] body .mu-vote-info{color:var(--ink-3)}
 html[data-skin][data-look="mygo"] body .mu-lrc-line{color:var(--ink-3)}
 html[data-skin][data-look="mygo"] body .mu-lrc-line.on{color:var(--accent);text-shadow:none}
 html[data-skin][data-look="mygo"] body .mu-lrc-empty{color:var(--ink-3)}
+
+/* ============ v67.5：一起听页——横屏抬头图直接铺成整页背景 ============ */
+html[data-skin][data-look="mygo"] body main.xz-view.xz-view-musicroom:not(.xz-view-home){
+  background-color:var(--paper);
+  background-image:linear-gradient(180deg,rgba(243,247,250,0) 0,rgba(243,247,250,.08) 250px,rgba(243,247,250,.60) 420px,rgba(243,247,250,.96) 560px,var(--paper) 680px),linear-gradient(90deg,rgba(243,247,250,.97) 0,rgba(243,247,250,.92) 24%,rgba(243,247,250,.56) 44%,rgba(243,247,250,.08) 66%,rgba(243,247,250,0) 82%),var(--mygo-banner,url('https://aka.doubaocdn.com/s/xr2TExY50K'));
+  background-size:100% 100%,100% 100%,100% auto;
+  background-position:center top,center top,center top;
+  background-repeat:no-repeat;
+}
+html[data-skin][data-look="mygo"] body main.xz-view[class].xz-view-musicroom:not(.xz-view-home)::before{
+  background-image:none!important;background-color:transparent!important;border-color:transparent!important;
+}
