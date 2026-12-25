@@ -1,4 +1,4 @@
 # soyorin v67.8 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v67.8 整包（MyGO 壁纸换相册高清图：16 个子页 --xz-wall 换成相册 MyGO 同人图横向延展的 16:9 壁纸，手机端壁纸定位 58% top）：dist/xz_v65.html + data/ + src/ + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
-https://aka.doubaocdn.com/s/ju0n9bR2it => @tar
+# v67.8 整包（MyGO 壁纸换相册高清原图：整屏 cover 满铺不留白、按页 --xz-wall-y 取景；手机端 58% top）：dist/xz_v65.html + data/ + src/ + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
+https://aka.doubaocdn.com/s/Xl3sr1U11J => @tar
