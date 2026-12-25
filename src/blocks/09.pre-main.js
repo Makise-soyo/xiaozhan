@@ -6,11 +6,11 @@
   var mygoIntro = introSkin==='mygo';
   if (mygoIntro){
     el.classList.add('mj-intro-mygo');
-    var fi=el.querySelector('.mj-intro-frame img'); if(fi){ fi.src='https://aka.doubaocdn.com/s/xr2TExY50K'; fi.alt='MyGO!!!!! 春日乐队日志'; }
+    var fi=el.querySelector('.mj-intro-frame img'); if(fi){ fi.src='https://aka.doubaocdn.com/s/xr2TExY50K'; fi.alt='MyGO!!!!! 雨后天晴'; }
     var orn=el.querySelector('.mj-intro-orn'); if(orn) orn.textContent='♪';
     var eb=el.querySelector('.mj-intro-eyebrow'); if(eb) eb.textContent='MYGO!!!!! · 迷星叫';
     var tt=el.querySelector('.mj-intro-title'); if(tt) tt.innerHTML='欢迎来到 <em>MyGO!!!!!</em> 的世界';
-    var sb=el.querySelector('.mj-intro-sub'); if(sb) sb.textContent='迷子でも、一緒に奏でよう · 春日乐队日志';
+    var sb=el.querySelector('.mj-intro-sub'); if(sb) sb.textContent='迷子でも、一緒に奏でよう · 雨后天晴';
     var vb=el.querySelector('.mj-intro-voice'); if(vb) vb.style.display='none';
     var skp=el.querySelector('#mjIntroSkip'); if(skp) skp.textContent='♪ 进入春日乐队';
   }

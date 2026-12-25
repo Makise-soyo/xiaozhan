@@ -49,7 +49,7 @@ QSTATE_JS = """() => {
     nowT: clean((document.querySelector('#muQ2 .v63-now .mu-t b') || {}).textContent || ''),
     rowsT: [...document.querySelectorAll('#muQ2 .v63-q:not(.v63-now) .mu-t b')].map(b => clean(b.textContent)),
     nt: { fired: XZ.notify.state.fired, rtRows: XZ.notify.state.rtRows, unread: (XT.notices || []).filter(x => !x.is_read).length,
-          bell: (document.querySelector('#bellBtn i') || {}).textContent || '', mode: XZ.notify.mode(), rt: XZ.notify.rt.state },
+          bell: (document.querySelector('#bellBtn i') || {}).textContent || '', mode: XZ.notify.mode(), rt: XZ.notify.rt.state, perm: XZ.notify.perm() },
     errs: 0,
   };
 }"""

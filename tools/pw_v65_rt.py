@@ -195,7 +195,7 @@ async def main():
         r1 = await pg.evaluate("""() => {
           const dg = { perm: XZ.notify.perm(), nperm: (typeof Notification !== 'undefined' ? Notification.permission : 'nodef'), seeded: XZ.notify.state.seeded,
                        seen: XZ.notify.state.seen.slice(-6), sw: (typeof navigator.serviceWorker), ctrl: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
-                       vis: document.visibilityState, focus: document.hasFocus(), nErr: '', rt: XZ.notify.rt && XZ.notify.rt.state };
+                       vis: document.visibilityState, focus: document.hasFocus(), nErr: '', tag: XZ.notify.rt && XZ.notify.rt.state };
           try { const n = new Notification('xz-diag'); n.close && n.close(); dg.nErr = 'ok'; } catch (e) { dg.nErr = String((e && e.message) || e); }
           return { calls: window.__notifCalls || [], fired: XZ.notify.state.fired, rtRows: XZ.notify.state.rtRows,
                    bell: (document.querySelector('#bellBtn i') || {}).textContent || '', title: document.title,

@@ -4906,13 +4906,13 @@ openAnimeSheet = function(rank){
 
 /* ===================== v3 新增：主题 / 封面 / 搜索 / 动态 / 报告 ===================== */
 
-/* --- 双主题：Ave Mujica · 暗黑假面人偶 / MyGO!!!!! · 春日乐队日志 --- */
+/* --- 双主题：Ave Mujica · 暗黑假面人偶 / MyGO!!!!! · 雨后天晴 --- */
 const THEME_KEY = "xz-theme";
 const SKIN_KEY = "xz-skin";
 const SKIN_ORDER = ["mujica", "mygo"];
 const SKINS = {
   mujica: { name:"Ave Mujica", sub:"暗黑假面人偶", sym:"❦", tag:"MUJICA", colors:["#edd29a","#a31f3c","#14070d"], themeDark:"#080407", darkOnly:true, desc:"暗夜假面舞会 · 8 幅人偶剧场" },
-  mygo: { name:"MyGO!!!!!", sub:"春日乐队日志", sym:"♪", tag:"MYGO!!!!!", colors:["#ffa8c8","#7b6cf6","#0b1c33"], themeDark:"#07101f", darkOnly:true, desc:"粉蓝春日 · 20 幅全员手账" }
+  mygo: { name:"MyGO!!!!!", sub:"雨后天晴", sym:"♪", tag:"MYGO!!!!!", colors:["#ff8fb8","#ffc24d","#5fd0f5"], themeDark:"#eef7fd", darkOnly:false, desc:"雨后天晴 · 20 幅全员手账" }
 };
 const XZ_SKIN_SVG = {
   light: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2z"/></svg>`,
@@ -4935,7 +4935,7 @@ function applyTheme(){
   if (siteSkin !== "mygo" && siteSkin !== "mujica") siteSkin = skinPref();
   try{ localStorage.setItem(SKIN_KEY, siteSkin); localStorage.setItem(THEME_KEY, "dark"); }catch(e){}
   const de = document.documentElement, cur = SKINS[siteSkin] || SKINS.mujica;
-  // data-skin 保留 Mujica 桌面布局基座；data-look 决定实际主题皮肤
+  // data-skin 保留 Mujica 桌面布局基座；data-look 决定实际主题皮肤（v66：mygo 走浅色雨后天晴覆盖层）
   de.setAttribute("data-skin", "mujica");
   de.setAttribute("data-look", siteSkin);
   de.setAttribute("data-theme", "dark");
@@ -4953,7 +4953,7 @@ function applyTheme(){
   var crest = document.querySelector(".hh-crest"); if (crest) crest.textContent = siteSkin === "mygo" ? "MYGO!!!!!" : "SOYORIN";
   var sub = document.querySelector(".home-sub"); if (sub) sub.textContent = siteSkin === "mygo" ? "迷子でも、一緒に奏でよう · 社交 / 动漫 / 音乐 / 学习都在这里" : "社交 · 动漫 · 音乐 · 学习，四个板块都在这里";
   var foot = document.querySelector(".home-foot"); if (foot) foot.textContent = siteSkin === "mygo" ? "soyorin · 五个迷子与她们的春日乐队" : "soyorin · 只给这几个人看的地方";
-  var ts = document.querySelector("#themeSheet .tskin-sub"); if (ts) ts.textContent = "Ave Mujica 暗黑假面人偶 / MyGO!!!!! 春日乐队日志 · 点击切换，立即生效";
+  var ts = document.querySelector("#themeSheet .tskin-sub"); if (ts) ts.textContent = "Ave Mujica 暗黑假面人偶 / MyGO!!!!! 雨后天晴 · 点击切换，立即生效";
   document.querySelectorAll(".ci-hero .ci-hero-tag").forEach(function(el){ el.textContent = siteSkin === "mygo" ? "CINEMA · MyGO 放映厅" : "CINEMA · 假面放映厅"; });
 }
 /* v55：主题锁定 / 轻量模式 / 新手引导 */
@@ -5065,7 +5065,7 @@ function setSkin(skin, silent, force){
   if (typeof drawLook === "function" && document.getElementById("lookSec")){ try{ drawLook(); }catch(e){} }
   if (document.getElementById("fortuneSec") && typeof drawFortune === "function"){ try{ drawFortune(); }catch(e){} }
   if (!silent && changed){
-    toast(skin === "mygo" ? "已切换到 MyGO!!!!! · 春日乐队日志" : "已切换到 Ave Mujica · 暗黑假面人偶");
+    toast(skin === "mygo" ? "已切换到 MyGO!!!!! · 雨后天晴" : "已切换到 Ave Mujica · 暗黑假面人偶");
   }
   try{ window.dispatchEvent(new CustomEvent("xz-skinchange", { detail:{ skin:skin } })); }catch(e){}
 }
@@ -6227,7 +6227,7 @@ function drawLook(){
       const s = SKINS[k];
       return `<button type="button" data-lskin="${k}" class="${k === siteSkin ? "on" : ""}" style="--c1:${s.colors[0]};--c2:${s.colors[1]}"><i>${s.sym}</i><span>${esc(s.name)}</span></button>`;
     }).join("")}</div>
-    <p class="look-note">两套主题随时切换：Ave Mujica 暗黑假面人偶 / MyGO!!!!! 春日乐队日志。切换只换装扮，站内功能保持一致。</p>
+    <p class="look-note">两套主题随时切换：Ave Mujica 暗黑假面人偶 / MyGO!!!!! 雨后天晴。切换只换装扮，站内功能保持一致。</p>
   </div>`;
   host.querySelectorAll("[data-lskin]").forEach(b => b.onclick = function(){ setSkin(b.dataset.lskin); });
 }

@@ -68,6 +68,12 @@
 
 ## 版本记录
 
+- **v66（MyGO!!!!! 主题改版「雨后天晴」浅色，纯样式 + 文案，不改功能与数据）**：
+  - 双主题一明一暗：Ave Mujica 保持「暗黑假面人偶」，MyGO!!!!! 改为明亮清透的**雨后天晴**——浅天蓝底 `#eef7fd` + 阳光金/彩虹粉蓝三点渐变，背景叠淡彩虹带 + 水珠高光；首页主视觉改白/天蓝/暖阳画框、卡片统一白色玻璃 + 蓝调软阴影；深墨字 `#1b2c3d`、樱粉主色 `#e4508a`、天蓝辅色 `#17a3de`、暖阳金 `#e39a16`，`--xz-grad = #ff7aa8 → #ffc24d → #2fc3f0`。
+  - 覆盖范围：首页 hero/统计/快捷磁贴/签文/今日一番/打卡卡、相册区（`.mygo-gallery` 白玻璃 + 分类按钮彩虹选中态）、灯箱（白展厅）、英语角 `.en-hero` 与热力格、爱素区、音乐区页签/输入框、放映厅（hero/空态/片单/收藏卡/按钮）、子页横幅（每页一张 MyGO 画作、右侧完整不裁）、主题选择面板（双卡并排、MyGO 预览卡浅底深字）、开场动画 `#mujicaIntro.mj-intro-mygo`（云开见日配色、静默入场）。
+  - 工程做法：`html[data-skin][data-look="mygo"]` 提高特异性压过 `html[data-skin="mujica"]` 深色规则；`18.v58.css` 里的深色/半透明白字面量抽成 `var(--x-*, 原值)` 变量（Mujica 走 fallback 原样不变，MyGO 只重定义变量），`!important` 预算 1197/1200 未破；主题面板预览卡统一 `center/contain` 不裁剪。
+  - 文案：主题名「春日乐队日志 / 粉蓝春日」→「雨后天晴」，`SKINS.mygo.darkOnly=false`、`themeDark=#eef7fd`（meta theme-color）；`tools/xz_look_shot.py` 新增 `--sheet` 截主题面板、解除 CDN 图片拦截以便本机目检。
+  - 回归：build 1,014,589 B / gzip 272,614 B；arch_check ✓（globals 77 / mainTopFns 183 无新增）；`pw_v64_smoke` 12/12、`pw_v64_pwa` 25/25、`pw_v64_mobile` 全过；MyGO/Mujica 双侧桌面 + 手机截图目检（首页 / 相册 / 动漫 / 音乐 / 英语 / 放映厅 / 聊动漫 / 主题面板）。
 - **v65（XZ.core 收口 + Realtime 通知 + CI 门禁 + 10 人并发实测，`<script id="xzV65CoreScript">`）**：
   - **① 命名空间收口（`src/blocks/09b.core.js`）**：原来散在 `10.main.js` 里的工具函数 / 全局状态统一收进 `window.XZ.core`——`$ / $$ / esc / colorOf / fmtBody / when / rarityOf / missingTable / skRow / errBox / toast / compress / notify / notifyPeer`，以及 `state`（`meUser / sbClient / meId / isAdmin / ready`，旧的 `me = …` / `sb = …` 写法通过 `window.me` / `window.sb` 访问器继续工作，懒加载块不受影响）。`10.main.js` 只留薄引用（`var esc = XZ.core.esc, …`），顶层函数 190 → 183。
     新增架构门禁 `node tools/arch_check.js`（CI 跑）：① 往 `window.xxx =` 挂新的全局名字 → 红（基线 77 个历史遗留只能少不能多；`XZ / XZMod / XZPatch / XZ_* / __xz*` 不计）；② `10.main.js` 顶层函数数超过基线 183 → 红；③ 确认 `XZ.core` 的实现只在 `09b.core.js`、壳里没有第二份。改基线用 `--update`。
