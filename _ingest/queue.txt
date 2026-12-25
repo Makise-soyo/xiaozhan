@@ -1,4 +1,4 @@
-# soyorin v64 ingest queue
+# soyorin v65 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v64 整包：dist/xz_v64.html + dist/data/tab-*.js + data/(tab-* + en-*) + src/ (blocks + chunks) + tools/ + README.md + sw.js + manifest.webmanifest + icon-192/512/maskable + apple-touch-icon.png + favicon-32.png（不含 .github/，tar 内容直接在包根）
-https://aka.doubaocdn.com/s/xPNmwfBaAx => @tar
+# v65 整包：dist/xz_v65.html + dist/data/tab-*.js + data/(tab-* + en-*) + src/ (blocks + chunks + template + build) + tools/ (含 arch_check / pw_v65_rt / pw_v65_multi) + README.md + v65_supabase_ops.sql + sw.js + manifest.webmanifest + icons（不含 .github/）
+https://aka.doubaocdn.com/s/iVCktQUMMX => @tar
