@@ -1,4 +1,4 @@
-# soyorin v68.1 ingest queue
+# soyorin v69 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v68.1 整包（音乐/影视壁纸换图：music/musiclib/musicrank/musicroom → 蓝发白花图,y=32%；cinema/cinelib/cinefav/rating → Feather Heaven,y=40%；只改 30.v67.css 的 --xz-wall）：dist/xz_v65.html + data/ + src/ + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
-https://aka.doubaocdn.com/s/UQUnSArUXd => @tar
+# v69 整包（性能 P0：开场 sessionStorage 只播一次 + 不自动播音；字体自托管 assets/fonts.*；Mujica 首屏图本地 webp assets/img/*）：dist/xz_v65.html + data/ + src/ + tools/ + README.md + sw.js + manifest.webmanifest + icons + assets/（不含 .github/）
+https://aka.doubaocdn.com/s/S8xSZMp8fl => @tar
