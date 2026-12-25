@@ -1,4 +1,4 @@
-# soyorin v67 ingest queue
+# soyorin v67.1 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v67 整包（MyGO 模板纸白编辑版，纯样式层 30.v67.css）：dist/xz_v65.html + data/ + src/(含 30.v67.css) + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
-https://aka.doubaocdn.com/s/UTcuiwLP8g => @tar
+# v67.1 整包（MyGO 纸白编辑版收尾打磨：侧栏印章/字体栈/细线/菱形；Mujica 主题保持原样）：dist/xz_v65.html + data/ + src/(30.v67.css) + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
+https://aka.doubaocdn.com/s/9lQkkajYhh => @tar
