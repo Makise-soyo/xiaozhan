@@ -3,7 +3,7 @@ name: xz-ingest
 # 用途：把上传到 CDN 的大文件（整包 / 数据文件 / 源码包）写进仓库并同步发布，
 #       全程在 Actions 里完成，不需要本地 git 凭据。
 # 触发：push 了 `_ingest/queue.txt`（每行一条：`CDN链接 => 仓库相对路径`，或 `CDN链接 => @tar` 表示整包 tar.gz 解压到仓库根），或手动 workflow_dispatch。
-# 注意：用 GITHUB_TOKEN 的 push 不会再触发 xz-deploy，所以这里下载完会顺手把最新 dist/xz_v*.html 同步到 index.html（v64 优先）。
+# 注意：用 GITHUB_TOKEN 的 push 不会再触发 xz-deploy，所以这里下载完会顺手把最新 dist/xz_v*.html 同步到 index.html（v65 优先）。
 
 on:
   push:
@@ -51,11 +51,11 @@ jobs:
             echo "  $dest  $(wc -c < "$dest") bytes"
           done
 
-      - name: "Syntax check inline scripts — latest dist (v64 > v63 > v62 > v61 > v60 > v59)"
+      - name: "Syntax check inline scripts — latest dist (v65 > v64 > v63 > v62 > v61 > v60 > v59)"
         run: |
           set -euo pipefail
           F=""
-          for v in 64 63 62 61 60 59; do if [ -s "dist/xz_v$v.html" ]; then F="dist/xz_v$v.html"; break; fi; done
+          for v in 65 64 63 62 61 60 59; do if [ -s "dist/xz_v$v.html" ]; then F="dist/xz_v$v.html"; break; fi; done
           if [ -z "$F" ]; then echo "no dist html, skip syntax check"; exit 0; fi
           echo "checking $F"
           F="$F" node - <<'NODE'
@@ -78,7 +78,7 @@ jobs:
       - name: Sync index.html from newest dist and push
         run: |
           set -euo pipefail
-          for v in 64 63 62 61 60 59; do
+          for v in 65 64 63 62 61 60 59; do
             if [ -s "dist/xz_v$v.html" ]; then
               cp "dist/xz_v$v.html" index.html
               echo "index.html <- dist/xz_v$v.html"
