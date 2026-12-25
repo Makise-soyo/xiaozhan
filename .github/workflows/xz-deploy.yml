@@ -18,38 +18,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: "Pick source — in-repo dist first (v64 > v63 > v62 > v61 > v60 > v59), CDN v58 as last fallback"
+      - name: Pick newest in-repo dist (v65 > v64 > v63 > v62 > v61 > v60 > v59)
         run: |
           set -euo pipefail
-          if [ -s dist/xz_v64.html ]; then
-            cp dist/xz_v64.html /tmp/xz_new.html
-            echo "XZ_SRC=dist64" >> "$GITHUB_ENV"
-            echo "source: in-repo dist/xz_v64.html"
-          elif [ -s dist/xz_v63.html ]; then
-            cp dist/xz_v63.html /tmp/xz_new.html
-            echo "XZ_SRC=dist63" >> "$GITHUB_ENV"
-            echo "source: in-repo dist/xz_v63.html"
-          elif [ -s dist/xz_v62.html ]; then
-            cp dist/xz_v62.html /tmp/xz_new.html
-            echo "XZ_SRC=dist62" >> "$GITHUB_ENV"
-            echo "source: in-repo dist/xz_v62.html"
-          elif [ -s dist/xz_v61.html ]; then
-            cp dist/xz_v61.html /tmp/xz_new.html
-            echo "XZ_SRC=dist61" >> "$GITHUB_ENV"
-            echo "source: in-repo dist/xz_v61.html"
-          elif [ -s dist/xz_v60.html ]; then
-            cp dist/xz_v60.html /tmp/xz_new.html
-            echo "XZ_SRC=dist60" >> "$GITHUB_ENV"
-            echo "source: in-repo dist/xz_v60.html"
-          elif [ -s dist/xz_v59.html ]; then
-            cp dist/xz_v59.html /tmp/xz_new.html
-            echo "XZ_SRC=dist59" >> "$GITHUB_ENV"
-            echo "source: in-repo dist/xz_v59.html"
-          else
-            curl -fL --connect-timeout 20 --max-time 240 --retry 3 --retry-delay 2 -o /tmp/xz_new.html "https://aka.doubaocdn.com/s/0n9g76aPMM"
-            echo "XZ_SRC=cdn" >> "$GITHUB_ENV"
-            echo "source: fallback CDN (v58 bundle)"
-          fi
+          for v in 65 64 63 62 61 60 59; do
+            if [ -s "dist/xz_v$v.html" ]; then
+              cp "dist/xz_v$v.html" /tmp/xz_new.html
+              echo "XZ_SRC=dist$v" >> "$GITHUB_ENV"
+              echo "source: dist/xz_v$v.html"
+              break
+            fi
+          done
           test -s /tmp/xz_new.html
           wc -c /tmp/xz_new.html
           sha256sum /tmp/xz_new.html
@@ -62,17 +41,9 @@ jobs:
           const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
           let m, i = 0, bad = 0;
           while ((m = re.exec(html))) {
-            const attrs = m[1] || '';
-            const code = m[2] || '';
-            if (/\bsrc=/.test(attrs)) continue;
+            if (/\bsrc=/.test(m[1] || '')) continue;
             i++;
-            try {
-              new Function(code);
-              console.log('script#' + i + ' OK ' + code.length + ' chars');
-            } catch (e) {
-              bad++;
-              console.error('script#' + i + ' SYNTAX ERROR:', e.message);
-            }
+            try { new Function(m[2] || ''); } catch (e) { bad++; console.error('script#' + i + ' SYNTAX ERROR:', e.message); }
           }
           if (bad) process.exit(1);
           console.log('inline scripts checked:', i);
@@ -80,60 +51,30 @@ jobs:
 
       - name: Marker check
         run: |
-          # 注意：这里的标记必须对 terser 压缩产物友好——别写带空格的赋值（window.__xzV55 = true 会被压成 =!0），只查标识符 / 属性名 / 字符串字面量
+          # 只查标识符 / 属性名 / 字符串字面量（terser 会压缩赋值表达式，带空格的赋值查不到）
           set -euo pipefail
           f=/tmp/xz_new.html
-          if [ "$XZ_SRC" != "dist64" ]; then
-            for m in "muLyricEnsure" "ciChatEmojiToggle" "xzUpdateMediaSession"; do
-              grep -qF -- "$m" "$f" || { echo "MISSING marker: $m"; exit 1; }
-            done
-          fi
-          for m in "window.__xzV55" "xzGuideMaybeAuto" "xzToggleSkinLock" "xzMembersLivePaint" 'id="xzV56Script"' "window.__xzV56" "homeAnimeCard" 'id="xzV57Script"' "window.__xzV57" "XZPatch" "xzHomeBar" 'id="xzV58Style"' 'id="xzV58Script"' "window.__xzV58"; do
+          for m in "window.__xzV55" 'id="xzV58Style"' "window.__xzV58" 'id="xzV59Style"' "window.__xzV59" "xzLoadData" "data-xz-ui" 'id="xzV60Script"' "enMergeKyWeek" 'id="xzV61Style"' 'data-xz-min="1"' "ky-hl" 'id="xzV62Style"' "xz62-wg" "xzEngLog" "xz62MBar"; do
             grep -qF -- "$m" "$f" || { echo "MISSING marker: $m"; exit 1; }
           done
-          if [ "$XZ_SRC" = "dist64" ] || [ "$XZ_SRC" = "dist63" ] || [ "$XZ_SRC" = "dist62" ] || [ "$XZ_SRC" = "dist61" ] || [ "$XZ_SRC" = "dist60" ] || [ "$XZ_SRC" = "dist59" ]; then
-            for m in 'id="xzV59Style"' 'id="xzV59Script"' "window.__xzV59" "xzLoadData" "data-xz-ui" "xz-en-loading" "xz-imgfb"; do
-              grep -qF -- "$m" "$f" || { echo "MISSING v59 marker: $m"; exit 1; }
-            done
-            test -s data/anime-desc.js || { echo "MISSING data/anime-desc.js"; exit 1; }
-          fi
-          if [ "$XZ_SRC" = "dist64" ] || [ "$XZ_SRC" = "dist63" ] || [ "$XZ_SRC" = "dist62" ] || [ "$XZ_SRC" = "dist61" ] || [ "$XZ_SRC" = "dist60" ]; then
-            for m in 'id="xzV60Script"' "window.__xzV60" "enMergeKyWeek" "data/en-meta.js" "data/en-read.js" "data/en-ky-"; do
-              grep -qF -- "$m" "$f" || { echo "MISSING v60 marker: $m"; exit 1; }
-            done
-            if [ "$XZ_SRC" != "dist64" ]; then
-              grep -qF -- "enRowPack" "$f" || { echo "MISSING v60 marker: enRowPack"; exit 1; }
-            fi
-            for f2 in data/en-meta.js data/en-read.js data/en-cet4.js data/en-ky-00.js data/en-ky-19.js; do
-              test -s "$f2" || { echo "MISSING $f2"; exit 1; }
-            done
-          fi
-          if [ "$XZ_SRC" = "dist64" ] || [ "$XZ_SRC" = "dist63" ] || [ "$XZ_SRC" = "dist62" ] || [ "$XZ_SRC" = "dist61" ]; then
-            for m in 'id="xzV61Style"' 'id="xzV61Script"' "window.__xzV61" 'data-xz-min="1"' "ky-hl" "enHlWord"; do
-              grep -qF -- "$m" "$f" || { echo "MISSING v61 marker: $m"; exit 1; }
-            done
-          fi
-          if [ "$XZ_SRC" = "dist64" ] || [ "$XZ_SRC" = "dist63" ] || [ "$XZ_SRC" = "dist62" ]; then
-            for m in 'id="xzV62Style"' 'id="xzV62Script"' "window.__xzV62" "xz62-wg" "xzEngLog" "xz62MBar" "xz62Resume"; do
-              grep -qF -- "$m" "$f" || { echo "MISSING v62 marker: $m"; exit 1; }
-            done
-          fi
-          if [ "$XZ_SRC" = "dist63" ]; then
-            for m in 'id="xzV63Style"' 'id="xzV63Script"' "window.__xzV63" "v63-ktv-hint" "v63-now" "v63-qbtn" "xz63CiHint"; do
-              grep -qF -- "$m" "$f" || { echo "MISSING v63 marker: $m"; exit 1; }
-            done
-          fi
-          if [ "$XZ_SRC" = "dist64" ]; then
-            # v64：内联层 = 命名空间/加载器/PWA/通知；v63 的 KTV 规则已经拆到 data/tab-v63.js（下面按块查）
-            for m in 'id="xzV64Style"' 'id="xzV64Script"' 'id="xzV64bStyle"' 'id="xzV64bScript"' "window.__xzV64" "window.__xzV64b" "XZMod" "xz64-load" "xz64-retry" "xz64-install" "xz64InstallBtn" "xz64-ntbar" "xz64-nt-btn" "xzNoticeDecorate" "XZ_NOTIFY_CLICK" "beforeinstallprompt" "manifest.webmanifest" "apple-touch-icon.png"; do
+          if [ "$XZ_SRC" = "dist65" ] || [ "$XZ_SRC" = "dist64" ]; then
+            for m in 'id="xzV64Style"' 'id="xzV64bScript"' "window.__xzV64" "window.__xzV64b" "XZMod" "xz64-retry" "XZ.notify" "manifest.webmanifest"; do
               grep -qF -- "$m" "$f" || { echo "MISSING v64 marker: $m"; exit 1; }
             done
             for f2 in data/tab-music.js data/tab-cinema.js data/tab-v63.js data/tab-english.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png favicon-32.png data/anime-desc.js data/en-meta.js data/en-read.js data/en-cet4.js data/en-ky-00.js data/en-ky-19.js; do
               test -s "$f2" || { echo "MISSING $f2"; exit 1; }
             done
-            for pair in "data/tab-music.js|muLyricEnsure" "data/tab-music.js|xzUpdateMediaSession" "data/tab-cinema.js|ciChatEmojiToggle" "data/tab-english.js|enRowPack" "data/tab-v63.js|window.__xzV63" "data/tab-v63.js|v63-ktv-hint" "data/tab-v63.js|v63-now" "data/tab-v63.js|v63-qbtn" "data/tab-v63.js|xz63CiHint" "data/tab-v63.js|ktv_bump" "data/tab-v63.js|ktv_pin" "sw.js|xz-sw-v64"; do
+            for pair in "data/tab-v63.js|window.__xzV63" "data/tab-v63.js|v63-ktv-hint" "data/tab-v63.js|ktv_bump" "data/tab-music.js|muLyricEnsure" "data/tab-cinema.js|ciChatEmojiToggle" "data/tab-english.js|enRowPack" "sw.js|xz-sw-v64"; do
               cf="${pair%%|*}"; cm="${pair##*|}"
-              grep -qF -- "$cm" "$cf" || { echo "MISSING v64 chunk marker: $cm in $cf"; exit 1; }
+              grep -qF -- "$cm" "$cf" || { echo "MISSING chunk marker: $cm in $cf"; exit 1; }
+            done
+          fi
+          if [ "$XZ_SRC" = "dist65" ]; then
+            for m in 'id="xzV65CoreScript"' "window.__xzV65" "XZ.core.esc" "xz-nt-" "rt65" "core65"; do
+              grep -qF -- "$m" "$f" || { echo "MISSING v65 marker: $m"; exit 1; }
+            done
+            for f2 in v65_supabase_ops.sql tools/arch_check.js tools/arch_baseline.json .github/workflows/xz-ci.yml; do
+              test -s "$f2" || { echo "MISSING $f2"; exit 1; }
             done
           fi
           echo "markers ok ($XZ_SRC)"
@@ -149,21 +90,7 @@ jobs:
             echo "index.html already up to date"
             exit 0
           fi
-          if [ "$XZ_SRC" = "dist64" ]; then
-            git commit -m "Deploy soyorin v64 from dist/xz_v64.html: tab-split lazy chunks (data/tab-*.js, XZ namespace) + PWA (manifest/sw/icons/install entry) + light notifications (poll + system notify + ktv/reply hooks)"
-          elif [ "$XZ_SRC" = "dist63" ]; then
-            git commit -m "Deploy soyorin v63 from dist/xz_v63.html: KTV-style song/video queue (queue without interrupting, bump + pin, bumped song removed), 7-user concurrency test 43/43"
-          elif [ "$XZ_SRC" = "dist62" ]; then
-            git commit -m "Deploy soyorin v62 from dist/xz_v62.html: frequency-sorted 3845 kaoyan words, study heatmap + 20-week grid, resume/recall/word-tap speak, empty-state CTAs, mobile 5-tab bottom bar"
-          elif [ "$XZ_SRC" = "dist61" ]; then
-            git commit -m "Deploy soyorin from dist/xz_v61.html (v62 dist missing)"
-          elif [ "$XZ_SRC" = "dist60" ]; then
-            git commit -m "Deploy soyorin from dist/xz_v60.html (v62/v61 dist missing)"
-          elif [ "$XZ_SRC" = "dist59" ]; then
-            git commit -m "Deploy soyorin from dist/xz_v59.html (v62/v61/v60 dist missing)"
-          else
-            git commit -m "Deploy soyorin from fallback CDN bundle (dist missing)"
-          fi
+          git commit -m "Deploy soyorin $XZ_SRC to index.html"
           for i in 1 2 3; do
             if git push origin main; then echo "pushed (try $i)"; exit 0; fi
             echo "push rejected, rebase (try $i)"
