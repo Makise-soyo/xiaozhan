@@ -1,4 +1,4 @@
-# soyorin v67.7 ingest queue
+# soyorin v67.8 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v67.7 整包（MyGO 纸白编辑版：全部子页各自横幅做整屏壁纸 + 卡片毛玻璃透视；Mujica 主题保持原样）：dist/xz_v65.html + data/ + src/(30.v67.css, 10.main.js) + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
-https://aka.doubaocdn.com/s/K7qIyI1ATz => @tar
+# v67.8 整包（MyGO 壁纸换相册高清图：16 个子页 --xz-wall 换成相册 MyGO 同人图横向延展的 16:9 壁纸，手机端壁纸定位 58% top）：dist/xz_v65.html + data/ + src/ + tools/ + README.md + sw.js + manifest.webmanifest + icons（不含 .github/）
+https://aka.doubaocdn.com/s/ju0n9bR2it => @tar
