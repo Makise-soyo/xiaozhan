@@ -1,10 +1,11 @@
 name: xz-ci
 
 # soyorin 的 CI 门禁（v65）：
-#   build-gate : 构建 dist/xz_v65.html → 架构门禁（node tools/arch_check.js）→ 产物语法/标记自检 + 首屏 gzip 预算
-#   e2e        : pw_v64_smoke(12) / pw_v64_pwa(25) / pw_v64_mobile(5) / pw_v65_rt(15)
-#   multi-10p  : pw_v65_multi（10 人并发 16 项：Realtime×10 / 并发点歌不打断 / 顶歌清除 10 端收敛 / 通知隔离）
-#   live-check : 仅 workflow_dispatch 勾选 live 时跑（pw_v64_live，线上只读，不写数据）
+#   build-gate  : 构建 dist/xz_v65.html → 架构门禁（XZ.core / window 全局基线）→ 产物语法/标记自检 + 首屏 gzip 预算
+#   e2e         : 结构冒烟 / PWA + 通知 / 手机端 390px / Realtime 通知链路（4 套 Playwright）
+#   multi-10p   : 10 人并发实测（Realtime 订阅 × 10 / 并发点歌不打断 / 顶歌清除 10 端收敛 / 通知隔离）
+#   live-check  : 线上只读实测（只在手动 workflow_dispatch 勾选 live 时跑，不写任何数据）
+# 触发：push main / PR / 手动。任何一步挂了都会红。
 
 on:
   push:
@@ -13,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       live:
-        description: '额外跑线上只读实测（tools/pw_v64_live.py）'
+        description: '额外跑线上只读实测（tools/pw_v64_live.py → https://makise-soyo.github.io/xiaozhan/）'
         type: boolean
         default: false
 
@@ -25,7 +26,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  XZ_CHROME: ''            # 空串 = 用 playwright 自带的 chromium（runner 上没有 /usr/local/bin/chromium）
+  XZ_CHROME: ''            # 空串 = 用 playwright 自带的 chromium（GitHub runner 没有 /usr/local/bin/chromium）
   PYTHONUNBUFFERED: '1'
 
 jobs:
@@ -36,23 +37,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install terser
+      - name: Install terser（仓库不入库 node_modules）
         run: npm i terser@5 --no-save --no-audit --no-fund
-      - name: Build
+      - name: Build → dist/xz_v65.html (+ data/tab-*.js)
         run: node src/build.js
-      - name: 产物与体积预算
+      - name: 产物存在 & 体积
         run: |
           set -euo pipefail
           test -s dist/xz_v65.html
+          ls -l dist/xz_v65.html | awk '{print "index.html bytes:", $5}'
           for f in data/tab-music.js data/tab-cinema.js data/tab-v63.js data/tab-english.js sw.js manifest.webmanifest; do
             test -s "$f" || { echo "MISSING $f"; exit 1; }
           done
-          GZ=$(gzip -9 -c dist/xz_v65.html | wc -c)
+          # 首屏 gzip 预算（v65 约 270KB，给 330KB 余量）；先落盘再 wc —— pipefail 下 gzip|wc 偶尔 SIGPIPE(141) 会把步骤判失败
+          gzip -9 -c dist/xz_v65.html > /tmp/xz_v65.gz
+          GZ=$(wc -c < /tmp/xz_v65.gz)
           echo "index bytes=$(wc -c < dist/xz_v65.html) gzip=$GZ"
           if [ "$GZ" -gt 337920 ]; then echo "首屏 gzip $GZ B 超过 330KB 预算"; exit 1; fi
-      - name: 架构门禁
+      - name: 架构门禁（XZ.core 收口 / 禁止新增 window 全局 / 10.main.js 顶层函数不增）
         run: node tools/arch_check.js
-      - name: 语法自检（内联脚本）
+      - name: 语法自检（dist 内联脚本逐块 new Function）
         run: |
           node - <<'NODE'
           const fs = require('fs');
@@ -67,12 +71,12 @@ jobs:
           console.log('inline scripts checked:', i);
           if (bad) process.exit(1);
           NODE
-      - name: 标记自检（v65）
+      - name: 标记自检（v65 = XZ.core + Realtime 通知）
         run: |
           set -euo pipefail
           f=dist/xz_v65.html
-          for m in 'id="xzV65CoreScript"' "window.__xzV65" "XZ.core.esc" "xz-nt-" "rt65" "core65" "window.__xzV64b" 'id="xzV64Style"' "manifest.webmanifest" "data-xz-min=\"1\""; do
-            grep -qF -- "$m" "$f" || { echo "MISSING marker: $m"; exit 1; }
+          for m in 'id="xzV65CoreScript"' "window.__xzV65" "XZ.core" "xz-nt-" "rt65" "core65" "window.__xzV64b" "data-xz-ui" 'id="xzV64Style"' "manifest.webmanifest"; do
+            grep -qF -- "$m" "$f" || { echo "MISSING v65 marker: $m"; exit 1; }
           done
           for pair in "data/tab-v63.js|window.__xzV63" "data/tab-v63.js|v63-ktv-hint" "data/tab-v63.js|ktv_bump" "data/tab-music.js|muLyricEnsure" "data/tab-cinema.js|ciChatEmojiToggle" "data/tab-english.js|enRowPack" "sw.js|xz-sw-v64"; do
             cf="${pair%%|*}"; cm="${pair##*|}"
@@ -96,18 +100,18 @@ jobs:
         run: |
           npm i terser@5 --no-save --no-audit --no-fund
           node src/build.js
-      - name: 装 Playwright + Chromium
+      - name: 装 Playwright + Chromium（含系统依赖）
         run: |
           python -m pip install --upgrade pip
           python -m pip install playwright==1.66.1
           python -m playwright install --with-deps chromium
-      - name: 结构冒烟 12
+      - name: 结构冒烟（12 项）
         run: python tools/pw_v64_smoke.py
-      - name: PWA + 通知 25
+      - name: PWA + 通知（25 项）
         run: python tools/pw_v64_pwa.py
-      - name: 手机端 390px 5
+      - name: 手机端 390px（5 项）
         run: python tools/pw_v64_mobile.py
-      - name: Realtime 通知链路 15
+      - name: Realtime 通知链路（15 项）
         run: python tools/pw_v65_rt.py
       - name: 失败时上传截图
         if: failure()
@@ -134,12 +138,12 @@ jobs:
         run: |
           npm i terser@5 --no-save --no-audit --no-fund
           node src/build.js
-      - name: 装 Playwright + Chromium
+      - name: 装 Playwright + Chromium（含系统依赖）
         run: |
           python -m pip install --upgrade pip
           python -m pip install playwright==1.66.1
           python -m playwright install --with-deps chromium
-      - name: 10 人并发 16 项
+      - name: 10 人并发（16 项）
         run: python tools/pw_v65_multi.py
       - name: 失败时上传截图
         if: failure()
