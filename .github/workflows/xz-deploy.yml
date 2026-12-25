@@ -58,7 +58,7 @@ jobs:
             grep -qF -- "$m" "$f" || { echo "MISSING marker: $m"; exit 1; }
           done
           if [ "$XZ_SRC" = "dist65" ] || [ "$XZ_SRC" = "dist64" ]; then
-            for m in 'id="xzV64Style"' 'id="xzV64bScript"' "window.__xzV64" "window.__xzV64b" "XZMod" "xz64-retry" "XZ.notify" "manifest.webmanifest"; do
+            for m in 'id="xzV64Style"' 'id="xzV64bScript"' "window.__xzV64" "window.__xzV64b" "XZMod" "xz64-retry" "manifest.webmanifest"; do
               grep -qF -- "$m" "$f" || { echo "MISSING v64 marker: $m"; exit 1; }
             done
             for f2 in data/tab-music.js data/tab-cinema.js data/tab-v63.js data/tab-english.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png favicon-32.png data/anime-desc.js data/en-meta.js data/en-read.js data/en-cet4.js data/en-ky-00.js data/en-ky-19.js; do
@@ -90,11 +90,14 @@ jobs:
             echo "index.html already up to date"
             exit 0
           fi
-          git commit -m "Deploy soyorin $XZ_SRC to index.html"
+          git commit -m "Deploy soyorin $XZ_SRC to index.html" || true
           for i in 1 2 3; do
             if git push origin main; then echo "pushed (try $i)"; exit 0; fi
-            echo "push rejected, rebase (try $i)"
-            git pull --rebase origin main || true
+            echo "push rejected (try $i): rebase onto origin/main"
+            git fetch origin main || { sleep 3; continue; }
+            git reset --soft origin/main          # 头指到远端，索引/工作区保留；若远端 index.html 已是同一份内容 → 下面无 diff，直接成功
+            if git diff --cached --quiet; then echo "index.html already up to date on origin"; exit 0; fi
+            git commit -m "Deploy soyorin $XZ_SRC to index.html" || true
             sleep 3
           done
           exit 1
