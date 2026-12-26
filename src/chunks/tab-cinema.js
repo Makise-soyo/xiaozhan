@@ -550,8 +550,12 @@ async function ciListFetch(force){
     // 拉取期间本页有新增/删除时丢弃旧快照并立即重拉，避免旧列表回填把刚删的条目又顶回来
     if (mutAt !== ciListMut){ ciListWant = true; return; }
     const rows = (rt && rt.data) || [];
-    const dels = ((dt && dt.data) || []).map(row => { let o = null; try{ o = JSON.parse(row.body || "{}"); }catch(e){} return o && o.bv ? Object.assign({}, o, { rid:String(o.rid || row.id || "") }) : null; }).filter(Boolean);
-    ciDelList = dels;
+    // 删除标记查询失败时保留上一次的标记，不能当成「没有删除」——否则刚删的条目会被旧快照顶回来
+    let dels = ciDelList || [];
+    if (dt && !dt.error && Array.isArray(dt.data)){
+      dels = dt.data.map(row => { let o = null; try{ o = JSON.parse(row.body || "{}"); }catch(e){} return o && o.bv ? Object.assign({}, o, { rid:String(o.rid || row.id || "") }) : null; }).filter(Boolean);
+      ciDelList = dels;
+    }
     const seen = new Set();
     const list = [];
     rows.forEach(row => {
@@ -564,8 +568,11 @@ async function ciListFetch(force){
     });
     ciList = list;
     ciListReady = true; ciListBroken = false;
-    const fdels = ((df && df.data) || []).map(row => { let o = null; try{ o = JSON.parse(row.body || "{}"); }catch(e){} return o && o.bv ? Object.assign({}, o, { rid:String(o.rid || row.id || "") }) : null; }).filter(Boolean);
-    ciFavDelList = fdels;
+    let fdels = ciFavDelList || [];
+    if (df && !df.error && Array.isArray(df.data)){
+      fdels = df.data.map(row => { let o = null; try{ o = JSON.parse(row.body || "{}"); }catch(e){} return o && o.bv ? Object.assign({}, o, { rid:String(o.rid || row.id || "") }) : null; }).filter(Boolean);
+      ciFavDelList = fdels;
+    }
     if (rf && !rf.error && rf.data){
       const fseen = new Set(), favs = [];
       rf.data.forEach(row => {
@@ -643,6 +650,25 @@ async function ciAddToList(item, opts){
   if (!row.cover || !row.dur) ciHydrateItem(row, "list").catch(() => {});
   return row;
 }
+async function ciWriteDelMarker(kind, marker){
+  for (let attempt = 0; attempt < 3; attempt++){
+    try{
+      const r = await muTimeout(sb.from("requests").insert({ user_id:me.id, kind, body:JSON.stringify(marker), status:"open" }), 8000);
+      if (!r || !r.error) return true;
+      const msg = String((r.error && (r.error.message || r.error.code)) || "");
+      if (r.error && (r.error.code === "42501" || /row-level security|permission denied/i.test(msg))) break;
+    }catch(e){}
+    if (attempt < 2) await new Promise(res => setTimeout(res, 600 * (attempt + 1)));
+  }
+  return false;
+}
+async function ciHardDelRow(kind, rid){
+  if (!rid || String(rid).indexOf("local-") === 0) return false;
+  try{
+    const d = await muTimeout(sb.from("requests").delete().eq("id", rid).eq("kind", kind), 8000);
+    return !!(d && !d.error);
+  }catch(e){ return false; }
+}
 async function ciListSoftDel(row){
   if (!me || !row) return false;
   const marker = { rid:String(row.rid || ""), bv:row.bv, page:row.page || 1, by:me.username || "某成员", uid:String(me.id), at:Date.now() };
@@ -651,22 +677,23 @@ async function ciListSoftDel(row){
   ciList = ciList.filter(x => !((marker.rid && String(x.rid) === marker.rid) || (x.bv === marker.bv && (x.page || 1) === (marker.page || 1))));
   // 本地立即消失，但先落库再广播，避免别人收到广播后抢在落库前拉到旧片单又出现
   ciPaintListSlots();
-  let ok = false;
-  for (let attempt = 0; attempt < 2 && !ok; attempt++){
-    try{
-      const r = await muTimeout(sb.from("requests").insert({ user_id:me.id, kind:CI_DEL_KIND, body:JSON.stringify(marker), status:"open" }), 8000);
-      if (!r || !r.error) ok = true;
-    }catch(e){}
-  }
-  ciSend("list", { action:"del", rid:marker.rid, bv:marker.bv, page:marker.page });
-  return true;
+  let ok = await ciWriteDelMarker(CI_DEL_KIND, marker);
+  if (!ok) ok = await ciHardDelRow(CI_ITEM_KIND, row.rid);
+  if (ok) ciSend("list", { action:"del", rid:marker.rid, bv:marker.bv, page:marker.page });
+  return ok;
 }
 async function ciListDel(rid){
   const row = ciList.find(x => String(x.rid) === String(rid));
   if (!row) return false;
-  await ciListSoftDel(row);
-  toast("已从片单移除");
-  return true;
+  const ok = await ciListSoftDel(row);
+  if (ok){ toast("已从片单移除"); return true; }
+  // 写不进服务器：本地放回原样并明确报错，避免「提示已移除、2.5 秒后又被轮询顶回来」
+  ciListMut++;
+  ciDelList = (ciDelList || []).filter(d => !((d.rid && String(d.rid) === String(row.rid)) || (d.bv === row.bv && (d.page || 1) === (row.page || 1))));
+  if (!ciList.some(x => String(x.rid) === String(row.rid))) ciList.unshift(row);
+  ciPaintListSlots();
+  toast("没能删掉：移除记录没写进服务器（网络或权限），请稍后再试");
+  return false;
 }
 function ciListRemoveLocalBy(item, toastMsg){
   if (!item) return;
@@ -769,16 +796,19 @@ async function ciFavDel(rid){
   ciFav = ciFav.filter(x => String(x.rid) !== String(rid));
   ciPaintListSlots();
   // 先落库再广播，避免别人收到广播后抢在落库前拉到旧收藏又出现
-  let ok = false;
-  for (let attempt = 0; attempt < 2 && !ok; attempt++){
-    try{
-      const r = await muTimeout(sb.from("requests").insert({ user_id:me.id, kind:CI_FAV_DEL_KIND, body:JSON.stringify(marker), status:"open" }), 8000);
-      if (!r || !r.error) ok = true;
-    }catch(e){}
+  let ok = await ciWriteDelMarker(CI_FAV_DEL_KIND, marker);
+  if (!ok) ok = await ciHardDelRow(CI_FAV_KIND, row.rid);
+  if (ok){
+    ciSend("fav", { action:"del", rid:marker.rid, bv:marker.bv, page:marker.page });
+    toast("已从收藏移除");
+    return true;
   }
-  ciSend("fav", { action:"del", rid:marker.rid, bv:marker.bv, page:marker.page });
-  toast("已从收藏移除");
-  return true;
+  ciListMut++;
+  ciFavDelList = (ciFavDelList || []).filter(d => String(d.rid || "") !== String(row.rid));
+  if (!ciFav.some(x => String(x.rid) === String(row.rid))) ciFav.unshift(row);
+  ciPaintListSlots();
+  toast("没能删掉：移除记录没写进服务器（网络或权限），请稍后再试");
+  return false;
 }
 function ciListCardHtml(x){
   const mine = me && String(x.uid) === String(me.id);
