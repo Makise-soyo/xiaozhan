@@ -31,8 +31,9 @@
   }
   function xzHomeEnhance(){
     const main = $id("main"); if (!main) return;
+    const isMygo = document.documentElement.getAttribute("data-look") === "mygo";
     xzA11yInit();
-    // 1) 快捷入口条（插在 hero 与放映卡之间）
+    // 1) 快捷入口条：MyGO 放到入口瓦片之后，让首屏 CTA / live 卡先出现
     if (!$id("xzHomeBar") && $id("homeLiveCard")){
       const bar = document.createElement("nav");
       bar.id = "xzHomeBar"; bar.className = "xz-home-bar"; bar.setAttribute("aria-label", "快捷入口");
@@ -46,7 +47,8 @@
           <button type="button" data-xzhb="help" id="xzHbHelp">？三句话看懂</button>
         </div>
         <button type="button" class="xz-hb-view" id="xzHomeViewBtn"></button>`;
-      $id("homeLiveCard").insertAdjacentElement("beforebegin", bar);
+      const barAnchor = (isMygo ? (main.querySelector(".home-tiles") || $id("homeAnimeCard") || $id("homeLiveCard")) : $id("homeLiveCard"));
+      if (barAnchor) barAnchor.insertAdjacentElement("afterend", bar);
       bar.querySelectorAll("[data-xzhb]").forEach(b => { b.onclick = () => {
         const k = b.dataset.xzhb;
         if (k === "help"){ try{ if (typeof xzGuideOpen === "function") xzGuideOpen(); }catch(e){} return; }
@@ -57,12 +59,20 @@
       const vb = $id("xzHomeViewBtn");
       if (vb) vb.onclick = () => xzHomeSetView(xzHomeViewGet() === "lite" ? "full" : "lite");
     }
-    // 2) 精简模式底部“展开完整首页”卡片
+    // 2) MyGO：相册放到运势签 / 签到之后；首屏只留主操作
+    if (isMygo){
+      const gal = main.querySelector(".mygo-gallery"), cols = main.querySelector(".home-desktop-cols");
+      if (gal && cols) cols.insertAdjacentElement("afterend", gal);
+    }
+    // 3) 精简模式底部“展开完整首页”卡片
     if (!$id("xzHomeMore")){
       const anchor = main.querySelector(".home-desktop-cols") || main.querySelector(".home-foot");
       if (anchor){
         const more = document.createElement("div"); more.id = "xzHomeMore"; more.className = "xz-home-more";
-        more.innerHTML = `<span>收起的内容：🎭 假面人偶剧场 · 🌸 MyGO 春日相册 · 🧭 资源导航 · 🏆 殿堂榜单</span><button type="button" id="xzHomeMoreBtn">展开完整首页</button>`;
+        const moreText = isMygo
+          ? "收起的内容：🌸 MyGO 春日相册 · 🍀 运势签 · 🧭 资源导航 · 🏆 殿堂榜单"
+          : "收起的内容：🎭 假面人偶剧场 · 🌸 MyGO 春日相册 · 🧭 资源导航 · 🏆 殿堂榜单";
+        more.innerHTML = `<span>${moreText}</span><button type="button" id="xzHomeMoreBtn">展开完整首页</button>`;
         anchor.insertAdjacentElement("afterend", more);
         const mb = $id("xzHomeMoreBtn"); if (mb) mb.onclick = () => xzHomeSetView("full");
       }

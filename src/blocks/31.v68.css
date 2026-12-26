@@ -36,7 +36,7 @@ html[data-skin][data-look="mygo"]{
 html[data-skin][data-look="mygo"]:root{background-color:#090C12!important;background-image:linear-gradient(180deg,#0B0F17 0,#090C12 420px)!important}
 
 /* ---------- 2. 整屏壁纸 + 深色遮罩（上轻下重） ---------- */
-html[data-skin][data-look="mygo"][data-tab="home"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1796956510932-hlrdc.jpg')}
+html[data-skin][data-look="mygo"][data-tab="home"]{--xz-wall:url('assets/img/mygo-home.webp')}
 html[data-skin][data-look="mygo"][data-tab]:root{
   background-color:#090C12!important;
   background-size:100% 100%,cover!important;

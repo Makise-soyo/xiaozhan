@@ -260,11 +260,11 @@ html[data-skin][data-look="mygo"] body .mu-lrc-empty{color:var(--ink-3)}
 
 /* ============ v67.7：所有子页——各自横幅图做整屏壁纸（fixed cover）+ 卡片透视（毛玻璃） ============ */
 /* v67.8：壁纸换成相册里的 MyGO 高清原图（整屏 cover 满铺、不留白，裁边；按图给 --xz-wall-y 定取景） */
-html[data-skin][data-look="mygo"][data-tab="album"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814071148-82lu2.jpg');--xz-wall-y:55%}
+html[data-skin][data-look="mygo"][data-tab="album"]{--xz-wall:url('assets/img/mygo-album.webp');--xz-wall-y:55%}
 html[data-skin][data-look="mygo"][data-tab="wall"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814146118-frapz.jpg');--xz-wall-y:50%}
 html[data-skin][data-look="mygo"][data-tab="feed"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814154163-kawpd.jpg');--xz-wall-y:30%}
-html[data-skin][data-look="mygo"][data-tab="members"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1796956510932-hlrdc.jpg')}
-html[data-skin][data-look="mygo"][data-tab="anime"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1796956510932-hlrdc.jpg')}
+html[data-skin][data-look="mygo"][data-tab="members"]{--xz-wall:url('assets/img/mygo-home.webp')}
+html[data-skin][data-look="mygo"][data-tab="anime"]{--xz-wall:url('assets/img/mygo-home.webp')}
 html[data-skin][data-look="mygo"][data-tab="rating"]{--xz-wall:url('https://aka.doubaocdn.com/s/H1a2FT3gzI');--xz-wall-y:40%}
 html[data-skin][data-look="mygo"][data-tab="topics"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814146118-frapz.jpg');--xz-wall-y:50%}
 html[data-skin][data-look="mygo"][data-tab="ansy"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814146118-frapz.jpg');--xz-wall-y:50%}
@@ -275,7 +275,7 @@ html[data-skin][data-look="mygo"][data-tab="music"]{--xz-wall:url('https://aka.d
 html[data-skin][data-look="mygo"][data-tab="musiclib"]{--xz-wall:url('https://aka.doubaocdn.com/s/QhaJnQbSJv');--xz-wall-y:32%}
 html[data-skin][data-look="mygo"][data-tab="musicrank"]{--xz-wall:url('https://aka.doubaocdn.com/s/QhaJnQbSJv');--xz-wall-y:32%}
 html[data-skin][data-look="mygo"][data-tab="musicroom"]{--xz-wall:url('https://aka.doubaocdn.com/s/QhaJnQbSJv');--xz-wall-y:32%}
-html[data-skin][data-look="mygo"][data-tab="english"]{--xz-wall:url('https://whwfzfavquzywviodtpt.supabase.co/storage/v1/object/public/photos/4a1f889d-887e-46ca-80be-fcdf2ff9a43d/1797814071148-82lu2.jpg');--xz-wall-y:55%}
+html[data-skin][data-look="mygo"][data-tab="english"]{--xz-wall:url('assets/img/mygo-album.webp');--xz-wall-y:55%}
 html[data-skin][data-look="mygo"][data-tab="album"]:root,html[data-skin][data-look="mygo"][data-tab="wall"]:root,html[data-skin][data-look="mygo"][data-tab="feed"]:root,html[data-skin][data-look="mygo"][data-tab="members"]:root,html[data-skin][data-look="mygo"][data-tab="anime"]:root,html[data-skin][data-look="mygo"][data-tab="rating"]:root,html[data-skin][data-look="mygo"][data-tab="topics"]:root,html[data-skin][data-look="mygo"][data-tab="ansy"]:root,html[data-skin][data-look="mygo"][data-tab="cinema"]:root,html[data-skin][data-look="mygo"][data-tab="cinelib"]:root,html[data-skin][data-look="mygo"][data-tab="cinefav"]:root,html[data-skin][data-look="mygo"][data-tab="music"]:root,html[data-skin][data-look="mygo"][data-tab="musiclib"]:root,html[data-skin][data-look="mygo"][data-tab="musicrank"]:root,html[data-skin][data-look="mygo"][data-tab="musicroom"]:root,html[data-skin][data-look="mygo"][data-tab="english"]:root{
   background-color:var(--paper)!important;
   background-image:linear-gradient(180deg,rgba(var(--paper-rgb),.86) 0px,rgba(var(--paper-rgb),.68) 96px,rgba(var(--paper-rgb),.36) 190px,rgba(var(--paper-rgb),.10) 320px,rgba(var(--paper-rgb),.04) 100%),linear-gradient(90deg,rgba(var(--paper-rgb),.88) 0px,rgba(var(--paper-rgb),.74) 300px,rgba(var(--paper-rgb),.26) 560px,rgba(var(--paper-rgb),0) 720px),var(--xz-wall)!important;

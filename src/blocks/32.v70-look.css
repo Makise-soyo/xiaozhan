@@ -39,7 +39,7 @@ html[data-skin][data-look="mygo"]{
 
 /* ---------- 2. 统一遮罩：上浅下深（内容区压暗，插画只当银幕） ---------- */
 html[data-skin][data-look="mygo"][data-tab]:root{
-  background-image:var(--xz70-veil),var(--xz-wall)!important;
+  background-image:var(--xz70-veil),var(--xz-wall),radial-gradient(120% 90% at 50% 0%,rgba(24,63,99,.9) 0%,rgba(8,25,43,.95) 55%,rgba(5,14,28,.98) 100%)!important;
 }
 /* ---------- 2.5 v70.2 标题安全区：左深右浅的蓝调 scrim，标题不压人物脸/眼睛 ---------- */
 html[data-skin][data-look="mygo"] body main.xz-view[class]:not(.xz-view-home)::before{
@@ -69,8 +69,20 @@ html[data-skin][data-look="mygo"] body .xz-view-home .home-stats{border-top:1px 
 html[data-skin][data-look="mygo"] body .xz-view-home .home-stats>div{border-left:1px solid var(--xz70-hair)!important}
 html[data-skin][data-look="mygo"] body .xz-view-home .home-stats b{font-size:28px!important;font-variant-numeric:tabular-nums}
 html[data-skin][data-look="mygo"] body .xz-view-home .home-stats span{color:var(--xz70-ink-3)!important;font-size:var(--xz70-fs-cap);letter-spacing:.06em}
+/* 3.1b 首屏主操作：开一场 / 去点歌；全页唯一实底主操作 */
+html[data-skin][data-look="mygo"] body .xz-view-home .home-cta{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 0;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-cta-btn{
+  min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--xz70-panel-line);
+  background:rgba(9,25,43,.62);color:var(--xz70-ink-1);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-cta-btn.home-cta-primary{
+  background:var(--xz70-solid-bg);border-color:transparent;color:var(--xz70-solid-fg);
+}
+html[data-skin][data-look="mygo"] body .xz-view-home .home-cta-btn:hover{filter:brightness(1.06)}
 
-/* 3.2 导览条：去容器、去介绍句，全部降为文字链（全页唯一实底主操作留给 live 卡） */
+/* 3.2 导览条：去容器、去介绍句，全部降为文字链（首屏 CTA 是全页唯一实底主操作） */
 html[data-skin][data-look="mygo"] body .xz-view-home .xz-home-bar{
   background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
   padding:0!important;margin:0 auto 22px;justify-content:center;flex-wrap:wrap;gap:0 16px;
@@ -93,13 +105,17 @@ html[data-skin][data-look="mygo"] body .xz-view-home .home-live-card{
   backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
 }
 html[data-skin][data-look="mygo"] body .xz-view-home .home-live-btn.go{
-  background:var(--xz70-solid-bg)!important;color:var(--xz70-solid-fg)!important;
+  background:transparent!important;color:var(--xz70-ink-1)!important;
   border-radius:var(--xz70-r-ctl)!important;min-height:38px;padding:0 18px;
 }
 html[data-skin][data-look="mygo"] body .xz-view-home .home-live-btn{
   background:transparent!important;border:1px solid var(--xz70-panel-line)!important;
   border-radius:var(--xz70-r-ctl)!important;color:var(--xz70-ink-2)!important;
 }
+/* 空闲态 live 卡只做状态条，不再和首屏 CTA 抢主操作；有直播/放映时才显示加入等按钮 */
+html[data-skin][data-look="mygo"] body .xz-view-home .home-live-card:not(.liveon) .home-live-btn{display:none!important}
+/* 精简首页把运势签也收进「完整首页」，首屏只保留主操作与在场状态 */
+html[data-skin][data-look="mygo"] body #main.xz-home-lite #fortuneSec{display:none!important}
 
 /* 3.4 入口瓦片：去卡片，用 1px 发丝线分组（开放） */
 html[data-skin][data-look="mygo"] body .xz-view-home .ht{

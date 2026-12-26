@@ -68,6 +68,11 @@
 
 ## 版本记录
 
+- **v70.4（2026-12-26：MyGO 主视觉本地化 + 首页首屏 CTA 精简，仅 MyGO）**：
+  - MyGO 资产本地化：新增 `assets/img/mygo-home.webp`（首页/动漫/成员背景）、`mygo-album.webp`（相册/聊动漫/动态/英语背景）、`mygo-gallery-01..06/09.webp`（MyGO 春日相册前 6 张 + 主视觉第 9 张）、`mygo-fallback.webp`；`10.main.js` / `09.pre-main.js` / v67 / v68 的背景引用改本地；开屏图、相册卡、远端剩余 MyGO 图带 `data-xz-fb=1` + `onerror` 回 `mygo-fallback`；首页/相册背景根层加蓝调渐变兜底。站点成员相册照片仍走 Supabase（不搬仓库）。
+  - 首页精简（仅 MyGO）：hero 加首屏 CTA `▶ 开一场 / ♪ 去点歌`（唯一实底主操作）；live 卡空闲态只做状态条、按钮隐藏，直播态按钮降为描边；快捷入口条移到入口瓦片后；MyGO 相册移到运势签/签到之后；精简态隐藏运势签；`完整首页` 仍能看到相册/运势签/资源/殿堂。
+  - 验证：build 1,173,170 B / gzip 289,716 / brotli 226,093；`!important` 2394/2400；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15、skin 8/8；首屏 390 截图 CTA 可见；MyGO fallback 首图回 `mygo-fallback.webp` 验证；Mujica 未改（`v70_shot --skin mujica` 首页正常）；`sw.js` v64.6。线上 `index.html` sha256 前 16 位 `01f1fc8016d2b89c`。
+  - 开屏动画：已本地化当前 MyGO 开屏图；**动画本体未换**，方案待站长选（A 雨后天晴 / B 五颗迷子 / C Livehouse / D 春日相册，见本轮回复）。
 - **v70.3（2026-12-26：默认皮肤改为 MyGO + 旧默认一次性迁移）**：
   - 新访客首次进入即 MyGO；旧版把默认值无条件写进 `xz-skin`，本轮首次加载做一次性迁移（`xz-skin-default-mygo-v1`），未锁定 / 未显式选择的老访客统一迁到 MyGO；`xzSkinLocked=1` 保留锁定时的选择；用户通过主题面板切换后写 `xz-skin-choice=1`，后续按 `xz-skin` 保持。
   - 默认值同步：`00.head.js`、`10.main.js`（siteSkin / skinPref / setSkin / fallback）、`09.pre-main.js` 开场；主题面板 MyGO 排第一。截图工具补 `xz-skin-choice`，`--skin mujica` 仍可截。

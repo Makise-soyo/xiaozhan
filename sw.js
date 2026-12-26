@@ -5,7 +5,7 @@
    · 跨域（Supabase / 图床 / 字体 CDN）：完全不拦，交给页面自己处理
    · 通知：点击系统通知 → 聚焦已打开的窗口并让页面跳转；没有窗口就新开
    · 发版：index.html 变了以后 SW 不用手动清缓存（导航请求网络优先）；静态资源按 URL 换版本 */
-var VER = "xz-sw-v64.5";
+var VER = "xz-sw-v64.6";
 var CORE = ["manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon-32.png"];
 
 self.addEventListener("install", function (e) {

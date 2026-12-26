@@ -6,7 +6,7 @@
   var mygoIntro = introSkin==='mygo';
   if (mygoIntro){
     el.classList.add('mj-intro-mygo');
-    var fi=el.querySelector('.mj-intro-frame img'); if(fi){ fi.src='https://aka.doubaocdn.com/s/xr2TExY50K'; fi.alt='MyGO!!!!! 雨后天晴'; }
+    var fi=el.querySelector('.mj-intro-frame img'); if(fi){ fi.setAttribute('data-xz-fb','1'); fi.onerror=function(){this.onerror=null;this.src='assets/img/mygo-fallback.webp';}; fi.width=1200; fi.height=813; fi.src='assets/img/mygo-gallery-01.webp'; fi.alt='MyGO!!!!! 雨后天晴'; }
     var orn=el.querySelector('.mj-intro-orn'); if(orn) orn.textContent='♪';
     var eb=el.querySelector('.mj-intro-eyebrow'); if(eb) eb.textContent='MYGO!!!!! · 迷星叫';
     var tt=el.querySelector('.mj-intro-title'); if(tt) tt.innerHTML='欢迎来到 <em>MyGO!!!!!</em> 的世界';

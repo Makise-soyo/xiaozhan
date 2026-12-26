@@ -1642,15 +1642,15 @@ async function renderHome(){
   ];
   window.__muDolls = muDolls;
   const mygoArts = [
-    ["https://aka.doubaocdn.com/s/xr2TExY50K", 1200, 813, "五人的餐桌", "MyGO!!!!! 全员 · 暖光午后", "group"],
-    ["https://aka.doubaocdn.com/s/8n7lhDenDW", 1765, 1000, "星海之下", "爱音 × 素世 · 蓝色星光", "duo"],
-    ["https://aka.doubaocdn.com/s/CzVvM8aYCz", 1260, 709, "五人社员名册", "Soyo / Tomori / Anon / Taki / Rana", "group"],
-    ["https://aka.doubaocdn.com/s/aoRtZkxPwO", 1088, 608, "家庭餐厅的日常", "动画名场面 · 五个人，一桌甜点", "group"],
-    ["https://aka.doubaocdn.com/s/SSAbenbY6v", 1200, 794, "樱花树下", "千早爱音 · Pink Season", "solo"],
-    ["https://aka.doubaocdn.com/s/RzJJNiPgV4", 1200, 689, "羽翼与白裙", "长崎素世 · Feather Heaven", "solo"],
+    ["assets/img/mygo-gallery-01.webp", 1200, 813, "五人的餐桌", "MyGO!!!!! 全员 · 暖光午后", "group"],
+    ["assets/img/mygo-gallery-02.webp", 1765, 1000, "星海之下", "爱音 × 素世 · 蓝色星光", "duo"],
+    ["assets/img/mygo-gallery-03.webp", 1260, 709, "五人社员名册", "Soyo / Tomori / Anon / Taki / Rana", "group"],
+    ["assets/img/mygo-gallery-04.webp", 1088, 608, "家庭餐厅的日常", "动画名场面 · 五个人，一桌甜点", "group"],
+    ["assets/img/mygo-gallery-05.webp", 1200, 794, "樱花树下", "千早爱音 · Pink Season", "solo"],
+    ["assets/img/mygo-gallery-06.webp", 1200, 689, "羽翼与白裙", "长崎素世 · Feather Heaven", "solo"],
     ["https://aka.doubaocdn.com/s/YbxteUsc72", 1216, 832, "水中的心形", "爱音 × 素世 · 白纱与晴空", "duo"],
     ["https://aka.doubaocdn.com/s/1garCiONzm", 1920, 1629, "一生的约定", "爱音 × 素世 · 和服拼贴", "duo"],
-    ["https://aka.doubaocdn.com/s/8UYMmjcobL", 972, 665, "凑近一点", "五人合照 · 镜头里的笑脸", "group"],
+    ["assets/img/mygo-gallery-09.webp", 972, 665, "凑近一点", "五人合照 · 镜头里的笑脸", "group"],
     ["https://aka.doubaocdn.com/s/jn1YYRWM7j", 1664, 1920, "新年快乐", "爱音 × 素世 · 冬日围巾", "duo"],
     ["https://aka.doubaocdn.com/s/4m2l8kOX61", 1522, 2288, "蓝天与阶梯", "千早爱音 · 晴空独照", "solo"],
     ["https://aka.doubaocdn.com/s/9AbPNVnM6p", 832, 1216, "靠得太近", "黑发与白发 · 午后小憩", "duo"],
@@ -1666,12 +1666,13 @@ async function renderHome(){
   window.__mygoArts = mygoArts;
   const mygoCatDefs = [["all", "全部"], ["group", "全员"], ["duo", "双人回忆"], ["solo", "个人写真"]];
   const mygoCatCount = k => k === "all" ? mygoArts.length : mygoArts.filter(a => a[5] === k).length;
+  const MYGO_FB = "assets/img/mygo-fallback.webp";
   const mygoCard = i => {
     const [src, w, h, n, c, cat] = mygoArts[i];
     return `
         <figure class="mygo-card" data-mygo-i="${i}" data-cat="${cat}" style="--ar:${(w / h).toFixed(4)}" tabindex="0" role="button" aria-label="查看原图：${esc(n)}">
           <div class="mygo-pic">
-            <img src="${src}" width="${w}" height="${h}" alt="${esc(n)}" loading="lazy" decoding="async">
+            <img src="${src}" width="${w}" height="${h}" alt="${esc(n)}" loading="lazy" decoding="async" data-xz-fb="1" onerror="this.onerror=null;this.src='${MYGO_FB}'">
             <span class="mygo-zoom" aria-hidden="true">⤢ 原图</span>
           </div>
           <figcaption><span class="mygo-no">${String(i + 1).padStart(2, "0")}</span><span class="mygo-tx"><b>${esc(n)}</b><span>${esc(c)}</span></span></figcaption>
@@ -1680,7 +1681,7 @@ async function renderHome(){
   const mygoHeroIdx = [0, 8, 2, 3];
   const mygoHeroSlides = mygoHeroIdx.map((ai, k) => {
     const [src, w, h, n, c] = mygoArts[ai];
-    return `<figure class="mygo-hero-slide${k === 0 ? " on" : ""}" data-mygo-i="${ai}"><img src="${src}" width="${w}" height="${h}" alt="${esc(n)} · ${esc(c)}" loading="lazy" decoding="async"></figure>`;
+    return `<figure class="mygo-hero-slide${k === 0 ? " on" : ""}" data-mygo-i="${ai}"><img src="${src}" width="${w}" height="${h}" alt="${esc(n)} · ${esc(c)}" loading="lazy" decoding="async" data-xz-fb="1" onerror="this.onerror=null;this.src='${MYGO_FB}'"></figure>`;
   }).join("");
   const mygoHeroDots = mygoHeroIdx.map((_, k) => `<button type="button" class="mygo-hero-dot${k === 0 ? " on" : ""}" data-mygo-dot="${k}" aria-label="第 ${k + 1} 张主视觉"></button>`).join("");
   const muCard = i => {
@@ -1700,6 +1701,7 @@ async function renderHome(){
       <div class="home-hero-top"><span class="hh-crest">${siteSkin === "mygo" ? "MYGO!!!!!" : "SOYORIN"}</span><span class="home-date">${now.getMonth() + 1}月${now.getDate()}日 周${wk} · ${hm}</span></div>
       <h2 class="serif">${greet}，${esc(me.username)}</h2>
       <p class="home-sub">${siteSkin === "mygo" ? "迷子でも、一緒に奏でよう · 社交 / 动漫 / 音乐 / 学习都在这里" : "社交 · 动漫 · 音乐 · 学习，四个板块都在这里"}</p>
+      ${siteSkin === "mygo" ? `<div class="home-cta" role="group" aria-label="今晚怎么玩"><button type="button" class="home-cta-btn home-cta-primary" data-go="cinema">▶ 开一场</button><button type="button" class="home-cta-btn" data-go="music">♪ 去点歌</button></div>` : ""}
       <div class="home-stats">
         <div><b id="hsPhoto">—</b><span>张照片</span></div>
         <div><b>${ANIME.length}</b><span>部番剧</span></div>

@@ -34,7 +34,7 @@ function cssMin(css) {
   const rawGz = gzipOf(html);
 
   /* ===== 门禁（在未压缩的源码上检查） ===== */
-  const IMP_BUDGET = 2400; // 历史：v68 基线 1455 → 1710；v70 视觉层 1863 → 2520 → 2560；v70.1 清理被 v70 完全覆盖的 v67/v68 旧声明 −125 !important（实测 2514 → 2389）；v70.2 蓝调时刻标题安全区 +3（实测 2392），预算保持 2400，此后只降不升
+  const IMP_BUDGET = 2400; // 历史：v68 基线 1455 → 1710；v70 视觉层 1863 → 2520 → 2560；v70.1 清理被 v70 完全覆盖的 v67/v68 旧声明 −125 !important（实测 2514 → 2389）；v70.2 标题安全区 +3（2392）；v70.3 默认迁移 0；v70.4 首屏 CTA/MyGO 精简 +2（实测 2394），预算保持 2400，此后只降不升
   const impTotal = (html.match(/!important/g) || []).length;
   console.log('guard: !important=' + impTotal + ' (budget ' + IMP_BUDGET + ')');
   if (impTotal > IMP_BUDGET) {
