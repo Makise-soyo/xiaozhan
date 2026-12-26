@@ -354,7 +354,7 @@ async def main():
         async def react_one(i):
             pg = pages[i]
             await pg.evaluate("async () => { if (!document.querySelector('.xf-react[data-react]')) await renderFeed(); }")
-            await pg.wait_for_function("(tid) => !!document.querySelector('.xf-react[data-react=\"" + tid + "\"]')", arg=info['tid'], timeout=15000)
+            await pg.wait_for_function("(tid) => !!document.querySelector('.xf-react[data-react=\"' + tid + '\"]')", arg=info['tid'], timeout=15000)
             await pg.evaluate("""(tid) => {
               const b = [...document.querySelectorAll('.xf-react[data-react]')].find(x => x.dataset.react === tid);
               if (b && !b.disabled) b.click();
