@@ -57,7 +57,21 @@ async def main():
         except Exception:
             ok_m = False
         mus = await pg.evaluate("() => ({q:!!document.getElementById('muQ2'), v63:!!(window.__xzV63 && __xzV63.ver===63), ktv:!!(window.__xzV63 && __xzV63.ktvMusic), ui:document.documentElement.getAttribute('data-xz-ui'), len:(document.getElementById('main')||{}).innerText.length})")
-        chk('音乐 tab：懒加载块生效后渲染点歌台（muQ2 在 / __xzV63 KTV 规则可用）', ok_m and mus['q'] and mus['v63'] and mus['ktv'] and mus['len'] > 50, mus)
+        # v70.1 回归：点歌后切走再回音乐页，#muQ2 被重建成空容器时也必须立刻重画队列
+        re = {}
+        try:
+            await pg.evaluate("(it) => window.muAdd(it)", {'kind': 'url', 'url': base + 'audio/long.wav', 't': '重进回归', 'a': '测试', 'art': ''})
+            await pg.wait_for_function("() => (muQ||[]).length >= 1 && /重进回归/.test((document.getElementById('muQ2')||{}).innerText||'')", timeout=12000)
+            await pg.evaluate("() => { goTab('home'); }")
+            await pg.wait_for_timeout(400)
+            await pg.evaluate("() => { goTab('music'); }")
+            await pg.wait_for_function("() => !!document.getElementById('muQ2')", timeout=15000)
+            await pg.wait_for_timeout(1800)
+            re = await pg.evaluate("() => ({ q:(muQ||[]).length, txt:(document.getElementById('muQ2')||{}).innerText||'' })")
+            re_ok = re['q'] >= 1 and '重进回归' in re['txt']
+        except Exception:
+            re_ok = False
+        chk('音乐 tab：懒加载块生效后渲染点歌台（muQ2 在 / __xzV63 KTV 规则可用）+ 点歌重进仍显示', ok_m and mus['q'] and mus['v63'] and mus['ktv'] and mus['len'] > 50 and re_ok, {'mus': mus, 're': re})
 
         # 进入放映厅
         await pg.evaluate("() => { goTab('cinema'); }")

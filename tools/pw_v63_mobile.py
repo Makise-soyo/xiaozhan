@@ -41,7 +41,7 @@ async def main():
         # 手机上点「⬆ 顶歌」歌C
         await pg1.evaluate("() => { const x = muQ.find(v => v.t === '歌C'); if (x) window.__xzV63.api.bump(String(x._reqId)); }")
         await pg1.wait_for_timeout(500)
-        q2 = await pg1.evaluate("() => ({ rows: [...document.querySelectorAll('#muQ2 .v63-q:not(.v63-now) .mu-t b')].map(b => b.textContent.replace(/📌 置顶|⬆ 顶歌位 · 下一首|▶ 正在播放/g,'').trim()), bumps: document.querySelectorAll('#muQ2 .v63-q.is-bump').length, sw: document.documentElement.scrollWidth, iw: window.innerWidth })")
+        q2 = await pg1.evaluate("() => ({ rows: [...document.querySelectorAll('#muQ2 .v63-q:not(.v63-now) .mu-t b')].map(b => b.textContent.replace(/(?:📌 *)?置顶|(?:⬆ *)?顶歌位 · 下一首|(?:▶ *)?正在播放/g,'').trim()), bumps: document.querySelectorAll('#muQ2 .v63-q.is-bump').length, sw: document.documentElement.scrollWidth, iw: window.innerWidth })")
         chk('手机端顶歌《歌C》：上位到队首、徽标显示、无横向滚动', q2['rows'] == ['歌C','歌B'] and q2['bumps'] == 1 and q2['sw'] <= q2['iw'] + 1, q2)
         await pg1.screenshot(path=os.path.join(SHOTS, 'v63_mobile_music_bump.png'))
         # 放映厅

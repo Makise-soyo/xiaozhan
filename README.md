@@ -68,6 +68,13 @@
 
 ## 版本记录
 
+- **v70.1（2026-12-26：CI 修复 + 样式收口 + 点歌台重进修复，不改 Mujica 视觉）**：
+  - 手机 390：Mujica 顶栏恢复「退出」电源图标态（base 的移动端规则被后写规则覆盖，修 2px 横向溢出）；MyGO 顶栏按钮 36→32 / gap 6→5 / 左右 12→8（修 39px 溢出）；CI 手机 5/5。
+  - 测试：v70 去掉点歌台行文案里的 emoji 后，pwa/mobile/multi/smoke 的 textContent 清洗兼容有/无 emoji；`pw_v64_smoke.py` 的 12 项内加「点歌后切走再回音乐页 #muQ2 仍显示」回归（不新增检查项）。
+  - 样式收口：清理 v67/v68 被 v70 完全覆盖的 330 条声明（−125 `!important`，2514→2389）；v58 清理 37 条无 `!important` 的重复声明；`build.js` 预算 2560→2400。`sw.js` 缓存名 `xz-sw-v64.2`→`xz-sw-v64.3`。
+  - 点歌台：v63 `paintQueue` 的 `lastQHtml` 缓存按宿主 `#muQ2` 失效，重进/错误恢复后队列立即重画（修「有时点从头连播才显示歌曲」）。
+  - 回归：build 1,169,635 B / gzip 288,728 / brotli 225,410；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15、multi-10p 16/16；MyGO 17 页与 Mujica 的 computed style 对照 0 差异（排除花瓣动画/图片加载噪声）。线上 `index.html` sha256 前 16 位 `f11409ffeee8a725`。
+- **v70（MyGO 视觉收敛，2026-12-25）**：MyGO 17 页按「深夜放映厅 × 动漫杂志」收敛；模板清掉 30+ 处 emoji/装饰图标；修双标题、♪ 残留、一起听居中、聊动漫子 Tab 换行；交接细节见 `HANDOFF.md` 与 `tools/v70_shot.py`。
 - **v69（性能 P0：开场只播一次 / 不自动播音、字体自托管、首屏图本地 webp）**：
   - 开场 `#mujicaIntro`（`src/blocks/09.pre-main.js`）：加 `sessionStorage.xzIntroSeen`，同一标签页会话只播一次——刷新/同会话再进直接移除遮罩、不锁滚动；删掉 980ms 自动 `playVoice(false)`（祥子语音只保留按钮手动触发）；4.3s 分镜时长不动；`prefers-reduced-motion` 仍直接移除。
   - 字体：`src/template.html` 去掉飞书 `fonts/css2`（唯一阻塞样式 + HTTP/1.1），改自托管 `assets/fonts.d529313d.css` + `assets/fonts/*.woff2`（202 个 variable 分片，`font-weight:100 900`，按 unicode-range 懒加载，文件与飞书同源，观感一致；600/800/900 现在走真可变字重；去掉没用到的 300）；`preload as=style onload` 非阻塞 + noscript 兜底；去掉 `miaoda.feishu.cn` preconnect。

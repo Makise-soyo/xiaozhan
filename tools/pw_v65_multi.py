@@ -40,7 +40,7 @@ class RtDB(FakeDB):
 
 
 QSTATE_JS = """() => {
-  const clean = s => String(s || '').replace(/📌 置顶|⬆ 顶歌位 · 下一首|▶ 正在播放/g, '').trim();
+  const clean = s => String(s || '').replace(/(?:📌 *)?置顶|(?:⬆ *)?顶歌位 · 下一首|(?:▶ *)?正在播放/g, '').trim();
   const list = (muQ || []).map(x => ({ t:x.t, id:String(x._reqId||''), pin:!!x.pinAt, bump:!!x.bumpAt }));
   return {
     list, names: list.map(x => x.t), pins: list.filter(x => x.pin).length, bumps: list.filter(x => x.bump).length,
@@ -157,6 +157,10 @@ async def main():
         chk('10 人全部连上 Realtime（mode=realtime / seeded，10 条通知订阅 topic 各不同）',
             rt_ok == N and len(topics) == N and all(any(t.endswith('xz-nt-' + USERS[i][0]) for t in topics) for i in range(N)),
             {'subscribed': rt_ok, 'ntTopics': len(topics), 'sample': topics[:1]})
+        try:
+            await pages[0].wait_for_function("() => !!(window.XZ && XZ.pwa && XZ.pwa.registered())", timeout=10000)
+        except Exception:
+            pass
         bad0 = await pages[0].evaluate("() => ({ ui: document.documentElement.getAttribute('data-xz-ui'), core: !!(window.XZ && XZ.core && XZ.core.esc && XZ.core.toast), v65: !!(window.__xzV65 && window.__xzV65.core && window.__xzV65.rt), sw: !!(window.XZ && XZ.pwa && XZ.pwa.registered()) })")
         chk('10 端共享同一套 v65 内核：ui=65 / XZ.core / __xzV65.core+rt / SW 已注册', bad0['ui'] == '65' and bad0['core'] and bad0['v65'] and bad0['sw'], bad0)
 
@@ -290,9 +294,20 @@ async def main():
             len(wave2) == N and len(set(wave2)) == N and len(s1c['names']) == 2 * N - 1 and s1c['nowT'] == '歌A' and bool(s1c['live']),
             {'n': len(s1c['names']), 'wave2': len(wave2)})
         sw = []
+        sw_info = []
         for i in range(N):
-            sw.append(await pages[i].evaluate("() => !!(window.XZ && XZ.pwa && XZ.pwa.registered())"))
-        chk('10 个上下文 SW 都已注册（可离线开壳 / 可装桌面）', all(sw), sw)
+            try:
+                await pages[i].wait_for_function("() => !!(window.XZ && XZ.pwa && XZ.pwa.registered())", timeout=10000)
+                sw.append(True)
+                sw_info.append('ok')
+            except Exception:
+                sw.append(False)
+                try:
+                    st = await pages[i].evaluate("() => ({err: (window.XZ && XZ.pwa && XZ.pwa.state) ? XZ.pwa.state.err : 'no-pwa', ctrl: !!(navigator.serviceWorker && navigator.serviceWorker.controller)})")
+                except Exception as e:
+                    st = {'evalErr': str(e)[:80]}
+                sw_info.append(st)
+        chk('10 个上下文 SW 都已注册（可离线开壳 / 可装桌面）', all(sw), {'sw': sw, 'info': sw_info})
         all_errs = []
         for i in range(N):
             for e in errs[i]:

@@ -24,11 +24,8 @@ html[data-skin]:not([data-skin="sakura"]){
 }
 
 /* ---------- 0. 全局细节：滚动条、选区、焦点 ---------- */
-html[data-skin]:not([data-skin="sakura"]) ::-webkit-scrollbar{width:10px;height:10px}
 html[data-skin]:not([data-skin="sakura"]) ::-webkit-scrollbar-track{background:transparent}
-html[data-skin]:not([data-skin="sakura"]) ::-webkit-scrollbar-thumb{
-  background:rgba(var(--xz-accent-rgb),.28);border-radius:99px;border:3px solid transparent;background-clip:content-box}
-html[data-skin]:not([data-skin="sakura"]) ::-webkit-scrollbar-thumb:hover{background:rgba(var(--xz-accent-rgb),.5);background-clip:content-box;border:3px solid transparent}
+html[data-skin]:not([data-skin="sakura"]) ::-webkit-scrollbar-thumb{border-radius:99px}
 html[data-skin]:not([data-skin="sakura"]) :focus-visible{outline:2px solid rgba(var(--xz-accent-rgb),.72);outline-offset:2px}
 html[data-skin]:not([data-skin="sakura"]) a,html[data-skin]:not([data-skin="sakura"]) button{transition:color .18s var(--xz58-ease),background-color .18s var(--xz58-ease),border-color .18s var(--xz58-ease),box-shadow .2s var(--xz58-ease),transform .18s var(--xz58-ease),opacity .18s var(--xz58-ease)}
 /* 花瓣/星光装饰收敛：别和正文抢注意力 */
@@ -230,7 +227,7 @@ html[data-skin]:not([data-skin="sakura"]) .rate-wrap{
   border:1px solid var(--xz58-hair)!important;border-radius:16px!important;color:var(--ink)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important;
 }
-html[data-skin]:not([data-skin="sakura"]) .mem-sec h4{color:var(--ink)!important;letter-spacing:.03em}
+html[data-skin]:not([data-skin="sakura"]) .mem-sec h4{color:var(--ink)!important}
 html[data-skin]:not([data-skin="sakura"]) .top3 .t3,
 html[data-skin]:not([data-skin="sakura"]) .mini-strip .mini{background-color:var(--x-solid,#0d1c36)!important;border:1px solid var(--xz58-hair)}
 html[data-skin]:not([data-skin="sakura"]) .mini{border-radius:10px!important;padding:7px 12px!important;background:var(--x-w5,rgba(255,255,255,.05))!important;color:var(--ink)!important}
@@ -588,21 +585,6 @@ html[data-skin]:not([data-skin="sakura"]) ::-webkit-scrollbar-thumb:hover{backgr
 
 /* ===================== v66 · MyGO!!!!! 雨后天晴：v58 玻璃表面切浅色（只重定义变量，不再堆 !important） ===================== */
 html[data-skin][data-look="mygo"]{
-  --xz58-hair:rgba(90,152,204,.24);--xz58-hair-2:rgba(90,152,204,.34);
-  --xz58-glass:linear-gradient(180deg,#ffffff,rgba(242,250,255,.95));
-  --xz58-glass-2:rgba(255,255,255,.72);
-  --xz58-shadow:0 18px 40px -30px rgba(46,110,160,.5),inset 0 1px 0 rgba(255,255,255,.92);
-  --xz58-shadow-lift:0 22px 46px -28px rgba(46,110,160,.56),inset 0 1px 0 #fff;
-  --x-w55:rgba(255,255,255,.94);--x-w45:rgba(255,255,255,.9);--x-w35:rgba(255,255,255,.86);--x-w25:rgba(255,255,255,.72);--x-w7:#ffffff;--x-w5:rgba(255,255,255,.92);--x-w4:rgba(255,255,255,.86);
-  --x-c1:rgba(255,255,255,.92);--x-c2:rgba(255,255,255,.94);--x-c3:rgba(255,255,255,.84);--x-c4:rgba(255,255,255,.88);--x-ha:rgba(255,255,255,.84);
-  --x-solid:#ffffff;--x-toast:rgba(255,255,255,.97);
-  --x-ht:linear-gradient(150deg,#ffffff,rgba(232,245,255,.97));
-  --x-bar:linear-gradient(180deg,rgba(255,255,255,.93),rgba(236,247,255,.86));
-  --x-adbox:linear-gradient(180deg,#ffffff,#eaf5ff);
-  --x-mem:linear-gradient(180deg,#ffffff,#eaf5ff 70%);
-  --x-fade:linear-gradient(180deg,rgba(255,255,255,0),#ffffff 92%);
-  --x-diag:linear-gradient(180deg,rgba(255,255,255,.98),rgba(232,246,255,.98));
-  --x-cibar:linear-gradient(100deg,rgba(255,234,244,.97),rgba(228,244,255,.97) 62%);
   --x-gonow:linear-gradient(120deg,#ff7a98,#ffb24d);
 }
 html[data-skin][data-look="mygo"] .home-daily{background-image:linear-gradient(120deg,rgba(255,246,226,.98),rgba(234,247,255,.96) 55%,rgba(255,238,246,.96))}
@@ -673,7 +655,6 @@ html[data-skin][data-look="mygo"] .ci-now-poster{border-color:rgba(90,152,204,.2
 html[data-skin][data-look="mygo"] .ci-now-kicker{color:#b8356a}
 html[data-skin][data-look="mygo"] .ci-now-t b{color:#16283a}
 html[data-skin][data-look="mygo"] .ci-now-t>span:last-child{color:#54718b}
-html[data-skin][data-look="mygo"] .ci-now-t i{color:#0f8f6f}
 html[data-skin][data-look="mygo"] .ci-now-join,html[data-skin][data-look="mygo"] .ci-go,html[data-skin][data-look="mygo"] .ci-btn.go{background:linear-gradient(120deg,#ff8fb8,#ffc24d 55%,#2fc3f0);color:#fff;box-shadow:0 8px 20px -12px rgba(228,80,138,.8)}
 html[data-skin][data-look="mygo"] .ci-now-follow{background:rgba(255,255,255,.92);color:#1b2c3d;border-color:rgba(90,152,204,.3)}
 html[data-skin][data-look="mygo"] .ci-now-end{background:rgba(255,238,245,.94);color:#b5346a;border-color:rgba(228,80,138,.4)}

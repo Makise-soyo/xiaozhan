@@ -2,10 +2,22 @@
 """v64-2 测试：PWA（manifest / SW / 缓存 / 离线壳 / 安装入口 / iOS 指引）+ 回流通知（notices 轮询 / 系统通知 / 面板状态条 / 点通知跳页 / 顶歌置顶与留言回复写消息）
 运行：/opt/python3.12/bin/python3 tools/pw_v64_pwa.py
 """
-import asyncio, os, sys, json, time
+import asyncio, os, sys, json, time, re
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xz64_fake import *
+
+
+def _sw_cache_version():
+    try:
+        src = open(os.path.join(REPO, 'sw.js'), encoding='utf-8').read()
+        m = re.search(r'var\s+VER\s*=\s*"([^"]+)"', src)
+        return m.group(1) if m else 'xz-sw-v64.2'
+    except Exception:
+        return 'xz-sw-v64.2'
+
+
+SW_CACHE = _sw_cache_version()
 
 CHROME = os.environ.get('XZ_CHROME') or ('/usr/local/bin/chromium' if os.path.exists('/usr/local/bin/chromium') else None)
 PASS, FAIL = [], []
@@ -147,9 +159,9 @@ async def main():
           }
           return { keys, out };
         }""")
-        names = cache['out'].get('xz-sw-v64.2', [])
+        names = cache['out'].get(SW_CACHE, [])
         chk('SW 缓存里有导航壳 + 懒加载块（index.html / tab-music.js / tab-v63.js）',
-            'xz-sw-v64.2' in cache['keys'] and 'index.html' in names and 'tab-music.js' in names and 'tab-v63.js' in names,
+            SW_CACHE in cache['keys'] and 'index.html' in names and 'tab-music.js' in names and 'tab-v63.js' in names,
             {'keys': cache['keys'], 'n': len(names), 'names': names[:24]})
 
         # ---------- 3. 离线壳：断网后刷新，页面照样打开 ----------
@@ -158,7 +170,12 @@ async def main():
             await ctx.set_offline(True)
             await pg.reload(wait_until='domcontentloaded', timeout=20000)
             await pg.wait_for_function('() => !!window.__xzV64', timeout=15000)
-            off = await pg.evaluate("() => ({ v64: !!window.__xzV64, title: document.title, body: (document.body.innerText || '').length })")
+            # 离线壳打开后，登录/离线提示是异步补上的；等它真正渲染出来再量 innerText
+            try:
+                await pg.wait_for_function("() => (document.body.innerText || '').length > 60", timeout=8000)
+            except Exception:
+                pass
+            off = await pg.evaluate("() => ({ v64: !!window.__xzV64, title: document.title, body: (document.body.innerText || '').length, txt: (document.body.innerText || '').replace(/\\s+/g,' ').slice(0, 100) })")
             off_ok = off['v64'] and off['body'] > 60
             chk('断网刷新：SW 用缓存兜底把壳打开（离线可进）', off_ok, off)
         except Exception as e:
@@ -341,6 +358,7 @@ async def main():
         print('FAILED: ' + ' | '.join(FAIL), flush=True)
     print('pageerrors:', len(errs), errs[:6], flush=True)
     print('OK' if not FAIL else 'NOT OK')
+    sys.exit(1 if FAIL else 0)
 
 
 if __name__ == '__main__':

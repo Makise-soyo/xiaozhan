@@ -3787,3 +3787,10 @@ html.ci-lock, html.ci-lock body{overflow:hidden}
 .ky-quiz-cn{text-align:center;font-size:13px;color:#e2d2c2;min-height:24px}
 .ky-quiz-acts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 @media (max-width:560px){.ky-grid{grid-template-columns:1fr}.ky-card{padding:11px}.ky-wrap{padding:12px 11px 14px}.ci-cover{width:78px}.ci-seek{min-width:100%;order:5}.ci-fav-grid{grid-template-columns:1fr 1fr;gap:9px}.ci-fav-body b{font-size:11.5px}.ci-fav-acts{flex-wrap:wrap}}
+
+/* ---------- v70.1 手机顶栏修正：退出按钮按原设计只留电源图标 ----------
+   01 里后面的 .quit / html[data-skin="mujica"] .hd .quit 把 ≤430px 的 font-size:0 盖掉了，
+   390 宽顶栏因此多出 2px；这里用更高特异性恢复图标态，并保留 36px 横向触控目标。 */
+@media(max-width:430px){
+  html[data-skin][data-look] body header .hd .quit{font-size:0;padding:4px;min-width:36px}
+}

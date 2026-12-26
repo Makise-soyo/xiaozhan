@@ -158,6 +158,7 @@
 
   /* 渲染点歌台 */
   var lastQHtml = "";
+  var lastQHost = null;
   function v63QRowHtml(x, no, mode) {
     // mode: "now" | "pin" | "bump" | "norm"
     var art = x.art || x.cover || "";
@@ -202,6 +203,9 @@
     mSortQ();
     var host = document.getElementById("muQ2");
     if (!host) return;
+    // 页面重进 / 渲染器重建 #muQ2 后，缓存必须失效：否则队列内容不变时
+    // 会命中 lastQHtml 提前 return，新的空容器一直不画（表现为要点「从头连播」才出歌）。
+    if (host !== lastQHost || !host.firstChild) { lastQHost = host; lastQHtml = ""; }
     var list;
     try { list = Array.isArray(muQ) ? muQ : []; } catch (e) { list = []; }
     var cnt = document.getElementById("muCnt");
@@ -403,6 +407,7 @@
     try {
       var host = document.getElementById("muQ2");
       if (host && /读取点歌台失败/.test(host.innerHTML || "")) {
+        lastQHtml = "";
         try { if (!host.querySelector(".v63-ktv-hint")) host.innerHTML += musicHintHtml(); } catch (e) {}
         return r;
       }

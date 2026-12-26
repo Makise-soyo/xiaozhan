@@ -20,7 +20,7 @@ def chk(name, ok, detail=''):
 
 
 QSTATE_JS = """() => {
-  const clean = s => String(s || '').replace(/📌 置顶|⬆ 顶歌位 · 下一首|▶ 正在播放/g, '').trim();
+  const clean = s => String(s || '').replace(/(?:📌 *)?置顶|(?:⬆ *)?顶歌位 · 下一首|(?:▶ *)?正在播放/g, '').trim();
   const list = (muQ || []).map(x => ({ t:x.t, id:String(x._reqId||''), pin:!!x.pinAt, bump:!!x.bumpAt }));
   return {
     list, names: list.map(x => x.t), pins: list.filter(x => x.pin).length, bumps: list.filter(x => x.bump).length,

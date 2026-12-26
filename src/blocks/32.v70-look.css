@@ -632,3 +632,11 @@ html[data-skin][data-look="mygo"] body .xz-view .dy-hd b::before{display:none!im
   html[data-skin][data-look="mygo"] body .x-tab{flex:0 0 auto!important;white-space:nowrap!important}
   html[data-skin][data-look="mygo"] body .subnav,.xz62-sub,.en-zones,.ansy-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}
 }
+
+/* ---------- 20. 手机 390：MyGO 顶栏收一档（按钮 36→32、间距 6→5、左右 12→8），修掉 390 下 39px 横向溢出 ---------- */
+@media(max-width:430px){
+  html[data-skin][data-look="mygo"] body .hd{gap:5px;padding-left:8px;padding-right:8px}
+  html[data-skin][data-look="mygo"] body .hd .ico-btn,
+  html[data-skin][data-look="mygo"] body .hd .bell,
+  html[data-skin][data-look="mygo"] body .hd .me-chip{height:32px;min-width:32px;width:32px;padding:0}
+}
