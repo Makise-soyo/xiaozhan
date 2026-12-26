@@ -1,4 +1,4 @@
-# soyorin v70.8 ingest queue
+# soyorin v70.9 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v70.8 优化：删自己的片单/收藏条目先直接删行（不再堆删除标记）；空闲轮询 1.5s→3s、隐藏页不轮询；SW v64.10
-https://aka.doubaocdn.com/s/K7XhCgKBtb => @tar
+# v70.9：片单/放映回归测试并入 CI（tools/pw_v70_regress.py）；动态图片补 width/height；PWA 新版本提示条（底部小条·点此刷新）；v70_supabase_ops.sql
+https://aka.doubaocdn.com/s/4h6RaE2p8X => @tar
