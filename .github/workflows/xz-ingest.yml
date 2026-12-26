@@ -34,7 +34,8 @@ jobs:
             dest="$(printf '%s' "${line##*=>}" | xargs)"
             if [ "$dest" = "@tar" ]; then
               # 整包模式：URL 指向一个 .tar.gz（内含 src/ data/ dist/ tools/ README.md sw.js manifest.webmanifest icon-*.png 等，不含 .github/），解压铺到仓库根
-              curl -fL --connect-timeout 20 --max-time 300 --retry 3 --retry-delay 2 -o /tmp/ingest.tar.gz "$url"
+              # 强制 HTTP/1.1 并重试所有错误（CDN 在 HTTP/2 下偶发 curl exit 92）
+              curl -fL --http1.1 --connect-timeout 20 --max-time 300 --retry 5 --retry-all-errors --retry-delay 3 -o /tmp/ingest.tar.gz "$url"
               mkdir -p /tmp/ingest_x
               tar -xzf /tmp/ingest.tar.gz -C /tmp/ingest_x
               echo "  tar top-level:"; ( cd /tmp/ingest_x && find . -maxdepth 2 | sort | head -40 )
@@ -47,7 +48,7 @@ jobs:
               *) echo "refuse dest: $dest"; exit 1 ;;
             esac
             mkdir -p "$(dirname "$dest")"
-            curl -fL --connect-timeout 20 --max-time 300 --retry 3 --retry-delay 2 -o "$dest" "$url"
+            curl -fL --http1.1 --connect-timeout 20 --max-time 300 --retry 5 --retry-all-errors --retry-delay 3 -o "$dest" "$url"
             echo "  $dest  $(wc -c < "$dest") bytes"
           done
 
