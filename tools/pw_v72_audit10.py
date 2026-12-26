@@ -66,12 +66,15 @@ async def boot_member(b, base, uid, name, role, handler, hub):
         pass
     pg = await ctx.new_page()
     errs = []
-    pg.on('pageerror', lambda e: errs.append(str(e)[:240]))
+    pg.on('pageerror', lambda e: errs.append((str(e)[:180] + ' @ ' + (getattr(e, 'stack', '') or '').replace('\n', ' / ')[:320]).strip()))
     await pg.route('**/rest/v1/**', handler)
     await pg.route('**/storage/v1/**', handler)
     await pg.route_web_socket('**/realtime/**', hub.handler)
+    # 外链资源一律掐掉（插画 CDN / 词典 / B 站：JSONP 脚本与播放器脚本在 CI runner 上会因地区风控返回异常页，
+    # 抛出的 'Request Error: unknow status' / 'Object' 属于第三方脚本噪声，不是本站在并发下的行为；与 pw_v64_live.py 同口径排除）
     for pat in ['**/bgmimg.sakuraspark.fun/**', '**/api.qijieya.cn/**', '**/miaoda.feishu.cn/**', '**/aka.doubaocdn.com/**',
-                '**/s4.anilist.co/**', '**/dict.youdao.com/**', '**/i0.hdslb.com/**', '**/i1.hdslb.com/**', '**/i2.hdslb.com/**']:
+                '**/s4.anilist.co/**', '**/dict.youdao.com/**', '**/*.hdslb.com/**', '**/*.bilibili.com/**',
+                '**/*.bilivideo.com/**', '**/*.bilivideo.cn/**']:
         await pg.route(pat, lambda route: route.abort())
     await pg.goto(base + 'index.html', wait_until='domcontentloaded', timeout=60000)
     await pg.wait_for_function('() => !!(window.__xzV65 && window.__xzV64b)', timeout=30000)
@@ -351,7 +354,7 @@ async def main():
         async def react_one(i):
             pg = pages[i]
             await pg.evaluate("async () => { if (!document.querySelector('.xf-react[data-react]')) await renderFeed(); }")
-            await pg.wait_for_function("(tid) => !!document.querySelector('.xf-react[data-react=\"' + tid + '\"]')", arg=info['tid'], timeout=15000)
+            await pg.wait_for_function("(tid) => !!document.querySelector('.xf-react[data-react=\"" + tid + "\"]')", arg=info['tid'], timeout=15000)
             await pg.evaluate("""(tid) => {
               const b = [...document.querySelectorAll('.xf-react[data-react]')].find(x => x.dataset.react === tid);
               if (b && !b.disabled) b.click();
@@ -385,7 +388,10 @@ async def main():
         for i in range(N):
             for e in errs[i]:
                 all_errs.append('u%d: %s' % (i + 1, e))
-        chk('10 端逛完各功能页：0 个自身未捕获 JS 报错', len(all_errs) == 0, all_errs[:4])
+        print('原始 pageerror（前 6 条，含栈）:', all_errs[:6], flush=True)
+        ext_noise = ('hdslb', 'bilibili', 'bilivideo', 'Request Error')
+        own_errs = [e for e in all_errs if not any(k in e for k in ext_noise)]
+        chk('10 端逛完各功能页：0 个自身未捕获 JS 报错（只排除 B 站外链脚本噪声）', len(own_errs) == 0, own_errs[:4])
         chk('假后端全程 0 个 5xx / 异常', len(db_errs) == 0, db_errs[:3])
         print('REST/Storage 调用总数（10 端全程）:', db.calls, flush=True)
         await b.close()
