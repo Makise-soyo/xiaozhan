@@ -4909,7 +4909,7 @@ openAnimeSheet = function(rank){
 /* --- 双主题：Ave Mujica · 暗黑假面人偶 / MyGO!!!!! · 雨后天晴 --- */
 const THEME_KEY = "xz-theme";
 const SKIN_KEY = "xz-skin";
-const SKIN_ORDER = ["mujica", "mygo"];
+const SKIN_ORDER = ["mygo", "mujica"];
 const SKINS = {
   mujica: { name:"Ave Mujica", sub:"暗黑假面人偶", sym:"❦", tag:"MUJICA", colors:["#edd29a","#a31f3c","#14070d"], themeDark:"#080407", darkOnly:true, desc:"暗夜假面舞会 · 8 幅人偶剧场" },
   mygo: { name:"MyGO!!!!!", sub:"雨后天晴", sym:"♪", tag:"MYGO!!!!!", colors:["#ff8fb8","#ffc24d","#5fd0f5"], themeDark:"#eef7fd", darkOnly:false, desc:"雨后天晴 · 20 幅全员手账" }
@@ -4923,10 +4923,10 @@ const XZ_SKIN_SVG = {
   kaguya: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 8l3 4-3 4-3-4z"/></svg>`
 };
 let siteTheme = "dark";
-let siteSkin = "mujica";
+let siteSkin = "mygo";
 function themePref(){ return "dark"; }
 function skinPref(){
-  try{ var s = localStorage.getItem(SKIN_KEY); return (s === "mygo" || s === "mujica") ? s : "mujica"; }catch(e){ return "mujica"; }
+  try{ var s = localStorage.getItem(SKIN_KEY); return (s === "mygo" || s === "mujica") ? s : "mygo"; }catch(e){ return "mygo"; }
 }
 function sysDark(){ return true; }
 function themeBtnHtml(sk){ return XZ_SKIN_SVG[sk || siteSkin] || XZ_SKIN_SVG.dark; }
@@ -4934,7 +4934,7 @@ function applyTheme(){
   siteTheme = "dark";
   if (siteSkin !== "mygo" && siteSkin !== "mujica") siteSkin = skinPref();
   try{ localStorage.setItem(SKIN_KEY, siteSkin); localStorage.setItem(THEME_KEY, "dark"); }catch(e){}
-  const de = document.documentElement, cur = SKINS[siteSkin] || SKINS.mujica;
+  const de = document.documentElement, cur = SKINS[siteSkin] || SKINS.mygo;
   // data-skin 保留 Mujica 桌面布局基座；data-look 决定实际主题皮肤（v66：mygo 走浅色雨后天晴覆盖层）
   de.setAttribute("data-skin", "mujica");
   de.setAttribute("data-look", siteSkin);
@@ -4953,7 +4953,7 @@ function applyTheme(){
   var crest = document.querySelector(".hh-crest"); if (crest) crest.textContent = siteSkin === "mygo" ? "MYGO!!!!!" : "SOYORIN";
   var sub = document.querySelector(".home-sub"); if (sub) sub.textContent = siteSkin === "mygo" ? "迷子でも、一緒に奏でよう · 社交 / 动漫 / 音乐 / 学习都在这里" : "社交 · 动漫 · 音乐 · 学习，四个板块都在这里";
   var foot = document.querySelector(".home-foot"); if (foot) foot.textContent = siteSkin === "mygo" ? "soyorin · 五个迷子与她们的春日乐队" : "soyorin · 只给这几个人看的地方";
-  var ts = document.querySelector("#themeSheet .tskin-sub"); if (ts) ts.textContent = "Ave Mujica 暗黑假面人偶 / MyGO!!!!! 雨后天晴 · 点击切换，立即生效";
+  var ts = document.querySelector("#themeSheet .tskin-sub"); if (ts) ts.textContent = "MyGO!!!!! 雨后天晴 / Ave Mujica 暗黑假面人偶 · 点击切换，立即生效";
   document.querySelectorAll(".ci-hero .ci-hero-tag").forEach(function(el){ el.textContent = siteSkin === "mygo" ? "CINEMA · MyGO 放映厅" : "CINEMA · 假面放映厅"; });
 }
 /* v55：主题锁定 / 轻量模式 / 新手引导 */
@@ -5053,7 +5053,7 @@ function xzGuideMaybeAuto(){
   }, 700);
 }
 function setSkin(skin, silent, force){
-  if (SKIN_ORDER.indexOf(skin) < 0) skin = "mujica";
+  if (SKIN_ORDER.indexOf(skin) < 0) skin = "mygo";
   if (xzSkinLocked && !force && skin !== siteSkin){
     toast("🔒 主题已锁定，先在主题面板底部点「解锁」再切换");
     xzApplyPerf();
@@ -5061,6 +5061,7 @@ function setSkin(skin, silent, force){
   }
   var changed = siteSkin !== skin;
   siteSkin = skin; siteTheme = "dark";
+  try{ localStorage.setItem("xz-skin-choice", "1"); }catch(e){}
   applyTheme();
   if (typeof drawLook === "function" && document.getElementById("lookSec")){ try{ drawLook(); }catch(e){} }
   if (document.getElementById("fortuneSec") && typeof drawFortune === "function"){ try{ drawFortune(); }catch(e){} }
@@ -6221,7 +6222,7 @@ async function drawCheckin(){
 function drawLook(){
   const host = document.getElementById("lookSec");
   if (!host) return;
-  const cur = SKINS[siteSkin] || SKINS.mujica;
+  const cur = SKINS[siteSkin] || SKINS.mygo;
   host.innerHTML = `<div class="look-wrap">
     <div class="dy-hd"><b>主题装扮</b><span>${esc(cur.name)} · ${esc(cur.sub)}</span></div>
     <div class="look-skins">${SKIN_ORDER.map(function(k){

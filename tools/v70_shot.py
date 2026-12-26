@@ -23,7 +23,7 @@ async def main():
         ctx, pg, errs = await boot_user(b, base, '00000000-0000-4000-8000-000000000001', '测试员', 'admin', rest_route_handler(db), mobile=mobile, block=())
         try: await pg.unroute('**/aka.doubaocdn.com/**')
         except Exception: pass
-        await pg.evaluate("(s)=>{try{localStorage.setItem('xz-skin',s)}catch(e){}}", skin)
+        await pg.evaluate("(s)=>{try{localStorage.setItem('xz-skin',s);localStorage.setItem('xz-skin-choice','1')}catch(e){}}", skin)
         await pg.reload(wait_until='domcontentloaded')
         await pg.wait_for_function('() => !!(window.__xzV64 || window.__xzV63)', timeout=30000)
         await pg.evaluate(SKIP_JS)

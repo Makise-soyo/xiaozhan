@@ -65,7 +65,7 @@ async def one(b, base, tab, mobile, db):
         await pg.unroute('**/aka.doubaocdn.com/**')
     except Exception:
         pass
-    await pg.evaluate("() => { try { localStorage.setItem('xz-skin','mygo'); } catch(e){} }")
+    await pg.evaluate("() => { try { localStorage.setItem('xz-skin','mygo'); localStorage.setItem('xz-skin-choice','1'); } catch(e){} }")
     await pg.reload(wait_until='domcontentloaded')
     await pg.wait_for_function('() => !!(window.__xzV64 || window.__xzV63)', timeout=30000)
     await pg.evaluate(SKIP_JS)

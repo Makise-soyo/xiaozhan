@@ -2,7 +2,7 @@
 (function(){
   var el=document.getElementById('mujicaIntro');
   if(!el) return;
-  var introSkin='mujica'; try{ introSkin=document.documentElement.getAttribute('data-look')||localStorage.getItem('xz-skin')||'mujica'; }catch(e){}
+  var introSkin='mygo'; try{ introSkin=document.documentElement.getAttribute('data-look')||localStorage.getItem('xz-skin')||'mygo'; }catch(e){}
   var mygoIntro = introSkin==='mygo';
   if (mygoIntro){
     el.classList.add('mj-intro-mygo');

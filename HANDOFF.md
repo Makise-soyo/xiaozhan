@@ -1,4 +1,4 @@
-# soyorin 交接说明（HANDOFF）· v70.2 交接时点：2026-12-26
+# soyorin 交接说明（HANDOFF）· v70.3 交接时点：2026-12-26
 
 > 给下一位接手这个站点的 AI / 开发者看的说明。读完这份再碰代码。
 
@@ -7,7 +7,7 @@
 soyorin（原「小站」）是站长和朋友的私人动漫站：纯静态 SPA（单个 HTML + 按 tab 拆的懒加载 JS）+ Supabase（Auth / PostgREST / Storage / Realtime），托管在 GitHub Pages。
 - 线上：https://makise-soyo.github.io/xiaozhan/
 - 仓库：https://github.com/Makise-soyo/xiaozhan （公开；`main` 分支）
-- 当前版本 **v70.2**，2026-12-26 上线；线上 `index.html` sha256 前 16 位 `6affb2481466f420`（完整 `6affb2481466f420d17a76badc6a060e2e808cbe9c85b797ce3db65c79b38979`）。MyGO 蓝调时刻；Mujica 视觉仍与 v70.1 相同（v71 留给 Mujica）。
+- 当前版本 **v70.3**，2026-12-26 上线；线上 `index.html` sha256 前 16 位 `16036adec995a375`（完整 `16036adec995a3753c375808a218b4e4b7bc19755edf6068b6c0430cf99e2047`）。MyGO 蓝调时刻，且 v70.3 起默认皮肤为 MyGO；Mujica 视觉仍与 v70.1 相同（v71 留给 Mujica）。
 
 ## 1. 目录地图
 
@@ -80,6 +80,8 @@ python3 tools/v70_shot.py home [--mobile] [--skin mygo|mujica]   # 截图 → _s
 
 **已完成（v70）**：MyGO 皮肤 17 页全部按「深夜放映厅 × 动漫杂志」收敛（`32.v70-look.css` §1–§19：token、统一遮罩、页头两套规则、空状态、二级 Tab 下划线、药丸收 2 档、殿堂前三只染名次、侧栏常去舞台降档、手机 390 修正），模板层清除 30+ 处 emoji/装饰图标，修了「双标题」「♪ 残留」「一起听居中」「聊动漫子 Tab 换行」。
 
+**已完成（v70.3，2026-12-26，MyGO 设为默认）**：新访客和无显式选择的旧访客默认 MyGO；旧版无条件写入的 `xz-skin` 用 `xz-skin-default-mygo-v1` 一次性迁移；`xzSkinLocked=1` 保留锁定主题；主题切换写 `xz-skin-choice=1`。`00.head.js` / `10.main.js` / `09.pre-main.js` 默认值同步；主题面板 MyGO 排第一；截图工具补 choice 标记。验证：build 1,171,793 B / gzip 289,327 / brotli 225,798；`!important` 2392/2400；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15；`tools/pw_v70_3_skin.py` 8/8；multi-10p 本地 Windows SW 注册偶发，功能项通过（CI 见本轮 Actions）。`sw.js` v64.4→v64.5；线上 sha256 前 16 位 `16036adec995a375`。
+
 **已完成（v70.2，2026-12-26，MyGO「蓝调时刻」）**：① 视觉——MyGO 全站 token 换深海蓝（底 `#071422` / 面板 `rgba(9,25,43,.68)` / MyGO 蓝 `#6FB7FF` / 樱粉 `#E86C9C`），主按钮浅蓝实底 `#7CC4F2`；`--xz-grad`/`--accent` 等基础 token 同步蓝调；标题带 `main::before` 加左深右浅蓝调 scrim；音乐四页标题移到带顶避开 Soyo 眼睛；殿堂/学习/放映厅/片单/收藏/爱素文区 hero 加左向蓝调 scrim；动漫资料库标题/筛选/列表左对齐并换蓝调表面。② 手机——≤520 的 display 字号 34→30，音乐标题单行、减少孤儿字；MyGO/Mujica 全 17 页 390 均无横向溢出。③ 验证——build 1,171,557 B / gzip 289,236 / brotli 225,747；`!important` 2392/2400；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15、multi-10p 16/16；Mujica computed style 对照 0 差异（排除花瓣动画/图片加载噪声）；`sw.js` 缓存名 v64.3→v64.4。CI 首轮 multi-10p 因并发下 page 2 的 nowT 行晚到导致 u3 偶发失败，测试补 nowT 基线等待并输出 nowT 后通过（只改测试）。线上 `index.html` sha256 前 16 位 `6affb2481466f420`。
 
 **已完成（v70.1，2026-12-26）**：① CI 修复——Mujica 顶栏 390 恢复「退出」电源图标态（base 的移动端规则被后写规则盖掉，−2px 溢出）；MyGO 顶栏 390 收按钮 36→32 / gap 6→5 / 左右 12→8（−39px 溢出）；更新 v70 去 emoji 后点歌台行文案的测试清洗正则；smoke 12 项内加入「点歌后切走再回音乐页 #muQ2 仍显示」回归。② 样式收口——清理 v67/v68 被 v70 完全覆盖的 330 条声明（−125 `!important`，2514→2389）；v58 清理 37 条无 `!important` 的重复声明。③ 点歌台——v63 `paintQueue` 的 `lastQHtml` 缓存按宿主 `#muQ2` 失效，重进/错误恢复后队列立即重画，修「有时点从头连播才显示歌曲」。④ 验证——build 1,169,635 B / gzip 288,728 / brotli 225,410；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15、multi-10p 16/16；MyGO 17 页与 Mujica 的 computed style 对照 0 差异（排除花瓣动画/图片加载噪声）。
@@ -94,6 +96,6 @@ python3 tools/v70_shot.py home [--mobile] [--skin mygo|mujica]   # 截图 → _s
 
 ## 7. 可直接贴给下一个 AI 的开场白
 
-> 这是 soyorin 小站（https://makise-soyo.github.io/xiaozhan/ ，源码 https://github.com/Makise-soyo/xiaozhan ）。请先读仓库根目录 `HANDOFF.md` 和 `README.md`，再读 `src/template.html` 与 `src/blocks/32.v70-look.css` 头部 token。当前版本 v70.2：线上 `index.html` sha256 前 16 位应为 `6affb2481466f420`。
+> 这是 soyorin 小站（https://makise-soyo.github.io/xiaozhan/ ，源码 https://github.com/Makise-soyo/xiaozhan ）。请先读仓库根目录 `HANDOFF.md` 和 `README.md`，再读 `src/template.html` 与 `src/blocks/32.v70-look.css` 头部 token。当前版本 v70.3：线上 `index.html` sha256 前 16 位应为 `16036adec995a375`。
 > 我的要求：[在这里写你要改什么]。
-> 硬约束：只改 `src/`（不要手改 `dist/`、`index.html`、`.github/`）；只改视觉就只碰 CSS 层和模板文案/图标，不动路由/数据/登录/功能；新样式加在 `32.v70-look.css` 末尾并带 `html[data-skin][data-look="…"]` 作用域；`node src/build.js` 的 `!important` 门禁当前上限 2400（实测 2392），`node tools/arch_check.js` 当前 window 全局 77、main 顶层函数 183，都不要超；改完跑 `node tools/arch_check.js` 和 `python3 tools/pw_v64_smoke.py`（应 PASS 12 / FAIL 0），并用 `python3 tools/v70_shot.py <tab> [--mobile] [--skin mygo|mujica]` 截图目检（1440 桌面 + 390 手机 + 另一皮肤不受影响）。全部通过后把改动清单、截图与回滚方式给我；不要自行改 Supabase 数据库或工作流。
+> 硬约束：只改 `src/`（不要手改 `dist/`、`index.html`、`.github/`）；只改视觉就只碰 CSS 层和模板文案/图标，不动路由/数据/登录/功能；新样式加在 `32.v70-look.css` 末尾并带 `html[data-skin][data-look="…"]` 作用域；`node src/build.js` 的 `!important` 门禁当前上限 2400（实测 2392），`node tools/arch_check.js` 当前 window 全局 77、main 顶层函数 183，都不要超；改完跑 `node tools/arch_check.js` 和 `python3 tools/pw_v64_smoke.py`（应 PASS 12 / FAIL 0），并用 `python3 tools/v70_shot.py <tab> [--mobile] [--skin mygo|mujica]` 截图目检（1440 桌面 + 390 手机 + 另一皮肤不受影响；该工具现在会写 `xz-skin-choice`，`--skin mujica` 才不会被默认迁移覆盖）。全部通过后把改动清单、截图与回滚方式给我；不要自行改 Supabase 数据库或工作流。

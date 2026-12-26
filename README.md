@@ -68,6 +68,11 @@
 
 ## 版本记录
 
+- **v70.3（2026-12-26：默认皮肤改为 MyGO + 旧默认一次性迁移）**：
+  - 新访客首次进入即 MyGO；旧版把默认值无条件写进 `xz-skin`，本轮首次加载做一次性迁移（`xz-skin-default-mygo-v1`），未锁定 / 未显式选择的老访客统一迁到 MyGO；`xzSkinLocked=1` 保留锁定时的选择；用户通过主题面板切换后写 `xz-skin-choice=1`，后续按 `xz-skin` 保持。
+  - 默认值同步：`00.head.js`、`10.main.js`（siteSkin / skinPref / setSkin / fallback）、`09.pre-main.js` 开场；主题面板 MyGO 排第一。截图工具补 `xz-skin-choice`，`--skin mujica` 仍可截。
+  - 回归：build 1,171,793 B / gzip 289,327 / brotli 225,798；`!important` 2392/2400；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15；新增 `tools/pw_v70_3_skin.py` 8/8（新访客默认、旧默认迁移、显式选择 / 锁定保留）；multi-10p 本地功能项通过，Windows 10 并发 SW 注册仍环境性偶发（14/16），CI 以本轮 workflow 为准。
+  - `sw.js` 缓存名 `xz-sw-v64.4`→`xz-sw-v64.5`。线上 `index.html` sha256 前 16 位 `16036adec995a375`。
 - **v70.2（2026-12-26：MyGO「蓝调时刻」视觉改版，Mujica 不动）**：
   - 全站 MyGO token 换深海蓝：底 `#071422` / 面板 `rgba(9,25,43,.68)` / MyGO 蓝 `#6FB7FF` / 樱粉 `#E86C9C`；主按钮改浅蓝实底 `#7CC4F2`，`--xz-grad` / `--accent` 等基础 token 同步蓝调；遮罩变浅（顶部 .26 → 底部 .84），人物插画透出来。
   - 标题安全区：`main::before` 标题带加左深右浅蓝调 scrim；音乐四页（点歌台 / 歌单 / 榜单 / 一起听）标题移到带顶避开 Soyo 眼睛；殿堂 / 学习 / 放映厅 / 片单 / 收藏 / 爱素文区 hero 加左向蓝调 scrim，白字在亮插画上也清楚。

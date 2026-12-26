@@ -37,7 +37,7 @@ async def main():
             await pg.unroute('**/aka.doubaocdn.com/**')
         except Exception as e:
             print('unroute fail', e)
-        await pg.evaluate("(sk) => { try { localStorage.setItem('xz-skin', sk); } catch(e){} }", skin)
+        await pg.evaluate("(sk) => { try { localStorage.setItem('xz-skin', sk); localStorage.setItem('xz-skin-choice','1'); } catch(e){} }", skin)
         await pg.reload(wait_until='domcontentloaded')
         await pg.wait_for_function('() => !!(window.__xzV64 || window.__xzV63)', timeout=30000)
         await pg.evaluate(SKIP_JS)
