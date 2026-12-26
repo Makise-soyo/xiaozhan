@@ -1,7 +1,8 @@
-/* ============ v70 视觉收敛层：深夜放映厅 × 动漫杂志 ============
-   只做视觉：全站 token + 3 个样板页（首页 / 相册 / 聊动漫）。
-   选择器统一以 html[data-skin][data-look="mygo"] 开头（当前深色放映厅皮肤），
-   Mujica 皮肤复用同一套 --xz70-* 刻度（颜色走各自皮肤变量），页级规则后续按同名选择器替换。 */
+/* ============ v70 MyGO 视觉层：深夜放映厅 × 动漫杂志（v70.2 蓝调时刻） ============
+   v70.2 把深灰放映厅换成「MyGO 蓝调时刻」：深海蓝底 + MyGO 蓝/樱粉点缀，
+   标题带/hero 用左深右浅的蓝调 scrim，不让标题压人物脸/眼睛；
+   只做视觉，不改功能/路由/数据。选择器统一以 html[data-skin][data-look="mygo"] 开头，
+   Mujica 皮肤不经过这些规则。 */
 
 /* ---------- 1. Token：字号 6 档 / 行高 / 间距 4 基数 / 圆角 2 档 + 药丸 / 玻璃 64% ---------- */
 html[data-skin]{
@@ -13,19 +14,44 @@ html[data-skin]{
   --xz70-tap:44px;
 }
 html[data-skin][data-look="mygo"]{
-  --xz70-ink-1:#F2F5FA;
-  --xz70-ink-2:rgba(255,255,255,.70);
-  --xz70-ink-3:rgba(255,255,255,.56);
-  --xz70-hair:rgba(255,255,255,.11);
-  --xz70-panel:rgba(14,17,26,.64);
-  --xz70-panel-line:rgba(255,255,255,.10);
-  --xz70-solid-bg:#F2F5FA; --xz70-solid-fg:#0A0E15;
-  --xz70-veil:linear-gradient(180deg,rgba(8,10,15,.40) 0px,rgba(8,10,15,.54) 170px,rgba(8,10,15,.76) 420px,rgba(8,10,15,.86) 100%);
+  --xz70-ink-1:#F1F7FE;
+  --xz70-ink-2:rgba(226,239,251,.80);
+  --xz70-ink-3:rgba(200,220,238,.60);
+  --xz70-hair:rgba(180,214,242,.15);
+  --xz70-panel:rgba(9,25,43,.68);
+  --xz70-panel-line:rgba(165,205,240,.18);
+  --xz70-solid-bg:#7CC4F2; --xz70-solid-fg:#06131D;
+  --xz70-veil:linear-gradient(180deg,rgba(8,25,45,.26) 0px,rgba(8,24,43,.48) 180px,rgba(6,18,34,.72) 420px,rgba(5,14,28,.84) 100%);
+  --xz70-accent:#6FB7FF; --xz70-accent-2:#E86C9C;
+  /* v70.2 蓝调时刻：把 v68 的深色底也拉到蓝调，v68/v67 里走基础 token 的旧组件一起换色 */
+  --paper:#071422; --paper-rgb:7,20,34;
+  --bg:#071422; --card:#0D2035; --surface:rgba(12,28,46,.86); --surface-solid:#0B1D31;
+  --glass:#0B1E32; --glass-rgb:11,30,50;
+  --ink:#EEF6FF; --ink-2:#B9C9DA; --ink-3:#8FA5B8; --ink-rgb:238,246,255;
+  --muted:#B9C9DA; --faint:#8FA5B8; --line:rgba(160,200,235,.17);
+  --accent:#6FB7FF; --accent-rgb:111,183,255; --accent-soft:rgba(111,183,255,.14); --accent2:#6FB7FF;
+  --sakura:#E86C9C; --sakura-rgb:232,108,156; --xz-accent-rgb:111,183,255;
+  --xz-grad:linear-gradient(180deg,#8FD0FF,#5DA9E8);
+  --sky-1:rgba(111,183,255,.10); --sky-2:rgba(111,183,255,.06); --sak-1:rgba(232,108,156,.12);
+  --xz-hd:rgba(7,20,34,.68); --xz-hd-solid:#071422; --xz-bnav:rgba(8,22,38,.68);
+  --xz-chipbg:rgba(11,26,44,.78); --xz-card:#0B1D31; --xz-sheet:#0B1D31; --xz-daily:#0B1D31;
 }
 
 /* ---------- 2. 统一遮罩：上浅下深（内容区压暗，插画只当银幕） ---------- */
 html[data-skin][data-look="mygo"][data-tab]:root{
   background-image:var(--xz70-veil),var(--xz-wall)!important;
+}
+/* ---------- 2.5 v70.2 标题安全区：左深右浅的蓝调 scrim，标题不压人物脸/眼睛 ---------- */
+html[data-skin][data-look="mygo"] body main.xz-view[class]:not(.xz-view-home)::before{
+  background:radial-gradient(110% 150% at 0% 0%,rgba(4,14,28,.94) 0%,rgba(4,14,28,.72) 32%,rgba(4,14,28,.20) 64%,rgba(4,14,28,0) 82%),radial-gradient(110% 150% at 0% 100%,rgba(4,14,28,.90) 0%,rgba(4,14,28,.62) 32%,rgba(4,14,28,.12) 64%,rgba(4,14,28,0) 82%) center/100% 100% no-repeat!important;
+}
+/* 音乐四页共用 Soyo 近景：标题放到带顶，避开眼睛；scrim 只在左上，人物脸留给画面 */
+html[data-skin][data-look="mygo"] body main.xz-view[class]:not(.xz-view-home).xz-view-music::before,
+html[data-skin][data-look="mygo"] body main.xz-view[class]:not(.xz-view-home).xz-view-musiclib::before,
+html[data-skin][data-look="mygo"] body main.xz-view[class]:not(.xz-view-home).xz-view-musicrank::before,
+html[data-skin][data-look="mygo"] body main.xz-view[class]:not(.xz-view-home).xz-view-musicroom::before{
+  align-items:flex-start!important;
+  background:radial-gradient(110% 150% at 0% 0%,rgba(4,14,28,.94) 0%,rgba(4,14,28,.72) 32%,rgba(4,14,28,.20) 64%,rgba(4,14,28,0) 82%) center/100% 100% no-repeat!important;
 }
 
 /* ---------- 3. 样板页 A：首页 ---------- */
@@ -223,6 +249,7 @@ html[data-skin][data-look="mygo"] body .sub-btn.on::after{content:"";position:ab
 
 /* ---------- 6. 手机 390：标题收一档，触控不低于 36（次要）/ 40（主操作） ---------- */
 @media(max-width:520px){
+  html[data-skin][data-look="mygo"]{--xz70-fs-display:30px}
   html[data-skin][data-look="mygo"] body .xz-view-home .home-hero h2{font-size:31px!important}
   html[data-skin][data-look="mygo"] body main.xz-view-album::before,
   html[data-skin][data-look="mygo"] body main.xz-view-wall::before{font-size:30px!important}
@@ -241,7 +268,7 @@ html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-v
 html[data-skin][data-look="mygo"] body main.xz-view:not(.xz-view-home):not(.xz-view-anime):not(.xz-view-topics):not(.xz-view-english) .topbar p.cnt{
   font-size:var(--xz70-fs-meta)!important;color:var(--xz70-ink-2)!important;margin:0!important;
 }
-html[data-skin][data-look="mygo"] body main.xz-view[class]:not(.xz-view-home):not(.xz-view-anime):not(.xz-view-topics):not(.xz-view-english):not(.xz-view-cinema):not(.xz-view-cinelib):not(.xz-view-cinefav):not(.xz-view-ansy)::before{
+html[data-skin][data-look="mygo"] body main.xz-view[class]:not(.xz-view-home):not(.xz-view-topics):not(.xz-view-english):not(.xz-view-cinema):not(.xz-view-cinelib):not(.xz-view-cinefav):not(.xz-view-ansy)::before{
   font-size:var(--xz70-fs-display)!important;letter-spacing:.04em!important;height:124px;
 }
 /* 自带 hero 的页面（殿堂 / 学习 / 放映厅 / 片单 / 收藏 / 爱素文区）：不再重复一层 data-hero 横幅 */
@@ -427,7 +454,7 @@ html[data-skin][data-look="mygo"] body .xz-view-cinefav .ci-lib-top,
 html[data-skin][data-look="mygo"] body .xz-view-ansy .ansy-hero,
 html[data-skin][data-look="mygo"] body .xz-view-topics .hall-hero,
 html[data-skin][data-look="mygo"] body .xz-view-english .en-hero{
-  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:linear-gradient(90deg,rgba(4,14,28,.82) 0%,rgba(4,14,28,.55) 42%,rgba(4,14,28,.18) 70%,rgba(4,14,28,0) 100%)!important;border:0!important;border-radius:0!important;box-shadow:none!important;
   padding:6px 0 18px!important;margin:0!important;text-align:left!important;min-height:0!important;
 }
 html[data-skin][data-look="mygo"] body .xz-view-cinema .ci-hero-deco,
