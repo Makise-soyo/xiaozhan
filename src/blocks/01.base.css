@@ -1002,6 +1002,10 @@ html[data-theme="dark"] .xf-item{box-shadow:none}
 .mu-hint{font-size:12px;color:var(--muted);line-height:1.7;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .mu-row{display:flex;align-items:center;gap:10px;padding:9px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
 .mu-row img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:#eee}
+.mu-res .mu-row{display:flex!important}
+.mu-res:not(.mu-exp) .mu-row-x{display:none!important}
+.mu-more{display:block;width:100%;margin:2px 0 10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.4;cursor:pointer}
+.mu-more:hover{color:var(--ink);border-color:var(--accent)}
 .mu-t{flex:1;min-width:0}
 .mu-t b{display:block;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mu-t span{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

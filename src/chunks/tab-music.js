@@ -878,9 +878,13 @@ function muNext(){
   return true;
 }
 
-/* ---------- 搜索：vkeys（网易云 ID） → meting → iTunes 试听 ---------- */
+/* ---------- 搜索：vkeys 与 meting 同时查（谁快先用谁，慢的回来再补更多），都失败再 iTunes 试听 ---------- */
+const MU_SEARCH_VIS = 8;
+function muSearchFetch(url, ms){
+  return muTimeout(fetch(url, { cache: "no-store" }), ms || 5000);
+}
 async function muSearchVkeys(q){
-  const r = await fetch("https://api.vkeys.cn/v2/music/netease?word=" + encodeURIComponent(q), { cache: "no-store" });
+  const r = await muSearchFetch("https://api.vkeys.cn/v2/music/netease?word=" + encodeURIComponent(q), 4500);
   if (!r.ok) throw new Error("HTTP " + r.status);
   const d = await r.json();
   const arr = (d.data || []).filter(x => x && x.id);
@@ -888,7 +892,7 @@ async function muSearchVkeys(q){
   return arr.map(x => ({ kind: "nc", id: String(x.id), t: x.song || "", a: x.singer || "", art: String(x.cover || x.pic || "").replace(/^http:\/\//i, "https://"), alb: x.album || "" }));
 }
 async function muSearchMeting(q){
-  const r = await fetch(MU_PROXY + "?server=netease&type=search&id=" + encodeURIComponent(q), { cache: "no-store" });
+  const r = await muSearchFetch(MU_PROXY + "?server=netease&type=search&id=" + encodeURIComponent(q), 5000);
   if (!r.ok) throw new Error("HTTP " + r.status);
   const d = await r.json();
   const arr = (Array.isArray(d) ? d : []).filter(x => x && x.url);
@@ -901,13 +905,58 @@ async function muSearchMeting(q){
   }).filter(x => x && x.t);
 }
 async function muSearchItunes(q){
-  const u = "https://itunes.apple.com/search?term=" + encodeURIComponent(q) + "&country=jp&media=music&limit=12";
+  const u = "https://itunes.apple.com/search?term=" + encodeURIComponent(q) + "&country=jp&media=music&limit=25";
   let d = null;
-  try{ const r = await fetch(u, { cache: "no-store" }); d = await r.json(); }
+  try{ const r = await muSearchFetch(u, 5000); d = await r.json(); }
   catch(e){ d = await muJsonp(u); }
   const list = (d.results || []).filter(x => x.previewUrl && x.kind === "song");
   if (!list.length) throw new Error("empty");
   return list.map(x => ({ kind: "itunes", t: x.trackName, a: x.artistName, art: (x.artworkUrl100 || "").replace("100x100", "200x200"), url: x.previewUrl }));
+}
+function muSearchKey(x){
+  const id = (x && (x.id || x.url)) || (((x && x.t) || "") + "|" + ((x && x.a) || ""));
+  return String((x && x.kind) || "") + ":" + String(id).toLowerCase();
+}
+function muSearchRowHtml(x, i){
+  return `<div class="mu-row${i >= MU_SEARCH_VIS ? " mu-row-x" : ""}">
+        <div class="mu-art">${x.art ? `<img src="${esc(x.art)}" width="40" height="40" alt="" loading="lazy">` : "♪"}</div>
+        <div class="mu-t"><b>${esc(x.t)}</b><span>${esc(x.a)}${muCountChip(x)}</span></div>
+        ${muLikeBtn(x)}
+        <button class="mu-play" data-i="${i}">▶</button>
+        <button class="mu-add" data-i="${i}">点歌</button>
+      </div>`;
+}
+function muBindSearchRows(box, data){
+  box.querySelectorAll(".mu-play").forEach(b => b.onclick = () => muPlayItem(data[+b.dataset.i]));
+  box.querySelectorAll(".mu-add").forEach(b => b.onclick = () => muAdd(data[+b.dataset.i], b));
+  muBindLikes(box);
+}
+function muSearchMoreSync(box, n){
+  if (!box) return;
+  let more = box.querySelector(".mu-more");
+  if (n <= MU_SEARCH_VIS){ if (more) more.remove(); return; }
+  if (!more){
+    more = document.createElement("button");
+    more.type = "button";
+    more.className = "mu-more";
+    box.appendChild(more);
+    more.onclick = () => {
+      const on = box.classList.toggle("mu-exp");
+      muSearchMoreSync(box, (window.__muData || []).length);
+      if (on && more.scrollIntoView) more.scrollIntoView({ block: "nearest" });
+    };
+  }
+  more.textContent = box.classList.contains("mu-exp") ? "收起 ▴" : `展开全部 ${n} 首 ▾`;
+}
+function muRenderSearchResults(data, src, cached){
+  const box = document.getElementById("muRes");
+  if (!box || !data) return;
+  window.__muData = data;
+  box.classList.remove("mu-exp");
+  box.innerHTML = `<div class="mu3-tip">${cached ? "⚡ 缓存结果 · " : ""}共 ${data.length} 首 · ${src === "完整" ? "点「点歌」直接放<b>整首</b>" : "点歌放 30 秒试听（搜索源降级了）"}</div>` +
+    `<div class="mu-rows">` + data.map((x, i) => muSearchRowHtml(x, i)).join("") + `</div>`;
+  muSearchMoreSync(box, data.length);
+  muBindSearchRows(box, data);
 }
 
 async function muAddBili(bi, raw, title, btn){
@@ -947,37 +996,55 @@ async function muSearch(q){
     return;
   }
   const seq = ++muSearchSeq;
-  box.innerHTML = `<div class="mu-hint">搜索中…<small>（搜索过一次会缓存，下次瞬发）</small></div>`;
-  let data = null, src = "";
-  try{ data = await muSearchVkeys(q); src = "完整"; }catch(e1){}
+  box.innerHTML = `<div class="mu-hint">搜索中…<small>（多个音源同时查，谁快先用谁；搜过一次会缓存，下次瞬发）</small></div>`;
+  const vkP = muSearchVkeys(q).then(d => ({ d, src: "完整", from: "vkeys" }));
+  const mtP = muSearchMeting(q).then(d => ({ d, src: "完整", from: "meting" }));
+  const racers = [vkP, mtP];
+  const race = new Promise((resolve, reject) => {
+    let fail = 0;
+    racers.forEach(p => p.then(resolve, () => { if (++fail >= racers.length) reject(new Error("all")); }));
+  });
+  let got = null;
+  try{ got = await race; }catch(e){}
   if (seq !== muSearchSeq) return;
-  if (!data){ try{ data = await muSearchMeting(q); src = "完整"; }catch(e2){} }
+  if (!got){
+    try{ got = { d: await muSearchItunes(q), src: "试听", from: "itunes" }; }catch(e){}
+  }
   if (seq !== muSearchSeq) return;
-  if (!data){ try{ data = await muSearchItunes(q); src = "试听"; }catch(e3){} }
-  if (seq !== muSearchSeq) return;
-  if (!data){
+  if (!got || !got.d || !got.d.length){
     box.innerHTML = `<div class="mu-hint">没搜到，或者搜索服务暂时不通。换个关键词（日文原名/罗马音）再试，稍后再点一次搜索。</div>`;
     return;
   }
+  const data = got.d.slice();
+  const src = got.src;
   muCachePut(q, data, src);
   muHistPush(q);
   muRenderSearchResults(data, src, false);
-}
-function muRenderSearchResults(data, src, cached){
-  const box = document.getElementById("muRes");
-  if (!box || !data) return;
-  window.__muData = data;
-  box.innerHTML = `<div class="mu3-tip">${cached ? "⚡ 缓存结果 · " : ""}${src === "完整" ? "点「点歌」直接放<b>整首</b>" : "点歌放 30 秒试听（搜索源降级了）"}</div>` +
-    data.map((x, i) => `<div class="mu-row">
-        <div class="mu-art">${x.art ? `<img src="${esc(x.art)}" width="40" height="40" alt="" loading="lazy">` : "♪"}</div>
-        <div class="mu-t"><b>${esc(x.t)}</b><span>${esc(x.a)}${muCountChip(x)}</span></div>
-        ${muLikeBtn(x)}
-        <button class="mu-play" data-i="${i}">▶</button>
-        <button class="mu-add" data-i="${i}">点歌</button>
-      </div>`).join("");
-  box.querySelectorAll(".mu-play").forEach(b => b.onclick = () => muPlayItem(data[+b.dataset.i]));
-  box.querySelectorAll(".mu-add").forEach(b => b.onclick = () => muAdd(data[+b.dataset.i], b));
-  muBindLikes(box);
+  // 另一个音源稍后返回：把多出来的歌去重后补到列表尾部并更新「展开」按钮，不打断当前浏览
+  const mergeExtra = r => {
+    if (seq !== muSearchSeq || !r || r.from === got.from) return;
+    const seen = new Set(data.map(muSearchKey));
+    const before = data.length;
+    (r.d || []).forEach(x => {
+      if (!x) return;
+      const k = muSearchKey(x);
+      if (seen.has(k)) return;
+      seen.add(k);
+      data.push(x);
+    });
+    if (data.length === before) return;
+    muCachePut(q, data, src);
+    const cur = document.getElementById("muRes");
+    if (!cur || !cur.querySelector(".mu-rows")) return;
+    const rows = cur.querySelector(".mu-rows");
+    const start = rows.children.length;
+    rows.insertAdjacentHTML("beforeend", data.slice(start).map((x, k) => muSearchRowHtml(x, start + k)).join(""));
+    muBindSearchRows(cur, data);
+    const tip = cur.querySelector(".mu3-tip");
+    if (tip) tip.innerHTML = tip.innerHTML.replace(/^共 \d+ 首/, "共 " + data.length + " 首");
+    muSearchMoreSync(cur, data.length);
+  };
+  racers.forEach(p => p.then(r => { mergeExtra(r); }, () => {}));
 }
 
 /* ---------- 点歌 ---------- */
