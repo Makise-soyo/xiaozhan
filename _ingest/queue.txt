@@ -1,4 +1,4 @@
-# soyorin v70.6 ingest queue (retry 2, http1.1)
+# soyorin v70.6 ingest queue (sw cache bump)
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v70.6 修复「删不掉视频片单/收藏」：tab-cinema.js 删除失败不再假报成功 + 删除标记查询失败保留旧标记（不含 .github/）
-https://aka.doubaocdn.com/s/jbbKnu64uQ => @tar
+# 仅更新 sw.js 缓存版本 v64.8，让已装 PWA 的浏览器丢掉旧 data/tab-cinema.js 缓存
+https://aka.doubaocdn.com/s/UPetTQBUVY => @tar
