@@ -2,7 +2,7 @@ name: xz-ci
 
 # soyorin 的 CI 门禁（v65）：
 #   build-gate  : 构建 dist/xz_v65.html → 架构门禁（XZ.core / window 全局基线）→ 产物语法/标记自检
-#   e2e         : 结构冒烟 / PWA + 通知 / 手机端 390px / Realtime 通知链路 / 片单·放映 v70 回归 / 音乐搜索 v71 回归（6 套 Playwright）
+#   e2e         : 结构冒烟 / PWA + 通知 / 手机端 390px / Realtime 通知链路 / 片单·放映 v70 回归 / 音乐搜索 v71 回归 / 全站 10 人并发 v72 审计（7 套 Playwright）
 #   multi-10p   : 10 人并发实测（Realtime 订阅 × 10 / 并发点歌不打断 / 顶歌清除 10 端收敛 / 通知隔离）
 #   live-check  : 线上只读实测（只在手动 workflow_dispatch 勾选 live 时跑，不写任何数据）
 #
@@ -134,6 +134,8 @@ jobs:
         run: bash tools/ci_run.sh tools/pw_v70_regress.py regress
       - name: 音乐搜索 v71 回归（16 项：多源并发提速 / 迟到合并去重 / 展开按钮 / 降级 iTunes / 缓存）
         run: bash tools/ci_run.sh tools/pw_v71_search.py search
+      - name: 全站 10 人并发 v72 审计（23 项：评分/看过/集数、上传/点赞/签到、留言墙、放映厅跟播/弹幕/结束、播放计数、动态表态）
+        run: bash tools/ci_run.sh tools/pw_v72_audit10.py audit10
       - name: 失败时上传截图
         if: failure()
         uses: actions/upload-artifact@v4
