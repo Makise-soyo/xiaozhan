@@ -68,6 +68,10 @@
 
 ## 版本记录
 
+- **v70.5（2026-12-26：MyGO 开屏动画「雨后天晴」2.6s，仅 MyGO）**：
+  - 选中方案 A：全屏本地 MyGO 主视觉 `mygo-gallery-01.webp`；深蓝雨幕 → 画面由暗到亮 → 光从左上扫过 + 五色点依次点亮 → 标题 `迷子でも、一緒に奏でよう` / `欢迎来到 MyGO!!!!! 的世界`；2.6s 后淡出。
+  - 仅当 `data-look=mygo` 注入新开屏；Mujica 旧开屏保留。保留跳过（`♪ 进入雨后天晴`）、`prefers-reduced-motion`、每会话一次、图片 `data-xz-fb` 本地 fallback；使用 CSS + 本地图，无视频。
+  - 验证：build 1,180,734 B / gzip 291,699 / brotli 227,379；`!important` 2394/2400；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15、skin 8/8；本地 multi-10p 15/16（Windows SW 注册环境性偶发）；`sw.js` v64.7。线上 `index.html` sha256 前 16 位 `b185eb327e616316`。
 - **v70.4（2026-12-26：MyGO 主视觉本地化 + 首页首屏 CTA 精简，仅 MyGO）**：
   - MyGO 资产本地化：新增 `assets/img/mygo-home.webp`（首页/动漫/成员背景）、`mygo-album.webp`（相册/聊动漫/动态/英语背景）、`mygo-gallery-01..06/09.webp`（MyGO 春日相册前 6 张 + 主视觉第 9 张）、`mygo-fallback.webp`；`10.main.js` / `09.pre-main.js` / v67 / v68 的背景引用改本地；开屏图、相册卡、远端剩余 MyGO 图带 `data-xz-fb=1` + `onerror` 回 `mygo-fallback`；首页/相册背景根层加蓝调渐变兜底。站点成员相册照片仍走 Supabase（不搬仓库）。
   - 首页精简（仅 MyGO）：hero 加首屏 CTA `▶ 开一场 / ♪ 去点歌`（唯一实底主操作）；live 卡空闲态只做状态条、按钮隐藏，直播态按钮降为描边；快捷入口条移到入口瓦片后；MyGO 相册移到运势签/签到之后；精简态隐藏运势签；`完整首页` 仍能看到相册/运势签/资源/殿堂。

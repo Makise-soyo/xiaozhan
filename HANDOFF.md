@@ -1,4 +1,4 @@
-# soyorin 交接说明（HANDOFF）· v70.4 交接时点：2026-12-26
+# soyorin 交接说明（HANDOFF）· v70.5 交接时点：2026-12-26
 
 > 给下一位接手这个站点的 AI / 开发者看的说明。读完这份再碰代码。
 
@@ -7,7 +7,7 @@
 soyorin（原「小站」）是站长和朋友的私人动漫站：纯静态 SPA（单个 HTML + 按 tab 拆的懒加载 JS）+ Supabase（Auth / PostgREST / Storage / Realtime），托管在 GitHub Pages。
 - 线上：https://makise-soyo.github.io/xiaozhan/
 - 仓库：https://github.com/Makise-soyo/xiaozhan （公开；`main` 分支）
-- 当前版本 **v70.4**，2026-12-26 上线；线上 `index.html` sha256 前 16 位 `01f1fc8016d2b89c`（完整 `01f1fc8016d2b89c130cd336bcf17228f84dd29332bbb6606edaf9e6754d7a90`）。MyGO 蓝调时刻；v70.3 起默认皮肤 MyGO；v70.4 本地化 MyGO 主视觉 / 首页首屏 CTA；Mujica 视觉仍与 v70.1 相同（v71 留给 Mujica）。开屏动画本体待选（方案见 README / 本轮回复）。
+- 当前版本 **v70.5**，2026-12-26 上线；线上 `index.html` sha256 前 16 位 `b185eb327e616316`（完整 `b185eb327e616316697f1a12b7edba484584f5139360f036b20e5b74ccaba68b`）。MyGO 蓝调时刻；v70.3 起默认皮肤 MyGO；v70.4 本地化 MyGO 主视觉 / 首页首屏 CTA；v70.5 开屏方案 A「雨后天晴」已实装；Mujica 视觉与旧开屏保持原样（v71 留给 Mujica）。
 
 ## 1. 目录地图
 
@@ -80,6 +80,8 @@ python3 tools/v70_shot.py home [--mobile] [--skin mygo|mujica]   # 截图 → _s
 
 **已完成（v70）**：MyGO 皮肤 17 页全部按「深夜放映厅 × 动漫杂志」收敛（`32.v70-look.css` §1–§19：token、统一遮罩、页头两套规则、空状态、二级 Tab 下划线、药丸收 2 档、殿堂前三只染名次、侧栏常去舞台降档、手机 390 修正），模板层清除 30+ 处 emoji/装饰图标，修了「双标题」「♪ 残留」「一起听居中」「聊动漫子 Tab 换行」。
 
+**已完成（v70.5，2026-12-26，MyGO 开屏「雨后天晴」2.6s）**：站长在 A/B/C/D 中选 A。仅在 `data-look=mygo` 下注入新的全屏开屏：本地 `mygo-gallery-01.webp` + 深蓝雨幕 → 由暗到亮 → 左上光扫 + 五色点 → 标题 `迷子でも、一緒に奏でよう` / `欢迎来到 MyGO!!!!! 的世界`；`schedule` 2.6s 后由 JS 淡出，保留跳过（`♪ 进入雨后天晴`）、`prefers-reduced-motion`、每会话一次、图片 `data-xz-fb` fallback；Mujica 旧开屏不动。验证：build 1,180,734 B / gzip 291,699 / brotli 227,379；`!important` 2394/2400；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15、skin 8/8；本地 multi-10p 15/16（Windows SW 注册环境性偶发）；`sw.js` v64.7；线上 sha 前 16 位 `b185eb327e616316`。
+
 **已完成（v70.4，2026-12-26，MyGO 主视觉本地化 + 首页首屏 CTA）**：① 本地化——`mygo-home.webp` / `mygo-album.webp` / `mygo-gallery-01..06/09.webp` / `mygo-fallback.webp`；开屏、相册卡、远端 MyGO 图带 `data-xz-fb=1` + `onerror` 回本地 fallback；首页/相册背景根层加蓝调渐变兜底；成员相册照片仍走 Supabase。② 首页精简（仅 MyGO）——hero 加 `开一场 / 去点歌` 唯一实底 CTA；空闲 live 卡只做状态条；快捷入口条移到瓦片后；MyGO 相册移到运势签/签到之后；精简态隐藏运势签；完整首页仍可见。③ 验证——build 1,173,170 B / gzip 289,716 / brotli 226,093；`!important` 2394/2400；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15、skin 8/8；首屏 390 CTA 可见；fallback 首图回 `mygo-fallback.webp`；`v70_shot --skin mujica` 首页正常；`sw.js` v64.6。开屏动画本体尚未更换，A/B/C/D 方案待站长选。
 
 **已完成（v70.3，2026-12-26，MyGO 设为默认）**：新访客和无显式选择的旧访客默认 MyGO；旧版无条件写入的 `xz-skin` 用 `xz-skin-default-mygo-v1` 一次性迁移；`xzSkinLocked=1` 保留锁定主题；主题切换写 `xz-skin-choice=1`。`00.head.js` / `10.main.js` / `09.pre-main.js` 默认值同步；主题面板 MyGO 排第一；截图工具补 choice 标记。验证：build 1,171,793 B / gzip 289,327 / brotli 225,798；`!important` 2392/2400；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15；`tools/pw_v70_3_skin.py` 8/8；multi-10p 本地 Windows SW 注册偶发，功能项通过（CI 见本轮 Actions）。`sw.js` v64.4→v64.5；线上 sha256 前 16 位 `16036adec995a375`。
@@ -98,6 +100,6 @@ python3 tools/v70_shot.py home [--mobile] [--skin mygo|mujica]   # 截图 → _s
 
 ## 7. 可直接贴给下一个 AI 的开场白
 
-> 这是 soyorin 小站（https://makise-soyo.github.io/xiaozhan/ ，源码 https://github.com/Makise-soyo/xiaozhan ）。请先读仓库根目录 `HANDOFF.md` 和 `README.md`，再读 `src/template.html` 与 `src/blocks/32.v70-look.css` 头部 token。当前版本 v70.4：线上 `index.html` sha256 前 16 位应为 `01f1fc8016d2b89c`。
+> 这是 soyorin 小站（https://makise-soyo.github.io/xiaozhan/ ，源码 https://github.com/Makise-soyo/xiaozhan ）。请先读仓库根目录 `HANDOFF.md` 和 `README.md`，再读 `src/template.html` 与 `src/blocks/32.v70-look.css` 头部 token。当前版本 v70.5：线上 `index.html` sha256 前 16 位应为 `b185eb327e616316`。
 > 我的要求：[在这里写你要改什么]。
 > 硬约束：只改 `src/`（不要手改 `dist/`、`index.html`、`.github/`）；只改视觉就只碰 CSS 层和模板文案/图标，不动路由/数据/登录/功能；新样式加在 `32.v70-look.css` 末尾并带 `html[data-skin][data-look="…"]` 作用域；`node src/build.js` 的 `!important` 门禁当前上限 2400（实测 2394），`node tools/arch_check.js` 当前 window 全局 77、main 顶层函数 183，都不要超；改完跑 `node tools/arch_check.js` 和 `python3 tools/pw_v64_smoke.py`（应 PASS 12 / FAIL 0），并用 `python3 tools/v70_shot.py <tab> [--mobile] [--skin mygo|mujica]` 截图目检（1440 桌面 + 390 手机 + 另一皮肤不受影响；该工具现在会写 `xz-skin-choice`，`--skin mujica` 才不会被默认迁移覆盖）。全部通过后把改动清单、截图与回滚方式给我；不要自行改 Supabase 数据库或工作流。
