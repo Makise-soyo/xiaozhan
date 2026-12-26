@@ -190,12 +190,14 @@ async def main():
 
         # 顶歌：u3 顶 歌E → u4 顶 歌H（歌E 被顶掉清除）
         print('--- 阶段 B2：顶歌 / 被顶清除 在 10 端收敛', flush=True)
+        # 10 端并发时 page 2 的「正在播放」行偶尔比队列晚一步；先等基线，再测 bump 不扰动正在播放
+        await pywait(lambda: qs(pages[2])['nowT'] == '歌A', 15)
         rid = {x['t']: x['id'] for x in s1b['list']}
         lat = await pages[2].evaluate("(rid) => { const t0 = performance.now(); window.__xzV63.api.bump(rid); return performance.now() - t0; }", rid['歌E'])
         # 本地乐观更新必须同步生效（<50ms）；之后服务端写库是异步的，下面按条件等
         s3 = await qs(pages[2])
         chk('u3 顶《歌E》：本地瞬发（<50ms，同步生效）→ 歌E 成顶歌位、排到队首', lat < 50 and s3['bumps'] == 1 and s3['rowsT'][0] == '歌E' and s3['nowT'] == '歌A',
-            {'lat': round(lat, 2), 'rowsT': s3['rowsT'], 'bumps': s3['bumps']})
+            {'lat': round(lat, 2), 'rowsT': s3['rowsT'], 'bumps': s3['bumps'], 'nowT': s3['nowT']})
         await pywait(lambda: db_status('歌E')[1], 4)   # 等服务端把 歌E 的 bumpAt 写进去
         await pages[3].evaluate("(rid) => window.__xzV63.api.bump(rid)", rid['歌H'])
         # 本地：歌H 立刻到顶歌位、歌E 立刻消失（乐观）；服务端：歌E 写 done、歌H 写 bumpAt（异步链，按条件等）

@@ -74,6 +74,7 @@
   - 动漫资料库：标题 / 副标题 / 筛选 / 列表改左对齐，搜索条 / chip / 榜单行换蓝调表面；四个音乐页同一标题规则。
   - 手机 ≤520：display 字号 34→30，音乐标题单行、减少孤儿字；MyGO / Mujica 全 17 页 390 无横向溢出。
   - 回归：build 1,171,557 B / gzip 289,236 / brotli 225,747；`!important` 2392/2400；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15、multi-10p 16/16；Mujica computed style 对照 0 差异（排除花瓣动画 / 图片加载噪声）；`sw.js` 缓存名 `xz-sw-v64.3`→`xz-sw-v64.4`。线上 `index.html` sha256 前 16 位 `6affb2481466f420`。
+  - CI 备注：首轮 `multi-10p` 因并发下 page 2 的「正在播放」行偶发晚到，u3 的 nowT 断言失败（本地同条件 u3 通过）；`tools/pw_v65_multi.py` 在 bump 前补 nowT 基线等待并把 nowT 写进失败详情，后续 CI 通过。只改测试，不改站点代码；本地 Windows 10 并发 SW 注册仍有环境性偶发失败。
 - **v70.1（2026-12-26：CI 修复 + 样式收口 + 点歌台重进修复，不改 Mujica 视觉）**：
   - 手机 390：Mujica 顶栏恢复「退出」电源图标态（base 的移动端规则被后写规则覆盖，修 2px 横向溢出）；MyGO 顶栏按钮 36→32 / gap 6→5 / 左右 12→8（修 39px 溢出）；CI 手机 5/5。
   - 测试：v70 去掉点歌台行文案里的 emoji 后，pwa/mobile/multi/smoke 的 textContent 清洗兼容有/无 emoji；`pw_v64_smoke.py` 的 12 项内加「点歌后切走再回音乐页 #muQ2 仍显示」回归（不新增检查项）。
