@@ -1,4 +1,5 @@
 # soyorin v71.0 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
 # v71.0：音乐搜索多源并发提速（不再死等 vkeys）+ 迟到源合并去重 + 展开按钮（默认 8 首）+ 修复手机端搜索行竖排 + pw_v71_search 回归进 CI（sw v64.12）
+# note (2026-12-27): tar 已入库（tools/pw_v71_search.py 已在 main），此行仅用于重触 CI 验证 e2e
 https://aka.doubaocdn.com/s/4nEPzkEUhx => @tar
