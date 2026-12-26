@@ -1,4 +1,4 @@
-# soyorin v70.6 ingest queue (sw cache bump)
+# soyorin v70.7 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# 仅更新 sw.js 缓存版本 v64.8，让已装 PWA 的浏览器丢掉旧 data/tab-cinema.js 缓存
-https://aka.doubaocdn.com/s/UPetTQBUVY => @tar
+# v70.7：放映状态写入校验 + 失败明确报错；结束放映本机记住已关闭（刷新不再被旧状态拉回）；删除失败提示带具体原因；SW v64.9
+https://aka.doubaocdn.com/s/oNgskPxBod => @tar
