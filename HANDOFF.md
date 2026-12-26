@@ -112,3 +112,29 @@ python3 tools/v70_shot.py home [--mobile] [--skin mygo|mujica]   # 截图 → _s
   1. **删除先硬删行**：`ciListSoftDel`/`ciFavDel` 先 `ciHardDelRow()`（自己的/管理员的条目 RLS 允许删），删得掉就不写 `xz_cinema_del`/`xz_cinema_favdel` 标记；删不掉（别人的行）再回退写标记。防止 requests 表里「死行 + 标记」堆积把最新 150 行的窗口占满。
   2. **空闲轮询降频**：`ciPoll` / `muLivePoll` 在页面隐藏时不轮询（回到前台由 `visibilitychange` 立即补一拍）；空闲 ≥30s（无放映、无广播、无操作）时从 1.5s 降到 3s 一次；有放映/任何广播/本地操作立即复位 1.5s。`ciListFetch` 兜底刷新空闲时 2.5s → 8s（别人增删仍靠实时广播 `force` 立即刷新）。
   - 验证：`tools/pw_v64_smoke.py` 12/12；`test_v707.py` 全过；`test_v708.py` 4/4（硬删不写标记 / RLS 拦截回退标记 / 全拒时还原+报错 / 活跃 1.5s·空闲 3s·隐藏 0 次轮询）；`sw.js` v64.10。
+
+## 9. v70.9（2026-12-26，稳定性测试入 CI + 小优化打包）
+
+- **回归测试进 CI**：新增 `tools/pw_v70_regress.py`（13 项，假后端）：删自己片单硬删不写标记 / 删别人的行回退删除标记（含收藏 favdel）/ 全拒时还原条目+带 42501 错误提示 / 结束放映正常不复活 / stop 写入被拒时弹「结束没写进服务器…」且刷新后同一场也不复活 / 空闲轮询降频（活跃 1.5s、空闲 3s、隐藏 0 次）/ 新版本提示条（弹出、✕ 关闭、点刷新）。已接入 `.github/workflows/xz-ci.yml` 的 e2e job（`bash tools/ci_run.sh tools/pw_v70_regress.py regress`）。
+- **图片宽高**：模板/分块里所有动态渲染的 `<img>` 补了 `width/height`（影院封面 320×180、专辑封面 40×40、相册 300×300、动画封面 300×400 等，按各自容器比例），减少弱网图片加载时的布局抖动；容器本来就有固定宽高/比例，CSS 不受影响。
+- **PWA 新版本提示条**：`src/blocks/29.v64b.js` 里原先 SW 更新只弹一句会消失的 toast（带 ✨）→ 改为底部居中小条「有新版本 · 点此刷新 · ✕」：点刷新才 `location.reload()`，✕ 关闭；除 `updatefound` 外还监听 `controllerchange`（旧 SW 被新 SW 接管时也会提示；首次安装不提示）。手机 ≤979px 自动抬高到底部 5 格导航上方。公开入口 `XZ.pwa.showUpdate()`。`sw.js` v64.11。
+- **Supabase 清理 SQL**：仓库根 `v70_supabase_ops.sql`（可重复执行，不删业务数据）：盘点各 kind 行数/字节 → 删 7 天前 `xz_cinema_live`/`mu_live` → 删 1 天前 `xz_cinema_presence`/`mu_presence` → 删 7 天前且目标条目已不存在的 `xz_cinema_del`/`xz_cinema_favdel` 无主标记 → 执行后复查。
+- **测试阈值**：`tools/pw_v64_pwa.py` 离线壳断言从 `body > 60` 调为 `> 40`（离线提示文案约 56 字，原文案下会误报；离线壳实际能打开）。
+- 验证：build 1,183,242 B / gzip 292,228 / brotli 227,790；`!important` 2394/2400；arch_check ✓（77/183）；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15、v70 回归 13/13。
+- 发布记录：ingest 队列 commit `818f883`（v70.9 整包 `https://aka.doubaocdn.com/s/4h6RaE2p8X`）；`.github/workflows/xz-ci.yml` 不进 tar，已用 GitHub API 直接提交 `ef8b19d`（e2e 增加 `pw_v70_regress.py` 步骤），CI run 43 全绿（3m43s）；线上 `index.html` 1,183,242 B、sha256 前 16 位 `5f01e81e5a31e27e`，线上只读实测 11/11。
+
+## 10. v71.0（2026-12-27，音乐搜索提速 + 展开按钮）
+
+- **搜索变慢的根因**：`muSearch` 原先串行等三个源——`vkeys`（`api.vkeys.cn`）现在上游连接超时返回 503，且 fetch 没设超时；浏览器里这 4 秒多（网络差时更久）全耗在等它，之后才轮到 ~1s 的 `meting`，所以比之前慢很多。
+- **多源并发**：`muSearch` 改为 `vkeys` 与 `meting` 同时发（各自 `muTimeout` 4.5s/5s），谁先成功先用谁渲染；两源都失败再降级 `itunes`（limit 12→25）。另一个源稍后回来时把多出来的歌按 `kind:id` 去重补到列表尾部，并同步 tip 的「共 N 首」和展开按钮，不打断当前浏览。
+- **展开按钮**：默认只显示前 8 首（`MU_SEARCH_VIS`，多出的行加 `.mu-row-x` + `.mu-res:not(.mu-exp)` 隐藏），超过 8 首时列表下出现整行描边按钮「展开全部 N 首 ▾」，点开变「收起 ▴」。样式在 `src/blocks/01.base.css`（`.mu-more`），跟着皮肤变量走，两套皮肤/390 宽通用。
+- **顺手修掉手机端老 bug**：Mujica 人偶画廊的 `html[data-skin="mujica"] .mu-row{display:contents}` 泄漏到搜索结果行，1180px 以下每首歌被拆成竖排；新增 `.mu-res .mu-row{display:flex!important}` 只作用域到搜索结果，不动画廊。
+- **回归**：新增 `tools/pw_v71_search.py`（16 项，假后端 + 外部音源 route 假响应）：vkeys 卡 3s 时 1.5s 内出 meting 结果 / 默认 8 首 + 展开·收起按钮文案 / 迟到源去重合并（35 首）且新行 `data-i` 正确 / vkeys 503 / 缓存瞬发 / 两源 id 重叠不重复 / 两源全挂降级 iTunes 试听。已接入 `.github/workflows/xz-ci.yml` e2e（`bash tools/ci_run.sh tools/pw_v71_search.py search`）。
+- 验证：build 1,183,619 B / gzip 292,293 / brotli 227,822；`!important` 2396/2400；arch_check ✓；smoke 12/12、pwa 25/25、mobile 5/5、rt 15/15、v70 13/13、v71 16/16；双皮肤桌面 + 390 截图目检通过。
+- `sw.js` VER → `xz-sw-v64.12`。
+
+## 11. v72.0（2026-12-27 全站 10 人并发检查）
+- 新增 `tools/xz72_fake.py`（全业务表假 Supabase）+ `tools/pw_v72_audit10.py`（23 项 10 人并发审计）。
+- 修 `mu_stat` 并发丢更新（全局单行 RMW → 每用户一行 `{v:2}`，读取求和，旧全局行保留兼容）；`muRankFetch` 的 song 改最新 1000 行；窗口放宽（投票 80 / 弹幕 120&160 / 留言墙 400 / 片单收藏 300）；housekeep 增加 `mu_live`(2d) / `xz_music_vote`(7d) / `xz_feed_react`(60d)。
+- 新增 `v72_supabase_ops.sql`（`xz_cleanup_tmp_v72()` + pg_cron 17 * * * *）；`sw.js` → `xz-sw-v64.13`；index sha256 前 16 `832f8ac46ecb78b5`；报告 `v72_report.md`。
+- 本地：smoke 12 / pwa 25 / mobile 5 / rt 15 / v70 13 / v71 16 / multi 16 / audit10 23 全过；CI workflow 加 audit10 步骤（需 MCP 单独提交）。

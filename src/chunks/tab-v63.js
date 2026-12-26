@@ -626,7 +626,7 @@
   async function probeCiRows() {
     try {
       if (typeof sb === "undefined" || !sb) return null;
-      var r = await muTimeout(sb.from("requests").select("id,user_id,body").eq("kind", CI_ITEM_KIND).limit(150), 6000);
+      var r = await muTimeout(sb.from("requests").select("id,user_id,body").eq("kind", CI_ITEM_KIND).limit(300), 6000);
       if (!r || r.error) return null;
       var out = [];
       (r.data || []).forEach(function (row) {

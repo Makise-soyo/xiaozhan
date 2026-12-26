@@ -164,7 +164,9 @@
         if (Date.now() - last < 12 * 3600 * 1000) return JSON.parse(localStorage.getItem(LS.hkStat) || "null");
       }
     }catch(e){}
-    const plan = [["xz_cinema_presence", 0.25], ["xz_cinema_live", 2], ["xz_cinema_chat", 7]];
+    // v72：10 人同时用会把「只追加」的 kind 越堆越多，一并清掉自己名下的旧行（只删自己的，RLS 允许）
+    const plan = [["xz_cinema_presence", 0.25], ["xz_cinema_live", 2], ["xz_cinema_chat", 7],
+                  ["mu_live", 2], ["xz_music_vote", 7], ["xz_feed_react", 60]];
     const stat = {};
     for (const [kind, days] of plan){
       try{

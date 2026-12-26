@@ -544,10 +544,10 @@ async function ciListFetch(force){
   const mutAt = ciListMut;
   try{
     const [rt, dt, rf, df] = await Promise.all([
-      muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_ITEM_KIND).order("created_at", { ascending:false }).limit(150), 8000),
-      muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_DEL_KIND).order("created_at", { ascending:false }).limit(150), 8000).catch(() => ({ data:[] })),
-      muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_FAV_KIND).order("created_at", { ascending:false }).limit(150), 8000).catch(() => ({ data:[] })),
-      muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_FAV_DEL_KIND).order("created_at", { ascending:false }).limit(150), 8000).catch(() => ({ data:[] }))
+      muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_ITEM_KIND).order("created_at", { ascending:false }).limit(300), 8000),
+      muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_DEL_KIND).order("created_at", { ascending:false }).limit(300), 8000).catch(() => ({ data:[] })),
+      muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_FAV_KIND).order("created_at", { ascending:false }).limit(300), 8000).catch(() => ({ data:[] })),
+      muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_FAV_DEL_KIND).order("created_at", { ascending:false }).limit(300), 8000).catch(() => ({ data:[] }))
     ]);
     if (rt && rt.error) throw rt.error;
     // 拉取期间本页有新增/删除时丢弃旧快照并立即重拉，避免旧列表回填把刚删的条目又顶回来
@@ -931,7 +931,7 @@ async function ciChatLoadHistory(sid, force){
   sid = String(sid || "");
   if (!me || !sid || (!force && ciChatHistorySid === sid)) return false;
   try{
-    const r = await muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_CHAT_KIND).order("created_at", { ascending:false }).limit(60), 8000);
+    const r = await muTimeout(sb.from("requests").select("id,user_id,body,created_at").eq("kind", CI_CHAT_KIND).order("created_at", { ascending:false }).limit(120), 8000);
     if (!r || r.error || !Array.isArray(r.data)) throw (r && r.error) || new Error("chat history fail");
     const live = ciLiveOf();
     if (!live || String(live.sid) !== sid) return false;
@@ -944,7 +944,7 @@ async function ciChatLoadHistory(sid, force){
       map.set(String(o.mid), { mid:String(o.mid), uid:String(o.uid || row.user_id || ""), name:o.name || "某成员", text:String(o.text).slice(0, 120), at:Number(o.at) || Date.parse(row.created_at) || Date.now() });
     });
     ciChat.forEach(x => map.set(String(x.mid), x));
-    const merged = Array.from(map.values()).sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-80);
+    const merged = Array.from(map.values()).sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-160);
     ciChat = merged;
     ciChatHistorySid = sid;
     ciPaintChat();
@@ -959,7 +959,7 @@ function ciHandleChat(m){
   if (ciChatMuted) return;
   if (ciChat.some(x => x.mid === String(m.mid))) return;
   ciChat.push({ mid:String(m.mid), uid:String(m.uid || ""), name:m.name || "某成员", text:String(m.text).slice(0, 120), at:Number(m.at) || Date.now() });
-  if (ciChat.length > 80) ciChat = ciChat.slice(-80);
+  if (ciChat.length > 160) ciChat = ciChat.slice(-160);
   ciChatUnread++;
   ciPaintChat();
 }
@@ -971,7 +971,7 @@ function ciSendChat(text){
   const live = (typeof ciLiveOf === "function") ? ciLiveOf() : null;
   const msg = { mid:String(me.id) + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5), uid:String(me.id), sid:live ? String(live.sid) : "", name:me.username || "我", text:t, at:Date.now() };
   ciChat.push(msg);
-  if (ciChat.length > 80) ciChat = ciChat.slice(-80);
+  if (ciChat.length > 160) ciChat = ciChat.slice(-160);
   ciSend("chat", msg);
   ciPaintChat();
   // v54：弹幕落库，断线/收起重开/新成员加入时能补拉最近记录

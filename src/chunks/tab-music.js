@@ -1845,7 +1845,7 @@ async function muVotePoll(force){
   muVoteAt = Date.now(); muVoteBusy = true;
   try{
     const sid = String(muLive.sid);
-    const r = await muTimeout(sb.from("requests").select("id,user_id,body").eq("kind", MU_VOTE_KIND).order("created_at", { ascending:false }).limit(40), 7000);
+    const r = await muTimeout(sb.from("requests").select("id,user_id,body").eq("kind", MU_VOTE_KIND).order("created_at", { ascending:false }).limit(80), 7000);
     if (r && !r.error && Array.isArray(r.data)){
       const rows = [];
       r.data.forEach(row => {
@@ -2194,19 +2194,24 @@ async function muStatFetch(force){
   if (!me) return;
   if (muStatLoaded && !force) return;
   try{
-    const r = await muTimeout(sb.from("requests").select("id,body").eq("kind", MU_STAT_KIND).order("created_at", { ascending:false }).limit(1), 9000);
+    // v72：全站播放次数改为「每个用户一行」，读取时把所有行按歌曲求和（不再读单行全局 blob）
+    const r = await muTimeout(sb.from("requests").select("id,user_id,body").eq("kind", MU_STAT_KIND).order("created_at", { ascending:false }).limit(200), 9000);
     if (r && !r.error){
       let clean = {};
-      if (r.data && r.data[0]){
-        muStatRowId = r.data[0].id;
+      (r.data || []).forEach(row => {
         let songs = {};
-        try{ const b = JSON.parse(r.data[0].body || "{}"); if (b && b.songs && typeof b.songs === "object") songs = b.songs; }catch(e){}
+        try{ const b = JSON.parse(row.body || "{}"); if (b && b.songs && typeof b.songs === "object") songs = b.songs; }catch(e){}
         Object.keys(songs).forEach(k => {
           const v = songs[k];
           const n = Number(v && (v.n != null ? v.n : v)) || 0;
-          if (n > 0) clean[k] = { n, t: String((v && v.t) || ""), a: String((v && v.a) || "") };
+          if (n <= 0) return;
+          const cur = clean[k] || { n:0, t:"", a:"" };
+          cur.n += n;
+          if (!cur.t) cur.t = String((v && v.t) || "");
+          if (!cur.a) cur.a = String((v && v.a) || "");
+          clean[k] = cur;
         });
-      } else { muStatRowId = 0; }
+      });
       muStatAddPending(clean);
       muSongPlays = clean;
       muStatLoaded = true;
@@ -2240,15 +2245,17 @@ async function muStatFlush(){
       const delta = muStatDirty; muStatDirty = {}; muStatInflight = delta;
       let baseSongs = {}, baseOk = false, rowId = 0;
       try{
-        const r = await muTimeout(sb.from("requests").select("id,body").eq("kind", MU_STAT_KIND).order("created_at", { ascending:false }).limit(1), 9000);
+        // v72：只读写「我自己」的 v2 行（同一时刻只有本人在写，不会和别人的写入互相覆盖）；
+        // 旧版全局单行（没有 v:2）永远不再更新，读取求和时它仍然算一份，历史次数不丢也不重复
+        const r = await muTimeout(sb.from("requests").select("id,body").eq("kind", MU_STAT_KIND).eq("user_id", me.id).order("created_at", { ascending:false }).limit(10), 9000);
         if (r && r.error) throw r.error;
         baseOk = true;
-        if (r && r.data && r.data[0]){
-          rowId = r.data[0].id;
+        (r && r.data || []).some(row => {
           let b = {};
-          try{ b = JSON.parse(r.data[0].body || "{}"); }catch(e){}
-          if (b && b.songs && typeof b.songs === "object") baseSongs = b.songs;
-        }
+          try{ b = JSON.parse(row.body || "{}"); }catch(e){}
+          if (b && Number(b.v) === 2 && b.songs && typeof b.songs === "object"){ rowId = row.id; baseSongs = b.songs; return true; }
+          return false;
+        });
       }catch(e){ baseOk = false; }
       if (!baseOk){
         Object.keys(delta).forEach(k => { muStatDirty[k] = (Number(muStatDirty[k]) || 0) + (Number(delta[k]) || 0); });
@@ -2271,7 +2278,7 @@ async function muStatFlush(){
         if (!cur.a && muSongPlays[k] && muSongPlays[k].a) cur.a = muSongPlays[k].a;
         merged[k] = cur;
       });
-      const body = JSON.stringify({ songs: merged });
+      const body = JSON.stringify({ v: 2, uid: String(me.id), name: me.username || "", songs: merged });
       try{
         if (rowId){
           muStatRowId = rowId;
@@ -2290,17 +2297,7 @@ async function muStatFlush(){
         return;
       }
       muStatInflight = {};
-      const local = {};
-      Object.keys(merged).forEach(k => { local[k] = { n: merged[k].n, t: merged[k].t, a: merged[k].a }; });
-      Object.keys(muStatDirty).forEach(k => {
-        const add = Number(muStatDirty[k]) || 0; if (!add) return;
-        const cur = local[k] || { n:0, t:(muSongPlays[k] && muSongPlays[k].t) || "", a:(muSongPlays[k] && muSongPlays[k].a) || "" };
-        cur.n += add;
-        if (!cur.t && muSongPlays[k] && muSongPlays[k].t) cur.t = muSongPlays[k].t;
-        if (!cur.a && muSongPlays[k] && muSongPlays[k].a) cur.a = muSongPlays[k].a;
-        local[k] = cur;
-      });
-      muSongPlays = local;
+      // 写入成功后不再用单行结果覆盖本地的全站视图：muSongPlays 里已经带着乐观增量，其他人下次拉取时自然合入
       muStatLoaded = true;
       muStatRender();
     }
@@ -2465,7 +2462,7 @@ async function muRankFetch(force){
     await Promise.race([ensurePeople().catch(() => {}), new Promise(res => setTimeout(res, 5000))]);
     await muTimeout(muStatFetch(true), 9000).catch(() => {});
     const [songRes, listenRes] = await muTimeout(Promise.all([
-      sb.from("requests").select("id,user_id,kind,status,body,created_at").eq("kind", "song").order("created_at", { ascending: true }).limit(1000),
+      sb.from("requests").select("id,user_id,kind,status,body,created_at").eq("kind", "song").order("created_at", { ascending: false }).limit(1000),
       sb.from("requests").select("id,user_id,kind,body,created_at").eq("kind", MU_LISTEN_KIND).limit(1000)
     ]), 12000);
     if (songRes && songRes.error) throw songRes.error;

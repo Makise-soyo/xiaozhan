@@ -60,6 +60,8 @@
 - **自检面板**：`?diag=1` 打开，检查项 12 项——首页容器、v55/v56 标记、renderHome 包裹、XZPatch 全部成功、动漫库数据、localStorage、Supabase 读取、临时行清理、巡检上云、首页视图、弹层无障碍。
 - **数据库索引建议**：见 [`v57_supabase_tuning.sql`](./v57_supabase_tuning.sql)（需站长到 Supabase SQL Editor 手动执行一次，幂等、不改数据）。
 - **运维脚本（v59 合并版）**：[`v59_supabase_ops.sql`](./v59_supabase_ops.sql) —— 合并 v57 索引建议 + 新增 `xz_cleanup_tmp()` 清理函数（同前端 housekeep 规则：`xz_cinema_presence` >6h / `xz_cinema_live` >2d / `xz_cinema_chat` >7d）+ pg_cron 每小时定时（`17 * * * *`）。幂等，需站长到 Supabase SQL Editor 跑一次；不跑也不影响功能。
+- **运维脚本（v72 · 10 人版）**：[`v72_supabase_ops.sql`](./v72_supabase_ops.sql) —— 体检 + `xz_cleanup_tmp_v72()`（在 v59 规则上增加 `mu_presence`/`mu_live`/`xz_music_vote`/`xz_feed_react` 的兜底清理）+ pg_cron 每小时；10 人同时用前建议跑一次，只清过期流水行。
+- **10 人并发检查报告**：[`v72_report.md`](./v72_report.md)
 
 ## 无障碍与移动端（v57）
 
@@ -68,6 +70,14 @@
 
 ## 版本记录
 
+- **v72（2026-12-27：全站功能 10 人同时使用检查 + 修复，详见 [`v72_report.md`](./v72_report.md)）**：
+  - 新增 10 人全站并发审计 `tools/pw_v72_audit10.py`（23 项：评分/看过/集数进度、照片上传/点赞/签到、留言墙发帖/点赞、放映厅同场/跟随/并发弹幕/暂停/结束、音乐播放计数/在线心跳、动态表态、10 页 0 报错）+ 全业务表假后端 `tools/xz72_fake.py`。
+  - **修复 `mu_stat` 全站播放次数并发丢更新**：原来全局单行 read-modify-write（10 人各播 2 次只记 10 次）→ 改为「每用户一行 `{v:2,uid,songs}`，读取按歌曲求和」，旧全局行继续算一份不丢历史；写入只动自己的行。
+  - 修复点歌榜：`muRankFetch` 的 `song` 查询由升序取最旧 1000 行改为最新 1000 行（超过 1000 首点歌后新歌不再漏统计）。
+  - 放宽 10 人用量下的读取窗口：投票切歌 40→80；弹幕历史 60→120（内存保留 160）；留言墙 200→400；片单/收藏/删除标记 150→300。
+  - 前端 housekeep 扩展：清自己名下的旧 `mu_live`(2d) / `xz_music_vote`(7d) / `xz_feed_react`(60d)。
+  - 新增站长运维脚本 [`v72_supabase_ops.sql`](./v72_supabase_ops.sql)：体检 + `xz_cleanup_tmp_v72()` 清理函数（心跳 6h / 弹幕与旧场次 7d / 切歌投票 14d / 动态表态 90d）+ pg_cron 每小时；只清流水行，不动业务数据。
+  - 回归：build 1,183,674 B / gzip 292,319 / brotli 227,921；arch_check ✓（77/183）；smoke 12、pwa 25、mobile 5、rt 15、v70 13、v71 16、multi-10p 16、**v72 audit10 23** 全过；`sw.js` → `xz-sw-v64.13`，`index.html` sha256 前 16 位 `832f8ac46ecb78b5`。
 - **v70.5（2026-12-26：MyGO 开屏动画「雨后天晴」2.6s，仅 MyGO）**：
   - 选中方案 A：全屏本地 MyGO 主视觉 `mygo-gallery-01.webp`；深蓝雨幕 → 画面由暗到亮 → 光从左上扫过 + 五色点依次点亮 → 标题 `迷子でも、一緒に奏でよう` / `欢迎来到 MyGO!!!!! 的世界`；2.6s 后淡出。
   - 仅当 `data-look=mygo` 注入新开屏；Mujica 旧开屏保留。保留跳过（`♪ 进入雨后天晴`）、`prefers-reduced-motion`、每会话一次、图片 `data-xz-fb` 本地 fallback；使用 CSS + 本地图，无视频。

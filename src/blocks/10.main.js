@@ -2764,11 +2764,11 @@ async function loadThread(host, topic, reset){
   const base = "id,body,created_at,user_id,topic,profiles(username)";
   let { data, error } = await sb.from("guestbook")
     .select(replyColOk === false ? base : base.replace("topic,", "topic,reply_to,"))
-    .eq("topic", topic).order("created_at", { ascending:false }).limit(200);
+    .eq("topic", topic).order("created_at", { ascending:false }).limit(400);
   if (error && replyColOk !== false && /reply_to|42703/i.test(error.message || "")){
     replyColOk = false;
     ({ data, error } = await sb.from("guestbook").select(base)
-      .eq("topic", topic).order("created_at", { ascending:false }).limit(200));
+      .eq("topic", topic).order("created_at", { ascending:false }).limit(400));
   }
 
   if (!listEl.isConnected) return;
