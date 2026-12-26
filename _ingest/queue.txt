@@ -1,4 +1,4 @@
-# soyorin v70 ingest queue
+# soyorin v70.6 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v70 视觉收敛（仅 MyGO 皮肤，纯 CSS 层 32.v70-look.css + 模板 emoji/文案清理 + 手机 390 修正）：dist/xz_v65.html + index.html + data/ + src/ + tools/ + README.md + sw.js + manifest.webmanifest + icons + assets/（不含 .github/）
-https://aka.doubaocdn.com/s/nUAZpQob4e => @tar
+# v70.6 修复「删不掉视频片单/收藏」：tab-cinema.js 删除失败不再假报成功（3 次重试 + 直接删行兜底 + 失败还原并明确报错），删除标记查询失败时保留旧标记不把已删内容顶回来（不含 .github/）
+https://aka.doubaocdn.com/s/jbbKnu64uQ => @tar
