@@ -1,0 +1,95 @@
+# soyorin 交接说明（HANDOFF）· v70 交接时点：2026-12-25
+
+> 给下一位接手这个站点的 AI / 开发者看的说明。读完这份再碰代码。
+
+## 0. 一句话
+
+soyorin（原「小站」）是站长和朋友的私人动漫站：纯静态 SPA（单个 HTML + 按 tab 拆的懒加载 JS）+ Supabase（Auth / PostgREST / Storage / Realtime），托管在 GitHub Pages。
+- 线上：https://makise-soyo.github.io/xiaozhan/
+- 仓库：https://github.com/Makise-soyo/xiaozhan （公开；`main` 分支）
+- 当前版本 **v70**，2026-12-25 上线；线上 `index.html` sha256 前 16 位 `ba29152269f37446`。
+
+## 1. 目录地图
+
+| 路径 | 是什么 | 能不能改 |
+| --- | --- | --- |
+| `src/template.html` | 页面骨架，用 `/*@@XZ:blocks/xx@@*/` 占位拼块 | 可以（结构/模板层） |
+| `src/blocks/NN.*.css` / `NN.*.js` | 按版本叠的全部 CSS/JS：01–29 是历史层，30=v67、31=v68、32=v70 是当前视觉层 | 可以，但注意层叠（见 §3） |
+| `src/chunks/tab-*.js` | 4 个按需加载的功能块：cinema / english / music / v63(KTV 规则) | 可以 |
+| `src/build.js` | 构建脚本：拼块 + terser 压缩 + 门禁 | 少动（预算数字不要乱改） |
+| `dist/xz_v65.html`、`dist/data/tab-*.js` | **构建产物** | ❌ 不要手改，必须由 `node src/build.js` 生成 |
+| `index.html`（仓库根） | 线上入口 = `dist/xz_v65.html` 的副本 | ❌ 不要手改，构建后 `cp dist/xz_v65.html index.html` |
+| `data/` | 懒加载块与英语题库（en-ky-*.js / en-cet4.js / en-banks.js） | 题库是数据，尽量别动 |
+| `assets/` | 自托管字体、图片（`assets/img/*`） | 换图/换字库要先问站长 |
+| `tools/` | 架构门禁 + Playwright 测试 + 截图 + 假后端（`xz64_fake.py`） | 可以加测试 |
+| `.github/workflows/` | `xz-ci.yml`（build+门禁+6 套 e2e）、`xz-deploy.yml`（发布 Pages）、`xz-ingest.yml`（CDN tar 解压入库） | ❌ 通常不要动（见 §4 坑） |
+| `_ingest/queue.txt` | 发布队列，改动会触发 ingest | 只有发版时才动 |
+| `*.sql`（v57/v59/v65） | Supabase 运维 SQL，**不会自动执行**，要站长在 SQL Editor 手跑 | 只加不改 |
+| `_shots/`、`_audit/`、`_backup_*`、`_stage/` | 历史截图/审计/备份/打包暂存 | 只读参考，不用动 |
+
+## 2. 本地跑起来（改代码前）
+
+依赖：Node ≥ 18（仓库根已带 `node_modules`，缺 terser 就 `npm i terser@5 --no-save`）；Python 3.10+、`playwright`（含 chromium）。
+
+```bash
+node src/build.js              # 构建 → dist/xz_v65.html + dist/data/tab-*.js + data/（打印 gzip 与 !important 门禁）
+cp dist/xz_v65.html index.html # 只有要本地直开或发版时才做
+node tools/arch_check.js       # 架构门禁（window 全局 77 个、main 顶层函数 183 个，不能新增）
+python3 tools/pw_v64_smoke.py  # 12 项功能冒烟（用假后端，不连真 Supabase）
+python3 tools/v70_shot.py home [--mobile] [--skin mygo|mujica]   # 截图 → _shots_v70/
+```
+
+其他测试脚本：`pw_v64_pwa.py`（25）、`pw_v64_mobile.py`（5）、`pw_v65_rt.py`（15）、`pw_v65_multi.py`（10 人并发）、`pw_v64_live.py`（线上只读）。Chromium 路径可用环境变量 `XZ_CHROME` 覆盖，默认 `/usr/local/bin/chromium`。
+
+## 3. 代码结构与坑
+
+- **页面**：`main#main.xz-view.xz-view-<tab>`，tab 包括 `home / album / wall / feed / members / anime / rating / topics / ansy / cinema / cinelib / cinefav / music / musiclib / musicrank / musicroom / english`。切页走 `window.goTab(tab)`，深链 `#music` 等。**不要改路由名和 goTab 语义。**
+- **皮肤**：`html[data-skin]`（站点皮肤）+ `html[data-look]`（`mujica` 或 `mygo`），另有 `localStorage['xz-skin']`。默认是 Ave Mujica 暗黑；MyGO 是亮色雨后天晴 → v70 收成「深夜放映厅 × 动漫杂志」。**v70 全部规则带 `html[data-skin][data-look="mygo"]` 作用域，对 Mujica 零影响——这是刻意设计的，别破坏。**
+- **CSS 层叠坑（最重要）**：00–29 是历史层、30(v67)/31(v68)/32(v70) 是新层，全站有 ~2,500 个 `!important`。改样式优先：
+  1. **新规则放进 `src/blocks/32.v70-look.css`**（追加 §20、§21…），别去改旧层；作用域带 `html[data-skin][data-look="mygo"]`（Mujica 要用就新开 `33.v71-look.css` 并挂到 template 的 `xzV70Style` 之后）。
+  2. 覆盖旧 `!important` 规则时：同 `!important` + **相等或更高特异性 + 写在后面**。之前踩过：`18.v58.css`/`30.v67.css` 的 `main.xz-view[class]:not(.xz-view-home)::before{content:attr(data-hero)!important}` 需要 `html[data-skin][data-look="mygo"] body main.xz-view.xz-view-<tab>:not(.xz-view-home)::before{content:none!important;…}` 才压得住。
+  3. `build.js` 有 `!important` 预算门禁（当前 2560，实测 2514）。加规则前先算预算；超了要么复用已有选择器合并 `!important`，要么（实在必要）同步改预算并在注释写清原因——**默认只降不升**。
+- **模板层**：`src/template.html` 只挂 `/*@@XZ:blocks/xx@@*/` 占位与容器；改 HTML 结构要同步查 `src/blocks/*.js` / `src/chunks/*.js` 里有没有依赖某个 id/class。
+- **全局命名空间**：`window.XZ`（core/mod/pwa/notify）、`__xzV56/57/58/59/64/65`、`XZPatch`、内联 onclick 直接调用的顶层函数。**不要重命名/删除任何全局名**，`arch_check.js` 会拦新增全局与 main 顶层函数。
+- **`main::before` 的 data-hero 横幅**：`<main data-hero="…">` 由 CSS `content:attr(data-hero)` 渲染页头；自带 hero 的页（topics / english / cinema / cinelib / cinefav / ansy）在 MyGO 下已用 v70 隐藏该横幅，防止「双标题」。
+- **Supabase**：anon key 与 URL 写在前端（公开仓库），所以安全边界完全在 **RLS 策略**；需要新表/新列/新策略时：写一份新的 `vNN_supabase_ops.sql`、说明「不清空旧数据/可重复执行」，让站长去 SQL Editor 手跑，不要假设 AI 能执行 SQL。
+- **SW 缓存**：`sw.js` 缓存版本号在文件头，改版后若线上用户拿到旧缓存，要 bump 缓存名。
+
+## 4. 发布链路（发版时才用）
+
+1. 构建 → `cp dist/xz_v65.html index.html`。
+2. 暂存目录复制全量：`README.md index.html sw.js manifest.webmanifest *.png assets data dist src tools *.sql` → `tar czf vNN.tar.gz .`（**绝不能带 `.github/`**，否则 ingest 无法推送）。
+3. 把 tar 上传到 CDN 得到 URL（开发机用 `FileBatchUpload`），把 `_ingest/queue.txt` 内容替换为一行 `URL => @tar` 并 commit 到 `main`。
+4. `xz-ingest.yml` 会解压整包**覆盖**仓库根，提交 `ingest: sync files from CDN queue`；随后 `xz-deploy.yml` 把 `dist/xz_v65.html` 发布到 Pages。
+5. 约 30 秒后核对：`curl -fsSL https://makise-soyo.github.io/xiaozhan/ | sha256sum` 应等于本地 `dist/xz_v65.html` 的 sha256。
+
+> 如果下一位 AI 没有仓库写权限：让他只改 `src/` 并本地 build + 跑门禁/冒烟 + 提供截图，把改动做成 patch/PR 交给站长合并发版。
+> 发版失误回滚：用 `git revert` 或重新 ingest 上一版 tar；不要手工改 `index.html`。
+
+## 5. 红线（任何改动都不能破）
+
+- 不改信息结构 / 路由 / tab 名 / 数据结构 / 登录 / 邀请制 / 管理员权限。
+- 不加新页面、新功能、新框架、新构建步骤、新外部 CDN 依赖；不换插画与字库。
+- 不做「把插画压黑、字缩到 11px」这类以牺牲观感换高级的做法。
+- 每页只留 1 个白底/accent 实底主按钮；一屏主容器 ≤2；无卡中卡；每页 ≤1 个英文 kicker；功能图标无 emoji；二级 Tab 用「文字 + 选中下划线」；空状态安静小组件（≤1/3 视口）；标题避开人物眼睛；深浅/任意皮肤切换都不崩。
+- 移动端 390 宽必须成立（≤979px 用底部 5 格导航；子 Tab 单行横滑不换行）。
+- 不把 secrets、key、私密内容写进仓库/日志；Supabase 权限只在 SQL 里改。
+- 每轮视觉改动交付要有：全站 token（如动）、样板页先改、再全站收口、桌面 1440 + 手机 390 + Mujica 零影响 的截图验收。
+
+## 6. 现状与已知待办（按优先级）
+
+**已完成（v70）**：MyGO 皮肤 17 页全部按「深夜放映厅 × 动漫杂志」收敛（`32.v70-look.css` §1–§19：token、统一遮罩、页头两套规则、空状态、二级 Tab 下划线、药丸收 2 档、殿堂前三只染名次、侧栏常去舞台降档、手机 390 修正），模板层清除 30+ 处 emoji/装饰图标，修了「双标题」「♪ 残留」「一起听居中」「聊动漫子 Tab 换行」。
+
+**待办（下一棒建议顺序）**：
+1. **Mujica 皮肤对齐同一套 token**：新建 `33.v71-look.css`，复用 §1 的 token 结构与 §7–§19 的结构选择器，只换色/换遮罩/换插画；作用域 `html[data-skin][data-look="mujica"]`；改完需重拍 17 页。
+2. **样式层收口（技术债）**：v57/v58/v67/v68 里被 v70 完全覆盖的旧规则可以合并/删除，把 `!important` 预算从 2560 逐步降下来（build 门禁只降不升）；改时保持「同特异性 + 后写者胜」的顺序。
+3. **入口收敛**：聊动漫 6 个子 Tab、社交区子页、「常去舞台」与主导航重复；学习区目前只有英语，可考虑合并或明确其定位。
+4. **三方浏览器回归**：夸克、微信内置、iOS Safari（尤其 B 站 iframe 720P、音量、后台恢复）；桌面 Chromium 已过，移动 WebView 没有系统回归。
+5. **性能/无障碍小项**：`img` 加 `width/height`（36 张里仅 6 张有）、内联 CSS ~600KB 可再拆；不要为了性能牺牲插画观感。
+6. **内容冷启动**：社交区空状态在无人使用时仍是「空设计」，可以预置少量引导内容或示例。
+
+## 7. 可直接贴给下一个 AI 的开场白
+
+> 这是 soyorin 小站（https://makise-soyo.github.io/xiaozhan/ ，源码 https://github.com/Makise-soyo/xiaozhan ）。请先读仓库根目录 `HANDOFF.md` 和 `README.md`，再读 `src/template.html` 与 `src/blocks/32.v70-look.css` 头部 token。当前版本 v70：线上 `index.html` sha256 前 16 位应为 `ba29152269f37446`。
+> 我的要求：[在这里写你要改什么]。
+> 硬约束：只改 `src/`（不要手改 `dist/`、`index.html`、`.github/`）；只改视觉就只碰 CSS 层和模板文案/图标，不动路由/数据/登录/功能；新样式加在 `32.v70-look.css` 末尾并带 `html[data-skin][data-look="…"]` 作用域；`node src/build.js` 的 `!important` 门禁当前上限 2560（实测 2514），`node tools/arch_check.js` 当前 window 全局 77、main 顶层函数 183，都不要超；改完跑 `node tools/arch_check.js` 和 `python3 tools/pw_v64_smoke.py`（应 PASS 12 / FAIL 0），并用 `python3 tools/v70_shot.py <tab> [--mobile] [--skin mygo|mujica]` 截图目检（1440 桌面 + 390 手机 + 另一皮肤不受影响）。全部通过后把改动清单、截图与回滚方式给我；不要自行改 Supabase 数据库或工作流。
