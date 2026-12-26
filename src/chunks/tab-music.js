@@ -70,7 +70,7 @@ let muListenDev = "", muListenRowId = 0, muListenTotalMs = 0, muListenPendingMs 
 let muRankData = { songs:[], users:[], loaded:false, loading:false, at:0, error:"" }, muRankT = null;
 let muNowT = null, muRoomT = null;
 let muAudioRole = "idle"; // lead 主持人 | follow 跟随 | idle
-let muLive = null, muLiveRowId = 0, muLivePollT = null, muLivePollBusy = false, muLivePollCoolUntil = 0, muLiveVisHooked = false;
+let muLive = null, muLiveRowId = 0, muLivePollT = null, muLivePollBusy = false, muLivePollCoolUntil = 0, muLiveVisHooked = false, muPollAt = 0, muActiveAt = 0;
 let muLiveSid = "", muLiveSong = null, muLiveLastBody = "";
 let muLiveClosedSid = "";
 let muLiveAppliedSid = "", muLiveAppliedKey = "";
@@ -2625,20 +2625,23 @@ function muLiveChannelStart(){
     muLiveChannel = ch;
     if (ch.on){
       ch.on("broadcast", { event: "live" }, e => {
+        muMarkActive();
         const p = e && (e.payload || e);
         if (p && p.sid && p.song) muLiveHandleIncoming(p, "rt");
       });
       ch.on("broadcast", { event: "vote" }, e => {
+        muMarkActive();
         const p = e && (e.payload || e);
         if (p) muVoteAccept(p);
       });
       ch.on("broadcast", { event: "hello" }, e => {
+        muMarkActive();
         const p = e && (e.payload || e);
         if (p && String(p.uid) === String(me.id)) return;
         if (muAudioRole === "lead" && muLive && muLive.state !== "stop") muLiveBroadcast(muLive);
         muLiveTrack(true);
       });
-      const onPresence = () => { muLiveRefreshOnline(); };
+      const onPresence = () => { muMarkActive(); muLiveRefreshOnline(); };
       ch.on("presence", { event: "sync" }, onPresence);
       ch.on("presence", { event: "join" }, onPresence);
       ch.on("presence", { event: "leave" }, onPresence);
@@ -2842,6 +2845,7 @@ function muLiveEndLocal(pos, extra){
 }
 function muLivePublish(state, pos, extra){
   if (!me || !muLiveSid || !muLiveSong) return null;
+  muMarkActive();
   muLiveRev = Math.max(Date.now(), muLiveRev + 1, ((muLive && Number(muLive.rev)) || 0) + 1);
   const qids = (muQ || []).map(x => String(x._reqId || "")).filter(Boolean);
   const st = Object.assign({ sid:muLiveSid, rev:muLiveRev, state, song:muLiveSong, pos:Math.max(0, Number(pos) || 0), at:Date.now(), by:me.username, uid:me.id, reqId: muCurReqId || 0, qids }, extra || {});
@@ -3065,6 +3069,7 @@ function muLiveMaybeRefresh(){
 }
 function muLiveHandleIncoming(best, source){
   if (!me || !best || !best.sid || !best.song) return false;
+  muMarkActive();
   if (String(best.uid) === String(me.id)) return false;
   if (best.sid === muLiveClosedSid && best.state !== "stop") return false;
   // v43 fix：任何来源的旧状态（不同 sid 或同 sid）只要 rev 更小都不能覆盖当前会话，避免快速轮换点歌时被旧广播拉回上一首
@@ -3110,11 +3115,17 @@ function muLiveHandleIncoming(best, source){
   muLiveRefreshOnline();
   return true;
 }
+function muMarkActive(){ muActiveAt = Date.now(); }
+function muIdleNow(){ return !(muLive && muLive.state !== "stop") && Date.now() - (muActiveAt || 0) > 30000; }
 async function muLivePoll(){
   if (!me || muLivePollBusy) return;
+  if (document.hidden) return;
   muLiveEnsureChannel();
   // v43：一次 5s 超时后短暂冷却，避免下一拍定时轮询立刻再次打满挂起请求
   if (Date.now() < (muLivePollCoolUntil || 0)) return;
+  // v70.8：空闲（≥30s 无播放、无广播、无操作）时轮询降到 3s 一次，有歌在放或刚有动静仍 1.5s
+  if (muIdleNow() && Date.now() - muPollAt < 2800) return;
+  muPollAt = Date.now();
   muLivePollBusy = true;
   let tm = null;
   try{
@@ -3150,6 +3161,7 @@ async function muLivePoll(){
 }
 function muLiveStart(){
   if (!me) return;
+  muMarkActive();
   try{ muListenInit(); }catch(e){}
   muLiveEnsureDev();
   muLiveHookUnlock();
@@ -3179,6 +3191,7 @@ function muLiveStart(){
     document.addEventListener("visibilitychange", function(){
       if (!me) return;
       if (!document.hidden){
+        muMarkActive();
         muLiveEnsureChannel();
         muLivePoll(); muLivePresenceFetch(); muLivePresenceFlush(); muLiveTrack(true); muLiveDockPaint();
       } else {
@@ -3203,7 +3216,7 @@ function muLiveStop(){
   if (muLivePresenceT){ clearInterval(muLivePresenceT); muLivePresenceT = null; }
   try{ muLiveChannelStop(); }catch(e){}
   try{ muListenStop(); }catch(e){}
-  muLive = null; muLiveRowId = 0; muLivePollCoolUntil = 0; muAudioRole = "idle"; muLiveSid = ""; muLiveSong = null;
+  muLive = null; muLiveRowId = 0; muLivePollCoolUntil = 0; muPollAt = 0; muActiveAt = 0; muAudioRole = "idle"; muLiveSid = ""; muLiveSong = null;
   muLiveAppliedSid = ""; muLiveAppliedKey = ""; muLiveLastBody = ""; muLiveClosedSid = ""; muLivePlayBlocked = false; muLiveBlockedNotified = "";
   muLiveRev = 0; muLiveAnchor = { sid:"", rev:0, pos:0, t:0 }; muLiveLastRefresh = 0;
   muLiveChannelReady = false; muLiveChannelStatus = ""; muLiveChannelRetryAt = 0; muLivePresenceRows = []; muLiveOnline = { count: me ? 1 : 0, people: [] };

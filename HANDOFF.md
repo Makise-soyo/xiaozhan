@@ -103,3 +103,12 @@ python3 tools/v70_shot.py home [--mobile] [--skin mygo|mujica]   # 截图 → _s
 > 这是 soyorin 小站（https://makise-soyo.github.io/xiaozhan/ ，源码 https://github.com/Makise-soyo/xiaozhan ）。请先读仓库根目录 `HANDOFF.md` 和 `README.md`，再读 `src/template.html` 与 `src/blocks/32.v70-look.css` 头部 token。当前版本 v70.5：线上 `index.html` sha256 前 16 位应为 `b185eb327e616316`。
 > 我的要求：[在这里写你要改什么]。
 > 硬约束：只改 `src/`（不要手改 `dist/`、`index.html`、`.github/`）；只改视觉就只碰 CSS 层和模板文案/图标，不动路由/数据/登录/功能；新样式加在 `32.v70-look.css` 末尾并带 `html[data-skin][data-look="…"]` 作用域；`node src/build.js` 的 `!important` 门禁当前上限 2400（实测 2394），`node tools/arch_check.js` 当前 window 全局 77、main 顶层函数 183，都不要超；改完跑 `node tools/arch_check.js` 和 `python3 tools/pw_v64_smoke.py`（应 PASS 12 / FAIL 0），并用 `python3 tools/v70_shot.py <tab> [--mobile] [--skin mygo|mujica]` 截图目检（1440 桌面 + 390 手机 + 另一皮肤不受影响；该工具现在会写 `xz-skin-choice`，`--skin mujica` 才不会被默认迁移覆盖）。全部通过后把改动清单、截图与回滚方式给我；不要自行改 Supabase 数据库或工作流。
+
+## 8. v70.6 → v70.8 变更（2026-12-26，bug 修复 + 性能优化）
+
+- **v70.6**：`ciListSoftDel`/`ciFavDel` 写不进删除标记时会本地还原并弹错（不再「提示已移除、2.5s 后被轮询顶回来」）；`ciListFetch` 删除标记查询失败时保留旧标记；删除写入 3 次重试 + 物理删行兜底；`sw.js` v64.8。
+- **v70.7**：`ciWrite` update 校验返回行（0 行就换行/新建）；`ciPublish` 写入失败弹带 `[code] message` 的 toast；`localStorage['ciClosedSid']` 记住已结束场次，刷新/轮询不再把已结束的放映拉回来；`ciEndShow` 在本地 live 丢失时也能关掉播放器 UI；`sw.js` v64.9。
+- **v70.8（优化）**：
+  1. **删除先硬删行**：`ciListSoftDel`/`ciFavDel` 先 `ciHardDelRow()`（自己的/管理员的条目 RLS 允许删），删得掉就不写 `xz_cinema_del`/`xz_cinema_favdel` 标记；删不掉（别人的行）再回退写标记。防止 requests 表里「死行 + 标记」堆积把最新 150 行的窗口占满。
+  2. **空闲轮询降频**：`ciPoll` / `muLivePoll` 在页面隐藏时不轮询（回到前台由 `visibilitychange` 立即补一拍）；空闲 ≥30s（无放映、无广播、无操作）时从 1.5s 降到 3s 一次；有放映/任何广播/本地操作立即复位 1.5s。`ciListFetch` 兜底刷新空闲时 2.5s → 8s（别人增删仍靠实时广播 `force` 立即刷新）。
+  - 验证：`tools/pw_v64_smoke.py` 12/12；`test_v707.py` 全过；`test_v708.py` 4/4（硬删不写标记 / RLS 拦截回退标记 / 全拒时还原+报错 / 活跃 1.5s·空闲 3s·隐藏 0 次轮询）；`sw.js` v64.10。

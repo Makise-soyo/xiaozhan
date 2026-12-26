@@ -28,7 +28,7 @@ function ciGetWatch(){
 }
 let ciFollow = true;
 let ciSeenSid = "", ciFinishingSid = "";
-let ciLiveRowId = 0, ciPollT = null, ciPollBusy = false, ciPollCoolUntil = 0;
+let ciLiveRowId = 0, ciPollT = null, ciPollBusy = false, ciPollCoolUntil = 0, ciPollAt = 0, ciActiveAt = 0;
 let ciLiveLastBody = "", ciClosedSid = "", ciNotifiedSid = "", ciBlocked = false, ciBlockedSid = "";
 let ciRev = 0, ciAnchor = { sid:"", rev:0, pos:0, t:0 }, ciPubChain = Promise.resolve();
 let ciChannel = null, ciChannelReady = false, ciChannelHasCh = false, ciChannelRetryAt = 0;
@@ -469,8 +469,9 @@ function ciChannelStart(){
     const ch = sb.channel(CI_CHANNEL, { config:{ presence:{ key:String(me.id) } } });
     ciChannel = ch;
     if (ch.on){
-      ch.on("broadcast", { event:"live" }, e => { const p = e && (e.payload || e); if (p && p.sid && p.bv) ciHandleIncoming(p, "rt"); });
+      ch.on("broadcast", { event:"live" }, e => { ciMarkActive(); const p = e && (e.payload || e); if (p && p.sid && p.bv) ciHandleIncoming(p, "rt"); });
       ch.on("broadcast", { event:"hello" }, e => {
+        ciMarkActive();
         const p = e && (e.payload || e);
         if (p && String(p.uid) === String(me.id)) return;
         if (ciRole === "lead" && ciLiveOf()) ciBroadcastLive(ciLive);
@@ -479,10 +480,10 @@ function ciChannelStart(){
         ciListFetch(true);
         try{ if (ciStageActive()){ const lvC = ciLiveOf(); if (lvC) ciChatLoadHistory(lvC.sid, true); } }catch(e){}
       });
-      ch.on("broadcast", { event:"list" }, () => { ciListFetch(true); });
-      ch.on("broadcast", { event:"fav" }, () => { ciListFetch(true); });
-      ch.on("broadcast", { event:"chat" }, e => { ciHandleChat(e && (e.payload || e)); });
-      const onP = () => ciRefreshOnline();
+      ch.on("broadcast", { event:"list" }, () => { ciMarkActive(); ciListFetch(true); });
+      ch.on("broadcast", { event:"fav" }, () => { ciMarkActive(); ciListFetch(true); });
+      ch.on("broadcast", { event:"chat" }, e => { ciMarkActive(); ciHandleChat(e && (e.payload || e)); });
+      const onP = () => { ciMarkActive(); ciRefreshOnline(); };
       ch.on("presence", { event:"sync" }, onP);
       ch.on("presence", { event:"join" }, onP);
       ch.on("presence", { event:"leave" }, onP);
@@ -536,7 +537,9 @@ function ciFmtDur(sec){ sec = Math.max(0, Math.floor(Number(sec) || 0)); if (!se
 async function ciListFetch(force){
   if (!me) return;
   if (ciListBusy){ ciListWant = true; return; }
-  if (!force && Date.now() - ciListAt < 2500) return;
+  if (force) ciMarkActive();
+  // v70.8：空闲时片单/删除标记的兜底刷新从 2.5s 放宽到 8s（别人增删仍走实时广播立即 force 刷新）
+  if (!force && Date.now() - ciListAt < (ciIdleNow() ? 8000 : 2500)) return;
   ciListBusy = true; ciListAt = Date.now();
   const mutAt = ciListMut;
   try{
@@ -626,6 +629,7 @@ async function ciHydrateItem(item, kind){
 }
 async function ciAddToList(item, opts){
   if (!me || !item || !item.bv) return null;
+  ciMarkActive();
   opts = opts || {};
   const old = ciListFind(item.bv, item.page);
   if (old){ if (!opts.silent) toast("已在片单里：《" + old.t + "》"); return old; }
@@ -689,8 +693,12 @@ async function ciListSoftDel(row){
   ciList = ciList.filter(x => !((marker.rid && String(x.rid) === marker.rid) || (x.bv === marker.bv && (x.page || 1) === (marker.page || 1))));
   // 本地立即消失，但先落库再广播，避免别人收到广播后抢在落库前拉到旧片单又出现
   ciPaintListSlots();
-  let ok = await ciWriteDelMarker(CI_DEL_KIND, marker);
-  if (!ok) ok = await ciHardDelRow(CI_ITEM_KIND, row.rid);
+  // v70.8：自己的条目先直接删行（RLS 允许），删得掉就不再写 xz_cinema_del 标记，
+  // 避免 requests 表里「死行 + 删除标记」越积越多（列表只取最新 150 行，死行多了会把还在的片单挤出可见范围）；
+  // 别人的条目删不动（requests_del 只允许本人 / 管理员），直接写删除标记
+  const mine = String(row.uid || "") === String(me.id);
+  let ok = mine ? await ciHardDelRow(CI_ITEM_KIND, row.rid) : false;
+  if (!ok) ok = await ciWriteDelMarker(CI_DEL_KIND, marker);
   if (ok) ciSend("list", { action:"del", rid:marker.rid, bv:marker.bv, page:marker.page });
   return ok;
 }
@@ -764,6 +772,7 @@ function ciBindFavActions(root){
 }
 async function ciFavAddFromItem(item, opts){
   if (!me || !item || !item.bv) return null;
+  ciMarkActive();
   opts = opts || {};
   const old = ciFavFind(item.bv, item.page);
   if (old){ if (!opts.silent) toast("已在收藏区：《" + old.t + "》"); return old; }
@@ -808,8 +817,9 @@ async function ciFavDel(rid){
   ciFav = ciFav.filter(x => String(x.rid) !== String(rid));
   ciPaintListSlots();
   // 先落库再广播，避免别人收到广播后抢在落库前拉到旧收藏又出现
-  let ok = await ciWriteDelMarker(CI_FAV_DEL_KIND, marker);
-  if (!ok) ok = await ciHardDelRow(CI_FAV_KIND, row.rid);
+  // v70.8：同片单——自己的收藏先直接删行，删不掉再写 xz_cinema_favdel 标记
+  let ok = (String(row.uid || "") === String(me.id)) ? await ciHardDelRow(CI_FAV_KIND, row.rid) : false;
+  if (!ok) ok = await ciWriteDelMarker(CI_FAV_DEL_KIND, marker);
   if (ok){
     ciSend("fav", { action:"del", rid:marker.rid, bv:marker.bv, page:marker.page });
     toast("已从收藏移除");
@@ -1038,6 +1048,7 @@ function ciPubFailNotice(st, e){
 function ciPublish(state, pos, extra){
   const base = ciLive;
   if (!me || !base || !base.bv) return null;
+  ciMarkActive();
   const sid = base.sid || ciSid;
   if (!sid) return null;
   ciRev = Math.max(Date.now(), ciRev + 1, Number(base.rev || 0) + 1);
@@ -1152,6 +1163,7 @@ function ciIsClosedSid(sid){
 function ciEndShow(auto){
   const live = ciLiveOf();
   if (!me) return;
+  ciMarkActive();
   if (!live){
     // 兜底：本地已经丢掉了 live 状态但播放器还开着——至少把播放器关掉，不让「结束」点不动
     try{ if (typeof ciStageActive === "function" && ciStageActive()) ciStageCloseUi(); }catch(e){}
@@ -1779,6 +1791,7 @@ function renderCinemaFav(){
 /* ---------- 实时同步：广播 + DB 轮询 ---------- */
 function ciHandleIncoming(best, source){
   if (!me || !best || !best.sid || !best.bv) return false;
+  ciMarkActive();
   if (String(best.ctrlUid || best.uid) === String(me.id)) return false;
   if (ciIsClosedSid(best.sid) && best.state !== "stop") return false;
   if (ciLive && (Number(best.rev) || 0) < (Number(ciLive.rev) || 0)) return false;
@@ -1850,9 +1863,15 @@ function ciHandleIncoming(best, source){
   ciGlobalTick();
   return true;
 }
+function ciMarkActive(){ ciActiveAt = Date.now(); }
+function ciIdleNow(){ return !ciLiveOf() && Date.now() - (ciActiveAt || 0) > 30000; }
 async function ciPoll(){
   if (!me || ciPollBusy) return;
+  if (document.hidden) return;
   if (Date.now() < (ciPollCoolUntil || 0)) return;
+  // v70.8：空闲（≥30s 无放映、无广播、无操作）时轮询降到 3s 一次，有放映或刚有动静仍 1.5s
+  if (ciIdleNow() && Date.now() - ciPollAt < 2800) return;
+  ciPollAt = Date.now();
   ciPollBusy = true;
   let tm = null;
   try{
@@ -1903,6 +1922,7 @@ async function ciPoll(){
 }
 function ciStart(){
   if (!me) return;
+  ciMarkActive();
   ciEnsureDev();
   ciChannelHasCh = !!(sb && typeof sb.channel === "function");
   ciChannelStart();
@@ -1936,7 +1956,7 @@ function ciStart(){
     ciVisHooked = true;
     document.addEventListener("visibilitychange", function(){
       if (!me) return;
-      if (!document.hidden){ try{ ciEnsureChannel(); }catch(e){} ciPoll(); ciPresenceFetch(); ciPresenceFlush(); ciTrack(true); if (tab === "cinema" || tab === "cinelib" || tab === "cinefav") ciListFetch(true); }
+      if (!document.hidden){ ciMarkActive(); try{ ciEnsureChannel(); }catch(e){} ciPoll(); ciPresenceFetch(); ciPresenceFlush(); ciTrack(true); if (tab === "cinema" || tab === "cinelib" || tab === "cinefav") ciListFetch(true); }
       else ciPresenceFlush();
     });
     window.addEventListener("pageshow", function(){ if (me) ciStart(); });
@@ -1955,7 +1975,7 @@ function ciStop(){
   if (ciPresenceT){ clearInterval(ciPresenceT); ciPresenceT = null; }
   try{ ciChannelStop(); }catch(e){}
   try{ ciStageCloseUi(); }catch(e){}
-  ciLive = null; ciRole = "idle"; ciSid = ""; ciLiveRowId = 0; ciPollBusy = false; ciPollCoolUntil = 0;
+  ciLive = null; ciRole = "idle"; ciSid = ""; ciLiveRowId = 0; ciPollBusy = false; ciPollCoolUntil = 0; ciPollAt = 0; ciActiveAt = 0;
   ciLiveLastBody = ""; ciClosedSid = ""; ciNotifiedSid = ""; ciBlocked = false; ciBlockedSid = ""; ciSeenSid = ""; ciFinishingSid = "";
   ciRev = 0; ciAnchor = { sid:"", rev:0, pos:0, t:0 }; ciPubChain = Promise.resolve();
   ciList = []; ciListReady = false; ciListBroken = false; ciListBusy = false; ciListWant = false; ciListAt = 0; ciListMut++; ciDelList = [];

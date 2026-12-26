@@ -368,8 +368,11 @@ async def main():
         c1e = await ci_wait(pages[0], lambda st: st['live'] is None and st['list'] == ['片1'])
         chk('《片2》放完：没有 KTV 候选 → 不再乱播；片单只剩《片1》', c1e['live'] is None and c1e['list'] == ['片1'], c1e)
         del_bvs2 = [json.loads(r['body']).get('bv') for r in db.rows_of('xz_cinema_del')]
-        chk('片单软删标记：片3（被顶掉）+ 片5、片4、片2（放完自动移除）= 4 条',
-            all(bv in del_bvs2 for bv in ['BV1xz63f3', 'BV1xz63f5', 'BV1xz63f4', 'BV1xz63f2']), del_bvs2)
+        item_bvs2 = [json.loads(r['body']).get('bv') for r in db.rows_of('xz_cinema_item')]
+        # v70.8：自己的条目（片1-5 都是 u1 加的）放完自动移除时直接删行，不再写软删标记；只有删别人的行（片3 被 u5 顶掉）才写标记
+        chk('片3 被顶掉写软删标记；片5/片4/片2 放完自动移除后条目已从库中消失（删行或标记均可）',
+            ('BV1xz63f3' in del_bvs2) and all(bv not in item_bvs2 for bv in ['BV1xz63f5', 'BV1xz63f4', 'BV1xz63f2']),
+            {'del': del_bvs2, 'items': item_bvs2})
         c4 = await ci_wait(pages[3], lambda st: st['live'] is None and st['list'] == ['片1'], timeout=15.0)
         c4 = {'live': c4['t'], 'list': c4['list']}
         chk('跟随者 u4 同步：放映已结束，片单只剩《片1》', c4['live'] is None and c4['list'] == ['片1'], c4)
