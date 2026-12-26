@@ -2,7 +2,7 @@ name: xz-ci
 
 # soyorin 的 CI 门禁（v65）：
 #   build-gate  : 构建 dist/xz_v65.html → 架构门禁（XZ.core / window 全局基线）→ 产物语法/标记自检
-#   e2e         : 结构冒烟 / PWA + 通知 / 手机端 390px / Realtime 通知链路（4 套 Playwright）
+#   e2e         : 结构冒烟 / PWA + 通知 / 手机端 390px / Realtime 通知链路 / 片单·放映 v70 回归（5 套 Playwright）
 #   multi-10p   : 10 人并发实测（Realtime 订阅 × 10 / 并发点歌不打断 / 顶歌清除 10 端收敛 / 通知隔离）
 #   live-check  : 线上只读实测（只在手动 workflow_dispatch 勾选 live 时跑，不写任何数据）
 #
@@ -130,6 +130,8 @@ jobs:
         run: bash tools/ci_run.sh tools/pw_v64_mobile.py mobile
       - name: Realtime 通知链路（15 项：55–77ms 到达 / 断线回落 40s 轮询 / 退避重连 / join 超时兜底）
         run: bash tools/ci_run.sh tools/pw_v65_rt.py rt
+      - name: 片单/放映 v70 回归（13 项：删除兜底 / 结束不复活 / 空闲轮询降频 / 更新提示条）
+        run: bash tools/ci_run.sh tools/pw_v70_regress.py regress
       - name: 失败时上传截图
         if: failure()
         uses: actions/upload-artifact@v4
