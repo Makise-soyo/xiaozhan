@@ -1,4 +1,4 @@
-# soyorin v70.7 ingest queue
+# soyorin v70.8 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v70.7：放映状态写入校验 + 失败明确报错；结束放映本机记住已关闭（刷新不再被旧状态拉回）；删除失败提示带具体原因；SW v64.9
-https://aka.doubaocdn.com/s/oNgskPxBod => @tar
+# v70.8 优化：删自己的片单/收藏条目先直接删行（不再堆删除标记）；空闲轮询 1.5s→3s、隐藏页不轮询；SW v64.10
+https://aka.doubaocdn.com/s/K7XhCgKBtb => @tar
