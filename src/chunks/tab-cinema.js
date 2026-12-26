@@ -650,14 +650,24 @@ async function ciAddToList(item, opts){
   if (!row.cover || !row.dur) ciHydrateItem(row, "list").catch(() => {});
   return row;
 }
+let ciLastDelErr = null;
+function ciErrText(e){
+  if (!e) return "";
+  if (typeof e === "string") return e.slice(0, 70);
+  const code = e.code != null ? "[" + e.code + "] " : "";
+  const msg = e.message || e.error_description || e.msg || e.details || "";
+  return (code + String(msg || "")).trim().slice(0, 80) || "未知错误";
+}
 async function ciWriteDelMarker(kind, marker){
+  ciLastDelErr = null;
   for (let attempt = 0; attempt < 3; attempt++){
     try{
       const r = await muTimeout(sb.from("requests").insert({ user_id:me.id, kind, body:JSON.stringify(marker), status:"open" }), 8000);
       if (!r || !r.error) return true;
+      ciLastDelErr = r.error;
       const msg = String((r.error && (r.error.message || r.error.code)) || "");
       if (r.error && (r.error.code === "42501" || /row-level security|permission denied/i.test(msg))) break;
-    }catch(e){}
+    }catch(e){ ciLastDelErr = e; }
     if (attempt < 2) await new Promise(res => setTimeout(res, 600 * (attempt + 1)));
   }
   return false;
@@ -665,9 +675,11 @@ async function ciWriteDelMarker(kind, marker){
 async function ciHardDelRow(kind, rid){
   if (!rid || String(rid).indexOf("local-") === 0) return false;
   try{
-    const d = await muTimeout(sb.from("requests").delete().eq("id", rid).eq("kind", kind), 8000);
-    return !!(d && !d.error);
-  }catch(e){ return false; }
+    const d = await muTimeout(sb.from("requests").delete().eq("id", rid).eq("kind", kind).select("id"), 8000);
+    if (d && d.error){ ciLastDelErr = ciLastDelErr || d.error; return false; }
+    if (d && Array.isArray(d.data) && !d.data.length){ ciLastDelErr = ciLastDelErr || { message:"没有删到任何行" }; return false; }
+    return true;
+  }catch(e){ ciLastDelErr = ciLastDelErr || e; return false; }
 }
 async function ciListSoftDel(row){
   if (!me || !row) return false;
@@ -692,7 +704,7 @@ async function ciListDel(rid){
   ciDelList = (ciDelList || []).filter(d => !((d.rid && String(d.rid) === String(row.rid)) || (d.bv === row.bv && (d.page || 1) === (row.page || 1))));
   if (!ciList.some(x => String(x.rid) === String(row.rid))) ciList.unshift(row);
   ciPaintListSlots();
-  toast("没能删掉：移除记录没写进服务器（网络或权限），请稍后再试");
+  toast("没能删掉：" + (ciErrText(ciLastDelErr) || "移除记录没写进服务器（网络或权限）") + "，请稍后再试");
   return false;
 }
 function ciListRemoveLocalBy(item, toastMsg){
@@ -807,7 +819,7 @@ async function ciFavDel(rid){
   ciFavDelList = (ciFavDelList || []).filter(d => String(d.rid || "") !== String(row.rid));
   if (!ciFav.some(x => String(x.rid) === String(row.rid))) ciFav.unshift(row);
   ciPaintListSlots();
-  toast("没能删掉：移除记录没写进服务器（网络或权限），请稍后再试");
+  toast("没能删掉：" + (ciErrText(ciLastDelErr) || "移除记录没写进服务器（网络或权限）") + "，请稍后再试");
   return false;
 }
 function ciListCardHtml(x){
@@ -992,23 +1004,36 @@ function ciWrite(st){
   const body = JSON.stringify(st);
   return (async () => {
     if (!me) return;
-    if (ciLiveRowId){
-      const r = await sb.from("requests").update({ body }).eq("id", ciLiveRowId);
+    const upd = async (id) => {
+      const r = await sb.from("requests").update({ body }).eq("id", id).select("id");
       if (r && r.error) throw r.error;
-      return;
+      if (!r || !Array.isArray(r.data) || !r.data.length) return false; // 行不存在/被清掉：交给调用方换行
+      return true;
+    };
+    if (ciLiveRowId){
+      if (await upd(ciLiveRowId)) return;
+      ciLiveRowId = 0;
     }
     const rr = await sb.from("requests").select("id").eq("kind", CI_LIVE_KIND).order("created_at", { ascending:false }).limit(1);
     if (rr && rr.error) throw rr.error;
-    if (rr && rr.data && rr.data[0]) ciLiveRowId = rr.data[0].id;
-    if (ciLiveRowId){
-      const ur = await sb.from("requests").update({ body }).eq("id", ciLiveRowId);
-      if (ur && ur.error) throw ur.error;
-    } else {
-      const ir = await sb.from("requests").insert({ user_id:me.id, kind:CI_LIVE_KIND, body, status:"open" }).select("id");
-      if (ir && ir.error) throw ir.error;
-      if (ir && ir.data && ir.data[0]) ciLiveRowId = ir.data[0].id;
+    if (rr && rr.data && rr.data[0]){
+      ciLiveRowId = rr.data[0].id;
+      if (await upd(ciLiveRowId)) return;
+      ciLiveRowId = 0;
     }
+    const ir = await sb.from("requests").insert({ user_id:me.id, kind:CI_LIVE_KIND, body, status:"open" }).select("id");
+    if (ir && ir.error) throw ir.error;
+    if (ir && ir.data && ir.data[0]) ciLiveRowId = ir.data[0].id;
   })();
+}
+let ciPubErrAt = 0;
+function ciPubFailNotice(st, e){
+  const now = Date.now(); if (now - ciPubErrAt < 3000) return; ciPubErrAt = now;
+  const why = ciErrText(e);
+  try{
+    if (st && st.state === "stop") toast("⚠ 结束没写进服务器" + (why ? "（" + why + "）" : "") + "，刷新后可能又回到放映中");
+    else toast("⚠ 放映状态没同步到服务器" + (why ? "（" + why + "）" : ""));
+  }catch(_e){}
 }
 function ciPublish(state, pos, extra){
   const base = ciLive;
@@ -1031,17 +1056,19 @@ function ciPublish(state, pos, extra){
   if (ciStageActive() && st.state !== "stop") ciStagePaint(st, true, { force: !!(extra && (extra.seek || extra.forceResync)) });
   ciPubChain = ciPubChain.then(async () => {
     if (!me) return;
+    let lastErr = null;
     try{
       await muTimeout(ciWrite(st), 9000);
     }catch(e){
-      ciLiveRowId = 0;
+      lastErr = e; ciLiveRowId = 0;
       if (ciLive && ciLive.sid === st.sid && ciLive.rev === st.rev){
         try{
           await new Promise(res => setTimeout(res, 600));
-          if (me && ciLive && ciLive.sid === st.sid && ciLive.rev === st.rev) await muTimeout(ciWrite(st), 9000);
-        }catch(e2){ ciLiveRowId = 0; }
+          if (me && ciLive && ciLive.sid === st.sid && ciLive.rev === st.rev){ await muTimeout(ciWrite(st), 9000); lastErr = null; }
+        }catch(e2){ ciLiveRowId = 0; lastErr = e2 || lastErr; }
       }
     }
+    if (lastErr) ciPubFailNotice(st, lastErr);
   }).catch(() => { ciLiveRowId = 0; });
   return st;
 }
@@ -1112,9 +1139,25 @@ function ciControl(kind, value){
 function ciPauseShow(){ ciControl("pause"); }
 function ciResumeShow(){ ciControl("play"); }
 function ciRecalibrateShow(){ ciControl("recal"); }
+function ciMarkClosedSid(sid){
+  if (!sid) return;
+  try{ localStorage.setItem("ciClosedSid", String(sid) + "|" + Date.now()); }catch(e){}
+}
+function ciIsClosedSid(sid){
+  if (!sid) return false;
+  if (sid === ciClosedSid) return true;
+  try{ if (String(localStorage.getItem("ciClosedSid") || "").split("|")[0] === String(sid)) return true; }catch(e){}
+  return false;
+}
 function ciEndShow(auto){
   const live = ciLiveOf();
-  if (!me || !live) return;
+  if (!me) return;
+  if (!live){
+    // 兜底：本地已经丢掉了 live 状态但播放器还开着——至少把播放器关掉，不让「结束」点不动
+    try{ if (typeof ciStageActive === "function" && ciStageActive()) ciStageCloseUi(); }catch(e){}
+    try{ ciRenderGlobalBar(); }catch(e){}
+    return;
+  }
   const sid = live.sid;
   if (auto){
     if (ciFinishingSid === sid) return;
@@ -1126,6 +1169,7 @@ function ciEndShow(auto){
   else ciSaveWatch(live, endPos);
   ciPublish("stop", 0, { auto:!!auto });
   ciClosedSid = sid;
+  ciMarkClosedSid(sid);
   ciLive = null; ciRole = "idle"; ciSid = "";
   ciAnchor = { sid:"", rev:0, pos:0, t:0 };
   ciStageCloseUi();
@@ -1736,7 +1780,7 @@ function renderCinemaFav(){
 function ciHandleIncoming(best, source){
   if (!me || !best || !best.sid || !best.bv) return false;
   if (String(best.ctrlUid || best.uid) === String(me.id)) return false;
-  if (best.sid === ciClosedSid && best.state !== "stop") return false;
+  if (ciIsClosedSid(best.sid) && best.state !== "stop") return false;
   if (ciLive && (Number(best.rev) || 0) < (Number(ciLive.rev) || 0)) return false;
   const key = best.sid + "|" + (Number(best.rev) || 0);
   if (key === ciLiveLastBody){
@@ -1833,7 +1877,7 @@ async function ciPoll(){
     // 自己发出的最新状态：维持行号；如果本地没有 live（刷新 / 重连），恢复自己的放映
     if (actor === String(me.id) && ciRole === "lead" && best.sid === ciSid){ ciLiveRowId = bestRowId; return; }
     if (String(best.uid) === String(me.id) && best.sid !== ciSid){
-      if (best.state !== "stop" && !ciLiveOf() && best.sid !== ciClosedSid){
+      if (best.state !== "stop" && !ciLiveOf() && !ciIsClosedSid(best.sid)){
         ciLiveRowId = bestRowId;
         ciLiveLastBody = best.sid + "|" + best.rev;
         ciLive = best; ciSid = best.sid; ciRole = "lead";
