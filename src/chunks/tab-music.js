@@ -489,7 +489,7 @@ function muAudioPlay(a, live){
     return (a.a || "") + (bad ? " · 30 秒试听" : " · 完整版");
   };
   bar.innerHTML = `<div class="mu3-top">
-      <div class="mu-art">${a.art ? `<img src="${esc(a.art)}" alt="">` : "♪"}</div>
+      <div class="mu-art">${a.art ? `<img src="${esc(a.art)}" width="40" height="40" alt="">` : "♪"}</div>
       <div class="mu-t"><b>${esc(a.t || "播放中")}</b><span id="muSub2">${esc(subTitle())}</span></div>
       <button id="muTog">${startPaused ? "▶" : "⏸"}</button><button id="muVolB" title="静音">${muVol > 0 ? "🔊" : "🔇"}</button>
       <button id="muLoopB" title="单曲循环" style="${muLoop ? "background:rgba(226,96,123,.55)" : ""}">🔁</button>
@@ -969,7 +969,7 @@ function muRenderSearchResults(data, src, cached){
   window.__muData = data;
   box.innerHTML = `<div class="mu3-tip">${cached ? "⚡ 缓存结果 · " : ""}${src === "完整" ? "点「点歌」直接放<b>整首</b>" : "点歌放 30 秒试听（搜索源降级了）"}</div>` +
     data.map((x, i) => `<div class="mu-row">
-        <div class="mu-art">${x.art ? `<img src="${esc(x.art)}" alt="" loading="lazy">` : "♪"}</div>
+        <div class="mu-art">${x.art ? `<img src="${esc(x.art)}" width="40" height="40" alt="" loading="lazy">` : "♪"}</div>
         <div class="mu-t"><b>${esc(x.t)}</b><span>${esc(x.a)}${muCountChip(x)}</span></div>
         ${muLikeBtn(x)}
         <button class="mu-play" data-i="${i}">▶</button>
@@ -1065,7 +1065,7 @@ function muQueuePaint(){
     const mine = me && (String(s2._uid) === String(me.id) || me.role === "admin");
     return `<div class="mu-q${i === muI ? " on" : ""}">
       <span class="mu-no">${i + 1}</span>
-      <div class="mu-art">${s2.art ? `<img src="${esc(s2.art)}" alt="" loading="lazy">` : "♪"}</div>
+      <div class="mu-art">${s2.art ? `<img src="${esc(s2.art)}" width="40" height="40" alt="" loading="lazy">` : "♪"}</div>
       <div class="mu-t"><b>${esc(s2.t || "未知歌曲")}</b><span>${esc(s2.a || "")}${s2.a ? " · " : ""}${esc(s2.by || userName(s2._uid))} 点的</span>${muCountChip(s2)}</div>
       ${muLikeBtn(s2)}
       ${muKindTag(s2.kind)}
@@ -1570,7 +1570,7 @@ function muPaintNowBar(updateOnly){
     el.classList.add("on");
     el.dataset.key = key;
     el.innerHTML = `<div class="mu-nowbar-in">
-      <div class="mu-nowbar-art">${art ? `<img src="${esc(art)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : "♪"}</div>
+      <div class="mu-nowbar-art">${art ? `<img src="${esc(art)}" width="42" height="42" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : "♪"}</div>
       <div class="mu-nowbar-t"><b>${esc(t)}</b><span>${esc(a)}${a ? " · " : ""}<i id="muNowStatus">${esc(muNowStatus(md))}</i></span></div>
       <div class="mu-nowbar-prog" id="muNowProgWrap" title="点击跳转进度"><i id="muNowProg"></i></div>
       <span class="mu-nowbar-time" id="muNowTime"></span>
@@ -1929,7 +1929,7 @@ function muPaintRoom(){
   box.dataset.key = muRoomKey();
   box.innerHTML = `<div class="mu-room-box${live ? " on" : ""}">
     <section class="mu-room-stage">
-      <div class="mu-room-cover">${art ? `<img src="${esc(art)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<span class="mu-room-note">♪</span>`}<span class="mu-room-eq${paused ? " paused" : ""}"><i></i><i></i><i></i><i></i></span></div>
+      <div class="mu-room-cover">${art ? `<img src="${esc(art)}" width="160" height="160" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<span class="mu-room-note">♪</span>`}<span class="mu-room-eq${paused ? " paused" : ""}"><i></i><i></i><i></i><i></i></span></div>
       <div class="mu-room-info">
         <div class="mu-room-k"><i class="mu-room-dot${paused ? " paused" : ""}"></i>${live ? (live.state === "pause" ? "PAUSED · 一起听" : "LIVE · 一起听") : "NOW PLAYING"}<i class="mu-room-conn" id="muRoomConn">● 同步在线</i><span>${esc(status)}</span></div>
         <h2>${title}</h2>
@@ -3353,7 +3353,7 @@ function muDetailHtml(pl){
     <div class="mu-pl-songs" id="muPlSongs">
       ${pl.songs.length ? pl.songs.map((song, i) => `<div class="mu-q mu-plsong">
         <span class="mu-no">${i + 1}</span>
-        <div class="mu-art">${song.art ? `<img src="${esc(song.art)}" alt="" loading="lazy">` : "♪"}</div>
+        <div class="mu-art">${song.art ? `<img src="${esc(song.art)}" width="40" height="40" alt="" loading="lazy">` : "♪"}</div>
         <div class="mu-t"><b>${esc(song.t)}</b><span>${esc(song.a || "")}</span></div>
         ${muLikeBtn(song)}
         <button class="mu-qp" data-plsong="${i}" title="播放">▶</button>

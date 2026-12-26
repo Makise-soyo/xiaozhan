@@ -47,3 +47,12 @@ html.xz-standalone body{padding-bottom:env(safe-area-inset-bottom,0px)}
   .xz64-install-t span{font-size:11px}
   .xz64-install-go{padding:7px 14px;font-size:12px}
 }
+/* 新版本提示条（v70.9）：底部居中一条安静的小条，点「点此刷新」才刷新 */
+.xz64-upd{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:150;display:none;align-items:center;gap:8px;
+  padding:7px 8px 7px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  box-shadow:0 12px 30px -18px rgba(0,0,0,.55);font-size:12.5px;line-height:1.4;white-space:nowrap;max-width:calc(100vw - 24px)}
+.xz64-upd.on{display:inline-flex}
+.xz64-upd-go{border:0;background:transparent;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:2px 2px;text-decoration:underline;text-underline-offset:3px}
+.xz64-upd-x{border:0;background:transparent;color:var(--faint);font:inherit;font-size:14px;line-height:1;cursor:pointer;padding:3px 6px}
+.xz64-upd-go:focus-visible,.xz64-upd-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+@media (max-width:979px){.xz64-upd{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}

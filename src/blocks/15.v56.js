@@ -137,7 +137,7 @@
         <div class="cw-row">${watching.slice(0, 14).map(a => {
           const e = XT.ep.get(a.r); const ep = e ? e.ep : 0; const total = Number(a.e) || 0; const pct = total > 0 ? Math.min(100, Math.round(ep / total * 100)) : 0;
           return `<div class="cw-card" data-r="${a.r}">
-          <div class="cw-art">${a.cover ? `<img src="${_esc(a.cover)}" alt="" loading="lazy">` : `<span>${_esc((a.zh || a.t || "?").slice(0, 1))}</span>`}</div>
+          <div class="cw-art">${a.cover ? `<img src="${_esc(a.cover)}" width="300" height="400" alt="" loading="lazy">` : `<span>${_esc((a.zh || a.t || "?").slice(0, 1))}</span>`}</div>
           <b>${_esc(a.zh || a.t)}</b><span>${ep ? ("看到第 " + ep + " 集" + (total ? " / " + total : "")) : (total ? "共 " + total + " 集" : "在看")}</span>${ep && total ? `<div class="ha-bar" style="width:86%;margin-top:4px"><i style="width:${pct}%"></i></div>` : ""}
         </div>`; }).join("")}</div>`;
       box.querySelectorAll(".cw-card").forEach(c => c.onclick = () => { try{ openAnimeSheet(+c.dataset.r); }catch(e){} });
@@ -161,7 +161,7 @@
     host.innerHTML = `<div class="ha-box"><div class="ha-hd"><b>📺 继续追番</b><span>${items.length} 部在看 · 看到第几集都帮你记着</span><button type="button" id="haMore">去动漫库 →</button></div>
       <div class="ha-row">${items.slice(0, 3).map(a => {
         const e = XT.ep.get(a.r); const ep = e ? e.ep : 0; const total = Number(a.e) || 0; const pct = total > 0 ? Math.min(100, Math.round(ep / total * 100)) : 0;
-        return `<button type="button" class="ha-item" data-ha-r="${a.r}"><div class="ha-art">${a.cover ? `<img src="${_esc(a.cover)}" alt="" loading="lazy">` : `<span>🎬</span>`}</div>
+        return `<button type="button" class="ha-item" data-ha-r="${a.r}"><div class="ha-art">${a.cover ? `<img src="${_esc(a.cover)}" width="42" height="58" alt="" loading="lazy">` : `<span>🎬</span>`}</div>
           <div class="ha-t"><b>${_esc(a.zh || a.t)}</b><span>${ep ? ("看到第 " + ep + " 集" + (total ? " / 共 " + total + " 集" : "")) : "还没记集数 · 点进去记一集"}</span>${ep && total ? `<div class="ha-bar"><i style="width:${pct}%"></i></div>` : ""}</div><em class="ha-go">▶ 继续</em></button>`;
       }).join("")}</div></div>`;
     const more = host.querySelector("#haMore"); if (more) more.onclick = () => goTab("anime");

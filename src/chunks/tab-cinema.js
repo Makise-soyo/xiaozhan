@@ -731,7 +731,7 @@ async function ciRemovePlaylistForLive(live, auto){
   await ciListSoftDel(target);
 }
 function ciFavCardHtml(x){
-  const cover = x.cover ? `<img src="${esc(x.cover)}" loading="lazy" referrerpolicy="no-referrer" alt="${esc(x.t)}" onerror="this.style.display='none'">` : "";
+  const cover = x.cover ? `<img src="${esc(x.cover)}" width="320" height="180" loading="lazy" referrerpolicy="no-referrer" alt="${esc(x.t)}" onerror="this.style.display='none'">` : "";
   const dur = ciFmtDur(x.dur);
   return `<div class="ci-fav-card" data-frid="${esc(x.rid)}">
     <div class="ci-fav-thumb" style="${x.cover ? "" : ciPosterStyle(x.bv)}">${cover}<span>${x.cover ? "" : "🎬"}</span>${dur ? `<i>${esc(dur)}</i>` : ""}</div>
@@ -834,7 +834,7 @@ async function ciFavDel(rid){
 }
 function ciListCardHtml(x){
   const mine = me && String(x.uid) === String(me.id);
-  const cover = x.cover ? `<img src="${esc(x.cover)}" loading="lazy" referrerpolicy="no-referrer" alt="${esc(x.t)}" onerror="this.style.display='none'">` : "";
+  const cover = x.cover ? `<img src="${esc(x.cover)}" width="320" height="180" loading="lazy" referrerpolicy="no-referrer" alt="${esc(x.t)}" onerror="this.style.display='none'">` : "";
   const dur = ciFmtDur(x.dur);
   return `<div class="ci-card" data-rid="${esc(x.rid)}">
     <div class="ci-cover" style="${x.cover ? "" : ciPosterStyle(x.bv)}">${cover}<span>${x.cover ? "" : "🎬"}</span><b>${dur ? esc(dur) : ((x.page || 1) > 1 ? "P" + (x.page || 1) : "B站")}</b></div>
@@ -1544,7 +1544,7 @@ function ciPaintNow(){
   const watching = on.watching || 1;
   const dur = ciFmtDur(live.dur);
   box.innerHTML = `<div class="ci-now-live">
-    <div class="ci-now-poster" style="${live.cover ? "" : ciPosterStyle(live.bv)}">${live.cover ? `<img src="${esc(live.cover)}" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"><i style="position:relative;z-index:2">${live.state === "pause" ? "⏸ PAUSE" : "● LIVE"}</i>` : `<span>🎬</span><i>${live.state === "pause" ? "⏸ PAUSE" : "● LIVE"}</i>`}</div>
+    <div class="ci-now-poster" style="${live.cover ? "" : ciPosterStyle(live.bv)}">${live.cover ? `<img src="${esc(live.cover)}" width="160" height="100" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"><i style="position:relative;z-index:2">${live.state === "pause" ? "⏸ PAUSE" : "● LIVE"}</i>` : `<span>🎬</span><i>${live.state === "pause" ? "⏸ PAUSE" : "● LIVE"}</i>`}</div>
     <div class="ci-now-t">
       <span class="ci-now-kicker">${owner ? "你发起的放映" : "正在放映"} · ${esc(live.ownerBy || live.by || userName(live.uid) || "某成员")} 发起${live.ctrlBy && live.ctrlBy !== live.ownerBy ? " · 由 " + esc(live.ctrlBy) + " 控制" : ""}</span>
       <b title="${esc(live.t)}">${esc(live.t || "B站视频")}</b>
@@ -1640,7 +1640,7 @@ function ciPaintResume(){
   const host = document.getElementById("ciResumeBox"); if (!host) return;
   const w = ciGetWatch(); const live = ciLiveOf();
   if (!w || (live && live.bv === w.bv && Number(live.page || 1) === Number(w.page || 1))){ host.innerHTML = ""; return; }
-  const cover = w.cover ? `<img src="${esc(w.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<span>🎞</span>`;
+  const cover = w.cover ? `<img src="${esc(w.cover)}" width="168" height="104" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<span>🎞</span>`;
   host.innerHTML = `<div class="ci-resume"><div class="ci-resume-cover">${cover}</div>
     <div class="ci-resume-t"><b>继续看《${esc(w.t || w.bv)}》</b><span>上次看到 ${ciFmtClock(w.pos)} · 点一下从上次进度继续，全场同步</span></div>
     <button type="button" class="ci-resume-go" id="ciResumeGo">▶ 继续放映</button>

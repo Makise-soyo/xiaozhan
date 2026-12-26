@@ -189,7 +189,7 @@
     try { if (typeof muKindTag === "function") kind = muKindTag(x.kind); } catch (e) {}
     return `<div class="${cls}" data-xz63-rid="${rid}">
       <span class="mu-no">${noHtml}</span>
-      <div class="mu-art">${art ? `<img src="${esc(art)}" alt="" loading="lazy">` : "♪"}</div>
+      <div class="mu-art">${art ? `<img src="${esc(art)}" width="40" height="40" alt="" loading="lazy">` : "♪"}</div>
       <div class="mu-t"><b>${esc(x.t || "未知歌曲")}${badge}</b><span>${esc(x.a || "")}${x.a ? " · " : ""}${byTxt} 点的</span>${chip}</div>
       ${heart}${kind}
       <div class="v63-qacts">${acts}</div>
@@ -742,7 +742,7 @@
   }
 
   window.ciListCardHtml = function (x) {
-    var cover = x.cover ? `<img src="${esc(x.cover)}" loading="lazy" referrerpolicy="no-referrer" alt="${esc(x.t)}" onerror="this.style.display='none'">` : "";
+    var cover = x.cover ? `<img src="${esc(x.cover)}" width="320" height="180" loading="lazy" referrerpolicy="no-referrer" alt="${esc(x.t)}" onerror="this.style.display='none'">` : "";
     var dur = (typeof ciFmtDur === "function") ? ciFmtDur(x.dur) : "";
     var rid = esc(x.rid);
     var live = cinemaLiveNow();

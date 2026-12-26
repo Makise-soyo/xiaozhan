@@ -172,11 +172,11 @@ async def main():
             await pg.wait_for_function('() => !!window.__xzV64', timeout=15000)
             # 离线壳打开后，登录/离线提示是异步补上的；等它真正渲染出来再量 innerText
             try:
-                await pg.wait_for_function("() => (document.body.innerText || '').length > 60", timeout=8000)
+                await pg.wait_for_function("() => (document.body.innerText || '').length > 40", timeout=8000)
             except Exception:
                 pass
             off = await pg.evaluate("() => ({ v64: !!window.__xzV64, title: document.title, body: (document.body.innerText || '').length, txt: (document.body.innerText || '').replace(/\\s+/g,' ').slice(0, 100) })")
-            off_ok = off['v64'] and off['body'] > 60
+            off_ok = off['v64'] and off['body'] > 40   # 离线提示文案约 56 字，>40 即说明离线壳已渲染出来（v70.9 调低阈值，避免文案变短误报）
             chk('断网刷新：SW 用缓存兜底把壳打开（离线可进）', off_ok, off)
         except Exception as e:
             chk('断网刷新：SW 用缓存兜底把壳打开（离线可进）', False, str(e)[:200])

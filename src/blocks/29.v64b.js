@@ -24,6 +24,33 @@
      一、Service Worker
      ============================================================ */
   var SW = { supported: !!navigator.serviceWorker, registered: false, reg: null, err: "" };
+  var UPD = { shown: false, hadCtrl: false };
+  try { UPD.hadCtrl = !!(navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) {}
+  /* 新版本提示条（v70.9）：底部一条安静的小条「有新版本 · 点此刷新」，点一下才刷新，不自动打断正在看的东西 */
+  function showUpdateBar() {
+    SW.updated = true;
+    if (UPD.shown) return;
+    UPD.shown = true;
+    try {
+      var old = document.getElementById("xz64Upd");
+      if (old) old.parentNode && old.parentNode.removeChild(old);
+      var d = document.createElement("div");
+      d.id = "xz64Upd"; d.className = "xz64-upd on"; d.setAttribute("role", "status");
+      d.innerHTML = '<span>有新版本</span>' +
+        '<button type="button" class="xz64-upd-go" id="xz64UpdGo">点此刷新</button>' +
+        '<button type="button" class="xz64-upd-x" id="xz64UpdX" aria-label="暂不刷新">✕</button>';
+      document.body.appendChild(d);
+      var go = d.querySelector("#xz64UpdGo"), x = d.querySelector("#xz64UpdX");
+      if (go) go.onclick = function () { try { location.reload(); } catch (e) {} };
+      if (x) x.onclick = function () { UPD.shown = false; try { d.parentNode && d.parentNode.removeChild(d); } catch (e) {} };
+    } catch (e) {}
+  }
+  try {
+    navigator.serviceWorker && navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (UPD.hadCtrl) showUpdateBar();   /* 之前已有旧 SW 接管 → 现在换成新的了 */
+      else UPD.hadCtrl = true;            /* 第一次安装接管：不提示 */
+    });
+  } catch (e) {}
   function secureCtx() {
     try {
       if (location.protocol === "https:") return true;
@@ -41,7 +68,7 @@
             var w = reg.installing;
             if (!w) return;
             w.addEventListener("statechange", function () {
-              if (w.state === "installed" && navigator.serviceWorker.controller) { SW.updated = true; say("✨ soyorin 有新版本了，刷新一次就能用上"); }
+              if (w.state === "installed" && navigator.serviceWorker.controller) { showUpdateBar(); }
             });
           });
         } catch (e) {}
@@ -465,7 +492,7 @@
   XZ.pwa = {
     supported: SW.supported, registered: function () { return SW.registered; }, state: SW,
     install: INST, canInstall: canInstall, promptInstall: promptInstall, showIosTip: showIosTip, paintInstall: paintInstall,
-    isStandalone: function () { return INST.standalone; }
+    isStandalone: function () { return INST.standalone; }, showUpdate: showUpdateBar
   };
   XZ.notify = {
     tick: tick, refresh: function () { NT.seeded = true; return tick(false); }, fire: fire,

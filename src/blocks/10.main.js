@@ -1790,7 +1790,7 @@ function drawHomeDaily(shuffle){
   const sub = `${a.y || "年份未知"} · ${typeName || "动画"}${a.e ? " · " + a.e + " 集" : ""}`;
   host.innerHTML = `<div class="home-sec"><div class="dy-hd"><b>今日一番</b><span class="more" id="dailyShuffle">换一部 ↻</span></div>
     <div class="home-daily" id="dailyCard" role="button" tabindex="0" aria-label="查看今日推荐：${esc(a.zh || a.t)}">
-      <div class="hd-cover"><span>✿</span>${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}</div>
+      <div class="hd-cover"><span>✿</span>${a.cover ? `<img src="${esc(a.cover)}" width="70" height="98" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}</div>
       <div class="hd-info"><span class="hd-eyebrow">TODAY'S PICK · ${now.getMonth() + 1}月${now.getDate()}日</span>
         <b>${esc(a.zh || a.t)}</b><p>${esc(a.t)}</p>
         <div class="hd-tags"><span>★ ${a.s.toFixed(2)}</span><span>${esc(sub)}</span></div>
@@ -1842,7 +1842,7 @@ function drawHomePhotos(){
   host.innerHTML = `<div class="home-sec">
     <div class="dy-hd"><b>最近照片</b><span class="more" id="goAlbum">全部 ${photos.length} 张 →</span></div>
     <div class="hp-grid">${list.map(p => `
-      <div class="hp-i" data-pid="${p.id}"><img src="${esc(p.url)}" alt="" loading="lazy">
+      <div class="hp-i" data-pid="${p.id}"><img src="${esc(p.url)}" width="300" height="300" alt="" loading="lazy">
         <span class="hp-m">${esc(((p.profiles && p.profiles.username) || "成员").slice(0, 1))}</span></div>`).join("")}
     </div></div>`;
   const go = document.getElementById("goAlbum");
@@ -1857,7 +1857,7 @@ function drawHomeHall(){
   host.innerHTML = `<div class="home-sec">
     <div class="dy-hd"><b>殿堂</b><span class="more" id="goHall">TOP10 · 名人堂 →</span></div>
     <div class="hm-card" id="hallCard">
-      <div class="hm-covers">${pick.map(a => a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span></span>`).join("")}</div>
+      <div class="hm-covers">${pick.map(a => a.cover ? `<img src="${esc(a.cover)}" width="24" height="34" alt="" loading="lazy">` : `<span></span>`).join("")}</div>
       <div class="hm-b"><b class="serif">最伟大的十部</b><span>${esc(pick[0].zh || pick[0].t)} · ${pick[0].s.toFixed(2)} 分领衔</span></div>
     </div>
     <div class="hm-row">
@@ -1938,13 +1938,13 @@ function drawRank(){
   }
   const name = p => (p.profiles && p.profiles.username) || "成员";
   const top3 = top.slice(0, 3).map((x, i) => `<div class="t3 g${i+1}" data-pid="${x.p.id}">
-      <img src="${esc(x.p.url)}" alt="" loading="lazy">
+      <img src="${esc(x.p.url)}" width="300" height="336" alt="" loading="lazy">
       <span class="t3-no">NO.${i+1}</span>
       <span class="t3-lk">❤ ${x.lk}</span>
       <div class="t3-info"><b>${esc(name(x.p))}</b><span>${esc(x.p.title || "未命名")}</span></div>
     </div>`).join("");
   const rest = top.slice(3).map((x, i) => `<div class="mini" data-pid="${x.p.id}">
-      <img src="${esc(x.p.url)}" alt="" loading="lazy">
+      <img src="${esc(x.p.url)}" width="300" height="300" alt="" loading="lazy">
       <span>${i+4}</span><i>❤ ${x.lk}</i></div>`).join("");
   host.innerHTML = `<div class="hot-sec">
       <div class="hot-hd"><h3>照片人气榜</h3><p>按爱心数 · 前十</p></div>
@@ -1983,7 +1983,7 @@ function drawAlbum(){
       ? list.slice().sort((a, b) => (likeCnt.get("photo:" + b.id) || 0) - (likeCnt.get("photo:" + a.id) || 0))
       : list;
     body.innerHTML = `<div class="grid g4">${sorted.map(p => `<div class="ph" data-id="${p.id}">
-        <img src="${esc(p.url)}" alt="" loading="lazy">${heart(p)}</div>`).join("")}</div>`;
+        <img src="${esc(p.url)}" width="300" height="300" alt="" loading="lazy">${heart(p)}</div>`).join("")}</div>`;
     body.querySelectorAll(".ph").forEach(n => n.onclick = () => openPhoto(n.dataset.id));
     return;
   }
@@ -2001,7 +2001,7 @@ function drawAlbum(){
     const open = !!albumOpen[g.id];
     const show = open ? g.list : g.list.slice(0, 8);
     const cells = show.map(p => `<div class="ph" data-id="${p.id}">
-        <img src="${esc(p.url)}" alt="" loading="lazy">${heart(p)}</div>`).join("");
+        <img src="${esc(p.url)}" width="300" height="300" alt="" loading="lazy">${heart(p)}</div>`).join("");
     return `<div class="who-sec">
       <div class="who-hd">
         <div class="avatar" style="background:${colorOf(g.name)}">${esc(g.name.slice(0,1))}</div>
@@ -3018,7 +3018,7 @@ function openTop10Sheet(){
     <div class="t10-full">${items.map((a, i) => `
       <div class="t10f${i < 3 ? " m" + i : ""}" data-r="${a.r}">
         <div class="t10f-l"><span class="t10f-no">${i + 1}</span>${i < 3 ? `<span class="t10f-med">${medal[i]}</span>` : ""}</div>
-        <div class="t10f-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t).slice(0, 1))}</span>`}</div>
+        <div class="t10f-art">${a.cover ? `<img src="${esc(a.cover)}" width="42" height="58" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t).slice(0, 1))}</span>`}</div>
         <div class="t10f-b">
           <b class="serif">${esc(a.zh || a.t)}</b>
           <span class="t10f-sub">${esc(a.t)} · ${a.y}${a.e ? " · " + a.e + " 集" : ""}</span>
@@ -3058,7 +3058,7 @@ function drawTop10(){
     <div class="t10-list">${pick.map((a, i) => `
       <div class="t10-i${i < 3 ? " m" + i : ""}" data-r="${a.r}">
         <span class="t10-no">${i + 1}</span>
-        <div class="t10-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t).slice(0, 1))}</span>`}</div>
+        <div class="t10-art">${a.cover ? `<img src="${esc(a.cover)}" width="44" height="62" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t).slice(0, 1))}</span>`}</div>
         <div class="t10-info"><b class="serif">${esc(a.zh || a.t)}</b><span>${esc(a.t)} · ${a.y}${a.e ? " · " + a.e + " 集" : ""}</span></div>
         <div class="t10-sc"><b>${a.s.toFixed(2)}</b><span>${a.b ? "#" + a.b : ""}</span></div>
       </div>`).join("")}</div>`;
@@ -3088,7 +3088,7 @@ function drawAward(){
       if (!a) return `<div class="aw-card empty"><div class="aw-ico">${d.ico}</div><div class="aw-ttl">${d.ttl}</div><div class="aw-none">该年没有可评作品</div></div>`;
       return `<div class="aw-card ${d.k}" data-r="${a.r}">
         <div class="aw-top"><span class="aw-ico">${d.ico}</span><span class="aw-ttl">${d.ttl}</span></div>
-        <div class="aw-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : ""}</div>
+        <div class="aw-art">${a.cover ? `<img src="${esc(a.cover)}" width="300" height="400" alt="" loading="lazy">` : ""}</div>
         <div class="aw-name serif">${esc(a.zh || a.t)}</div>
         <div class="aw-meta">Bangumi ${a.s.toFixed(2)}${a.b ? " · 榜内 #" + a.b : ""}</div>
         <div class="aw-why">${d.why}</div>
@@ -3160,7 +3160,7 @@ function drawAwardVote(){
         const n = voteCnt(awardYear, c.k, a.r);
         const on = mine && mine.anime_rank === a.r;
         return `<div class="awv-i${on ? " on" : ""}" data-cat="${c.k}" data-r="${a.r}">
-          <div class="awv-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : ""}</div>
+          <div class="awv-art">${a.cover ? `<img src="${esc(a.cover)}" width="26" height="36" alt="" loading="lazy">` : ""}</div>
           <div class="awv-info"><b>${esc(a.zh || a.t)}</b><span>Bangumi ${a.s.toFixed(2)}${a.b ? " · #" + a.b : ""}</span><em><i></i><s style="width:${total ? Math.round(n / total * 100) : 0}%"></s></em></div>
           <div class="awv-n"><b>${n}</b><span>${on ? "已投" : "投票"}</span></div>
         </div>`;
@@ -3269,7 +3269,7 @@ async function renderTopics(){
     const lk = likeCnt.get("topic:" + t.slug) || 0;
     const nt = topicNotes[t.slug] || 0;
     return `<div class="tp-card" data-slug="${t.slug}" style="--tc:${t.col};--ts:${t.soft}">
-      <div class="tp-art">${t.cover ? `<img src="${t.cover}" alt="" loading="lazy">` : `<span>${esc(t.zh.slice(0,1))}</span>`}</div>
+      <div class="tp-art">${t.cover ? `<img src="${t.cover}" width="74" height="98" alt="" loading="lazy">` : `<span>${esc(t.zh.slice(0,1))}</span>`}</div>
       <div class="tp-body">
         <div class="tp-name">${esc(t.zh)}</div>
         <div class="tp-jp">${esc(t.jp)}</div>
@@ -3303,7 +3303,7 @@ async function renderTopics(){
           <b class="serif">最伟大的十部</b>
           <span class="t10c-sub">站长钦定十部 · 每部一句入选理由</span>
         </div>
-        <div class="t10c-stack">${top10Pick().slice(0, 4).map(a => a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span></span>`).join("")}</div>
+        <div class="t10c-stack">${top10Pick().slice(0, 4).map(a => a.cover ? `<img src="${esc(a.cover)}" width="26" height="36" alt="" loading="lazy">` : `<span></span>`).join("")}</div>
       </div>
       ${cards}
     </div>
@@ -3361,7 +3361,7 @@ async function openTopic(slug){
             <button class="hero-like inline ${liked ? "on" : ""}" id="tpHeroLike">${liked ? "❤" : "♡"} ${likeCnt.get("topic:" + slug) || 0}</button>
           </div>
         </div>
-        ${t.cover ? `<img class="tp-poster" src="${t.cover}" alt="" loading="lazy">` : ""}
+        ${t.cover ? `<img class="tp-poster" src="${t.cover}" width="96" height="128" alt="" loading="lazy">` : ""}
       </div>
     </div>
 
@@ -3382,7 +3382,7 @@ async function openTopic(slug){
 
     ${(t.shots && t.shots.length) ? `<div class="sec">
       <div class="sec-hd"><h3>官方图</h3><p>B 站正版授权图 · ${t.shots.length} 张</p></div>
-      <div class="shot-grid">${t.shots.map((u, i) => `<div class="shot" data-shot="${i}"><img src="${u}" alt="" loading="lazy"></div>`).join("")}</div>
+      <div class="shot-grid">${t.shots.map((u, i) => `<div class="shot" data-shot="${i}"><img src="${u}" width="320" height="200" alt="" loading="lazy"></div>`).join("")}</div>
     </div>` : ""}
 
     <div class="sec">
@@ -3419,7 +3419,7 @@ async function openTopic(slug){
   $("#tpPhCnt").textContent = list.length ? `共 ${list.length} 张 · 大家上传` : "还没有照片";
   $("#tpGrid").innerHTML = list.length
     ? list.map(p => `<div class="ph" data-id="${p.id}" data-lk="${likeCnt.get("photo:" + p.id) || 0}">
-        <img src="${esc(p.url)}" alt="" loading="lazy">
+        <img src="${esc(p.url)}" width="300" height="300" alt="" loading="lazy">
         ${(likeCnt.get("photo:" + p.id) || 0) ? `<span class="ph-like">❤ ${likeCnt.get("photo:" + p.id)}</span>` : ""}</div>`).join("")
     : `<div class="empty">这里还空着<br>放一张关于这部的截图或手绘吧</div>`;
   $("#tpGrid").querySelectorAll(".ph").forEach(n => n.onclick = () => openPhoto(n.dataset.id));
@@ -3731,7 +3731,7 @@ async function renderMembers(){
     if (!g) return;
     if (!photos.length){ g.innerHTML = `<div class="empty">还没有照片</div>`; return; }
     g.innerHTML = photos.map(p => `<div class="ph" data-id="${p.id}">
-        <img src="${esc(p.url)}" loading="lazy" alt="">
+        <img src="${esc(p.url)}" width="300" height="300" loading="lazy" alt="">
         <span class="tag">${esc(p.profiles && p.profiles.username || "成员")}</span></div>`).join("");
     g.querySelectorAll(".ph").forEach(n => n.onclick = () => openPhoto(n.dataset.id));
   }
@@ -3775,7 +3775,7 @@ async function openMember(u){
     <div class="mem-sec">
       <h4>TA 的照片 <em>${list.length ? "共 " + list.length + " 张" : "还没有"}</em></h4>
       ${list.length ? `<div class="mem-grid">${list.slice(0,16).map(p =>
-        `<div class="ph" data-id="${p.id}"><img src="${esc(p.url)}" alt="" loading="lazy">${
+        `<div class="ph" data-id="${p.id}"><img src="${esc(p.url)}" width="300" height="300" alt="" loading="lazy">${
           (likeCnt.get("photo:" + p.id) || 0) ? `<span class="ph-like">❤ ${likeCnt.get("photo:" + p.id)}</span>` : ""}</div>`).join("")}</div>`
         : `<div class="hint" style="margin:0">还没有上传照片</div>`}
     </div>
@@ -4560,7 +4560,7 @@ function drawScenePage(){
         const on = myLikes.has(tgt);
         const canDel = s.user_id === me.id || me.role === "admin";
         return `<div class="x-card">
-          <img src="${esc(s.url)}" alt="" loading="lazy" data-sc="${esc(s.url)}" data-sid="${s.id}">
+          <img src="${esc(s.url)}" width="320" height="240" alt="" loading="lazy" data-sc="${esc(s.url)}" data-sid="${s.id}">
           ${canDel ? `<button class="x-del" data-del="${s.id}">删</button>` : ""}
           <button class="x-like ${on ? "on" : ""}" data-sl="${tgt}">❤ ${lk || ""}</button>
           <div class="x-line">${esc(s.line || "……")}<span>${esc(a ? (a.zh || a.t) : "未关联作品")} · ${esc(xName(s))}</span></div>
@@ -5233,19 +5233,19 @@ function runSearch(q){
   if (ans.length){
     html += xsGroup(`作品 ${ans.length}`);
     html += ans.map(a => `<div class="xs-item" data-k="anime" data-v="${a.r}">
-      ${a.cover ? `<img src="${a.cover}" alt="">` : `<img alt="">`}
+      ${a.cover ? `<img src="${a.cover}" width="28" height="38" alt="">` : `<img alt="">`}
       <div class="t"><b>${esc(a.zh || a.t)}</b><span>${esc(a.t)} · ${a.y} · ${esc(a.f || "TV")}</span></div>
       <span style="font-size:11px;color:var(--faint)">#${a.b || "-"}</span></div>`).join("");
   }
   if (phs.length){
     html += xsGroup(`照片 ${phs.length}`);
     html += phs.map(p => `<div class="xs-item" data-k="photo" data-v="${p.id}">
-      <img src="${p.url}" loading="lazy" alt=""><div class="t"><b>${esc(p.title || "无标题")}</b><span>${esc(userName(p.owner))}</span></div></div>`).join("");
+      <img src="${p.url}" width="28" height="38" loading="lazy" alt=""><div class="t"><b>${esc(p.title || "无标题")}</b><span>${esc(userName(p.owner))}</span></div></div>`).join("");
   }
   if (pes.length){
     html += xsGroup(`成员 ${pes.length}`);
     html += pes.map(p => `<div class="xs-item" data-k="member" data-v="${p.id}">
-      <img alt="" style="width:28px;height:28px;border-radius:50%;background:${colorOf(p.username)}">
+      <img alt="" width="28" height="28" style="width:28px;height:28px;border-radius:50%;background:${colorOf(p.username)}">
       <div class="t"><b>${esc(p.username)}</b><span>${esc(p.bio || "soyorin 的一员")}</span></div></div>`).join("");
   }
   if (gbs.length){
@@ -5484,7 +5484,7 @@ function openWantList(){
   m.innerHTML = `<div class="xs-box"><div class="xs-top"><b style="flex:1;font-size:14px">我的想看 · ${rows.length} 部</b>
       <button class="ico-btn" id="wlClose">✕</button></div>
     <div class="xs-list">${rows.length ? rows.map(a => `<div class="xs-item" data-v="${a.r}">
-      ${a.cover ? `<img src="${a.cover}" alt="">` : `<img alt="">`}
+      ${a.cover ? `<img src="${a.cover}" width="28" height="38" alt="">` : `<img alt="">`}
       <div class="t"><b>${esc(a.zh || a.t)}</b><span>${a.y} · ${esc(a.f || "TV")}</span></div>
       <span style="font-size:11px;color:var(--faint)">#${a.b || "-"}</span></div>`).join("")
       : `<div class="xs-none">还没有想看的番<br>在任意作品里点「＋ 想看」就会加进来</div>`}</div></div>`;
@@ -6132,7 +6132,7 @@ function paintCW(){
     if (!old){ box.id = "xwWrap"; box.className = "cw-wrap"; list.parentNode.insertBefore(box, list); }
     box.innerHTML = `<div class="cw-hd"><b>继续追</b><span>${watching.length} 部在看</span></div>
       <div class="cw-row">${watching.slice(0, 14).map(a => `<div class="cw-card" data-r="${a.r}">
-        <div class="cw-art">${a.cover ? `<img src="${a.cover}" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t).slice(0,1))}</span>`}</div>
+        <div class="cw-art">${a.cover ? `<img src="${a.cover}" width="300" height="400" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t).slice(0,1))}</span>`}</div>
         <b>${esc(a.zh || a.t)}</b><span>${a.e ? "共 " + a.e + " 集" : esc(a.f || "TV")}</span>
       </div>`).join("")}</div>`;
     box.querySelectorAll(".cw-card").forEach(c => c.onclick = () => openAnimeSheet(+c.dataset.r));
@@ -6403,7 +6403,7 @@ async function drawWatch(){
     <div class="wy-list">${sorted.slice(0, wyOpen ? sorted.length : 4).map(a => {
       const n = cnt.get(a.r) || 0, on = myPick === a.r;
       return `<div class="wy-i${on ? " on" : ""}" data-r="${a.r}">
-        <div class="wy-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t || "?").slice(0, 1))}</span>`}</div>
+        <div class="wy-art">${a.cover ? `<img src="${esc(a.cover)}" width="30" height="42" alt="" loading="lazy">` : `<span>${esc((a.zh || a.t || "?").slice(0, 1))}</span>`}</div>
         <div class="wy-info"><b>${esc(a.zh || a.t)}</b><span>${a.y ? a.y : ""}${a.b ? " · 榜内 #" + a.b : ""}</span>
           <i class="wy-bar"><em style="width:${Math.round(n / max * 100)}%"></em></i></div>
         <div class="wy-n">${n}</div>
@@ -6452,7 +6452,7 @@ function drawDoday(){
   host.innerHTML = `<div class="dy-wrap">
     <div class="dy-hd"><b>幸运番</b><span>${d.getMonth() + 1} 月 ${d.getDate()} 日</span></div>
     <div class="dy-card" id="dyCard">
-      <div class="dy-art">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<span>${esc(title.slice(0, 1))}</span>`}</div>
+      <div class="dy-art">${a.cover ? `<img src="${esc(a.cover)}" width="56" height="76" alt="" loading="lazy">` : `<span>${esc(title.slice(0, 1))}</span>`}</div>
       <div class="dy-info">
         <b class="serif">${esc(title)}</b>
         <span>${a.y ? a.y + " 年" : ""}${a.e ? " · " + a.e + " 集" : ""}${a.b ? " · 榜内 #" + a.b : ""}</span>

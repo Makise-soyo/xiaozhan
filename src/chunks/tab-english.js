@@ -2960,7 +2960,7 @@ function ansyComicCard(c){
   const k = "comic:" + c.id, on = ANSY_FAV.has(k);
   const ph = `<div class="ansy-comic-ph"><b>♡</b><span>${esc(c.title)}</span></div>`;
   return `<div class="ansy-comic">
-    <a class="ansy-comic-cover" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.title)}">${ph}${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.title)}" loading="lazy" onerror="this.style.display='none'">` : ""}</a>
+    <a class="ansy-comic-cover" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.title)}">${ph}${c.cover ? `<img src="${esc(c.cover)}" width="98" height="132" alt="${esc(c.title)}" loading="lazy" onerror="this.style.display='none'">` : ""}</a>
     <div class="ansy-comic-main">
       <div class="ansy-badges"><span class="ansy-plat p-${esc(c.plat)}">${esc(c.platName)}</span>${c.art ? `<span class="ansy-tag art">🎨 画风精选</span>` : ""}${c.kind ? `<span class="ansy-tag gold">${esc(c.kind)}</span>` : ""}<button class="ansy-fav ${on ? "on" : ""}" data-ansyfav="${k}">${on ? "♥ 已收藏" : "♡ 收藏"}</button></div>
       <h3><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a></h3>
@@ -2978,7 +2978,7 @@ function drawAnsyComics(host){
   const plats = [["all", "全部平台"], ["art", "🎨 画风精选"]];
   ANSY_COMICS.forEach(c => { if (!plats.some(p => p[0] === c.plat)) plats.push([c.plat, c.platName]); });
   const picks = ANSY_ART_PICKS.map(id => ANSY_COMICS.filter(c => c.id === id)[0]).filter(Boolean);
-  const artStrip = picks.length ? `<div class="ansy-art-sec"><div class="ansy-art-strip-hd"><b>🎨 画风精选</b><span>龙龙老师同款 · 精致黑白漫 / 全彩 · 左右滑动 →</span></div><div class="ansy-art-strip">${picks.map(c => `<a class="ansy-art-card" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${c.cover ? `<img src="${esc(c.cover)}" alt="${esc(c.title)}" loading="lazy" onerror="this.style.display='none'">` : `<span class="ansy-art-blank">♡</span>`}<div class="ansy-art-info"><span class="ansy-art-badge">${esc(c.kind || "画风精选")}</span><b>${esc(c.title)}</b><span class="ansy-art-author">${esc(c.author)}</span></div></a>`).join("")}</div></div>` : "";
+  const artStrip = picks.length ? `<div class="ansy-art-sec"><div class="ansy-art-strip-hd"><b>🎨 画风精选</b><span>龙龙老师同款 · 精致黑白漫 / 全彩 · 左右滑动 →</span></div><div class="ansy-art-strip">${picks.map(c => `<a class="ansy-art-card" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${c.cover ? `<img src="${esc(c.cover)}" width="196" height="264" alt="${esc(c.title)}" loading="lazy" onerror="this.style.display='none'">` : `<span class="ansy-art-blank">♡</span>`}<div class="ansy-art-info"><span class="ansy-art-badge">${esc(c.kind || "画风精选")}</span><b>${esc(c.title)}</b><span class="ansy-art-author">${esc(c.author)}</span></div></a>`).join("")}</div></div>` : "";
   host.innerHTML = `
     ${artStrip}
     <div class="ansy-note">📖 爱素漫画 · 从 NGA、B站、微博和 Dynasty Scans 搜罗来的 ${ANSY_COMICS.length} 部公开同人漫画与短漫，点『去漫画页』直接跳原帖阅读。画风精选优先挑出龙龙（Drasdr龍龍）等精致黑白漫与全彩作品；版权归原作者与汉化者所有，soyorin只做导航索引，喜欢请去原帖点赞支持～</div>
