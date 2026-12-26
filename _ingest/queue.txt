@@ -1,4 +1,4 @@
-# soyorin v70.6 ingest queue
+# soyorin v70.6 ingest queue (retry)
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v70.6 修复「删不掉视频片单/收藏」：tab-cinema.js 删除失败不再假报成功（3 次重试 + 直接删行兜底 + 失败还原并明确报错），删除标记查询失败时保留旧标记不把已删内容顶回来（不含 .github/）
+# v70.6 修复「删不掉视频片单/收藏」：tab-cinema.js 删除失败不再假报成功 + 删除标记查询失败保留旧标记（不含 .github/）
 https://aka.doubaocdn.com/s/jbbKnu64uQ => @tar
