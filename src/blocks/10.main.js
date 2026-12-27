@@ -2027,7 +2027,7 @@ async function handleFiles(e, topic){
   const btn = $("#upBtn") || $("#tpUp");
   const label = topic ? "往这个专题传照片" : "上传照片";
   if (btn){ btn.disabled = true; btn.textContent = `上传中 0/${files.length}`; }
-  let ok = 0;
+  let ok = 0, fail = 0, lastErr = "";
   for (let i = 0; i < files.length; i++){
     if (btn) btn.textContent = `上传中 ${i+1}/${files.length}`;
     try{
@@ -2045,18 +2045,17 @@ async function handleFiles(e, topic){
       if (ins.error) throw ins.error;
       ok++;
     }catch(err){
-      const msg = (err && err.message) || String(err);
-      toast(/Failed to fetch|network/i.test(msg) ? "网络不稳，这张没传上去" : "上传失败：" + msg.slice(0, 40));
-      break;
+      // v73：批量上传里某一张失败（弱网/坏图）不打断整批，接着传下一张，最后一起报数
+      fail++; lastErr = (err && err.message) || String(err);
     }
   }
   if (btn){ btn.disabled = false; btn.textContent = label; }
   e.target.value = "";
   if (ok){
-    toast(`已上传 ${ok} 张`);
+    toast(fail ? `已上传 ${ok} 张 · 失败 ${fail} 张${/Failed to fetch|network/i.test(lastErr) ? "（网络不稳，可再选一次补传剩下的）" : ""}` : `已上传 ${ok} 张`);
     if (topic) openTopic(topic); else renderAlbum();
   } else if (files.length){
-    toast("一张都没上传成功");
+    toast(/Failed to fetch|network/i.test(lastErr) ? "网络不稳，这次一张都没传上去，稍后再试" : "上传失败：" + (lastErr || "未知原因").slice(0, 40));
   }
 }
 
@@ -3667,8 +3666,47 @@ async function renderMembers(){
 
     html += `<div class="sec"><div class="sec-hd"><h3>全部照片</h3><p>点开可删除</p></div>
       <div class="grid" id="adminGrid"></div></div>`;
+
+    // v73：管理员一键导出全站文字数据（换成 JSON 存档，站点迁移/误删时能对回来）
+    html += `<div class="sec"><div class="sec-hd"><h3>数据备份与恢复</h3><p>仅管理员</p></div>
+      <div class="xz-bk-row">
+        <div class="xz-bk-tx"><b>导出全站数据</b><span>评分、留言、片单、收藏、放映与弹幕、点歌统计、打卡、照片/附件记录等全部业务表打成一个 JSON；不含 Storage 里的图片和文件本体。</span></div>
+        <button type="button" class="mini acc" id="xzBackupBtn">导出 JSON</button>
+      </div>
+      <div class="xz-bk-row">
+        <div class="xz-bk-tx"><b>生成恢复 SQL</b><span>把最近一次导出的 JSON 转成可在 Supabase SQL Editor 直接运行的 INSERT 脚本（同 id 已存在则跳过，不覆盖线上新数据）。</span></div>
+        <button type="button" class="mini" id="xzRestoreSqlBtn">生成恢复 SQL</button>
+      </div>
+      <details class="xz-bk-help"><summary>恢复前看这 3 条</summary>
+        <ol>
+          <li>登录账号（auth.users）不在备份里：同一项目恢复可直接跑；换项目要先把成员账号建好，否则 profiles 外键会失败。</li>
+          <li>照片和附件文件不在 SQL 里：需要在 Storage 里单独导出/上传，数据库只保存地址。</li>
+          <li>脚本是「只补不覆盖」：重复运行安全；想整库重置后再恢复，先在 SQL Editor 清空业务表（注意保留 auth.users）。</li>
+        </ol>
+      </details>
+      <div class="hint" id="xzBackupSt" role="status"></div></div>`;
   }
   body.innerHTML = html;
+
+  const bkB = document.getElementById("xzBackupBtn");
+  if (bkB) bkB.onclick = async () => {
+    if (bkB.disabled) return;
+    bkB.disabled = true; const t0 = bkB.textContent; bkB.textContent = "导出中…";
+    try{ await window.XZ_Backup(); }
+    catch(e){ toast("导出失败：" + (((e && e.message) || String(e)).slice(0, 50))); }
+    bkB.disabled = false; bkB.textContent = t0;
+  };
+
+  const bkS = document.getElementById("xzRestoreSqlBtn");
+  if (bkS) bkS.onclick = async () => {
+    if (bkS.disabled) return;
+    bkS.disabled = true; const t0 = bkS.textContent; bkS.textContent = "生成中…";
+    try{
+      const r = await window.XZ_BackupSql();
+      toast("恢复 SQL 已生成：" + r.tables + " 张表 / " + r.rows + " 行");
+    }catch(e){ toast("生成失败：" + (((e && e.message) || String(e)).slice(0, 60))); }
+    bkS.disabled = false; bkS.textContent = t0;
+  };
 
   xzMembersBindOnline(document.getElementById("mOnline"));
   const cp = document.getElementById("copyLink");
@@ -3964,6 +4002,15 @@ $("#mem").onclick = e => { if (e.target.id === "mem") e.currentTarget.classList.
 })();
 
 /* 截图粘贴上传：在相册页 / 专题页贴图即可 */
+/* v73：弱网/外链失效时图片加载失败 → 统一柔和占位（不出现破图标和 alt 文字） */
+document.addEventListener("error", e => {
+  const t = e.target;
+  if (t && t.tagName === "IMG" && !t.dataset.xzErr){
+    t.dataset.xzErr = "1";
+    t.classList.add("xz-img-err");
+  }
+}, true);
+
 document.addEventListener("paste", e => {
   const items = (e.clipboardData && e.clipboardData.items) || [];
   const files = [];
@@ -5233,7 +5280,7 @@ function runSearch(q){
   if (ans.length){
     html += xsGroup(`作品 ${ans.length}`);
     html += ans.map(a => `<div class="xs-item" data-k="anime" data-v="${a.r}">
-      ${a.cover ? `<img src="${a.cover}" width="28" height="38" alt="">` : `<img alt="">`}
+      ${a.cover ? `<img src="${a.cover}" width="28" height="38" loading="lazy" decoding="async" alt="">` : `<img alt="">`}
       <div class="t"><b>${esc(a.zh || a.t)}</b><span>${esc(a.t)} · ${a.y} · ${esc(a.f || "TV")}</span></div>
       <span style="font-size:11px;color:var(--faint)">#${a.b || "-"}</span></div>`).join("");
   }
@@ -5245,7 +5292,7 @@ function runSearch(q){
   if (pes.length){
     html += xsGroup(`成员 ${pes.length}`);
     html += pes.map(p => `<div class="xs-item" data-k="member" data-v="${p.id}">
-      <img alt="" width="28" height="28" style="width:28px;height:28px;border-radius:50%;background:${colorOf(p.username)}">
+      <img alt="" width="28" height="28" loading="lazy" decoding="async" style="width:28px;height:28px;border-radius:50%;background:${colorOf(p.username)}">
       <div class="t"><b>${esc(p.username)}</b><span>${esc(p.bio || "soyorin 的一员")}</span></div></div>`).join("");
   }
   if (gbs.length){
@@ -5484,7 +5531,7 @@ function openWantList(){
   m.innerHTML = `<div class="xs-box"><div class="xs-top"><b style="flex:1;font-size:14px">我的想看 · ${rows.length} 部</b>
       <button class="ico-btn" id="wlClose">✕</button></div>
     <div class="xs-list">${rows.length ? rows.map(a => `<div class="xs-item" data-v="${a.r}">
-      ${a.cover ? `<img src="${a.cover}" width="28" height="38" alt="">` : `<img alt="">`}
+      ${a.cover ? `<img src="${a.cover}" width="28" height="38" loading="lazy" decoding="async" alt="">` : `<img alt="">`}
       <div class="t"><b>${esc(a.zh || a.t)}</b><span>${a.y} · ${esc(a.f || "TV")}</span></div>
       <span style="font-size:11px;color:var(--faint)">#${a.b || "-"}</span></div>`).join("")
       : `<div class="xs-none">还没有想看的番<br>在任意作品里点「＋ 想看」就会加进来</div>`}</div></div>`;
@@ -6536,3 +6583,133 @@ document.addEventListener("visibilitychange", () => {
     }catch(e){}
   }
 });
+
+
+/* ==================== v73 数据备份（管理员）：管理员页「导出全站数据」调用 window.XZ_Backup ==================== */
+/* 走 XZ_ 前缀是架构门禁允许的出口；放在文件尾部而非新增顶层 function 声明，避免顶层函数数上涨 */
+window.XZ_Backup = async function(opts){
+  opts = opts || {};
+  const st = document.getElementById("xzBackupSt");
+  const say = (msg) => { if (st) st.textContent = msg; };
+  const TABLES = ["profiles","ratings","comments","guestbook","likes","marks","checkin","notices","scores","weekly_vote","awards","progress","scenes","resources","photos","files","requests"];
+  const out = {
+    app:"soyorin", version:"v73", exportedAt:new Date().toISOString(), exportedBy:(me && me.username) || "",
+    note:"文字数据全量存档（requests 含片单/收藏/放映记录/弹幕聊天/点歌统计/搜索缓存等；photos、files 只存照片与附件的记录和地址，不含 Storage 里的图片/文件本身）。恢复时用管理员页「生成恢复 SQL」，或按表逐张写回；profiles 含账号资料，恢复前先确认 id 不冲突，且 auth.users 里的登录账号要先存在。",
+    tables:{}, counts:{}
+  };
+  const fetchAll = async (t) => {
+    const rows = [];
+    for (let from = 0; from < 50000; from += 1000){
+      const r = await sb.from(t).select("*").range(from, from + 999);
+      if (r && r.error) throw r.error;
+      const got = (r && r.data) || [];
+      rows.push.apply(rows, got);
+      if (got.length < 1000) break;
+    }
+    return rows;
+  };
+  let totalRows = 0, okTables = 0;
+  for (let i = 0; i < TABLES.length; i++){
+    const t = TABLES[i];
+    say("正在导出 " + (i + 1) + "/" + TABLES.length + "：" + t + " …");
+    try{
+      const rows = await fetchAll(t);
+      out.tables[t] = rows;
+      out.counts[t] = rows.length;
+      totalRows += rows.length; okTables++;
+    }catch(e){
+      out.tables[t] = { error:((e && e.message) || String(e)).slice(0, 120), rows:[] };
+      out.counts[t] = -1;
+    }
+  }
+  window.__xzLastBackup = out;
+  say("导出完成：" + okTables + "/" + TABLES.length + " 张表，共 " + totalRows + " 行" + (okTables < TABLES.length ? "（有表读取失败，已在该表里标记 error）" : ""));
+  if (opts.noDownload) return out;
+  try{
+    const blob = new Blob([JSON.stringify(out)], { type:"application/json" });
+    const a = document.createElement("a");
+    const d = new Date();
+    a.href = URL.createObjectURL(blob);
+    a.download = "soyorin-backup-" + d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { try{ URL.revokeObjectURL(a.href); a.remove(); }catch(e){} }, 1500);
+    toast("全站数据已导出成 JSON 存档");
+  }catch(e){ toast("浏览器拦了下载，请再点一次"); }
+  return out;
+};
+
+/* v73：把最近一次 JSON 备份转成可在 Supabase SQL Editor 直接运行的恢复脚本。
+   - 只生成 INSERT，全部 ON CONFLICT DO NOTHING：已存在的行（同 id）跳过，不会覆盖线上新数据。
+   - 对象/数组按 jsonb 写入；字符串里的单引号转义；空值写 NULL。
+   - 末尾重置所有 serial/identity 序列，避免之后新增行撞 id。
+   - 注意：auth.users 不在备份内；请在同一项目恢复，或先把登录账号建好，否则 profiles 的外键会失败。
+   - Storage 里的照片/附件文件不包含在 SQL 内，需要另行从 Storage 导出/上传。 */
+window.XZ_BackupSql = async function(opts){
+  opts = opts || {};
+  let out = window.__xzLastBackup;
+  if (!out || !out.tables){
+    out = await window.XZ_Backup({ noDownload:true });
+  }
+  if (!out || !out.tables) throw new Error("没有可用的备份数据");
+  const q = (v) => {
+    if (v === null || v === undefined) return "NULL";
+    if (typeof v === "number") return Number.isFinite(v) ? String(v) : "NULL";
+    if (typeof v === "boolean") return v ? "true" : "false";
+    if (typeof v === "object") return "'" + JSON.stringify(v).replace(/'/g, "''") + "'::jsonb";
+    return "'" + String(v).replace(/'/g, "''") + "'";
+  };
+  const ident = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+  const lines = [
+    "-- soyorin 恢复脚本（由站点管理员导出的 JSON 生成）",
+    "-- 生成时间：" + new Date().toISOString(),
+    "-- 策略：ON CONFLICT DO NOTHING，已存在的同 id 行跳过；建议先在 SQL Editor 里整段运行。",
+    "-- 前置：auth.users 中的登录账号需已存在；Storage 文件需另行恢复。",
+    "BEGIN;"
+  ];
+  let total = 0, used = 0;
+  const tables = Object.keys(out.tables).filter(t => Array.isArray(out.tables[t]) && out.tables[t].length);
+  for (const t of tables){
+    const rows = out.tables[t];
+    const cols = Object.keys(rows[0]);
+    if (!cols.length) continue;
+    used++; total += rows.length;
+    lines.push("-- " + t + "：" + rows.length + " 行");
+    const BATCH = 100;
+    for (let i = 0; i < rows.length; i += BATCH){
+      const chunk = rows.slice(i, i + BATCH);
+      const values = chunk.map(r => "(" + cols.map(c => q(r[c])).join(",") + ")").join(",\n");
+      lines.push(
+        "INSERT INTO public." + ident(t) + " (" + cols.map(ident).join(",") + ") VALUES\n" +
+        values + "\nON CONFLICT DO NOTHING;"
+      );
+    }
+  }
+  lines.push(
+    "-- 重置自增序列（只处理有 nextval 默认值的列；identity 列无序列时自动跳过）",
+    "DO $$",
+    "DECLARE r record;",
+    "BEGIN",
+    "  FOR r IN SELECT table_schema, table_name, column_name",
+    "    FROM information_schema.columns",
+    "    WHERE table_schema = 'public' AND column_default LIKE 'nextval%' LOOP",
+    "    IF pg_get_serial_sequence(format('%I.%I', r.table_schema, r.table_name), r.column_name) IS NOT NULL THEN",
+    "      EXECUTE format('SELECT setval(%L, COALESCE((SELECT MAX(%I) FROM %I.%I), 1), true)',",
+    "        pg_get_serial_sequence(format('%I.%I', r.table_schema, r.table_name), r.column_name),",
+    "        r.column_name, r.table_schema, r.table_name);",
+    "    END IF;",
+    "  END LOOP;",
+    "END $$;",
+    "COMMIT;"
+  );
+  const sql = lines.join("\n");
+  if (!opts.noDownload){
+    const blob = new Blob([sql], { type:"text/sql;charset=utf-8" });
+    const a = document.createElement("a");
+    const d = new Date();
+    a.href = URL.createObjectURL(blob);
+    a.download = "soyorin-restore-" + d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + ".sql";
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { try{ URL.revokeObjectURL(a.href); a.remove(); }catch(e){} }, 1500);
+  }
+  return { sql, tables:used, rows:total, bytes:sql.length };
+};

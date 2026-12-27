@@ -33,6 +33,36 @@ function muHistPush(q){
   muSearchHist = [q].concat((muSearchHist || []).filter(x => x.toLowerCase() !== q.toLowerCase())).slice(0, 10);
   try{ localStorage.setItem("muSearchHist", JSON.stringify(muSearchHist)); }catch(e){}
 }
+/* v73：音乐搜索结果全站共享缓存（requests kind=xz_mu_search，status="m:关键词"）。
+   只存歌名/歌手/封面/时长/音源 id 等元数据；播放地址每次现解析，旧 url 失效也不影响点歌。
+   本地缓存负责「同一台设备秒开」，共享缓存负责「别人搜过、你也能秒开」，外网全挂时还能兜底。 */
+const MU_SEARCH_KIND = "xz_mu_search";
+const MU_SEARCH_TTL = 6 * 3600 * 1000;
+async function muSearchDbGet(q, allowStale){
+  try{
+    if (!me || !sb) return null;
+    const ck = String(q || "").trim().toLowerCase();
+    if (ck.length < 2) return null;
+    const r = await muTimeout(sb.from("requests").select("body,created_at").eq("kind", MU_SEARCH_KIND).eq("status", "m:" + ck).order("created_at", { ascending:false }).limit(1), 3500);
+    if (r && r.error) return null;
+    const row = r && r.data && r.data[0];
+    if (!row || !row.body) return null;
+    const b = typeof row.body === "string" ? JSON.parse(row.body) : row.body;
+    if (!b || !Array.isArray(b.data) || !b.data.length) return null;
+    const at = Number(b.at) || (row.created_at ? new Date(row.created_at).getTime() : 0) || 0;
+    if (!allowStale && Date.now() - at > MU_SEARCH_TTL) return null;
+    return { data:b.data, src:b.src || "完整", at, stale:Date.now() - at > MU_SEARCH_TTL };
+  }catch(e){ return null; }
+}
+function muSearchDbPut(q, data, src){
+  try{
+    if (!me || !sb || !data || !data.length) return;
+    const ck = String(q || "").trim().toLowerCase();
+    if (ck.length < 2) return;
+    const body = JSON.stringify({ data:data.slice(0, 30), src:src || "完整", at:Date.now() });
+    muTimeout(sb.from("requests").insert({ user_id:me.id, kind:MU_SEARCH_KIND, status:"m:" + ck, body }), 5000).catch(() => {});
+  }catch(e){}
+}
 function muSugPool(){
   const seen = new Set(), out = [];
   const add = (s) => {
@@ -489,7 +519,7 @@ function muAudioPlay(a, live){
     return (a.a || "") + (bad ? " · 30 秒试听" : " · 完整版");
   };
   bar.innerHTML = `<div class="mu3-top">
-      <div class="mu-art">${a.art ? `<img src="${esc(a.art)}" width="40" height="40" alt="">` : "♪"}</div>
+      <div class="mu-art">${a.art ? `<img src="${esc(a.art)}" width="40" height="40" loading="lazy" decoding="async" alt="">` : "♪"}</div>
       <div class="mu-t"><b>${esc(a.t || "播放中")}</b><span id="muSub2">${esc(subTitle())}</span></div>
       <button id="muTog">${startPaused ? "▶" : "⏸"}</button><button id="muVolB" title="静音">${muVol > 0 ? "🔊" : "🔇"}</button>
       <button id="muLoopB" title="单曲循环" style="${muLoop ? "background:rgba(226,96,123,.55)" : ""}">🔁</button>
@@ -948,12 +978,13 @@ function muSearchMoreSync(box, n){
   }
   more.textContent = box.classList.contains("mu-exp") ? "收起 ▴" : `展开全部 ${n} 首 ▾`;
 }
-function muRenderSearchResults(data, src, cached){
+function muRenderSearchResults(data, src, cached, stale, shared){
   const box = document.getElementById("muRes");
   if (!box || !data) return;
   window.__muData = data;
   box.classList.remove("mu-exp");
-  box.innerHTML = `<div class="mu3-tip">${cached ? "⚡ 缓存结果 · " : ""}共 ${data.length} 首 · ${src === "完整" ? "点「点歌」直接放<b>整首</b>" : "点歌放 30 秒试听（搜索源降级了）"}</div>` +
+  const tag = stale ? "⚠ 搜索源暂时不通 · 这是上次的结果 · " : (cached ? "⚡ 缓存结果 · " : (shared ? "⚡ 成员共享缓存 · 正在刷新 · " : ""));
+  box.innerHTML = `<div class="mu3-tip">${tag}共 ${data.length} 首 · ${src === "完整" ? "点「点歌」直接放<b>整首</b>" : "点歌放 30 秒试听（搜索源降级了）"}</div>` +
     `<div class="mu-rows">` + data.map((x, i) => muSearchRowHtml(x, i)).join("") + `</div>`;
   muSearchMoreSync(box, data.length);
   muBindSearchRows(box, data);
@@ -997,6 +1028,14 @@ async function muSearch(q){
   }
   const seq = ++muSearchSeq;
   box.innerHTML = `<div class="mu-hint">搜索中…<small>（多个音源同时查，谁快先用谁；搜过一次会缓存，下次瞬发）</small></div>`;
+  // v73：别人搜过的词，先把共享缓存铺出来（不等外网），实时结果回来再替换
+  const dbP = muSearchDbGet(ck);
+  let sharedShown = false;
+  dbP.then(db => {
+    if (seq !== muSearchSeq || sharedShown || !db || !db.data || !db.data.length) return;
+    sharedShown = true;
+    muRenderSearchResults(db.data, db.src || "完整", false, false, true);
+  }).catch(() => {});
   const vkP = muSearchVkeys(q).then(d => ({ d, src: "完整", from: "vkeys" }));
   const mtP = muSearchMeting(q).then(d => ({ d, src: "完整", from: "meting" }));
   const racers = [vkP, mtP];
@@ -1012,13 +1051,27 @@ async function muSearch(q){
   }
   if (seq !== muSearchSeq) return;
   if (!got || !got.d || !got.d.length){
+    // v73：所有音源都挂了，先给本地旧缓存，再给全站共享的过期缓存（都标清楚是旧结果）
+    if (cached && cached.data && cached.data.length){
+      muRenderSearchResults(cached.data, cached.src || "完整", false, true);
+      toast("搜索源暂时不通，先给你看上次搜到的结果");
+      return;
+    }
+    const dbStale = await muSearchDbGet(ck, true);
+    if (dbStale && dbStale.data && dbStale.data.length){
+      muRenderSearchResults(dbStale.data, dbStale.src || "完整", false, true);
+      toast("搜索源暂时不通，先给你看成员之前搜到的结果");
+      return;
+    }
     box.innerHTML = `<div class="mu-hint">没搜到，或者搜索服务暂时不通。换个关键词（日文原名/罗马音）再试，稍后再点一次搜索。</div>`;
     return;
   }
   const data = got.d.slice();
   const src = got.src;
+  sharedShown = true;
   muCachePut(q, data, src);
   muHistPush(q);
+  muSearchDbPut(q, data, src);
   muRenderSearchResults(data, src, false);
   // 另一个音源稍后返回：把多出来的歌去重后补到列表尾部并更新「展开」按钮，不打断当前浏览
   const mergeExtra = r => {
@@ -1034,6 +1087,7 @@ async function muSearch(q){
     });
     if (data.length === before) return;
     muCachePut(q, data, src);
+    muSearchDbPut(q, data, src);
     const cur = document.getElementById("muRes");
     if (!cur || !cur.querySelector(".mu-rows")) return;
     const rows = cur.querySelector(".mu-rows");
@@ -1637,7 +1691,7 @@ function muPaintNowBar(updateOnly){
     el.classList.add("on");
     el.dataset.key = key;
     el.innerHTML = `<div class="mu-nowbar-in">
-      <div class="mu-nowbar-art">${art ? `<img src="${esc(art)}" width="42" height="42" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : "♪"}</div>
+      <div class="mu-nowbar-art">${art ? `<img src="${esc(art)}" width="42" height="42" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : "♪"}</div>
       <div class="mu-nowbar-t"><b>${esc(t)}</b><span>${esc(a)}${a ? " · " : ""}<i id="muNowStatus">${esc(muNowStatus(md))}</i></span></div>
       <div class="mu-nowbar-prog" id="muNowProgWrap" title="点击跳转进度"><i id="muNowProg"></i></div>
       <span class="mu-nowbar-time" id="muNowTime"></span>
@@ -1996,7 +2050,7 @@ function muPaintRoom(){
   box.dataset.key = muRoomKey();
   box.innerHTML = `<div class="mu-room-box${live ? " on" : ""}">
     <section class="mu-room-stage">
-      <div class="mu-room-cover">${art ? `<img src="${esc(art)}" width="160" height="160" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<span class="mu-room-note">♪</span>`}<span class="mu-room-eq${paused ? " paused" : ""}"><i></i><i></i><i></i><i></i></span></div>
+      <div class="mu-room-cover">${art ? `<img src="${esc(art)}" width="160" height="160" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<span class="mu-room-note">♪</span>`}<span class="mu-room-eq${paused ? " paused" : ""}"><i></i><i></i><i></i><i></i></span></div>
       <div class="mu-room-info">
         <div class="mu-room-k"><i class="mu-room-dot${paused ? " paused" : ""}"></i>${live ? (live.state === "pause" ? "PAUSED · 一起听" : "LIVE · 一起听") : "NOW PLAYING"}<i class="mu-room-conn" id="muRoomConn">● 同步在线</i><span>${esc(status)}</span></div>
         <h2>${title}</h2>

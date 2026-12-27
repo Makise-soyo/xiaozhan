@@ -7,6 +7,8 @@ const CI_ITEM_KIND = "xz_cinema_item";
 const CI_DEL_KIND = "xz_cinema_del";
 const CI_FAV_KIND = "xz_cinema_fav";
 const CI_FAV_DEL_KIND = "xz_cinema_favdel";
+const CI_META_KIND = "xz_bili_meta"; // v73：B 站元数据全站共享缓存（requests 表，status 列存 "m:bv:page"）
+const CI_META_TTL = 30 * 24 * 3600 * 1000;
 const CI_PRESENCE_KIND = "xz_cinema_presence";
 const CI_CHAT_KIND = "xz_cinema_chat";
 const CI_LIVE_TTL = 180 * 1000;
@@ -141,10 +143,31 @@ function ciGoWatch(){
   goTab("cinema");
   setTimeout(() => { if (ciLiveOf()) ciJoinShow(); }, 70);
 }
+/* v73：影院模式 —— 舞台铺满整个视口、藏掉网页外框（侧栏/顶栏/底部导航被不透明舞台盖住），
+   Esc 或再点一次「退出影院」回来；偏好存 localStorage，下次放映沿用。 */
+function ciImmersiveOn(){ try{ return localStorage.getItem("ciImmersive") === "1"; }catch(e){ return false; } }
+function ciImmersiveSet(on){
+  on = !!on;
+  try{ localStorage.setItem("ciImmersive", on ? "1" : "0"); }catch(e){}
+  toast(on ? "影院模式已开：只留画面、弹幕和片单，按 Esc 退出" : "已退出影院模式");
+  ciPositionStage();
+  try{ ciBindStageControls(ciStageActive() ? document.getElementById("ciStage") : null); }catch(e){}
+  try{ ciStageTick(); }catch(e){}
+  ciPositionStage();
+}
 function ciPositionStage(){
   const h = document.getElementById("ciStage");
   if (!h || !h.classList.contains("on")) return;
   const slot = document.getElementById("ciInlineSlot");
+  if (ciImmersiveOn()){
+    h.classList.add("ci-immersive"); h.classList.add("ci-inline"); h.classList.remove("ci-dock"); h.dataset.mode = "immersive";
+    document.documentElement.classList.add("ci-immersive-on");
+    h.style.left = "0px"; h.style.top = "0px"; h.style.width = "100vw"; h.style.right = "auto"; h.style.bottom = "auto";
+    if (slot){ slot.classList.remove("on"); slot.style.height = ""; }
+    return;
+  }
+  h.classList.remove("ci-immersive");
+  document.documentElement.classList.remove("ci-immersive-on");
   if (tab === "cinema" && slot){
     slot.classList.add("on");
     h.classList.add("ci-inline"); h.classList.remove("ci-dock"); h.dataset.mode = "inline";
@@ -293,11 +316,33 @@ function ciJsonpView(bv, page, ms){
     (document.head || document.documentElement).appendChild(sc);
   });
 }
-async function ciFetchMeta(bv, page){
+async function ciMetaDbGet(bv, page){
+  try{
+    if (!me || !bv || String(bv).length < 8) return null;
+    const r = await muTimeout(sb.from("requests").select("body,created_at").eq("kind", CI_META_KIND).eq("status", "m:" + bv + ":" + (page || 1)).order("created_at", { ascending:false }).limit(1), 3500);
+    if (!r || r.error || !r.data || !r.data[0]) return null;
+    let b = r.data[0].body; if (typeof b === "string"){ try{ b = JSON.parse(b); }catch(e){ b = null; } }
+    if (!b || (!b.title && !b.cover)) return null;
+    const at = Date.parse(r.data[0].created_at || "") || Number(b.at) || 0;
+    return { meta:{ title:b.title || "", cover:b.cover || "", dur:Math.max(0, Number(b.dur) || 0), author:b.author || "" }, at };
+  }catch(e){ return null; }
+}
+async function ciMetaDbPut(bv, page, meta){
+  try{
+    if (!me || !meta || !bv || String(bv).length < 8) return;
+    if (!meta.title && !meta.cover && !Number(meta.dur)) return;
+    const body = JSON.stringify({ bv, page:page || 1, title:meta.title || "", cover:meta.cover || "", dur:Math.max(0, Number(meta.dur) || 0), author:meta.author || "", at:Date.now() });
+    await muTimeout(sb.from("requests").insert({ user_id:me.id, kind:CI_META_KIND, status:"m:" + bv + ":" + (page || 1), body }), 5000);
+  }catch(e){}
+}
+async function ciFetchMeta(bv, page, force){
   page = Math.max(1, parseInt(page, 10) || 1);
   const key = bv + "|" + page;
   const hit = ciMetaCache[key];
   if (hit && (hit.meta || Date.now() - hit.at < 180000)) return hit.meta || null;
+  // v73：先查全站共享缓存（别人/别的设备抓到过一次，这里就能直接用，不依赖 B 站接口此刻通不通）
+  const dbHit = force ? null : await ciMetaDbGet(bv, page);
+  if (dbHit && dbHit.meta && Date.now() - (dbHit.at || 0) < CI_META_TTL){ ciMetaCache[key] = { meta:dbHit.meta, at:dbHit.at || Date.now() }; return dbHit.meta; }
   const viewUrl = "https://api.bilibili.com/x/web-interface/view?bvid=" + encodeURIComponent(bv);
   const encView = encodeURIComponent(viewUrl);
   const encMobile = encodeURIComponent("https://m.bilibili.com/video/" + bv);
@@ -334,8 +379,17 @@ async function ciFetchMeta(bv, page){
     });
     setTimeout(() => { if (!done){ done = true; jsonpDone = true; resolve(partial); } }, 14000);
   });
-  ciMetaCache[key] = { meta, at:Date.now() };
-  return meta;
+  if (meta && (meta.title || meta.cover || Number(meta.dur) > 0)){
+    const m = Object.assign({ title:"", cover:"", dur:0, author:"" }, meta);
+    ciMetaCache[key] = { meta:m, at:Date.now() };
+    ciMetaDbPut(bv, page, m).catch(() => {});
+    return m;
+  }
+  // v73：外网全挂时，过期缓存也先用着（总比一条“B站视频 · BV…”强）；
+  // 这次失败写负缓存，180 秒内不再重复等 14 秒
+  if (dbHit && dbHit.meta){ ciMetaCache[key] = { meta:dbHit.meta, at:Date.now() }; return dbHit.meta; }
+  ciMetaCache[key] = { meta:null, at:Date.now() };
+  return null;
 }
 
 /* ---------- 在线人数（Realtime Presence + DB 心跳降级） ---------- */
@@ -613,6 +667,22 @@ async function ciPersistFavRow(row){
     if (r && r.error) return;
   }catch(e){}
 }
+/* v73：手动改片名（B 站接口抓不到时，至少能自己补一个好认的名字；写回片单/收藏并更新共享缓存） */
+async function ciEditTitle(kind, rid){
+  const arr = kind === "fav" ? ciFav : ciList;
+  const row = (arr || []).find(x => String(x.rid) === String(rid));
+  if (!row) return;
+  const nt = await askSheet("改标题", "当前叫《" + (row.t || row.bv) + "》，想改成一个更好认的名字？");
+  if (nt == null) return;
+  const t = String(nt).trim().slice(0, 90);
+  if (!t || t === row.t) return;
+  row.t = t;
+  if (kind === "fav"){ await ciPersistFavRow(row); ciSend("fav", { action:"update", rid:row.rid }); }
+  else { await ciPersistListRow(row); ciSend("list", { action:"update", rid:row.rid }); }
+  ciMetaDbPut(row.bv, row.page || 1, { title:t, cover:row.cover || "", dur:row.dur || 0 }).catch(() => {});
+  ciPaintListSlots();
+  toast("标题已改成《" + t + "》");
+}
 async function ciHydrateItem(item, kind){
   if (!item || !item.bv) return item;
   if (item.cover && item.dur) return item;
@@ -737,6 +807,7 @@ function ciFavCardHtml(x){
     <div class="ci-fav-thumb" style="${x.cover ? "" : ciPosterStyle(x.bv)}">${cover}<span>${x.cover ? "" : "🎬"}</span>${dur ? `<i>${esc(dur)}</i>` : ""}</div>
     <div class="ci-fav-body">
       <b title="${esc(x.t)}">${esc(x.t)}</b>
+      <button type="button" class="ci-title-edit" data-ci-edit-title="fav" data-frid="${esc(x.rid)}" title="给这部片改个好认的标题" aria-label="改标题">✎</button>
       <div class="ci-fav-meta">${esc(x.by || "某成员")} 收藏${x.at ? " · " + esc(ciDate(x.at)) : ""} · ${esc(x.bv)}${(x.page || 1) > 1 ? " · P" + (x.page || 1) : ""}</div>
       <div class="ci-fav-acts">
         <button type="button" class="ci-fav-add" data-ci-fav-add="${esc(x.rid)}" title="加入共享片单（不会自动播放）">＋ 加入片单</button>
@@ -760,12 +831,13 @@ function ciBindFavActions(root){
     if (b.disabled) return; b.disabled = true;
     await ciFavDel(b.dataset.ciFavRm);
   });
+  root.querySelectorAll('[data-ci-edit-title="fav"]').forEach(b => b.onclick = () => ciEditTitle("fav", b.dataset.frid));
   root.querySelectorAll("[data-ci-fav-refetch]").forEach(b => b.onclick = async () => {
     const f = (ciFav || []).find(x => String(x.rid) === String(b.dataset.ciFavRefetch));
     if (!f) return;
     b.disabled = true; b.textContent = "…";
     ciMetaCache = {};
-    const meta = await ciFetchMeta(f.bv, f.page || 1);
+    const meta = await ciFetchMeta(f.bv, f.page || 1, true);
     if (meta){ if (meta.title) f.t = meta.title; if (meta.cover) f.cover = meta.cover; if (meta.dur) f.dur = meta.dur; await ciPersistFavRow(f); ciSend("fav", { action:"update", rid:f.rid }); ciPaintListSlots(); toast(meta.cover || meta.title ? "已更新封面与标题" : "这个视频暂时抓不到元数据"); }
     else { b.disabled = false; b.textContent = "🔄"; toast("抓取失败，可能是 B 站风控或网络限制，稍后再试"); }
   });
@@ -838,7 +910,7 @@ function ciListCardHtml(x){
   const dur = ciFmtDur(x.dur);
   return `<div class="ci-card" data-rid="${esc(x.rid)}">
     <div class="ci-cover" style="${x.cover ? "" : ciPosterStyle(x.bv)}">${cover}<span>${x.cover ? "" : "🎬"}</span><b>${dur ? esc(dur) : ((x.page || 1) > 1 ? "P" + (x.page || 1) : "B站")}</b></div>
-    <div class="ci-card-t"><b title="${esc(x.t)}">${esc(x.t)}</b><span>${esc(x.by || "某成员")} 添加${x.at ? " · " + esc(ciDate(x.at)) : ""} · ${esc(String(x.bv))}</span></div>
+    <div class="ci-card-t"><b title="${esc(x.t)}">${esc(x.t)}</b><button type="button" class="ci-title-edit" data-ci-edit-title="list" data-rid="${esc(x.rid)}" title="给这部片改个好认的标题" aria-label="改标题">✎</button><span>${esc(x.by || "某成员")} 添加${x.at ? " · " + esc(ciDate(x.at)) : ""} · ${esc(String(x.bv))}</span></div>
     <div class="ci-card-act"><button type="button" class="ci-play-item" data-rid="${esc(x.rid)}" title="由你开始放映，全场同步观看">▶ 开始放映</button><button type="button" class="ci-fav-btn" data-fav-add="${esc(x.rid)}" title="收藏（抓取封面标题）">☆</button><button type="button" class="ci-del-item" data-rid="${esc(x.rid)}" title="从片单删除（所有人可删）">✕</button></div>
   </div>`;
 }
@@ -859,35 +931,40 @@ function ciBindListActions(root){
     if (b.disabled) return; b.disabled = true;
     await ciListDel(b.dataset.rid);
   });
+  root.querySelectorAll('[data-ci-edit-title="list"]').forEach(b => b.onclick = () => ciEditTitle("list", b.dataset.rid));
 }
 function ciPaintListSlots(){
   document.querySelectorAll("[data-ci-list-n]").forEach(el => { el.textContent = String((ciList || []).length); });
   document.querySelectorAll("[data-ci-fav-n]").forEach(el => { el.textContent = String((ciFav || []).length); });
   const lobby = document.getElementById("ciLobbyList");
   if (lobby){
-    if (!ciListReady && !ciList.length) lobby.innerHTML = `<div class="ci-empty">片单同步中…</div>`;
+    if (!ciListReady && !ciList.length) lobby.innerHTML = `<div class="ci-empty">片单同步中… <button type="button" class="ci-retry" data-ci-retry="1">没出来？点这重试</button></div>`;
+    else if (ciListBroken && !ciList.length) lobby.innerHTML = `<div class="ci-empty">片单读取失败（网络不稳） <button type="button" class="ci-retry" data-ci-retry="1">重试</button></div>`;
     else if (!ciList.length) lobby.innerHTML = `<div class="ci-empty">片单还是空的，贴第一条 B 站链接加入吧（不会自动播放）。</div>`;
     else { lobby.innerHTML = ciList.slice(0, 6).map(ciListCardHtml).join(""); ciBindListActions(lobby); }
+    lobby.querySelectorAll("[data-ci-retry]").forEach(b => b.onclick = () => { b.disabled = true; ciListFetch(true); setTimeout(() => { b.disabled = false; }, 2500); });
   }
   const lq = String(ciLibFilterQ || "").trim().toLowerCase();
   const listView = lq ? ciList.filter(x => ((x.t || "") + " " + (x.bv || "") + " " + (x.by || "")).toLowerCase().indexOf(lq) >= 0) : ciList;
   const lfN = document.getElementById("ciLibFilterN"); if (lfN) lfN.textContent = lq ? (listView.length + " / " + ciList.length + " 条") : "";
   const full = document.getElementById("ciLibList");
   if (full){
-    if (ciListBroken && !ciListReady) full.innerHTML = `<div class="ci-empty">片单读取失败，请稍后重新进入本页再试。</div>`;
+    if (ciListBroken && !ciListReady) full.innerHTML = `<div class="ci-empty">片单读取失败，多半是网络不稳。 <button type="button" class="ci-retry" data-ci-retry="1">重试</button></div>`;
     else if (!ciList.length) full.innerHTML = `<div class="ci-empty">还没有影片，先贴一条 B 站链接加入片单吧。加入后不会自动播放，点「▶ 开始放映」才开场。</div>`;
     else if (!listView.length) full.innerHTML = `<div class="ci-empty">没有匹配「${esc(ciLibFilterQ)}」的影片。</div>`;
     else { full.innerHTML = listView.map(ciListCardHtml).join(""); ciBindListActions(full); }
+    full.querySelectorAll("[data-ci-retry]").forEach(b => b.onclick = () => { b.disabled = true; ciListFetch(true); setTimeout(() => { b.disabled = false; }, 2500); });
   }
   const fq = String(ciFavFilterQ || "").trim().toLowerCase();
   const favView = fq ? ciFav.filter(x => ((x.t || "") + " " + (x.bv || "") + " " + (x.by || "")).toLowerCase().indexOf(fq) >= 0) : ciFav;
   const ffN = document.getElementById("ciFavFilterN"); if (ffN) ffN.textContent = fq ? (favView.length + " / " + ciFav.length + " 条") : "";
   const favGrid = document.getElementById("ciFavGrid");
   if (favGrid){
-    if (ciFavBroken && !ciFavReady) favGrid.innerHTML = `<div class="ci-empty">收藏读取失败，请稍后重新进入本页再试。</div>`;
+    if (ciFavBroken && !ciFavReady) favGrid.innerHTML = `<div class="ci-empty">收藏读取失败，多半是网络不稳。 <button type="button" class="ci-retry" data-ci-retry="1">重试</button></div>`;
     else if (!ciFav.length) favGrid.innerHTML = `<div class="ci-empty">收藏区还是空的。贴一条 B 站链接收藏，自动抓取封面和标题；之后随时可加入片单。</div>`;
     else if (!favView.length) favGrid.innerHTML = `<div class="ci-empty">没有匹配「${esc(ciFavFilterQ)}」的收藏。</div>`;
     else { favGrid.innerHTML = favView.map(ciFavCardHtml).join(""); ciBindFavActions(favGrid); }
+    favGrid.querySelectorAll("[data-ci-retry]").forEach(b => b.onclick = () => { b.disabled = true; ciListFetch(true); setTimeout(() => { b.disabled = false; }, 2500); });
   }
   ciPaintSideList();
 }
@@ -1267,6 +1344,7 @@ function ciHookKeys(){
     const t = e.target || {};
     const tag = String(t.tagName || "").toLowerCase();
     if (tag === "input" || tag === "textarea" || tag === "select" || t.isContentEditable) return;
+    if (e.key === "Escape" && ciImmersiveOn()){ e.preventDefault(); ciImmersiveSet(false); return; }
     const live = ciLiveOf();
     if (!live) return;
     if (e.code === "Space"){ e.preventDefault(); if (live.state === "pause") ciResumeShow(); else ciPauseShow(); }
@@ -1359,8 +1437,8 @@ function ciStageTickStart(){ if (ciStageTickT) return; ciStageTickT = setInterva
 function ciStageTickStop(){ if (ciStageTickT){ clearInterval(ciStageTickT); ciStageTickT = null; } }
 function ciStageCloseUi(){
   const h = document.getElementById("ciStage");
-  if (h){ h.classList.remove("on", "ci-inline", "ci-dock"); h.innerHTML = ""; h.removeAttribute("data-sid"); h.removeAttribute("data-bv"); h.removeAttribute("data-page"); h.removeAttribute("data-mode"); h.style.left = ""; h.style.top = ""; h.style.width = ""; h.style.right = ""; h.style.bottom = ""; }
-  document.documentElement.classList.remove("ci-lock");
+  if (h){ h.classList.remove("on", "ci-inline", "ci-dock", "ci-immersive"); h.innerHTML = ""; h.removeAttribute("data-sid"); h.removeAttribute("data-bv"); h.removeAttribute("data-page"); h.removeAttribute("data-mode"); h.style.left = ""; h.style.top = ""; h.style.width = ""; h.style.right = ""; h.style.bottom = ""; }
+  document.documentElement.classList.remove("ci-lock", "ci-immersive-on");
   const slot = document.getElementById("ciInlineSlot"); if (slot){ slot.classList.remove("on"); slot.style.height = ""; }
   ciStageTickStop();
   ciUiSid = ""; ciUiBv = ""; ciUiPage = 0; ciUiPaused = false; ciUiHost = false;
@@ -1382,6 +1460,7 @@ function ciBindStageControls(host){
       <button type="button" class="ci-btn" id="ciCtlRecal" title="把所有人重新对齐到当前进度">🔁 校准</button>
       <button type="button" class="ci-btn" id="ciCtlNext" title="下一部（N）">⏭ 下一部</button>
       <button type="button" class="ci-btn" id="ciCtlFull" title="全屏放映（F）">⛶ 全屏</button>
+      <button type="button" class="ci-btn" id="ciCtlImm" title="影院模式：藏掉网页外框，只留画面、弹幕和片单（Esc 退出）">${ciImmersiveOn() ? "⤡ 退出影院" : "⤢ 影院模式"}</button>
       <span class="ci-engine-seg" role="group" aria-label="B站播放引擎"><button type="button" class="ci-engine-b${biliEngine==='vol'?' on':''}" data-ci-engine="vol" title="可调音量：官方外链播放器（音源 192K，画面 360P）">🔊 <i>可调音量</i></button><button type="button" class="ci-engine-b${biliEngine==='hd'?' on':''}" data-ci-engine="hd" title="720P 高清：免登录 720P 画面（移动源仅静音/系统音量）">🖼 <i>720P</i></button></span>
       <button type="button" class="ci-btn danger" id="ciCtlEnd">■ 结束放映</button>
     </div>
@@ -1392,6 +1471,7 @@ function ciBindStageControls(host){
   const bN = document.getElementById("ciCtlNext"); if (bN) bN.onclick = () => ciNextItem();
   const bE = document.getElementById("ciCtlEnd"); if (bE) bE.onclick = () => ciEndShow(false);
   const bFull = document.getElementById("ciCtlFull"); if (bFull) bFull.onclick = () => ciToggleFullscreen();
+  const bImm = document.getElementById("ciCtlImm"); if (bImm) bImm.onclick = () => ciImmersiveSet(!ciImmersiveOn());
   ctl.querySelectorAll("[data-ci-engine]").forEach(b => b.onclick = () => { if (biliEngine !== b.dataset.ciEngine) biliEngineSet(b.dataset.ciEngine); });
   const ack = document.getElementById("ciCtlAuto"); if (ack) ack.onchange = () => {
     try{ localStorage.setItem("ciAutoNext", ack.checked ? "1" : "0"); }catch(e){}
@@ -1544,7 +1624,7 @@ function ciPaintNow(){
   const watching = on.watching || 1;
   const dur = ciFmtDur(live.dur);
   box.innerHTML = `<div class="ci-now-live">
-    <div class="ci-now-poster" style="${live.cover ? "" : ciPosterStyle(live.bv)}">${live.cover ? `<img src="${esc(live.cover)}" width="160" height="100" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"><i style="position:relative;z-index:2">${live.state === "pause" ? "⏸ PAUSE" : "● LIVE"}</i>` : `<span>🎬</span><i>${live.state === "pause" ? "⏸ PAUSE" : "● LIVE"}</i>`}</div>
+    <div class="ci-now-poster" style="${live.cover ? "" : ciPosterStyle(live.bv)}">${live.cover ? `<img src="${esc(live.cover)}" width="160" height="100" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"><i style="position:relative;z-index:2">${live.state === "pause" ? "⏸ PAUSE" : "● LIVE"}</i>` : `<span>🎬</span><i>${live.state === "pause" ? "⏸ PAUSE" : "● LIVE"}</i>`}</div>
     <div class="ci-now-t">
       <span class="ci-now-kicker">${owner ? "你发起的放映" : "正在放映"} · ${esc(live.ownerBy || live.by || userName(live.uid) || "某成员")} 发起${live.ctrlBy && live.ctrlBy !== live.ownerBy ? " · 由 " + esc(live.ctrlBy) + " 控制" : ""}</span>
       <b title="${esc(live.t)}">${esc(live.t || "B站视频")}</b>
@@ -1640,7 +1720,7 @@ function ciPaintResume(){
   const host = document.getElementById("ciResumeBox"); if (!host) return;
   const w = ciGetWatch(); const live = ciLiveOf();
   if (!w || (live && live.bv === w.bv && Number(live.page || 1) === Number(w.page || 1))){ host.innerHTML = ""; return; }
-  const cover = w.cover ? `<img src="${esc(w.cover)}" width="168" height="104" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<span>🎞</span>`;
+  const cover = w.cover ? `<img src="${esc(w.cover)}" width="168" height="104" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : `<span>🎞</span>`;
   host.innerHTML = `<div class="ci-resume"><div class="ci-resume-cover">${cover}</div>
     <div class="ci-resume-t"><b>继续看《${esc(w.t || w.bv)}》</b><span>上次看到 ${ciFmtClock(w.pos)} · 点一下从上次进度继续，全场同步</span></div>
     <button type="button" class="ci-resume-go" id="ciResumeGo">▶ 继续放映</button>

@@ -3798,3 +3798,16 @@ html.ci-lock, html.ci-lock body{overflow:hidden}
 @media(max-width:430px){
   html[data-skin][data-look] body header .hd .quit{font-size:0;padding:4px;min-width:36px}
 }
+
+/* ===== v73：弱网占位 / 管理员备份行 ===== */
+img.xz-img-err{background:linear-gradient(135deg,#241a22,#141017);color:transparent;font-size:0;object-fit:cover;min-height:100%}
+.xz-bk-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.xz-bk-tx{flex:1;min-width:220px;display:flex;flex-direction:column;gap:3px}
+.xz-bk-tx b{font-size:14px}
+.xz-bk-tx span{font-size:12.5px;line-height:1.6;color:var(--muted)}
+#xzBackupSt{margin-top:6px}
+.xz-bk-help{margin:10px 2px 2px;padding:10px 14px;border-left:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:0 10px 10px 0}
+.xz-bk-help summary{cursor:pointer;font-size:13px;color:var(--text);user-select:none}
+.xz-bk-help ol{margin:8px 0 2px;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.xz-bk-help li{font-size:12.5px;line-height:1.65;color:var(--muted)}
+@media(max-width:560px){.xz-bk-row{flex-direction:column;align-items:stretch}.xz-bk-row .mini{width:100%}}

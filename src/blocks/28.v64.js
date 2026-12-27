@@ -10,7 +10,7 @@
   "use strict";
 
   var BASE = (function () { try { return location.pathname.replace(/[^/]*$/, ""); } catch (e) { return "/"; } })();
-  var VER = "64";
+  var VER = "73";
 
   /* 分块清单（按数组顺序依次加载，后面的块可以依赖前面的块） */
   var FILES = {

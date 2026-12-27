@@ -166,7 +166,9 @@
     }catch(e){}
     // v72：10 人同时用会把「只追加」的 kind 越堆越多，一并清掉自己名下的旧行（只删自己的，RLS 允许）
     const plan = [["xz_cinema_presence", 0.25], ["xz_cinema_live", 2], ["xz_cinema_chat", 7],
-                  ["mu_live", 2], ["xz_music_vote", 7], ["xz_feed_react", 60]];
+                  ["mu_live", 2], ["xz_music_vote", 7], ["xz_feed_react", 60],
+                  // v73：B站元数据共享缓存保留 30 天（与读取 TTL 一致）；音乐搜索缓存保留 2 天兜底
+                  ["xz_bili_meta", 30], ["xz_mu_search", 2]];
     const stat = {};
     for (const [kind, days] of plan){
       try{

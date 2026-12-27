@@ -220,6 +220,13 @@ class FakeDB:
             lim = one('limit')
             if lim:
                 sel = sel[:int(lim)]
+            rng = headers.get('range') if headers else None
+            if rng and '-' in str(rng):
+                try:
+                    _a, _b = str(rng).split('-', 1)
+                    sel = sel[int(_a):(int(_b) + 1 if _b else None)]
+                except Exception:
+                    pass
             out = [self._clone(table, r) for r in sel]
             return 200, {'content-type': 'application/json', 'content-range': '0-%d/%d' % (max(0, len(out) - 1), len(out))}, json.dumps(out, ensure_ascii=False)
 

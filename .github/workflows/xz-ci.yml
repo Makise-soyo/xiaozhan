@@ -87,7 +87,7 @@ jobs:
           for m in 'id="xzV65CoreScript"' "window.__xzV65" "XZ.core" "xz-nt-" "rt65" "window.__xzV64b" "data-xz-ui" 'id="xzV64Style"' "manifest.webmanifest"; do
             grep -qF -- "$m" "$f" || { echo "MISSING v65 marker: $m"; exit 1; }
           done
-          for pair in "data/tab-v63.js|window.__xzV63" "data/tab-v63.js|v63-ktv-hint" "data/tab-v63.js|ktv_bump" "data/tab-music.js|muLyricEnsure" "data/tab-cinema.js|ciChatEmojiToggle" "data/tab-english.js|enRowPack" "sw.js|xz-sw-v64"; do
+          for pair in "data/tab-v63.js|window.__xzV63" "data/tab-v63.js|v63-ktv-hint" "data/tab-v63.js|ktv_bump" "data/tab-music.js|muLyricEnsure" "data/tab-cinema.js|ciChatEmojiToggle" "data/tab-english.js|enRowPack" "sw.js|xz-sw-v73"; do
             cf="${pair%%|*}"; cm="${pair##*|}"
             grep -qF -- "$cm" "$cf" || { echo "MISSING chunk marker: $cm in $cf"; exit 1; }
           done
