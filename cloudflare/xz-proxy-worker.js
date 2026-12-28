@@ -103,8 +103,8 @@ async function fromOg(bv, page) {
   let html = "";
   try { html = await r.text(); } catch (e) { return null; }
   const pick = (prop) => {
-    let m = html.match(new RegExp("<meta[^>]+(?:property|name)=[\\"']" + prop + "[\\"'][^>]*content=[\\"']([^\\"']+)", "i"));
-    if (!m) m = html.match(new RegExp("<meta[^>]+content=[\\"']([^\\"']+)[\\"'][^>]*(?:property|name)=[\\"']" + prop + "[\\"']", "i"));
+    let m = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]*content=["']([^"']+)`, "i"));
+    if (!m) m = html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']${prop}["']`, "i"));
     return m ? decodeEnt(m[1]) : "";
   };
   const title = pick("og:title") || "";
