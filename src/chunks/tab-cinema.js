@@ -9,6 +9,8 @@ const CI_FAV_KIND = "xz_cinema_fav";
 const CI_FAV_DEL_KIND = "xz_cinema_favdel";
 const CI_META_KIND = "xz_bili_meta"; // v73：B 站元数据全站共享缓存（requests 表，status 列存 "m:bv:page"）
 const CI_META_TTL = 30 * 24 * 3600 * 1000;
+// v74：自建 Cloudflare Worker 元数据代理（见 cloudflare/xz-proxy-worker.js）；部署后把地址填在这里，留空则跳过这层
+const CI_BILI_PROXY = "";
 const CI_PRESENCE_KIND = "xz_cinema_presence";
 const CI_CHAT_KIND = "xz_cinema_chat";
 const CI_LIVE_TTL = 180 * 1000;
@@ -348,6 +350,15 @@ async function ciFetchMeta(bv, page, force){
   const encMobile = encodeURIComponent("https://m.bilibili.com/video/" + bv);
   let jsonpDone = false;
   const tasks = [
+    // v74：自建 Worker 代理放第一优先；没配地址直接跳过，不拖慢原有回退链
+    async () => {
+      if (!CI_BILI_PROXY) throw new Error("no-proxy");
+      const r = await ciFetchText(CI_BILI_PROXY.replace(/\/+$/, "") + "/bili/view?bv=" + encodeURIComponent(bv) + "&p=" + page, 4000);
+      const j = JSON.parse(r);
+      const m = j && j.ok && j.meta;
+      if (!m || !(m.title || m.cover || Number(m.dur) > 0)) throw new Error("bad-proxy");
+      return { title:String(m.title || "").trim(), cover:ciNormCover(m.cover || ""), dur:Math.max(0, Number(m.dur) || 0), author:String(m.author || "") };
+    },
     async () => { const r = await ciFetchText(viewUrl, 4500); const m = ciParseViewJson(JSON.parse(r), page); if (m && (m.title || m.cover || m.dur)) return m; throw new Error("bad-view"); },
     // 直连在 GitHub Pages 上会被 CORS/防盗链拦住；150ms 后无果就走 JSONP（script 标签不受 CORS 限制）
     async () => { await new Promise(r => setTimeout(r, 150)); if (jsonpDone) return null; return ciJsonpView(bv, page, 12000); },

@@ -95,29 +95,57 @@
   }
   function isRid(v) { return /^\d+$/.test(String(v || "")); }
 
-  /* ================= 1. 音乐点歌台：KTV 顺序 ================= */
+/* ================= 1. 音乐点歌台：KTV 顺序（v74：歌单整体进队列 + 顶歌即播） =================
+     队列顺序：置顶（pinAt 新→旧）→ 被顶下来的（dispAt 新→旧）→ 普通（点歌先后）
+     · 歌单「播放全部」= 点歌台里的一整个「歌单块」（type:plblock，body 存整张歌单 + 当前播到 idx）
+     · 顶歌：把正在放的顶下来，自己立刻开播；被顶的歌（或歌单块当前那一首）排到置顶之后第一位
+     · 移除歌单：歌单块上一个「✕ 移除歌单」，点了整块从点歌台移除（正在放就停掉）
+     · 点歌：点歌台里没东西且没人在放 → 直接开播；否则排队 */
   function mPinned(x) { return !!(x && x.pinAt); }
-  function mBumped(x) { return !!(x && x.bumpAt && !x.pinAt); }
+  function mBlock(x) { return !!(x && x.type === "plblock" && x.songs && x.songs.length); }
+  function mDisp(x) { return !!(x && x.dispAt && !x.pinAt); }
+  function mCompact(s) {
+    if (!s) return null;
+    return { kind: s.kind, id: s.id, bv: s.bv || "", page: s.page || 1, t: s.t || "", a: s.a || "", art: s.art || "", url: s.url || "" };
+  }
+  function mBlockIdx(x) { return Math.max(0, Math.min((x.songs || []).length - 1, parseInt(x.idx, 10) || 0)); }
+  function mCurSongOf(x) {
+    if (!mBlock(x)) return x;
+    var s = x.songs[mBlockIdx(x)];
+    if (!s) return null;
+    return Object.assign({}, s, { _reqId: x._reqId, _uid: x._uid, by: x.by, _block: true });
+  }
+  function mPlayable(x) { return mBlock(x) ? mCurSongOf(x) : x; }
+  function mTitleOf(x) {
+    if (!mBlock(x)) return (x && x.t) || "未知歌曲";
+    var s = x.songs[mBlockIdx(x)] || {};
+    return s.t || x.name || "歌单";
+  }
+  function mBlkSub(x) {
+    return "歌单《" + (x.name || "未命名") + "》 · 第 " + (mBlockIdx(x) + 1) + "/" + x.songs.length + " 首";
+  }
 
   function mSortQ() {
     var list;
     try { list = (typeof muQ !== "undefined" && Array.isArray(muQ)) ? muQ : null; } catch (e) { list = null; }
     if (!list) return;
-    // 归一：顶歌位全局只允许一首（bumpAt 最大的那首），其余人的 bumpAt 标记在本地清掉
-    var topBump = null, i, x;
+    var i, x;
+    // 兼容旧数据：老版本「顶歌位」字段 bumpAt → 当作被顶下来的 dispAt；bumpAt 清零
     for (i = 0; i < list.length; i++) {
       x = list[i];
-      if (x && x.bumpAt && !x.pinAt && (!topBump || num(x.bumpAt) > num(topBump.bumpAt))) topBump = x;
+      if (!x) continue;
+      if (x.bumpAt && !x.dispAt) x.dispAt = num(x.bumpAt);
+      x.bumpAt = 0;
     }
-    for (i = 0; i < list.length; i++) { x = list[i]; if (x && x.bumpAt && !x.pinAt && x !== topBump) x.bumpAt = 0; }
     if (list.length > 1) {
       var order = new Map();
       for (i = 0; i < list.length; i++) order.set(list[i], i);
       list.sort(function (a, b) {
-        var ra = a.pinAt ? 0 : (a === topBump ? 1 : 2);
-        var rb = b.pinAt ? 0 : (b === topBump ? 1 : 2);
+        var ra = a.pinAt ? 0 : (a.dispAt ? 1 : 2);
+        var rb = b.pinAt ? 0 : (b.dispAt ? 1 : 2);
         if (ra !== rb) return ra - rb;
         if (ra === 0) return num(b.pinAt) - num(a.pinAt);       // 最新置顶的排最前
+        if (ra === 1) return num(b.dispAt) - num(a.dispAt);     // 最后被顶下来的排最前
         return (order.get(a) || 0) - (order.get(b) || 0);        // 普通区保持点歌先后
       });
     }
@@ -132,16 +160,24 @@
   }
 
   function songBody(x) {
-    var o = { kind: x.kind, id: x.id, bv: x.bv || "", page: x.page || 1, t: x.t, a: x.a, art: x.art, url: x.url, by: x.by };
-    if (isRid(x._reqId)) {
-      try { if (me && me.username) o.by = x.by || me.username; } catch (e) {}
+    var o;
+    if (mBlock(x)) {
+      o = { type: "plblock", name: x.name || "歌单", t: x.name || "歌单", idx: mBlockIdx(x), by: x.by || "", songs: (x.songs || []).map(mCompact) };
+    } else {
+      o = { kind: x.kind, id: x.id, bv: x.bv || "", page: x.page || 1, t: x.t, a: x.a, art: x.art, url: x.url, by: x.by };
+      if (isRid(x._reqId)) {
+        try { if (me && me.username) o.by = x.by || me.username; } catch (e) {}
+      }
     }
     if (x.pinAt) o.pinAt = num(x.pinAt);
-    if (x.bumpAt) o.bumpAt = num(x.bumpAt);
+    if (x.dispAt) o.dispAt = num(x.dispAt);
     return o;
   }
   async function writeSongRow(x) {
     if (!x) return false;
+    if (mBlock(x) && x._reqId) {
+      try { mBlkLocal[String(x._reqId)] = { idx: mBlockIdx(x), at: nowMs() }; } catch (e) {}
+    }
     if (!isRid(x._reqId)) return true;   // 还在乐观入队（服务器还没返回 id）：没东西可写
     try {
       if (typeof sb === "undefined" || !sb) return false;
@@ -150,6 +186,7 @@
       return true;
     } catch (e) { return false; }
   }
+  var mBlkLocal = {};
   function findQ(rid) {
     var list = (typeof muQ !== "undefined" && Array.isArray(muQ)) ? muQ : [];
     for (var i = 0; i < list.length; i++) { if (String(list[i]._reqId) === String(rid)) return list[i]; }
@@ -157,26 +194,26 @@
   }
 
   /* 渲染点歌台 */
-  var lastQHtml = "";
-  var lastQHost = null;
+  var lastQHtml = "", lastQHost = null;
   function v63QRowHtml(x, no, mode) {
-    // mode: "now" | "pin" | "bump" | "norm"
+    // mode: "now" | "pin" | "disp" | "norm"
     var art = x.art || x.cover || "";
     var byTxt = esc(x.by || (typeof userName === "function" ? userName(x._uid) : "") || "某成员");
     var badge = "";
     if (mode === "now") badge = `<span class="v63-tag now">▶ 正在播放</span>`;
     else if (mode === "pin") badge = `<span class="v63-tag pin">置顶</span>`;
-    else if (mode === "bump") badge = `<span class="v63-tag bump">顶歌位 · 下一首</span>`;
-    var cls = "mu-q v63-q" + (mode === "now" ? " on v63-now" : mode === "pin" ? " is-pin" : mode === "bump" ? " is-bump" : "");
+    else if (mode === "disp") badge = `<span class="v63-tag bump">被顶下来 · 下一位</span>`;
+    var cls = "mu-q v63-q" + (mode === "now" ? " on v63-now" : mode === "pin" ? " is-pin" : mode === "disp" ? " is-bump" : "");
     var noHtml = mode === "now" ? `<span class="v63-eq"><i></i><i></i><i></i></span>` : String(no);
     var acts = "";
     var rid = esc(x._reqId || "");
     if (mode === "now") {
-      acts = `<button type="button" class="v63-qbtn skip" data-xz63-skip="1" title="切歌：直接跳到队列里优先级最高的下一首">⏭ 切歌</button>`;
+      acts = `<button type="button" class="v63-qbtn skip" data-xz63-skip="1" title="切歌：切到队列里下一位">切歌</button>`;
     } else if (mode === "pin") {
-      acts = `<button type="button" class="v63-qbtn unpin" data-xz63-unpin="${rid}" title="取消置顶：回到普通队列">取消置顶</button>`;
+      acts = `<button type="button" class="v63-qbtn bump" data-xz63-bump="${rid}" title="顶歌：立刻顶掉正在放的歌，开始放这首">顶歌</button>` +
+             `<button type="button" class="v63-qbtn unpin" data-xz63-unpin="${rid}" title="取消置顶：回到普通队列">取消置顶</button>`;
     } else {
-      acts = `<button type="button" class="v63-qbtn bump" data-xz63-bump="${rid}" title="顶歌：下一首就放它，原来顶歌位那首会被顶掉清除">顶歌</button>` +
+      acts = `<button type="button" class="v63-qbtn bump" data-xz63-bump="${rid}" title="顶歌：立刻顶掉正在放的歌，开始放这首；被顶的排到队首">顶歌</button>` +
              `<button type="button" class="v63-qbtn pin" data-xz63-pin="${rid}" title="置顶：排到最前，不会被别人顶掉">置顶</button>`;
     }
     var mine = false;
@@ -195,16 +232,44 @@
       <div class="v63-qacts">${acts}</div>
     </div>`;
   }
+  function v63BlockRowHtml(x, no, mode) {
+    var idx = mBlockIdx(x), total = x.songs.length, s = x.songs[idx] || {};
+    var art = s.art || "";
+    var byTxt = esc(x.by || (typeof userName === "function" ? userName(x._uid) : "") || "某成员");
+    var badge = "";
+    if (mode === "now") badge = `<span class="v63-tag now">▶ 正在播放</span>`;
+    else if (mode === "pin") badge = `<span class="v63-tag pin">置顶</span>`;
+    else if (mode === "disp") badge = `<span class="v63-tag bump">被顶下来 · 下一位</span>`;
+    var prog = `<span class="v63-tag que">歌单 ${idx + 1}/${total}</span>`;
+    var nxt = idx + 1 < total ? (" · 下一首：" + esc((x.songs[idx + 1] || {}).t || "")) : " · 最后一首";
+    var cls = "mu-q v63-q v63-blk" + (mode === "now" ? " on v63-now" : mode === "pin" ? " is-pin" : mode === "disp" ? " is-bump" : "");
+    var noHtml = mode === "now" ? `<span class="v63-eq"><i></i><i></i><i></i></span>` : String(no);
+    var rid = esc(x._reqId || "");
+    var acts = "";
+    if (mode === "now") {
+      acts += `<button type="button" class="v63-qbtn skip" data-xz63-skip="1" title="切歌：切到队列里下一位（歌单里就放下一首）">切歌</button>`;
+    } else {
+      acts += `<button type="button" class="v63-qbtn bump" data-xz63-bump="${rid}" title="顶歌：立刻顶掉正在放的歌，开始放这个歌单">顶歌</button>`;
+      if (mode === "pin") acts += `<button type="button" class="v63-qbtn unpin" data-xz63-unpin="${rid}" title="取消置顶：回到普通队列">取消置顶</button>`;
+      else acts += `<button type="button" class="v63-qbtn pin" data-xz63-pin="${rid}" title="置顶：排到最前，不会被别人顶掉">置顶</button>`;
+    }
+    acts += `<button type="button" class="v63-qbtn rm" data-xz63-rmpl="${rid}" title="把整个歌单从点歌台移除">✕ 移除歌单</button>`;
+    return `<div class="${cls}" data-xz63-rid="${rid}">
+      <span class="mu-no">${noHtml}</span>
+      <div class="mu-art">${art ? `<img src="${esc(art)}" width="40" height="40" alt="" loading="lazy">` : "♪"}</div>
+      <div class="mu-t"><b>${esc(s.t || "未知歌曲")}${badge}${prog}</b><span>${esc(s.a || "")}${s.a ? " · " : ""}歌单《${esc(x.name || "歌单")}》 · ${byTxt} 点的${nxt}</span></div>
+      <div class="v63-qacts">${acts}</div>
+    </div>`;
+  }
 
   function musicHintHtml() {
-    return '<div class="v63-ktv-hint"><b>KTV 点歌规则</b>：点歌只排队，不会打断正在放的歌 · <b>顶歌</b> = 下一首就放它（原来在顶歌位的歌会被顶掉清除）· <b>置顶</b> = 排最前、不会被顶掉</div>';
+    return '<div class="v63-ktv-hint"><b>KTV 点歌规则</b>：点歌只排队，不会打断正在放的歌 · <b>顶歌</b> = 立刻顶掉正在放的歌开始播放，被顶的排到队首（置顶在前）· <b>置顶</b> = 排最前、不会被顶掉 · 歌单「播放全部」整体按一列进点歌台，可被顶、可移除</div>';
   }
   function paintQueue() {
     mSortQ();
     var host = document.getElementById("muQ2");
     if (!host) return;
-    // 页面重进 / 渲染器重建 #muQ2 后，缓存必须失效：否则队列内容不变时
-    // 会命中 lastQHtml 提前 return，新的空容器一直不画（表现为要点「从头连播」才出歌）。
+    // 页面重进 / 渲染器重建 #muQ2 后，缓存必须失效
     if (host !== lastQHost || !host.firstChild) { lastQHost = host; lastQHtml = ""; }
     var list;
     try { list = Array.isArray(muQ) ? muQ : []; } catch (e) { list = []; }
@@ -214,18 +279,18 @@
     if (curId) { for (i = 0; i < list.length; i++) { if (String(list[i]._reqId) === curId) { curIdx = i; break; } } }
     var mdNow = null;
     try { mdNow = (typeof muNowModel === "function") ? muNowModel() : null; } catch (e) { mdNow = null; }
-    var hasNow = curIdx >= 0 || !!(mdNow && mdNow.song && mdNow.song.t);
-    if (cnt) cnt.textContent = list.length ? (list.length + " 首排队中") : "还没有人点歌";
+    var hasNow = curIdx >= 0 || !!(mdNow && mdNow.song && mdNow.song.t && (!mdNow.paused || mdNow.live));
+    if (cnt) cnt.textContent = list.length ? (list.length + " 项排队中") : "还没有人点歌";
 
     var hint = musicHintHtml();
     var html = hint;
     if (!list.length && !hasNow) {
-      html += `<div class="empty">还没人点歌。上面搜一首点「点歌」——没人在放时会直接开播，有人在放就排在后面等；一局放完自动接下一首。</div>`;
+      html += `<div class="empty">还没人点歌。上面搜一首点「点歌」——没人在放时会直接开播，有人在放就排在后面等；歌单点「播放全部」也会整张进这里。</div>`;
       if (html !== lastQHtml) { lastQHtml = html; host.innerHTML = html; }
       return;
     }
     if (curIdx >= 0) {
-      html += v63QRowHtml(list[curIdx], 0, "now");
+      html += mBlock(list[curIdx]) ? v63BlockRowHtml(list[curIdx], 0, "now") : v63QRowHtml(list[curIdx], 0, "now");
     } else if (hasNow && mdNow && mdNow.song) {
       html += v63QRowHtml(Object.assign({}, mdNow.song, { _reqId: "", _uid: "" }), 0, "now");
     }
@@ -234,8 +299,8 @@
       if (i === curIdx) continue;
       n++;
       var x = list[i];
-      var mode = mPinned(x) ? "pin" : (mBumped(x) ? "bump" : "norm");
-      html += v63QRowHtml(x, n, mode);
+      var mode = mPinned(x) ? "pin" : (mDisp(x) ? "disp" : "norm");
+      html += mBlock(x) ? v63BlockRowHtml(x, n, mode) : v63QRowHtml(x, n, mode);
     }
     if (html === lastQHtml) return;
     lastQHtml = html;
@@ -243,12 +308,13 @@
     host.querySelectorAll("[data-xz63-bump]").forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); ktvBump(b.getAttribute("data-xz63-bump")); }; });
     host.querySelectorAll("[data-xz63-pin]").forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); ktvPin(b.getAttribute("data-xz63-pin")); }; });
     host.querySelectorAll("[data-xz63-unpin]").forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); ktvUnpin(b.getAttribute("data-xz63-unpin")); }; });
+    host.querySelectorAll("[data-xz63-rmpl]").forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); ktvRemoveBlock(b.getAttribute("data-xz63-rmpl")); }; });
     host.querySelectorAll("[data-xz63-rm]").forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); if (typeof muManualDone === "function") muManualDone(b.getAttribute("data-xz63-rm")); }; });
     host.querySelectorAll("[data-xz63-skip]").forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); try { muNext(); } catch (e) {} }; });
     try { if (typeof muBindLikes === "function") muBindLikes(host); } catch (e) {}
   }
 
-  /* 向服务端要一份「点歌台真相」：谁被置顶 / 谁在顶歌位（别人刚顶的歌，本机轮询可能还没轮到） */
+  /* 向服务端要一份「点歌台真相」：谁被置顶 / 谁被顶下来 / 有没有歌单块 */
   async function probeSongRows() {
     try {
       if (typeof sb === "undefined" || !sb) return null;
@@ -258,20 +324,32 @@
       (r.data || []).forEach(function (row) {
         var o = null; try { o = JSON.parse(row.body || "{}"); } catch (e) {}
         if (!o || !o.t) return;
-        out.push({ rid: String(row.id), t: o.t, uid: String(row.user_id || o.uid || ""), pinAt: num(o.pinAt), bumpAt: num(o.bumpAt) });
+        out.push({ rid: String(row.id), t: o.t, uid: String(row.user_id || o.uid || ""), pinAt: num(o.pinAt), dispAt: num(o.dispAt) || num(o.bumpAt), blk: o.type === "plblock" });
       });
       return out;
     } catch (e) { return null; }
   }
-  function clearLocalSongs(ids) {
-    if (!ids || !ids.length) return 0;
-    var before = (muQ || []).length;
-    muQ = (muQ || []).filter(function (o) { return ids.indexOf(String(o._reqId)) < 0; });
-    ids.forEach(function (id) { try { muDoneIds.add(String(id)); } catch (e) {} });
-    return before - muQ.length;
+
+  /* 插入一首「被顶下来的歌」到点歌台：dispAt 让它排在置顶之后第一位 */
+  async function mInsertDispSong(song) {
+    if (!song || !song.t) return;
+    var tmpId = "tmp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+    var it = Object.assign({}, mCompact(song), { _reqId: tmpId, _uid: me && me.id, by: song.by || (me && me.username), dispAt: nowMs(), _pending: true });
+    muQ = (Array.isArray(muQ) ? muQ : []).concat([it]);
+    mSortQ(); paintQueue();
+    try {
+      var r = await muTimeout(sb.from("requests").insert({ user_id: me.id, kind: "song", body: JSON.stringify(songBody(it)), status: "open" }).select("id"), 9000);
+      if (r && r.error) throw r.error;
+      var rid = (r && r.data && r.data[0] && r.data[0].id) || 0;
+      if (rid) {
+        var cur = findQ(tmpId);
+        if (cur) { cur._reqId = rid; cur._pending = false; }
+        mSortQ(); paintQueue();
+      }
+    } catch (e) {}
   }
 
-  /* 顶歌（音乐）：本地先瞬发到顶歌位；同时向服务端确认——别人刚顶的歌（本机还没同步到）也要被顶掉清除 */
+  /* ⬆ 顶歌（音乐 v74）：把正在放的顶下来，自己立刻开播；被顶下来的那首放到置顶之后第一位（歌单块只挪当前那一首，歌单接着往下放） */
   function ktvBump(rid) {
     rid = String(rid || "");
     if (!rid) return;
@@ -280,81 +358,57 @@
     if (!x) return toast("这首歌已经不在点歌台了");
     var curId = curIdNow();
     if (rid === curId) return toast("⏳ 这首正在放，不用顶它");
-    if (mPinned(x)) return toast("📌《" + (x.t || "这首") + "》已经置顶，排在前面，不用再顶");
-    if (mBumped(x)) return toast("⬆《" + (x.t || "这首") + "》已经在顶歌位了，下一首就放它");
-    var t0 = (typeof performance !== "undefined" && performance.now) ? performance.now() : 0;
+    var tName = mTitleOf(x);
     var stamp = nowMs();
-    var olds = [];
-    (muQ || []).forEach(function (o) { if (o !== x && o.bumpAt && !o.pinAt && String(o._reqId) !== curId) olds.push(o); });
-    var cleared = olds.map(function (o) { return { rid: String(o._reqId), t: o.t || "那首", uid: o._uid || "" }; });
-    var keys = cleared.map(function (c) { return c.rid; });
-    x.bumpAt = stamp; if (x.pinAt) x.pinAt = 0;
-    if (keys.length) { clearLocalSongs(keys); V63.cleared += keys.length; }
-    V63.bump++;
-    mSortQ(); paintQueue(); publishIfLead();
-    if (t0) V63.lastLat = Math.round((performance.now() - t0) * 10) / 10;
-    if (olds.length) toast("⬆ 已顶歌：《" + (x.t || "") + "》下一首就放；《" + olds[0].t + "》被顶掉，已从点歌台清除");
-    else toast("⬆ 已顶歌：《" + (x.t || "") + "》下一首就放");
-    cleared.forEach(function (c) { ktvNotify(c.uid, "ktv_bump", "顶歌：你点的《" + c.t + "》被《" + (x.t || "别人的歌") + "》顶掉，已从点歌台清除", "music"); });
-    (async function () {
-      // ① 以服务端为准：x 是否已被别人置顶 / 已不在队列 / 已有顶歌位
-      var srv = await probeSongRows();
-      if (srv) {
-        var meRow = null;
-        srv.forEach(function (r) { if (r.rid === rid) meRow = r; });
-        if (!meRow || meRow.pinAt || meRow.bumpAt) {
-          // 这次顶歌作废：把刚才乐观清掉的旧顶歌位还回本地队列（还没写库，服务端它们还是 open）
-          x.bumpAt = 0;
-          if (olds.length) {
-            muQ = (muQ || []).concat(olds);
-            keys.forEach(function (k) { try { muDoneIds.delete(k); } catch (e) {} });
-          }
-          if (meRow && meRow.pinAt) { x.pinAt = meRow.pinAt; toast("📌《" + (x.t || "这首") + "》已经被置顶，不会被顶掉"); }
-          else { toast("⬆《" + (x.t || "这首") + "》已经在顶歌位了，下一首就放它"); }
-          mSortQ(); paintQueue();
-          try { muQueue(); } catch (e) {}
-          return;
-        }
-        var extra = srv.filter(function (r) { return r.rid !== rid && r.rid !== curId && r.bumpAt && !r.pinAt && keys.indexOf(r.rid) < 0; });
-        if (extra.length) {
-          extra.forEach(function (r) { keys.push(r.rid); cleared.push({ rid: r.rid, t: r.t || "那首", uid: r.uid || "" }); });
-          clearLocalSongs(extra.map(function (r) { return r.rid; }));
-          V63.cleared += extra.length;
-          extra.forEach(function (r) { ktvNotify(r.uid, "ktv_bump", "顶歌：你点的《" + (r.t || "那首") + "》被《" + (x.t || "别人的歌") + "》顶掉，已从点歌台清除", "music"); });
-          mSortQ(); paintQueue();
-          toast("⬆ 已顶歌：《" + (x.t || "") + "》下一首就放；《" + (extra[0].t || "那首") + "》被顶掉，已从点歌台清除");
-        }
-      }
-      // ② 写 x 的顶歌位 + 清除被顶掉的
-      var ok = await writeSongRow(x);
-      keys.forEach(function (k) { try { if (typeof muMarkDoneServer === "function") muMarkDoneServer(k, null); } catch (e) {} });
-      if (!ok) { toast("顶歌没同步上，正在刷新点歌台…"); try { muQueue(); } catch (e) {} return; }
-      // ③ 对账：并发时可能有人更晚顶了另一首（bumpAt 更大）→ 顶歌位只认服务端 bumpAt 最大的那首
-      var srv2 = await probeSongRows();
-      if (srv2) {
-        var top = null;
-        srv2.forEach(function (r) { if (r.rid !== curId && r.bumpAt && !r.pinAt && (!top || r.bumpAt > top.bumpAt)) top = r; });
-        if (top && top.rid !== rid) {
-          clearLocalSongs([rid]);
-          try { muMarkDoneServer(rid, null); } catch (e) {}
-          mSortQ(); paintQueue();
-          ktvNotify(x._uid, "ktv_bump", "顶歌：你点的《" + (x.t || "那首") + "》被《" + (top.t || "那首") + "》顶掉，已从点歌台清除", "music");
-          toast("⬆ 你顶的《" + (x.t || "") + "》被《" + (top.t || "那首") + "》顶掉了，已清除");
+    var cur = curId ? findQ(curId) : null;
+    var displacedName = "";
+    if (cur && cur !== x) {
+      if (mBlock(cur)) {
+        var s = cur.songs[mBlockIdx(cur)];
+        displacedName = (s && s.t) || "";
+        if (s) mInsertDispSong(Object.assign({}, s, { by: cur.by }));
+        cur.idx = mBlockIdx(cur) + 1;
+        cur.pinAt = 0; cur.dispAt = 0;
+        if (cur.idx >= cur.songs.length) {
+          try { muDoneIds.add(String(cur._reqId)); } catch (e) {}
+          muQ = (muQ || []).filter(function (o) { return o !== cur; });
+          if (isRid(cur._reqId)) { try { muMarkDoneServer(cur._reqId, null); } catch (e) {} }
         } else {
-          var losers = srv2.filter(function (r) { return r.rid !== curId && r.rid !== rid && r.bumpAt && !r.pinAt && keys.indexOf(r.rid) < 0; });
-          if (losers.length) {
-            clearLocalSongs(losers.map(function (r) { return r.rid; }));
-            losers.forEach(function (r) { try { muMarkDoneServer(r.rid, null); } catch (e) {} });
-            losers.forEach(function (r) { ktvNotify(r.uid, "ktv_bump", "顶歌：你点的《" + (r.t || "那首") + "》被《" + (x.t || "别人的歌") + "》顶掉，已从点歌台清除", "music"); });
-            mSortQ(); paintQueue();
-          }
+          writeSongRow(cur);
         }
+      } else {
+        displacedName = cur.t || "";
+        cur.dispAt = stamp; cur.pinAt = 0; cur.bumpAt = 0;
+        writeSongRow(cur);
       }
-      try { muQueue(); } catch (e) {}
-    })();
+    } else if (!cur) {
+      // 正在放的东西不在队列里（「上次听到」/搜索直接播/别人带听）→ 把正在放的那首也塞回队首
+      var lv = musicLiveNow();
+      var sg = lv && lv.song ? lv.song : null;
+      if (sg && sg.t && (typeof muAudio !== "undefined" && muAudio)) {
+        displacedName = sg.t;
+        mInsertDispSong(Object.assign({}, sg, { by: lv.by || "" }));
+      }
+    }
+    // x 立刻开播：从队列优先级里摘出来
+    x.pinAt = 0; x.dispAt = 0; x.bumpAt = 0;
+    if (mBlock(x)) x.idx = mBlockIdx(x);
+    var playIt = mPlayable(x);
+    if (!playIt) return toast("这个歌单里没有可播的歌了");
+    muCurReqId = x._reqId;
+    mSortQ();
+    muI = muQ.indexOf(x);
+    paintQueue();
+    try { muPlayItem(playIt, -1); } catch (e) {}
+    if (isRid(x._reqId)) writeSongRow(x);
+    publishIfLead();
+    V63.bump++;
+    if (displacedName) toast("已顶歌：正在放《" + tName + "》；被顶的《" + displacedName + "》已排到队首");
+    else toast("已顶歌：正在放《" + tName + "》");
+    try { muQueue(); } catch (e) {}
   }
 
-  /* 置顶（音乐） */
+  /* 📌 置顶（音乐） */
   function ktvPin(rid) {
     rid = String(rid || "");
     if (!rid) return;
@@ -362,16 +416,13 @@
     var x = findQ(rid);
     if (!x) return;
     if (rid === curIdNow()) return toast("⏳ 这首正在放，不用置顶");
-    if (mPinned(x)) return toast("📌《" + (x.t || "这首") + "》已经置顶了");
+    if (mPinned(x)) return toast("《" + mTitleOf(x) + "》已经置顶了");
     x.pinAt = nowMs(); x.bumpAt = 0;
     mSortQ(); paintQueue(); publishIfLead();
-    toast("📌 已置顶：《" + (x.t || "") + "》排最前，不会被别人顶掉");
+    toast("已置顶：《" + mTitleOf(x) + "》排最前，不会被别人顶掉");
     writeSongRow(x).then(function (ok) {
       if (!ok) { toast("置顶没同步上，正在刷新点歌台…"); try { muQueue(); } catch (e) {} }
-      else {
-        ktvNotify(x._uid, "ktv_pin", "置顶：你点的《" + (x.t || "那首") + "》被置顶了，排在队列最前、不会被顶掉", "music");
-        try { muQueue(); } catch (e) {}
-      }
+      else { try { muQueue(); } catch (e) {} }
     });
   }
   function ktvUnpin(rid) {
@@ -379,14 +430,55 @@
     if (!rid) return;
     var x = findQ(rid);
     if (!x) return;
-    var t = x.t || "这首歌";
-    x.pinAt = 0; x.bumpAt = 0;
+    var t = mTitleOf(x);
+    x.pinAt = 0;
     mSortQ(); paintQueue(); publishIfLead();
-    toast("已取消置顶：《" + t + "》回到普通队列尾部");
+    toast("已取消置顶：《" + t + "》回到普通队列");
     writeSongRow(x).then(function (ok) {
       if (!ok) { toast("取消置顶没同步上，正在刷新点歌台…"); try { muQueue(); } catch (e) {} }
       else { try { muQueue(); } catch (e) {} }
     });
+  }
+
+  /* ✕ 移除歌单块：整张歌单从点歌台移除；如果正在放的就是它 → 停播，队列里还有别的歌就接下一首 */
+  function ktvRemoveBlock(rid) {
+    rid = String(rid || "");
+    if (!rid) return;
+    if (!meId()) return toast("请先登录");
+    var x = findQ(rid);
+    if (!x) return;
+    var nm = x.name || "歌单";
+    var wasCur = (rid === curIdNow());
+    try { muDoneIds.add(rid); } catch (e) {}
+    muQ = (muQ || []).filter(function (o) { return String(o._reqId) !== rid; });
+    if (String(muCurReqId) === rid) muCurReqId = 0;
+    if (wasCur) {
+      try { hideAudioBar(); } catch (e) {}
+      try { if (typeof muBiliStageActive === "function" && muBiliStageActive()) muCloseStage(); } catch (e) {}
+      try { if (muAudioRole === "lead") muLiveEndLocal(0); } catch (e) {}
+    }
+    mSortQ(); paintQueue();
+    if (isRid(rid)) { try { if (typeof muMarkDoneServer === "function") muMarkDoneServer(rid, null); } catch (e) {} }
+    if (wasCur && muQ && muQ.length) {
+      var nx = muQ[0], np = mPlayable(nx);
+      if (nx && np) { muCurReqId = nx._reqId; muI = 0; try { muPlayItem(np, 0); } catch (e) {} }
+    } else publishIfLead();
+    toast((wasCur ? "已移除歌单《" + nm + "》并停止播放" : "已从点歌台移除歌单《" + nm + "》"));
+    try { muQueue(); } catch (e) {}
+  }
+
+  /* 歌单块推进到下一首（放完 / 切歌 / 被顶）；放完了自动把整块移出队列并标记 done */
+  function mAdvanceBlock(x) {
+    x.idx = mBlockIdx(x) + 1;
+    x.pinAt = 0; x.dispAt = 0; x.bumpAt = 0;
+    if (x.idx >= x.songs.length) {
+      try { muDoneIds.add(String(x._reqId)); } catch (e) {}
+      muQ = (muQ || []).filter(function (o) { return o !== x; });
+      if (isRid(x._reqId)) { try { muMarkDoneServer(x._reqId, null); } catch (e) {} }
+      return false;
+    }
+    writeSongRow(x);
+    return true;
   }
 
   /* ================= 2. 接管音乐端函数 ================= */
@@ -411,22 +503,92 @@
         try { if (!host.querySelector(".v63-ktv-hint")) host.innerHTML += musicHintHtml(); } catch (e) {}
         return r;
       }
+      // 歌单块刚刚推进过的进度，别被迟到的旧轮询结果倒回去
+      var list = Array.isArray(muQ) ? muQ : [];
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        if (!mBlock(it)) continue;
+        var loc = mBlkLocal[String(it._reqId)];
+        if (loc && loc.idx > it.idx && Date.now() - loc.at < 180000) it.idx = loc.idx;
+      }
       mSortQ(); paintQueue();
     } catch (e) {}
     return r;
   };
 
-  /* 把「服务端点歌台行」按 KTV 顺序排好：置顶(新→旧) → 顶歌位(bumpAt 最大) → 普通(点歌先后) */
+  /* 把「服务端行」按 KTV 顺序排好：置顶(新→旧) → 被顶下来的(新→旧) → 普通(点歌先后) */
   function sortRowsKtv(rows) {
-    var pins = [], bump = null, rest = [];
+    var pins = [], disp = [], rest = [];
     (rows || []).forEach(function (r) {
       if (r.pinAt) pins.push(r);
-      else if (r.bumpAt) { if (!bump || r.bumpAt > bump.bumpAt) bump = r; }
+      else if (r.dispAt) disp.push(r);
       else rest.push(r);
     });
     pins.sort(function (a, b) { return b.pinAt - a.pinAt; });
-    return pins.concat(bump ? [bump] : [], rest);
+    disp.sort(function (a, b) { return b.dispAt - a.dispAt; });
+    return pins.concat(disp, rest);
   }
+
+  /* 🎵 歌单「播放全部」/ 点歌单里某一首：把整张歌单作为一个「歌单块」放进点歌台，记着播到第几首 */
+  window["muPlayList"] = async function (pl, start) {
+    if (!pl || !pl.songs || !pl.songs.length) return toast("歌单里还没有歌");
+    if (!meId()) return toast("请先登录");
+    var songs = [];
+    pl.songs.forEach(function (s) { var c = mCompact(s); if (c && c.t) songs.push(c); });
+    if (!songs.length) return toast("歌单里还没有歌");
+    var st = Math.max(0, Math.min(songs.length - 1, parseInt(start, 10) || 0));
+    var nm = pl.name || "歌单";
+    var tmpId = "tmp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+    var block = { _reqId: tmpId, _uid: me && me.id, by: me && me.username, type: "plblock", name: nm, t: nm, songs: songs, idx: st, pinAt: 0, dispAt: 0, _pending: true };
+    muQ = (Array.isArray(muQ) ? muQ : []).concat([block]);
+    mSortQ(); paintQueue();
+    var busy = isBusy();
+    if (!busy) {
+      var pr = await probeLive();
+      if (pr && pr.live) busy = true;
+      busy = busy || isBusy();
+    }
+    if (busy) {
+      var pos = 1, k;
+      for (k = 0; k < muQ.length; k++) { if (String(muQ[k]._reqId) === tmpId) break; if (String(muQ[k]._reqId) !== curIdNow()) pos++; }
+      var ahead = Math.max(0, pos - 1);
+      toast("🎵 歌单《" + nm + "》已整张放进点歌台" + (ahead > 0 ? "，排在第 " + pos + " 位（前面 " + ahead + " 项）" : "，下一项就轮到"));
+    }
+    var rid = 0;
+    for (var attempt = 0; attempt < 2 && !rid; attempt++) {
+      try {
+        var r = await muTimeout(sb.from("requests").insert({ user_id: me.id, kind: "song", body: JSON.stringify(songBody(block)), status: "open" }).select("id"), 12000);
+        if (r && r.error) throw r.error;
+        rid = (r && r.data && r.data[0] && r.data[0].id) || 0;
+      } catch (e) { if (attempt === 0) await new Promise(function (res) { setTimeout(res, 600); }); }
+    }
+    if (rid) {
+      block._reqId = rid;
+      if (String(muCurReqId) === tmpId) muCurReqId = rid;
+      setTimeout(function () { try { block._pending = false; } catch (e) {} }, 2500);
+      mSortQ(); paintQueue(); publishIfLead();
+      try { muQueue(); } catch (e) {}
+    } else {
+      paintQueue();
+      toast("歌单只在本地放进点歌台（服务器没同步上），稍后会自动重试");
+    }
+    if (!busy) {
+      // 并发仲裁：稍等让同一瞬间别人点的歌也落库，空闲就按 KTV 顺序从头开播
+      await new Promise(function (res) { setTimeout(res, 220); });
+      var lv = await probeLive();
+      var stillIdle = !(lv && lv.live) && !isBusy() && !cinemaLiveNow();
+      if (stillIdle) {
+        mSortQ();
+        var head = (muQ && muQ.length) ? muQ[0] : null;
+        var hp = head ? mPlayable(head) : null;
+        if (head && hp) {
+          muI = 0; muCurReqId = head._reqId;
+          try { muPlayItem(hp, 0); } catch (e) {}
+          if (head === block) toast("▶ 没人在放歌，开始播放歌单《" + nm + "》（第 " + (st + 1) + "/" + songs.length + " 首）");
+        }
+      }
+    }
+  };
 
   window.muAdd = async function (item, btn) {
     if (!item) return;
@@ -449,7 +611,7 @@
     var cinema = !busy ? null : cinemaLiveNow();
     var tryStartIdle = !busy;
     if (!busy) {
-      toast("🎤 没人在放歌，《" + (item.t || "这首") + "》已进点歌台…");
+      toast("🎤 点歌台没人在放，《" + (item.t || "这首") + "》直接开播…");
     } else {
       var pos = 1, k;
       for (k = 0; k < muQ.length; k++) { if (String(muQ[k]._reqId) === tmpId) break; if (String(muQ[k]._reqId) !== curIdNow()) pos++; }
@@ -482,8 +644,8 @@
             var h = findQ(rid) || qItem;
             var hi = muQ.indexOf(h);
             if (hi < 0) { muQ.push(h); hi = muQ.length - 1; }
-            try { muI = hi; muPlayItem(h, hi); } catch (e) {}
-            if (h.t === item.t) toast("🎤 没人在放歌，已进点歌台并开播");
+            try { muI = hi; muPlayItem(mPlayable(h), hi); } catch (e) {}
+            if (h.t === item.t) toast("🎤 点歌台没人在放，已开播");
           } else {
             toast("🎤 已点歌：《" + (item.t || "这首歌") + "》前面还有《" + (head.t || "另一首") + "》，排队等它先放，不会打断");
           }
@@ -498,49 +660,66 @@
     try { if (onMusicTab() && muView === "rank") muRankFetch(false); } catch (e) {}
   };
 
-  /* 切歌 / 下一首：歌单模式沿用原逻辑；点歌台姿势永远取「队列里优先级最高的非当前曲目」 */
+  /* 切歌 / 下一首：永远取「队列里（按新顺序）第一位不是当前正在播的那项」；当前是歌单块 → 先把进度推到下一首 */
   window.muNext = function () {
-    try {
-      if (muFrom === "pl" && muPl && muPl.length) return _muNext.apply(this, arguments);
-    } catch (e) {}
     mSortQ();
     var list = Array.isArray(muQ) ? muQ : [];
-    if (!list.length) { toast("点歌台还是空的"); return false; }
     var cid = curIdNow();
+    var cur = cid ? findQ(cid) : null;
+    if (cur && mBlock(cur)) {
+      mAdvanceBlock(cur);
+      mSortQ();
+      cid = "";   // 歌单块推进后，块本身（新进度）或置顶/被顶的都可以当下一项
+      if (cur && muQ.indexOf(cur) >= 0 && mBlock(cur)) {
+        // 它自己就是块刚推进的那项：优先直接继续放它的下一首（除非有置顶/被顶的排在前面）
+      }
+    }
     var n = -1;
-    for (var i = 0; i < list.length; i++) { if (cid && String(list[i]._reqId) === cid) continue; n = i; break; }
+    for (var i = 0; i < list.length; i++) {
+      if (cid && String(list[i]._reqId) === cid) continue;
+      if (mBlock(list[i]) && mBlockIdx(list[i]) >= list[i].songs.length) continue;
+      n = i; break;
+    }
     if (n < 0) { toast("点歌台没有下一首了"); return false; }
+    var it = mPlayable(list[n]);
+    if (!it) { toast("这项里没有可播的歌"); return false; }
     muI = n;
-    muPlayItem(list[n], n);
+    muCurReqId = list[n]._reqId;
+    paintQueue();
+    muPlayItem(it, n);
     return true;
   };
 
-  /* 一首歌放完：把这首移出队列，接着放「剩下的队首」（KTV 顺序），而不是原来的「删掉后同位置」 */
+  /* 一首歌放完：普通歌移出队列并标 done；歌单块不删行，进度 +1（放完最后一句就整块移除），接着放队列第一位（新 KTV 顺序） */
   window.muAdvanceQueueAfterFinish = function (rid, song, autoNext) {
     var ridKey = String(rid);
-    var idx = -1, i;
-    for (i = 0; i < (muQ || []).length; i++) { if (String(muQ[i]._reqId) === ridKey) { idx = i; break; } }
+    var idx = -1, i, list = muQ || [];
+    for (i = 0; i < list.length; i++) { if (String(list[i]._reqId) === ridKey) { idx = i; break; } }
     if (idx < 0) {
-      // audio 开始播时还没拿到服务器 id（传进来的是 tmp-…）→ 用「当前正在播的 reqId」或同名的歌兜底定位
       var ck = (typeof muCurReqId !== "undefined" && muCurReqId) ? String(muCurReqId) : "";
-      if (ck) { for (i = 0; i < (muQ || []).length; i++) { if (String(muQ[i]._reqId) === ck) { idx = i; break; } } }
-      if (idx < 0 && song && song.t) { for (i = 0; i < (muQ || []).length; i++) { if (muQ[i].t === song.t) { idx = i; break; } } }
-      if (idx >= 0) ridKey = String(muQ[idx]._reqId);
+      if (ck) { for (i = 0; i < list.length; i++) { if (String(list[i]._reqId) === ck) { idx = i; break; } } }
+      if (idx < 0 && song && song.t) { for (i = 0; i < list.length; i++) { if (!mBlock(list[i]) && list[i].t === song.t) { idx = i; break; } } }
+      if (idx >= 0) ridKey = String(list[idx]._reqId);
     }
-    if (idx >= 0) muQ.splice(idx, 1);
-    var firstDone = false;
-    try { firstDone = !muDoneIds.has(ridKey); muDoneIds.add(ridKey); } catch (e) {}
-    if (firstDone) {
-      try { muStatBump(song); } catch (e) {}
-      try { if (isRid(ridKey) && typeof muMarkDoneServer === "function") muMarkDoneServer(rid, null); } catch (e) {}
+    var cur = idx >= 0 ? list[idx] : null;
+    if (cur && mBlock(cur)) {
+      // 歌单块：不在这就标 done（块还要继续放后面的歌），只在进度推进/整块放完时由 mAdvanceBlock 处理
+      mAdvanceBlock(cur);
+    } else {
+      var firstDone = false;
+      try { firstDone = !muDoneIds.has(ridKey); muDoneIds.add(ridKey); } catch (e) {}
+      if (firstDone) { try { muStatBump(song); } catch (e) {} }
+      if (idx >= 0) muQ.splice(idx, 1);
+      if (firstDone && isRid(ridKey)) { try { muMarkDoneServer(rid, null); } catch (e) {} }
     }
     mSortQ();
-    var nextItem = null;
-    if (autoNext && muQ && muQ.length) { nextItem = muQ[0]; }
-    if (nextItem) {
+    var nextItem = (autoNext && muQ && muQ.length) ? muQ[0] : null;
+    var playIt = nextItem ? mPlayable(nextItem) : null;
+    if (nextItem && playIt) {
       muI = 0;
+      muCurReqId = nextItem._reqId;
       paintQueue();
-      muPlayItem(nextItem, 0);
+      muPlayItem(playIt, 0);
       return true;
     }
     muI = -1; muCurReqId = 0;
@@ -548,13 +727,13 @@
     return false;
   };
 
-  /* 一起听房间「接下来」列表：点一行 = 顶歌（不打断正在放的） */
+  /* 一起听房间「接下来」列表：点一行 = 顶歌（立刻播它） */
   window.muRoomKey = function () {
     var k = "";
     try { k = _muRoomKey.apply(this, arguments); } catch (e) { k = ""; }
     try {
       var list = (muQ || []).slice(0, 10);
-      k += "#" + list.map(function (x) { return String(x._reqId || "") + ":" + (x.pinAt ? "p" : "") + (x.bumpAt ? "b" : ""); }).join(",");
+      k += "#" + list.map(function (x) { return String(x._reqId || "") + ":" + (x.pinAt ? "p" : "") + (x.dispAt ? "d" : "") + (mBlock(x) ? ("b" + mBlockIdx(x) + "/" + x.songs.length) : ""); }).join(",");
     } catch (e) {}
     return k;
   };
@@ -565,10 +744,10 @@
       var i = Number(b.getAttribute("data-mu-qi")) || 0;
       var it = (muQ || [])[i];
       if (!it) return;
-      if ((it.pinAt || it.bumpAt) && !b.querySelector(".v63-tag")) {
+      if ((it.pinAt || it.dispAt || mBlock(it)) && !b.querySelector(".v63-tag")) {
         var tg = document.createElement("span");
-        tg.className = "v63-tag " + (it.pinAt ? "pin" : "bump");
-        tg.textContent = it.pinAt ? "置顶" : "顶歌位";
+        tg.className = "v63-tag " + (it.pinAt ? "pin" : it.dispAt ? "bump" : "que");
+        tg.textContent = it.pinAt ? "置顶" : it.dispAt ? "被顶下来" : "歌单";
         b.insertBefore(tg, b.firstChild);
       }
       b.onclick = function () {
@@ -584,7 +763,7 @@
     return r;
   };
 
-  /* 点歌台队列 2.5s 轻轮询：别人的点歌 / 顶歌 / 置顶 / 清除能很快看到（仅在音乐页、页面可见时） */
+  /* 点歌台队列 2.5s 轻轮询：别人的点歌 / 顶歌 / 置顶 / 歌单块进度能很快看到（仅在音乐页、页面可见时） */
   var qPollT = null;
   function qPollStart() {
     if (qPollT) return;
@@ -1080,9 +1259,10 @@
   /* ================= 4. 版本标记 ================= */
   if (+(document.documentElement.getAttribute("data-xz-ui") || 0) < 64) document.documentElement.setAttribute("data-xz-ui", "63");
   window.__xzV63 = {
-    ver: 63, ktvMusic: true, ktvCinema: true, stats: V63,
+    ver: 74, ktvMusic: true, ktvCinema: true, stats: V63,
     api: {
       isBusy: isBusy, sortQ: mSortQ, bump: ktvBump, pin: ktvPin, unpin: ktvUnpin,
+      removeBlock: ktvRemoveBlock, playList: function (pl, st) { return window.muPlayList(pl, st); }, block: mBlock, sortRows: sortRowsKtv,
       ciPlay: kCiPlay, ciBump: kCiBump, ciPin: kCiPin, ciUnpin: kCiUnpin, ciSort: kSortCi, ciNext: kCiQueueCandidate
     }
   };
