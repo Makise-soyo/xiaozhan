@@ -37,3 +37,7 @@
 - 只在本机记住（localStorage），不做跨设备/全站同步；未选时保持原来每页各自配图。
 - 原先 6 张旧壁纸里的 2 张（放映厅 / 音乐房，aka CDN 短链）与 2 张（Supabase 相册）走外链，离线或外链失效时会显示站点统一的「封面暂缺」占位。
 - 本次无需任何 Supabase SQL。
+
+## 发布
+
+- ingest 提交 `f900044` 已把源码 / dist / assets/img/wall（11 张）/ 测试 / 报告同步进 main，`dist/xz_v65.html` 与 `index.html` 哈希一致（`5b21af23…`）。
