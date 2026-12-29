@@ -2,7 +2,7 @@ name: xz-ci
 
 # soyorin 的 CI 门禁（v65）：
 #   build-gate  : 构建 dist/xz_v65.html → 架构门禁（XZ.core / window 全局基线）→ 产物语法/标记自检
-#   e2e         : 结构冒烟 / PWA + 通知 / 手机端 390px / Realtime 通知链路 / 片单·放映 v70 回归 / 音乐搜索 v71 回归 / 音乐点歌台 v74 回归 / 全站背景 v75 回归 / 全站 10 人并发 v72 审计（8 套 Playwright）
+#   e2e         : 结构冒烟 / PWA + 通知 / 手机端 390px / Realtime 通知链路 / 片单·放映 v70 回归 / 音乐搜索 v71 回归 / 音乐点歌台 v74 回归 / 全站背景 v75 回归 / 声浪 v76 回归 / 全站 10 人并发 v72 审计（9 套 Playwright）
 #   multi-10p   : 10 人并发实测（Realtime 订阅 × 10 / 并发点歌不打断 / 顶歌即播 10 端收敛 / 通知隔离）
 #   live-check  : 线上只读实测（只在手动 workflow_dispatch 勾选 live 时跑，不写任何数据）
 #
@@ -84,10 +84,10 @@ jobs:
         run: |
           set -euo pipefail
           f=dist/xz_v65.html
-          for m in 'id="xzV65CoreScript"' "window.__xzV65" "XZ.core" "xz-nt-" "rt65" "window.__xzV64b" "data-xz-ui" 'id="xzV64Style"' "manifest.webmanifest"; do
+          for m in 'id="xzV65CoreScript"' "window.__xzV65" "XZ.core" "xz-nt-" "rt65" "window.__xzV64b" "data-xz-ui" 'id="xzV64Style"' "manifest.webmanifest" 'id="xzV76Style"' 'id="xzV76Script"' "xzWaveCanvas"; do
             grep -qF -- "$m" "$f" || { echo "MISSING v65 marker: $m"; exit 1; }
           done
-          for pair in "data/tab-v63.js|window.__xzV63" "data/tab-v63.js|v63-ktv-hint" "data/tab-v63.js|ktv_bump" "data/tab-music.js|muLyricEnsure" "data/tab-cinema.js|ciChatEmojiToggle" "data/tab-english.js|enRowPack" "sw.js|xz-sw-v75"; do
+          for pair in "data/tab-v63.js|window.__xzV63" "data/tab-v63.js|v63-ktv-hint" "data/tab-v63.js|ktv_bump" "data/tab-music.js|muLyricEnsure" "data/tab-cinema.js|ciChatEmojiToggle" "data/tab-english.js|enRowPack" "sw.js|xz-sw-v76" "data/tab-music.js|muNowWave"; do
             cf="${pair%%|*}"; cm="${pair##*|}"
             grep -qF -- "$cm" "$cf" || { echo "MISSING chunk marker: $cm in $cf"; exit 1; }
           done
@@ -138,6 +138,8 @@ jobs:
         run: bash tools/ci_run.sh tools/pw_v74_music.py music74
       - name: 全站背景 v75 回归（19 项：候选池 18 项 / 两套皮肤全页统一 / 刷新保留 / 恢复默认 / 手机端）
         run: bash tools/ci_run.sh tools/pw_v75_bg.py bg75
+      - name: 声浪可视化 v76 回归（20 项：两个入口按钮 / butterchurn 挂接 / 画面非黑 / 预设切换+记忆 / 本地音频 / 录 15s / 390 手机）
+        run: bash tools/ci_run.sh tools/pw_v76_wave.py wave
       - name: 全站 10 人并发 v72 审计（23 项：评分/看过/集数、上传/点赞/签到、留言墙、放映厅跟播/弹幕/结束、播放计数、动态表态）
         run: bash tools/ci_run.sh tools/pw_v72_audit10.py audit10
       - name: 失败时上传截图
