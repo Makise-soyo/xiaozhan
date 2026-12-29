@@ -64,7 +64,7 @@ jobs:
             for f2 in data/tab-music.js data/tab-cinema.js data/tab-v63.js data/tab-english.js sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png favicon-32.png data/anime-desc.js data/en-meta.js data/en-read.js data/en-cet4.js data/en-ky-00.js data/en-ky-19.js; do
               test -s "$f2" || { echo "MISSING $f2"; exit 1; }
             done
-            for pair in "data/tab-v63.js|window.__xzV63" "data/tab-v63.js|v63-ktv-hint" "data/tab-v63.js|ktv_bump" "data/tab-music.js|muLyricEnsure" "data/tab-cinema.js|ciChatEmojiToggle" "data/tab-english.js|enRowPack" "sw.js|xz-sw-v74"; do
+            for pair in "data/tab-v63.js|window.__xzV63" "data/tab-v63.js|v63-ktv-hint" "data/tab-v63.js|ktv_bump" "data/tab-music.js|muLyricEnsure" "data/tab-cinema.js|ciChatEmojiToggle" "data/tab-english.js|enRowPack" "sw.js|xz-sw-v75"; do
               cf="${pair%%|*}"; cm="${pair##*|}"
               grep -qF -- "$cm" "$cf" || { echo "MISSING chunk marker: $cm in $cf"; exit 1; }
             done
