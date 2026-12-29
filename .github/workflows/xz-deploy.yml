@@ -70,7 +70,7 @@ jobs:
             done
           fi
           if [ "$XZ_SRC" = "dist65" ]; then
-            for m in 'id="xzV65CoreScript"' "window.__xzV65" "XZ.core.esc" "xz-nt-" "rt65" "core65" 'id="xzV76Style"' 'id="xzV76Script"' "XZ.wave"; do
+            for m in 'id="xzV65CoreScript"' "window.__xzV65" "XZ.core.esc" "xz-nt-" "rt65" "core65" 'id="xzV76Style"' 'id="xzV76Script"' "xzWaveCanvas"; do
               grep -qF -- "$m" "$f" || { echo "MISSING v65 marker: $m"; exit 1; }
             done
             for f2 in v65_supabase_ops.sql tools/arch_check.js tools/arch_baseline.json .github/workflows/xz-ci.yml assets/js/butterchurn.min.js assets/js/butterchurn-presets.min.js; do
