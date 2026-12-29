@@ -1,3 +1,3 @@
 # soyorin v76.0 ingest queue
 # v76：声浪（Butterchurn WebGL 音乐可视化，音乐区播放条 + 底部播放条「声浪」按钮 / 本地音频 / 录 15s）；sw v76.0
-https://aka.doubaocdn.com/s/Imj3Trjqxl => @tar
+https://aka.doubaocdn.com/s/n3njTleY0e => @tar
