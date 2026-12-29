@@ -66,6 +66,26 @@ async def canvas_bright(pg, path):
         n = len(b) // 3
         bright = sum(1 for i in range(0, len(b), 3) if b[i] + b[i + 1] + b[i + 2] > 45)
         return bright / float(n), im.size
+    except ImportError:
+        pass
+    except Exception as e:
+        return -1, str(e)
+    # CI 里没装 Pillow：把截图 PNG 丢回浏览器里解码，用 2D canvas 采样（不依赖第三方包）
+    try:
+        import base64
+        b64 = base64.b64encode(open(path, 'rb').read()).decode()
+        res = await pg.evaluate("""async (b64) => {
+            const img = new Image();
+            img.src = 'data:image/png;base64,' + b64;
+            if (img.decode) { await img.decode(); } else { await new Promise((ok, bad) => { img.onload = ok; img.onerror = bad; }); }
+            const c = document.createElement('canvas'); c.width = 64; c.height = 40;
+            const x = c.getContext('2d'); x.drawImage(img, 0, 0, 64, 40);
+            const d = x.getImageData(0, 0, 64, 40).data;
+            let n = 0, br = 0;
+            for (let i = 0; i < d.length; i += 4) { n++; if (d[i] + d[i + 1] + d[i + 2] > 45) br++; }
+            return { br: br / n, w: img.naturalWidth, h: img.naturalHeight };
+        }""", b64)
+        return res['br'], (res['w'], res['h'])
     except Exception as e:
         return -1, str(e)
 
