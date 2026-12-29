@@ -313,14 +313,16 @@ async def main():
         await pg.wait_for_timeout(500)
         # 先让 B 的歌进顶歌位（A 顶 B 的？那 B 会收到「被顶」吗——顶自己不会给别人发）。直接构造：把 B 的歌设为顶歌位，然后 A 顶自己的歌 → 把 B 的顶掉 → B 收 ktv_bump
         await pg.evaluate("() => window.__xzV63.api.bump('1')")
-        await pg.wait_for_timeout(1500)
+        await pg.wait_for_timeout(400)   # v74 顶歌立刻开播；趁《B点的歌》还在放（1.2s 短音频）马上顶下一首
         m0 = len(db.tables['notices'])
         await pg.evaluate("() => window.__xzV63.api.bump('2')")
-        await pg.wait_for_timeout(1800)
+        await pg.wait_for_timeout(1400)
         nt_bump = [r for r in db.tables['notices'][m0:] if r['user_id'] == UB and r['kind'] == 'ktv_bump']
         row1 = [r for r in db.tables['requests'] if str(r['id']) == '1']
-        chk('A 顶自己的歌把 B 的歌顶掉 → B 收到 ktv_bump（body 写清被谁顶掉）且 B 那首在服务端被清',
-            len(nt_bump) >= 1 and 'B点的歌' in nt_bump[0]['body'] and 'A点的歌' in nt_bump[0]['body'] and (not row1 or row1[0]['status'] == 'done'),
+        # v74：顶歌 = 立刻开播被点的歌；被顶下来的那首不再清除，而是插回队首（dispAt）
+        chk('A 顶自己的歌把 B 的歌顶下来 → B 收到 ktv_bump（body 写清被谁顶下来）且 B 那首被排回队首（dispAt、仍是 open）',
+            len(nt_bump) >= 1 and 'B点的歌' in nt_bump[0]['body'] and 'A点的歌' in nt_bump[0]['body']
+            and (not row1 or (row1[0]['status'] == 'open' and bool(json.loads(row1[0]['body']).get('dispAt')))),
             {'nt': nt_bump[0] if nt_bump else None, 'row1': row1[0]['status'] if row1 else None})
         # 自己顶自己不该给自己发消息
         self_nt = [r for r in db.tables['notices'] if r['id'] > old_nt['id'] + 1 and r['user_id'] == UA and r['kind'] in ('ktv_bump', 'ktv_pin')]

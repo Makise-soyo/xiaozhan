@@ -40,8 +40,8 @@ class RtDB(FakeDB):
 
 
 QSTATE_JS = """() => {
-  const clean = s => String(s || '').replace(/(?:📌 *)?置顶|(?:⬆ *)?顶歌位 · 下一首|(?:▶ *)?正在播放/g, '').trim();
-  const list = (muQ || []).map(x => ({ t:x.t, id:String(x._reqId||''), pin:!!x.pinAt, bump:!!x.bumpAt }));
+  const clean = s => String(s || '').replace(/(?:📌 *)?置顶|(?:⬆ *)?顶歌位 · 下一首|(?:▶ *)?正在播放|被顶下来 · 下一位/g, '').trim();
+  const list = (muQ || []).map(x => ({ t:x.t, id:String(x._reqId||''), pin:!!x.pinAt, bump:!!x.dispAt }));
   return {
     list, names: list.map(x => x.t), pins: list.filter(x => x.pin).length, bumps: list.filter(x => x.bump).length,
     live: (muLive && muLive.state !== 'stop') ? { t: muLive.song && muLive.song.t, st: muLive.state, sid: String(muLive.sid), by: muLive.by } : null,
@@ -79,7 +79,7 @@ def db_status(title):
     for r in db_g['rows']:
         try:
             if json.loads(r['body']).get('t') == title:
-                return r['status'], bool(json.loads(r['body']).get('bumpAt'))
+                return r['status'], bool(json.loads(r['body']).get('dispAt'))
         except Exception:
             pass
     return None, False
@@ -174,7 +174,8 @@ async def main():
             await pages[0].wait_for_timeout(200)
         a_sid = (s1['live'] or {}).get('sid', '')
         names = ['歌B', '歌C', '歌D', '歌E', '歌F', '歌G', '歌H', '歌I', '歌J']
-        await asyncio.gather(*[add_song(pages[k + 1], base, nm, 'short') for k, nm in enumerate(names)])
+        # v74 顶歌 = 立刻开播被点的歌：歌E / 歌H 会被「顶歌」直接开播，用长音频让它们在后续阶段一直在播
+        await asyncio.gather(*[add_song(pages[k + 1], base, nm, 'long' if nm in ('歌E', '歌H') else 'short') for k, nm in enumerate(names)])
         try:
             await pages[0].wait_for_function("() => (muQ||[]).length === %d" % N, timeout=10000)
         except Exception:
@@ -188,38 +189,38 @@ async def main():
         open_songs = [json.loads(r['body'])['t'] for r in db.song_rows()]
         chk('服务端 requests：10 首都是 open、无重复写入', len(open_songs) == N and sorted(open_songs) == sorted(['歌A'] + names), len(open_songs))
 
-        # 顶歌：u3 顶 歌E → u4 顶 歌H（歌E 被顶掉清除）
-        print('--- 阶段 B2：顶歌 / 被顶清除 在 10 端收敛', flush=True)
-        # 10 端并发时 page 2 的「正在播放」行偶尔比队列晚一步；先等基线，再测 bump 不扰动正在播放
+        # 顶歌（v74 规则）：u3 顶 歌E → 歌E 立刻开播、被顶的 歌A 排到队首；u4 再顶 歌H → 歌H 立刻开播、被顶的 歌E 排到队首
+        print('--- 阶段 B2：顶歌即播 / 被顶排队首 在 10 端收敛', flush=True)
         await pywait(lambda: qs(pages[2])['nowT'] == '歌A', 15)
         rid = {x['t']: x['id'] for x in s1b['list']}
         lat = await pages[2].evaluate("(rid) => { const t0 = performance.now(); window.__xzV63.api.bump(rid); return performance.now() - t0; }", rid['歌E'])
-        # 本地乐观更新必须同步生效（<50ms）；之后服务端写库是异步的，下面按条件等
         s3 = await qs(pages[2])
-        chk('u3 顶《歌E》：本地瞬发（<50ms，同步生效）→ 歌E 成顶歌位、排到队首', lat < 50 and s3['bumps'] == 1 and s3['rowsT'][0] == '歌E' and s3['nowT'] == '歌A',
-            {'lat': round(lat, 2), 'rowsT': s3['rowsT'], 'bumps': s3['bumps'], 'nowT': s3['nowT']})
-        await pywait(lambda: db_status('歌E')[1], 4)   # 等服务端把 歌E 的 bumpAt 写进去
+        chk('u3 顶《歌E》：本地瞬发（<50ms）→ 立刻开播歌E、被顶的 歌A 排到队首（被顶下来徽标）',
+            lat < 50 and s3['nowT'] == '歌E' and s3['bumps'] == 1 and s3['rowsT'][0] == '歌A' and '歌E' not in s3['rowsT'],
+            {'lat': round(lat, 2), 'nowT': s3['nowT'], 'rowsT': s3['rowsT'][:3], 'bumps': s3['bumps']})
+        await pywait(lambda: db_status('歌A')[1], 6)   # 等服务端把 歌A 的 dispAt 写进去
+        # 等 u4 的端跟上新的直播会话（正在放 歌E）——真实用户也是看到歌E在放才会去顶下一首
+        await pywait(lambda: qs(pages[3])['nowT'] == '歌E', 15)
         await pages[3].evaluate("(rid) => window.__xzV63.api.bump(rid)", rid['歌H'])
-        # 本地：歌H 立刻到顶歌位、歌E 立刻消失（乐观）；服务端：歌E 写 done、歌H 写 bumpAt（异步链，按条件等）
         async def local_good():
             s = await qs(pages[3])
-            return s['bumps'] == 1 and s['rowsT'][0] == '歌H' and '歌E' not in s['names'] and len(s['list']) == N - 1
-        local_ok = await pywait(local_good, 15, 0.4)   # 10 端并跑时 CPU 紧，轮询会慢；按条件等最多 15s
-        srv_ok = await pywait(lambda: db_status('歌E')[0] == 'done' and db_status('歌H')[1], 10)
+            return s['nowT'] == '歌H' and s['bumps'] == 2 and s['rowsT'][:2] == ['歌E', '歌A'] and len(s['list']) == N
+        local_ok = await pywait(local_good, 15, 0.4)
+        srv_ok = await pywait(lambda: db_status('歌E')[1] and db_status('歌A')[1], 10)
         s4 = await qs(pages[3])
-        chk('u4 顶《歌H》：本地歌H 上位、歌E 消失；服务端 歌E status=done、歌H 带 bumpAt；队列剩 9 首',
-            local_ok and srv_ok and s4['bumps'] == 1 and s4['rowsT'][0] == '歌H' and '歌E' not in s4['names'] and len(s4['list']) == N - 1,
-            {'rowsT': s4['rowsT'], 'bumps': s4['bumps'], 'E': db_status('歌E')[0], 'H': db_status('歌H'), 'local': local_ok, 'srv': srv_ok})
+        chk('u4 顶《歌H》：立刻开播歌H；被顶的 歌E / 歌A 依次排在最前（仍是 10 首、不清除）',
+            local_ok and srv_ok and s4['nowT'] == '歌H' and s4['bumps'] == 2 and s4['rowsT'][:2] == ['歌E', '歌A'] and len(s4['list']) == N,
+            {'nowT': s4['nowT'], 'rowsT': s4['rowsT'][:3], 'bumps': s4['bumps'], 'n': len(s4['list']), 'AE': (db_status('歌A')[0], db_status('歌E')[0]), 'local': local_ok, 'srv': srv_ok})
 
         # 被顶掉的人（歌E 的 owner = 成员 05）经 Realtime 秒收 ktv_bump 通知
         ownerE = pages[4]      # USERS[4] = 成员05 点了 歌E
-        kid = [r for r in db.tables['notices'] if r.get('user_id') == USERS[4][0] and r.get('kind') == 'ktv_bump']
         nt_wait = False
         try:
             await ownerE.wait_for_function("() => XZ.notify.state.rtRows >= 1 && (XT.notices || []).some(x => x.kind === 'ktv_bump')", timeout=8000)
             nt_wait = True
         except Exception:
             pass
+        kid = [r for r in db.tables['notices'] if r.get('user_id') == USERS[4][0] and r.get('kind') == 'ktv_bump']
         se = await qs(ownerE)
         bump_txt = [r['body'] for r in kid]
         chk('歌E 的主人（成员05）经 Realtime 秒收 ktv_bump（无需轮询）：fired+1 / 未读+1 / 文案含被顶掉的歌名',
@@ -237,24 +238,28 @@ async def main():
             await pages[7].wait_for_function("(rid) => (muQ||[])[0] && String((muQ||[])[0]._reqId)===rid && (muQ||[])[0].pinAt", arg=rid['歌C'], timeout=5000)
         except Exception:
             pass
+        async def pin_good():
+            s_ = await qs(pages[7])
+            return s_['pins'] == 1 and s_['rowsT'][0] == '歌C' and s_['rowsT'][1] == '歌E' and s_['rowsT'][2] == '歌A'
+        await pywait(pin_good, 15, 0.4)   # u8 的端先跟上 歌E/歌H 状态再断言（10 端并跑时本地队列同步稍慢）
         s8 = await qs(pages[7])
-        chk('u8 置顶《歌C》：置顶区在最前（pins=1 / 队首歌C）', s8['pins'] == 1 and s8['rowsT'][0] == '歌C', s8['rowsT'])
+        chk('u8 置顶《歌C》：置顶区在最前（pins=1 / 队首歌C / 被顶的 歌E·歌A 随后）', s8['pins'] == 1 and s8['rowsT'][0] == '歌C' and s8['rowsT'][1] == '歌E' and s8['rowsT'][2] == '歌A', s8['rowsT'])
 
         # 收敛：等一轮队列轮询（4s）后，抽 4 个端（主持人 / 围观 / 后加入）确认顺序一致
         # 等 10 端收敛（队列轮询 4s 一轮；按条件等最多 15s，不靠死等）
         async def converged():
             ss = [await qs(pages[i]) for i in (0, 2, 5, 9)]
             os_ = [tuple(x['rowsT']) for x in ss]
-            return len(set(os_)) == 1 and len(os_[0]) == N - 2 and os_[0][0] == '歌C' and os_[0][1] == '歌H' and '歌E' not in os_[0]
+            return len(set(os_)) == 1 and len(os_[0]) == N - 1 and os_[0][0] == '歌C' and os_[0][1] == '歌E' and os_[0][2] == '歌A'
         await pywait(converged, 36, 1.0)
         snaps = [await qs(pages[i]) for i in (0, 2, 5, 9)]
         orders = [x['rowsT'] for x in snaps]
         same = len(set(tuple(o) for o in orders)) == 1
-        chk('10 端收敛一致：主持人 u1 / u3 / u6 / u10 看到的队列顺序完全相同（置顶歌C 最前、歌H 顶歌位第二、歌E 已消失）',
-            same and orders[0][0] == '歌C' and orders[0][1] == '歌H' and '歌E' not in orders[0] and len(orders[0]) == N - 2,
+        chk('10 端收敛一致：主持人 u1 / u3 / u6 / u10 看到的队列顺序完全相同（置顶歌C 最前、被顶下来的 歌E·歌A 紧随其后）',
+            same and orders[0][0] == '歌C' and orders[0][1] == '歌E' and orders[0][2] == '歌A' and len(orders[0]) == N - 1,
             orders if not same else orders[0])
-        chk('4 个抽样端实况：都在播 歌A（跟随者 role=follow），未读铃铛只有被顶的人有',
-            all(x['live'] and x['live']['t'] == '歌A' for x in snaps) and snaps[1]['role'] == 'follow', {'roles': [x['role'] for x in snaps]})
+        chk('4 个抽样端实况：都在听 歌H（顶歌后接管播放，跟随者 role=follow）',
+            all(x['live'] and x['live']['t'] == '歌H' for x in snaps) and snaps[1]['role'] == 'follow', {'roles': [x['role'] for x in snaps], 'live': [x['live'] and x['live']['t'] for x in snaps]})
         await pages[0].screenshot(path=os.path.join(SHOTS, 'v65_multi_10p_music.png'))
 
         # ================= C. 通知隔离：10 人各推一条专属消息 =================
@@ -286,15 +291,15 @@ async def main():
         print('--- 阶段 D：10 人再并发点一波歌（并发写入）+ SW + 报错汇总', flush=True)
         await asyncio.gather(*[add_song(pages[i], base, '波2-%02d' % (i + 1), 'short') for i in range(N)])
         try:
-            await pages[0].wait_for_function("() => (muQ||[]).length === %d" % (2 * N - 1), timeout=12000)
+            await pages[0].wait_for_function("() => (muQ||[]).length === %d" % (2 * N), timeout=12000)
         except Exception:
             pass
         await pages[0].wait_for_timeout(500)
         s1c = await qs(pages[0])
         wave2 = [n for n in s1c['names'] if n.startswith('波2-')]
-        chk('10 人并发再点 10 首：全部入队（队列 %d 首），歌A 仍在播、无重复/丢失' % (2 * N - 1),
-            len(wave2) == N and len(set(wave2)) == N and len(s1c['names']) == 2 * N - 1 and s1c['nowT'] == '歌A' and bool(s1c['live']),
-            {'n': len(s1c['names']), 'wave2': len(wave2)})
+        chk('10 人并发再点 10 首：全部入队（队列 %d 首），歌H 仍在播、无重复/丢失' % (2 * N),
+            len(wave2) == N and len(set(wave2)) == N and len(s1c['names']) == 2 * N and s1c['nowT'] == '歌H' and bool(s1c['live']),
+            {'n': len(s1c['names']), 'wave2': len(wave2), 'nowT': s1c['nowT']})
         sw = []
         sw_info = []
         for i in range(N):

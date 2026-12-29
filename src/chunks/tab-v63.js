@@ -361,8 +361,9 @@
     var tName = mTitleOf(x);
     var stamp = nowMs();
     var cur = curId ? findQ(curId) : null;
-    var displacedName = "";
+    var displacedName = "", displacedUid = "";
     if (cur && cur !== x) {
+      displacedUid = cur._uid || "";
       if (mBlock(cur)) {
         var s = cur.songs[mBlockIdx(cur)];
         displacedName = (s && s.t) || "";
@@ -387,6 +388,7 @@
       var sg = lv && lv.song ? lv.song : null;
       if (sg && sg.t && (typeof muAudio !== "undefined" && muAudio)) {
         displacedName = sg.t;
+        displacedUid = (lv && lv.uid) || "";
         mInsertDispSong(Object.assign({}, sg, { by: lv.by || "" }));
       }
     }
@@ -405,6 +407,7 @@
     V63.bump++;
     if (displacedName) toast("已顶歌：正在放《" + tName + "》；被顶的《" + displacedName + "》已排到队首");
     else toast("已顶歌：正在放《" + tName + "》");
+    if (displacedUid && displacedName) ktvNotify(displacedUid, "ktv_bump", "顶歌：你点的《" + displacedName + "》被《" + tName + "》顶下来，已排到队首（置顶之后）", "music");
     try { muQueue(); } catch (e) {}
   }
 
@@ -420,6 +423,7 @@
     x.pinAt = nowMs(); x.bumpAt = 0;
     mSortQ(); paintQueue(); publishIfLead();
     toast("已置顶：《" + mTitleOf(x) + "》排最前，不会被别人顶掉");
+    ktvNotify(x._uid, "ktv_pin", "置顶：你点的《" + mTitleOf(x) + "》被置顶了，排在队列最前、不会被顶掉", "music");
     writeSongRow(x).then(function (ok) {
       if (!ok) { toast("置顶没同步上，正在刷新点歌台…"); try { muQueue(); } catch (e) {} }
       else { try { muQueue(); } catch (e) {} }
