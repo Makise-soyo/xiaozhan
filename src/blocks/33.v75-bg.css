@@ -1,0 +1,14 @@
+/* soyorin v75 · 全站背景选择（主题面板里的「全站背景」一栏；缩略图网格 + 选中态） */
+.bgpick{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.bgpick-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 9px}
+.bgpick-hd b{font-family:"Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","Songti SC",STSong,SimSun,serif;font-size:14px;color:var(--ink);letter-spacing:.04em}
+.bgpick-hd em{font-style:normal;font-size:10.5px;color:var(--muted)}
+.bgpick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:520px){.bgpick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bgpick-it{position:relative;display:block;padding:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(var(--xz-accent-rgb),.06);cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;aspect-ratio:16/10;min-width:0;-webkit-appearance:none;appearance:none}
+.bgpick-it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bgpick-it .bgpick-def{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center;font-size:11px;color:var(--muted);background:linear-gradient(135deg,rgba(var(--xz-accent-rgb),.16),rgba(255,255,255,.04))}
+.bgpick-it b{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;font-size:10px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(180deg,transparent,rgba(0,0,0,.76));color:#fff}
+.bgpick-it.on{border-color:var(--accent);box-shadow:0 6px 18px -10px rgba(var(--xz-accent-rgb),.85)}
+.bgpick-it.on::after{content:"✓";position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#0b0b12;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.bgpick-note{font-size:10px;color:var(--muted);margin:8px 0 0}

@@ -56,7 +56,7 @@ async def main():
             ok_m = True
         except Exception:
             ok_m = False
-        mus = await pg.evaluate("() => ({q:!!document.getElementById('muQ2'), v63:!!(window.__xzV63 && __xzV63.ver===63), ktv:!!(window.__xzV63 && __xzV63.ktvMusic), ui:document.documentElement.getAttribute('data-xz-ui'), len:(document.getElementById('main')||{}).innerText.length})")
+        mus = await pg.evaluate("() => ({q:!!document.getElementById('muQ2'), v63:!!(window.__xzV63 && __xzV63.ver>=63), ktv:!!(window.__xzV63 && __xzV63.ktvMusic), ui:document.documentElement.getAttribute('data-xz-ui'), len:(document.getElementById('main')||{}).innerText.length})")
         # v70.1 回归：点歌后切走再回音乐页，#muQ2 被重建成空容器时也必须立刻重画队列
         re = {}
         try:
