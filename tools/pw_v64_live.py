@@ -103,7 +103,7 @@ async def main():
         await pg.evaluate("() => goTab('music')")
         await pg.wait_for_timeout(2500)
         m = await pg.evaluate("""() => ({ tab: tab, q: !!document.getElementById('muQ2'), hint: !!document.querySelector('#muQ2 .v63-ktv-hint'),
-          hintText: (document.querySelector('#muQ2 .v63-ktv-hint') || {}).textContent || '', v63: !!(window.__xzV63 && window.__xzV63.ver === 63),
+          hintText: (document.querySelector('#muQ2 .v63-ktv-hint') || {}).textContent || '', v63: !!(window.__xzV63 && window.__xzV63.ver >= 63),
           rows: document.querySelectorAll('#muQ2 .v63-q').length, ui: document.documentElement.getAttribute('data-xz-ui') })""")
         chk('线上音乐：懒加载块生效 → 点歌台 + KTV 规则 + __xzV63；data-xz-ui 仍是 64', m['q'] and m['hint'] and '顶歌' in m['hintText'] and m['v63'] and m['ui'] in ('64', '65'), {k: m[k] for k in ('q', 'hint', 'v63', 'rows', 'ui')})
         await pg.screenshot(path=os.path.join(OUT, 'v64_live_music.png'))

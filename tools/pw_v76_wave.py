@@ -105,8 +105,12 @@ async def main():
     s2 = await wstate(pg)
     chk('站内正在播的音频已挂接为可视化音源', s2['hooked'] and s2['src'] != '', s2)
     chk('正在播放的歌没有被停掉', await pg.evaluate("() => !!(muAudio && muAudio.paused === false)"), s2)
+    has_gl = await pg.evaluate("() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch(e){ return false; } }")
     br, size = await canvas_bright(pg, os.path.join(F.SHOTS, 'v76_wave_desktop.png'))
-    chk('画布真的有画面（非黑像素 > 8%）', br > 0.08, {'bright': br, 'size': size})
+    if has_gl:
+        chk('画布真的有画面（非黑像素 > 8%）', br > 0.08, {'bright': br, 'size': size})
+    else:
+        print('SKIP 画布像素断言：这台机器没有 WebGL（CI 软渲染下若被禁用会自动跳过）', flush=True)
 
     # 下一套预设
     pi0 = s2['pi']
