@@ -1,3 +1,3 @@
-# soyorin v75.0 ingest queue
-# v75：11 张新图入背景池 + 主题面板「全站背景」选择（两套皮肤全页统一 / 本机保存 / 恢复默认）；sw v75.0
-https://aka.doubaocdn.com/s/59ttqo6bmz => @tar
+# soyorin v76.0 ingest queue
+# v76：声浪（Butterchurn WebGL 音乐可视化，音乐区播放条 + 底部播放条「声浪」按钮 / 本地音频 / 录 15s）；sw v76.0
+https://aka.doubaocdn.com/s/YhOtjPYHuG => @tar
