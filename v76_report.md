@@ -53,3 +53,8 @@
 ## 回滚
 
 - `git revert` 本次 ingest 提交；或把 `src/template.html` 里 `xzV76Style/xzV76Script` 两行删掉、`data/tab-music.js` 两个按钮删掉、`sw.js` VER 改回 `xz-sw-v75.0`、`28.v64.js` VER 改回 `74` 再 `node src/build.js` 发一版即可（`assets/js/butterchurn-*.js` 留着无害）。
+
+## 夜间自修（CI 修复）
+
+- 上线后发现 `xz-ci` 红：新增的声浪 e2e 步骤在 GitHub Actions 上失败（`No module named 'PIL'`——CI 只装了 Playwright 没装 Pillow，画布亮度断言拿不到数）。已把 `tools/pw_v76_wave.py` 的 `canvas_bright()` 改成零依赖回退：把截图 PNG 以 base64 丢回浏览器用 `Image` + 2D canvas 采样，本地屏蔽 PIL 复测 20/20。
+- 另一次 `xz-ci` 的 build-gate 失败是 deploy marker 一度写成 `XZ.wave`（terser 压缩后字面量是 `e.wave`），已改成 `xzWaveCanvas` 并绿。
