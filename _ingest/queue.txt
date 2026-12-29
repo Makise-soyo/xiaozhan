@@ -1,4 +1,4 @@
 # soyorin v74.0 ingest queue
 # 每行一条：CDN链接 => 仓库相对路径；或 CDN链接 => @tar（整包 tar.gz 解压到仓库根）
-# v74.0：点歌台重构（歌单整块进队列+续播 / 顶歌即播·被顶排置顶后第一位 / 移除歌单 / 空队列直放；sw v74.0, chunk v74）
-https://aka.doubaocdn.com/s/bc9reoGV9t => @tar
+# v74.0-b：补回顶歌/置顶站内通知 + 更新 v64 PWA / v65 十人多端测试到 v74 语义（sw v74.0, chunk v74）
+https://aka.doubaocdn.com/s/5HHUrYvgvd => @tar
