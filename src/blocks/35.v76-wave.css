@@ -1,0 +1,31 @@
+/* soyorin v76 · 声浪（Butterchurn 音乐可视化）
+   贴层覆盖整屏：顶部操作条 + 底部音源条，中性深色玻璃，两套皮肤都成立；不依赖皮肤变量，不新增 !important */
+html.xzw-lock, html.xzw-lock body{overflow:hidden}
+.xzw{position:fixed;inset:0;z-index:99991;display:none;background:#05060c;color:#fff;overflow:hidden;line-height:1.4}
+.xzw.on{display:block}
+.xzw canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background:#05060c;touch-action:none}
+.xzw-top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 26px;background:linear-gradient(180deg,rgba(4,5,10,.72),rgba(4,5,10,0));pointer-events:none}
+.xzw-top>*{pointer-events:auto}
+.xzw-title{display:flex;align-items:baseline;gap:10px;min-width:0}
+.xzw-title b{font-size:18px;font-weight:700;letter-spacing:.16em;white-space:nowrap}
+.xzw-title span{font-size:12px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
+.xzw-acts{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.xzw button{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(12,14,24,.46);color:#fff;font-size:12px;line-height:1;padding:8px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:inherit}
+.xzw button:hover{background:rgba(255,255,255,.16)}
+.xzw button.on{border-color:rgba(255,255,255,.66);background:rgba(255,255,255,.22)}
+.xzw-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 14px 14px;background:linear-gradient(0deg,rgba(4,5,10,.78),rgba(4,5,10,0));font-size:12px;pointer-events:none}
+.xzw-bar span{pointer-events:auto}
+#xzWaveSrc{opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+#xzWaveHint{opacity:.62;text-align:right}
+.xzw-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;max-width:82vw;text-align:center;font-size:14px;line-height:1.7;color:rgba(255,255,255,.86);pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.8);padding:0 12px}
+.xzw-msg:empty{display:none}
+@media (max-width:700px){
+  .xzw-top{flex-wrap:wrap;padding:10px 10px 16px;gap:8px}
+  .xzw-title b{font-size:15px;letter-spacing:.1em}
+  .xzw-title span{max-width:52vw}
+  .xzw-acts{gap:5px}
+  .xzw button{padding:7px 9px;font-size:12px}
+  .xzw-bar{flex-direction:column;align-items:flex-start;gap:3px;padding:18px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+  #xzWaveSrc{max-width:88vw}
+  #xzWaveHint{text-align:left}
+}

@@ -523,6 +523,7 @@ function muAudioPlay(a, live){
       <div class="mu-t"><b>${esc(a.t || "播放中")}</b><span id="muSub2">${esc(subTitle())}</span></div>
       <button id="muTog">${startPaused ? "▶" : "⏸"}</button><button id="muVolB" title="静音">${muVol > 0 ? "🔊" : "🔇"}</button>
       <button id="muLoopB" title="单曲循环" style="${muLoop ? "background:rgba(226,96,123,.55)" : ""}">🔁</button>
+      <button id="muWaveB" title="声浪 · 音乐可视化" onclick="event.stopPropagation();try{XZ.wave.open()}catch(e){}">声浪</button>
       <button id="muX">✕</button>
     </div>
     <div class="mu3-bot">
@@ -1700,6 +1701,7 @@ function muPaintNowBar(updateOnly){
         <button type="button" id="muNowMute" title="静音 / 取消静音">${md.muted ? "🔇" : "🔊"}</button>
         <button type="button" id="muNowTog" title="暂停 / 继续（全場同步）">${md.paused ? "▶" : "⏸"}</button>
         <button type="button" id="muNowNext" title="下一首">⏭</button>
+        <button type="button" id="muNowWave" title="声浪 · 音乐可视化" onclick="event.stopPropagation();try{XZ.wave.open()}catch(e){}">声浪</button>
         <button type="button" id="muNowRoom" data-mutab="musicroom" title="进入一起听">一起听</button>
       </div>
     </div>`;
