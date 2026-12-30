@@ -3,7 +3,7 @@
 入口按钮（音乐区播放条 + 底部正在播放条）→ 打开全屏可视化 → 预设切换/记忆 → 站内正在播的歌挂接 →
 本地音频文件模式 → 关闭恢复 → 390 手机端不溢出 → 两处 0 报错。假后端本地跑，不碰线上。
 用法：python3 tools/pw_v76_wave.py"""
-import asyncio, os, sys, json
+import asyncio, os, sys, json, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xz64_fake as F
 from playwright.async_api import async_playwright
@@ -169,6 +169,24 @@ async def main():
     await pg.wait_for_timeout(400)
     s5 = await wstate(pg)
     chk('点「退出」浮层关闭、锁解除、渲染循环停止', (not s5['on']) and (not s5['lock']), s5)
+
+    # v76.1：关闭后再打开，渲染循环必须重新起来（修复前画面会冻在最后一帧、换预设也不动）
+    await pg.evaluate("() => XZ.wave.open()")
+    try:
+        await pg.wait_for_function("() => XZ.wave.state().open && XZ.wave.state().hooked", timeout=12000)
+    except Exception:
+        pass
+    await pg.wait_for_timeout(1500)
+    if has_gl:
+        el = await pg.query_selector('#xzWaveCanvas')
+        rh1 = hashlib.md5(await el.screenshot()).hexdigest()
+        await pg.wait_for_timeout(1400)
+        rh2 = hashlib.md5(await el.screenshot()).hexdigest()
+        chk('关闭后再打开：画面继续在动（不是冻在最后一帧）', rh1 != rh2, {'h1': rh1[:8], 'h2': rh2[:8]})
+    else:
+        print('SKIP 重开动画断言：这台机器没有 WebGL', flush=True)
+    await pg.evaluate("() => XZ.wave.close()")
+    await pg.wait_for_timeout(300)
     chk('桌面端 0 报错', len(errs) == 0, errs[:3])
     await ctx.close()
 

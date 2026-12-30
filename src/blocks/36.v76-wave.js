@@ -121,7 +121,13 @@
   }
 
   function initViz() {
-    if (st.viz) return true;
+    if (st.viz) {
+      /* 关闭后再打开：渲染循环在 close() 里被停了，这里要重新起起来（否则画面冻在最后一帧）；
+         顺带按当前视口重新对齐一次画布尺寸（关着的时候可能转过屏 / 改过窗口大小） */
+      try { var d0 = fitCanvas(); st.viz.setRendererSize(d0.w, d0.h, { pixelRatio: d0.r }); } catch (e) {}
+      startLoop();
+      return true;
+    }
     if (!st.ready) return false;
     var ctx = initCtx();
     if (!ctx) { st.err = "这个浏览器不支持 Web Audio"; return false; }

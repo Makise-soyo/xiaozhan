@@ -58,3 +58,10 @@
 
 - 上线后发现 `xz-ci` 红：新增的声浪 e2e 步骤在 GitHub Actions 上失败（`No module named 'PIL'`——CI 只装了 Playwright 没装 Pillow，画布亮度断言拿不到数）。已把 `tools/pw_v76_wave.py` 的 `canvas_bright()` 改成零依赖回退：把截图 PNG 以 base64 丢回浏览器用 `Image` + 2D canvas 采样，本地屏蔽 PIL 复测 20/20。
 - 另一次 `xz-ci` 的 build-gate 失败是 deploy marker 一度写成 `XZ.wave`（terser 压缩后字面量是 `e.wave`），已改成 `xzWaveCanvas` 并绿。
+
+## v76.1 复查与修复（关闭后重开画面冻结）
+
+- **问题**：`36.v76-wave.js` 的 `initViz()` 开头是 `if (st.viz) return true;`，而渲染循环 `startLoop()` 只在首次创建 viz 时调用。关掉声浪（`close()` 里 `cancelAnimationFrame` 停循环）后再打开，因为 `st.viz` 已存在直接返回，rAF 循环再没起来——画布冻在最后一帧，自动轮播、随音源变化也都不动；刷新页面才恢复。
+- **修复**：`initViz()` 在 `st.viz` 已存在时改为：按当前视口重新 `fitCanvas()` + `setRendererSize()`（关着时转过屏/改过窗口也不怕），然后 `startLoop()`，再返回 true。只动了 `src/blocks/36.v76-wave.js` 一个函数。
+- **回归**：`tools/pw_v76_wave.py` 在「退出」之后追加一项：再次 `XZ.wave.open()` 等挂接后，隔 1.4s 对画布截图两次比 MD5，必须不同（即在动）；测试从 20 项变 21 项。
+- **验证**：`pw_v76_wave.py` 21/21；`pw_v64_smoke.py` 12/12；`pw_v64_pwa.py` 25/25；`pw_v64_mobile.py` ALL PASS；`arch_check.js` OK（window 81 / new 0）；`build.js` OK（!important 2398 / 2400；index 1,214,287 B，gzip 303,703）。`sw.js` VER 升至 `xz-sw-v76.1`。
