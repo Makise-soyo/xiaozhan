@@ -1,3 +1,3 @@
-# soyorin v76.0 ingest queue
-# v76：声浪（Butterchurn WebGL 音乐可视化，音乐区播放条 + 底部播放条「声浪」按钮 / 本地音频 / 录 15s）；sw v76.0
-https://aka.doubaocdn.com/s/n3njTleY0e => @tar
+# soyorin v76.1 ingest queue
+# v76.1：修声浪关闭后再打开画面冻结（initViz 重开时重起渲染循环+对齐画布）；测试加回归 21 项；sw v76.1
+https://aka.doubaocdn.com/s/D3UVwqUWPN => @tar
